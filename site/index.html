@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>게임 갤러리</title>
+<meta name="description" content="우리 학교 학생들이 직접 만든 웹 게임 모음">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+<style>
+  /* 디자인: 캔바 시안(네온 아케이드) 기준. 그림은 캔바에서 생성 */
+  :root {
+    --pink: #ff4d7d;
+    --pink2: #fa4095;
+    --violet: #8b5cf6;
+    --cyan: #22d3ee;
+    --amber: #fbbf24;
+    --bg: #0d0822;
+    --glass: rgba(255, 255, 255, .06);
+    --glass-strong: rgba(255, 255, 255, .10);
+    --line: rgba(190, 150, 255, .28);
+    --text: #f6f3ff;
+    --muted: #b9add8;
+    --glow: 0 0 0 1px rgba(250, 64, 149, .55), 0 0 24px rgba(250, 64, 149, .35), 0 16px 40px rgba(0, 0, 0, .5);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    background:
+      radial-gradient(900px 500px at 12% -5%, rgba(139, 92, 246, .35), transparent 60%),
+      radial-gradient(800px 500px at 95% 10%, rgba(250, 64, 149, .28), transparent 60%),
+      radial-gradient(900px 600px at 50% 110%, rgba(34, 211, 238, .16), transparent 60%),
+      var(--bg);
+    background-attachment: fixed;
+    font-family: system-ui, "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.4;
+  }
+  button, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 20px 28px; }
+
+  /* 머리글 */
+  header {
+    position: sticky; top: 10px; z-index: 30;
+    display: flex; align-items: center; gap: 12px;
+    margin-top: 10px; padding: 10px 14px 10px 20px;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: rgba(20, 12, 48, .78);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .35);
+  }
+  .brand { margin: 0; font-size: 1.2rem; font-weight: 900; letter-spacing: -.01em; white-space: nowrap; }
+  .brand b { color: var(--pink2); font-weight: 900; }
+  .brand i { color: var(--violet); font-style: normal; }
+  .login {
+    margin-left: auto; border: 0; cursor: pointer;
+    min-height: 44px; padding: 0 20px; border-radius: 999px;
+    background: linear-gradient(90deg, var(--pink), #c026d3); color: #fff; font-weight: 800;
+    box-shadow: 0 0 18px rgba(250, 64, 149, .5);
+    white-space: nowrap; max-width: 52vw; overflow: hidden; text-overflow: ellipsis;
+  }
+  .login.in { background: var(--glass-strong); box-shadow: none; border: 1px solid var(--line); }
+  .login[hidden] { display: none; }
+
+  /* 히어로 */
+  .hero {
+    position: relative; overflow: hidden;
+    margin-top: 16px; padding: 44px 40px;
+    min-height: 330px;
+    border: 1px solid var(--line); border-radius: 32px;
+    background: #120b2e url("./assets/hero.jpg") right center / cover no-repeat;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .45), inset 0 0 80px rgba(139, 92, 246, .18);
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(13, 8, 34, .92) 0%, rgba(13, 8, 34, .72) 38%, rgba(13, 8, 34, 0) 68%);
+  }
+  .hero > * { position: relative; }
+  .hero h1 { margin: 0; font-size: clamp(1.9rem, 4.6vw, 3.4rem); font-weight: 900; line-height: 1.15; letter-spacing: -.02em; text-shadow: 0 4px 24px rgba(0, 0, 0, .5); }
+  .hero h1 em { display: block; font-style: normal; color: var(--pink2); text-shadow: 0 0 28px rgba(250, 64, 149, .65); }
+  .hero p { margin: 14px 0 22px; color: #d9c8ff; font-size: 1.05rem; font-weight: 600; }
+  .stats { display: flex; flex-wrap: wrap; gap: 12px; }
+  .stat {
+    min-width: 120px; padding: 12px 18px;
+    border: 1px solid var(--line); border-radius: 18px;
+    background: rgba(20, 12, 48, .62);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  .stat small { display: block; color: #e3a6ff; font-size: .82rem; font-weight: 700; }
+  .stat strong { font-size: 1.7rem; font-weight: 900; }
+  .stat[hidden] { display: none; }
+
+  /* 다시 제출 안내 */
+  .notice {
+    margin-top: 18px;
+    border: 1.5px solid rgba(251, 191, 36, .7); border-radius: 22px;
+    background: linear-gradient(180deg, rgba(251, 191, 36, .16), rgba(251, 191, 36, .07));
+    box-shadow: 0 0 26px rgba(251, 191, 36, .18);
+  }
+  .notice[hidden] { display: none; }
+  .notice summary {
+    display: flex; align-items: center; gap: 10px; cursor: pointer;
+    padding: 16px 20px; font-size: 1.08rem; font-weight: 900; color: #ffe08a;
+    list-style: none; border-radius: 22px;
+  }
+  .notice summary::-webkit-details-marker { display: none; }
+  .notice summary .count { padding: 2px 12px; border-radius: 999px; background: var(--amber); color: #2a1a00; font-size: .9rem; }
+  .notice summary .hint { margin-left: auto; color: #f5dfa0; font-size: .85rem; font-weight: 600; }
+  .notice summary .hint::after { content: " ▾"; }
+  .notice[open] summary .hint::after { content: " ▴"; }
+  .notice-lead { margin: 0; padding: 0 20px 12px; color: #f5e7bd; font-size: .95rem; }
+  .notice ul { list-style: none; margin: 0; padding: 0 14px 14px; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .notice li { padding: 14px 16px; border-radius: 16px; background: rgba(13, 8, 34, .6); border: 1px solid rgba(251, 191, 36, .35); }
+  .notice .who { display: block; font-size: 1.1rem; font-weight: 900; color: #fff; overflow-wrap: anywhere; }
+  .notice .why { display: inline-block; margin: 6px 0; padding: 2px 10px; border-radius: 999px; background: rgba(251, 191, 36, .22); color: #ffe08a; font-size: .82rem; font-weight: 800; }
+  .notice .fix { margin: 0; color: #e9defc; font-size: .92rem; }
+
+  /* 도구 줄 */
+  .tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 20px; }
+  .search {
+    flex: 1 1 260px; max-width: 520px; min-height: 48px;
+    padding: 0 18px 0 46px;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: var(--glass) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23c9b8f5' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='9' cy='9' r='6'/%3E%3Cpath d='m14 14 4.5 4.5'/%3E%3C/svg%3E") 16px center no-repeat;
+  }
+  .search::placeholder { color: #9c90bd; }
+  .sorts { display: flex; gap: 8px; margin-left: auto; }
+  .sort {
+    min-height: 48px; padding: 0 22px; cursor: pointer;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: var(--glass); color: #d9c8ff; font-weight: 800;
+    transition: background .15s, box-shadow .15s;
+  }
+  .sort:hover { background: var(--glass-strong); }
+  .sort[aria-pressed="true"] { background: linear-gradient(90deg, var(--pink), #e11d74); border-color: transparent; color: #fff; box-shadow: 0 0 18px rgba(250, 64, 149, .55); }
+
+  /* 카드 */
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); margin-top: 20px; }
+  .card {
+    position: relative; overflow: hidden;
+    border: 1px solid var(--line); border-radius: 24px;
+    background: linear-gradient(180deg, rgba(40, 24, 86, .85), rgba(20, 12, 48, .92));
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .4);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .card:hover, .card:focus-within { transform: translateY(-4px); border-color: transparent; box-shadow: var(--glow); }
+  .card-link { display: block; color: inherit; text-decoration: none; padding-bottom: 68px; }
+  .card-link:focus-visible { outline-offset: -3px; border-radius: 24px; }
+  .art {
+    position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+    background: #1a1040 center / cover no-repeat;
+  }
+  .art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13, 8, 34, 0) 45%, rgba(20, 12, 48, .95) 100%); }
+  .art-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+  .card:hover .art-img { transform: scale(1.06); }
+  .glyph {
+    position: absolute; right: 12px; bottom: 8px; z-index: 1;
+    font-size: 2.2rem; font-weight: 900; line-height: 1; color: #fff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, .7); user-select: none;
+  }
+  .medal {
+    position: absolute; top: 10px; left: 10px; z-index: 2;
+    width: 44px; height: 44px; display: grid; place-items: center;
+    border-radius: 50%; font-size: 1.5rem;
+    background: rgba(13, 8, 34, .7); border: 1px solid rgba(255, 255, 255, .25);
+    box-shadow: 0 0 16px rgba(251, 191, 36, .5);
+  }
+  .new {
+    position: absolute; top: 14px; right: 14px; z-index: 2;
+    padding: 4px 12px; border-radius: 999px;
+    background: linear-gradient(90deg, var(--pink), #c026d3); color: #fff;
+    font-size: .74rem; font-weight: 900; letter-spacing: .06em;
+    box-shadow: 0 0 14px rgba(250, 64, 149, .7);
+  }
+  .title {
+    margin: 12px 16px 4px; font-size: 1.08rem; font-weight: 900;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+    overflow-wrap: anywhere; min-height: 2.8em;
+  }
+  .maker { margin: 0 16px; color: var(--muted); font-size: .93rem; font-weight: 700; }
+  .play {
+    position: absolute; left: 16px; bottom: 16px;
+    display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px;
+    border-radius: 999px; background: linear-gradient(90deg, var(--pink), #c026d3); color: #fff;
+    font-weight: 900; font-size: .9rem; pointer-events: none;
+    box-shadow: 0 0 14px rgba(250, 64, 149, .45);
+  }
+  .like {
+    position: absolute; right: 12px; bottom: 14px; z-index: 3;
+    min-width: 48px; min-height: 44px; padding: 0 14px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: rgba(13, 8, 34, .6); cursor: pointer; font-weight: 900; font-size: 1.05rem; color: #fff;
+    transition: background .15s, box-shadow .15s;
+  }
+  .like:hover { background: rgba(250, 64, 149, .22); }
+  .like .heart { font-size: 1.3rem; line-height: 1; color: var(--pink2); display: inline-block; }
+  .like[aria-pressed="true"] { background: var(--pink); border-color: transparent; box-shadow: 0 0 18px rgba(250, 64, 149, .7); }
+  .like[aria-pressed="true"] .heart { color: #fff; }
+  .like.pop .heart { animation: pop .4s ease; }
+  .like.unpop .heart { animation: unpop .2s ease; }
+  @keyframes pop { 0% { transform: scale(1); } 45% { transform: scale(1.3); } 100% { transform: scale(1); } }
+  @keyframes unpop { 0% { transform: scale(1); } 50% { transform: scale(.85); } 100% { transform: scale(1); } }
+  .spark { position: absolute; left: 50%; top: 40%; pointer-events: none; color: var(--pink2); font-size: .95rem; animation: spark .6s ease-out forwards; }
+  @keyframes spark {
+    from { transform: translate(-50%, -50%) scale(.6); opacity: 1; }
+    to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.15); opacity: 0; }
+  }
+
+  .skeleton { border-radius: 24px; min-height: 290px; border: 1px solid var(--line); background: linear-gradient(100deg, rgba(255,255,255,.04) 30%, rgba(255,255,255,.12) 50%, rgba(255,255,255,.04) 70%) 0 0 / 200% 100%; animation: shimmer 1.2s linear infinite; }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+  .empty { grid-column: 1 / -1; text-align: center; padding: 60px 16px; color: var(--muted); font-weight: 700; }
+
+  footer { margin-top: 28px; text-align: center; color: #b58cf0; font-size: .92rem; font-weight: 600; }
+  footer b { color: #e08bff; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; z-index: 50;
+    transform: translate(-50%, 20px);
+    max-width: calc(100vw - 32px);
+    padding: 13px 20px; border-radius: 16px;
+    background: rgba(20, 12, 48, .95); border: 1px solid var(--pink2); color: #fff;
+    font-weight: 700; font-size: .95rem; text-align: center;
+    box-shadow: 0 0 24px rgba(250, 64, 149, .4);
+    opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 700px) {
+    .wrap { padding: 0 12px 24px; }
+    header { padding: 8px 8px 8px 16px; top: 8px; }
+    .brand { font-size: 1rem; }
+    .login { padding: 0 14px; font-size: .88rem; }
+    .hero { padding: 26px 20px; min-height: 0; border-radius: 24px; background-position: 72% center; }
+    .hero::before { background: linear-gradient(180deg, rgba(13, 8, 34, .78), rgba(13, 8, 34, .88)); }
+    .hero p { font-size: .95rem; margin: 10px 0 16px; }
+    .stat { min-width: 0; flex: 1; padding: 10px 12px; }
+    .stat strong { font-size: 1.3rem; }
+    .notice summary { padding: 14px 16px; font-size: 1rem; flex-wrap: wrap; }
+    .notice summary .hint { display: none; }
+    .notice ul { grid-template-columns: 1fr; padding: 0 10px 10px; }
+    .search { max-width: none; flex-basis: 100%; }
+    .sorts { margin-left: 0; width: 100%; }
+    .sort { flex: 1; padding: 0 6px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .card { border-radius: 18px; }
+    .card-link { padding-bottom: 60px; }
+    .title { font-size: .95rem; margin: 10px 10px 2px; }
+    .maker { font-size: .82rem; margin: 0 10px; }
+    .play { left: 10px; bottom: 12px; padding: 0 12px; font-size: .8rem; min-height: 36px; }
+    .like { right: 8px; bottom: 8px; padding: 0 10px; font-size: .95rem; }
+    .medal { width: 36px; height: 36px; font-size: 1.2rem; }
+    .glyph { font-size: 1.6rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .card:hover, .card:focus-within { transform: none; }
+    .card:hover .art-img { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="brand">🎮 <b id="schoolName">우리학교</b> 게임 갤러리</p>
+    <button class="login" id="login" type="button" hidden>학교 계정 로그인</button>
+  </header>
+
+  <section class="hero" aria-label="소개">
+    <h1>우리가 만든 게임,<em>지금 플레이!</em></h1>
+    <p>마음에 드는 게임에 ♥를 눌러 주세요</p>
+    <div class="stats" id="summary">
+      <div class="stat"><small>게임</small><strong id="statGames">·</strong></div>
+      <div class="stat"><small>좋아요</small><strong id="statLikes">·</strong></div>
+      <div class="stat" id="statMineBox" hidden><small>내가 누른 ♥</small><strong id="statMine">0</strong></div>
+    </div>
+  </section>
+
+  <details class="notice" id="notice" open hidden>
+    <summary>⚠️ 다시 제출이 필요해요 <span class="count" id="noticeCount"></span><span class="hint">내 이름이 있는지 확인하세요</span></summary>
+    <p class="notice-lead">아래 파일은 게임으로 열 수 없어서 갤러리에 올라가지 않았어요. 고쳐서 제출 폴더에 다시 올리면 자동으로 사라집니다.</p>
+    <ul id="noticeList"></ul>
+  </details>
+
+  <div class="tools">
+    <input class="search" id="search" type="search" placeholder="제목·이름·학번 검색" aria-label="게임 검색" autocomplete="off">
+    <div class="sorts" role="group" aria-label="정렬">
+      <button class="sort" type="button" data-sort="popular" aria-pressed="true">인기순</button>
+      <button class="sort" type="button" data-sort="recent" aria-pressed="false">최신순</button>
+      <button class="sort" type="button" data-sort="number" aria-pressed="false">학번순</button>
+    </div>
+  </div>
+  <main class="grid" id="grid" aria-live="polite"></main>
+  <footer id="footer"></footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./config.js"></script>
+<script type="module">
+const CFG = window.APP_CONFIG || {};
+if (CFG.schoolName) { document.getElementById("schoolName").textContent = CFG.schoolName; document.title = `${CFG.schoolName} 게임 갤러리`; }
+const DOMAIN = String(CFG.allowedDomain || "").toLowerCase();
+const PLAY_BASE = String(CFG.playBase || "./");
+const FB_VER = "10.14.1";
+const NEW_MS = 72 * 60 * 60 * 1000;
+const FILE_RE = /^[0-9A-Za-z_-]+\.html$/;
+
+const $ = (id) => document.getElementById(id);
+const COVERS = 19; // assets/cover1~19.jpg (캔바에서 만든 표지 그림)
+// 제목(소문자)에 이 낱말이 있으면 그 표지를 쓴다. 숫자는 0부터 세는 표지 번호(cover{번호+1}.jpg)
+const COVER_KEYWORDS = [
+  [/축구|soccer|football|\bfc\b|fifa|골키퍼/, 7],
+  [/농구|basket|덩크/, 14],
+  [/레이싱|레이스|race|racing|자동차|드리프트|\bcar\b/, 6],
+  [/닌자|ninja|고양이|캣|\bcat\b/, 13],
+  [/드래곤|dragon|용사|공룡/, 9],
+  [/유령|귀신|ghost|호러|horror|좀비|zombie|뱀파이어|vampire|survivor|서바이/, 10],
+  [/보물|treasure|타이쿤|tycoon|클리커|clicker|코인|coin|해적/, 11],
+  [/리듬|rhythm|춤|댄스|dance|음악|music|피아노/, 12],
+  [/요리|cook|버거|burger|피자|pizza|식당|카페|치킨/, 15],
+  [/미로|maze|snake|스네이크|지렁이|팩맨/, 16],
+  [/탱크|tank|슈팅|shoot|전쟁|디펜스|defen[cs]e|총|대포/, 17],
+  [/점프|jump|플랫폼|platform|마리오|런|\brun/, 18],
+  [/검|sword|rpg|모험|어드벤처|adventure|격투|fight|fist|대전|철권|배틀|battle|기사/, 8],
+  [/블록|block|벽돌|breaker|테트리스|tetris|퍼즐|puzzle|2048|매치/, 3],
+  [/우주|space|로켓|rocket|행성|갤러그|galaga|비행/, 1],
+  [/로봇|robot|번개|전기/, 4],
+  [/우승|챔피언|토너먼트|tournament|올림픽|볼링|포켓볼|당구|8-ball|골프|야구/, 2],
+  [/한자|퀴즈|quiz|주사위|dice|보드|마법|magic|하트|러브/, 5],
+  [/아케이드|arcade|피하기|dodge|오락/, 0],
+];
+const grid = $("grid"), loginBtn = $("login"), toastEl = $("toast"), searchEl = $("search");
+
+const state = {
+  games: [],
+  rejected: [],
+  coverOf: new Map(),    // id -> 표지 순번 (등록 순서대로 돌려 써서 이웃 카드와 겹치지 않게)
+  loaded: false,
+  loadError: false,
+  counts: new Map(),     // id -> number | null(실패). 없으면 읽는 중
+  countsReady: false,
+  myLikes: new Set(),
+  user: null,
+  busy: new Set(),
+  sort: "popular",
+  q: "",
+  likeAfterLogin: null,
+};
+let fb = null; // { auth, db, api }
+
+{
+  const b = document.createElement("b");
+  b.textContent = `@${DOMAIN}`;
+  $("footer").append("좋아요는 ", b, " 계정으로 게임마다 1번 누를 수 있어요.");
+}
+
+// ---------- 도구 ----------
+let toastTimer;
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3000);
+}
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+function hash(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function firstGlyph(title) {
+  const t = title.trim();
+  if (!t) return "🎮";
+  let first = Array.from(t)[0];
+  try {
+    first = new Intl.Segmenter("ko", { granularity: "grapheme" }).segment(t)[Symbol.iterator]().next().value.segment;
+  } catch {}
+  return first.toUpperCase();
+}
+const norm = (s) => String(s).replace(/\s+/g, "").toLowerCase();
+const countOf = (id) => state.counts.get(id) || 0;
+const time = (g) => Date.parse(g.addedAt) || 0;
+
+// ---------- 정렬·메달 ----------
+function visibleGames() {
+  const q = norm(state.q);
+  let list = state.games.filter((g) => !q || norm(g.title + g.name + g.studentNo).includes(q));
+  if (state.sort === "recent") list.sort((a, b) => time(b) - time(a) || a.id.localeCompare(b.id));
+  else if (state.sort === "number") list.sort((a, b) => a.studentNo.localeCompare(b.studentNo) || a.id.localeCompare(b.id));
+  else list.sort((a, b) => countOf(b.id) - countOf(a.id) || time(b) - time(a) || a.id.localeCompare(b.id));
+  return list;
+}
+function medalMap() {
+  const top = [...new Set(state.games.map((g) => countOf(g.id)).filter((n) => n >= 1))].sort((a, b) => b - a).slice(0, 3);
+  const icons = ["🥇", "🥈", "🥉"];
+  const map = new Map();
+  for (const g of state.games) {
+    const i = top.indexOf(countOf(g.id));
+    if (i >= 0) map.set(g.id, icons[i]);
+  }
+  return map;
+}
+
+// ---------- 그리기 ----------
+function paintLike(btn, g) {
+  const liked = state.myLikes.has(g.id);
+  const has = state.counts.has(g.id);
+  const n = state.counts.get(g.id);
+  btn.setAttribute("aria-pressed", String(liked));
+  btn.replaceChildren(el("span", "heart", liked ? "♥" : "♡"));
+  let label = "";
+  if (!fb) label = "";
+  else if (!has) label = "·";
+  else if (n === null) label = "-";
+  else if (n > 0) label = String(n);
+  if (label) btn.append(el("span", "num", label));
+  btn.setAttribute("aria-label", `${g.name}의 게임 좋아요, 현재 ${n || 0}개`);
+}
+function updateSummary() {
+  $("statGames").textContent = state.loaded && !state.loadError ? `${state.games.length}개` : "·";
+  $("statLikes").textContent = state.countsReady ? `${state.games.reduce((s, g) => s + countOf(g.id), 0)}개` : fb ? "·" : "-";
+  $("statMineBox").hidden = !state.user;
+  if (state.user) $("statMine").textContent = `${state.games.filter((g) => state.myLikes.has(g.id)).length} / ${state.games.length}`;
+}
+function renderNotice() {
+  const box = $("notice");
+  box.hidden = state.rejected.length === 0;
+  $("noticeCount").textContent = `${state.rejected.length}건`;
+  $("noticeList").replaceChildren(...state.rejected.map((r) => {
+    const li = el("li");
+    li.append(el("strong", "who", r.who), el("span", "why", r.reason), el("p", "fix", r.fix));
+    return li;
+  }));
+}
+function render() {
+  updateSummary();
+  if (!state.loaded) {
+    grid.replaceChildren(...Array.from({ length: 8 }, () => el("div", "skeleton")));
+    return;
+  }
+  if (state.loadError) { grid.replaceChildren(el("p", "empty", "게임 목록을 불러오지 못했어요. 새로고침해 주세요.")); return; }
+  if (state.games.length === 0) { grid.replaceChildren(el("p", "empty", "아직 올라온 게임이 없어요")); return; }
+  const list = visibleGames();
+  if (list.length === 0) { grid.replaceChildren(el("p", "empty", `'${state.q.trim()}'에 맞는 게임이 없어요`)); return; }
+
+  const medals = medalMap();
+  const now = Date.now();
+  const cards = list.map((g) => {
+    const card = el("article", "card");
+    const link = el("a", "card-link");
+    link.href = PLAY_BASE + g.file;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.setAttribute("aria-label", `${g.title} — ${g.studentNo} ${g.name} (새 창에서 열림)`);
+
+    const art = el("div", "art");
+    art.setAttribute("aria-hidden", "true");
+    const img = el("img", "art-img");
+    img.src = `./assets/cover${(state.coverOf.get(g.id) ?? hash(g.id)) % COVERS + 1}.jpg`;
+    img.alt = "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    art.append(img);
+    const glyph = firstGlyph(g.title);
+    if (/\p{Extended_Pictographic}/u.test(glyph)) art.append(el("span", "glyph", glyph)); // 제목이 이모지로 시작할 때만 표시
+    link.append(art, el("h2", "title", g.title), el("p", "maker", `${g.studentNo} ${g.name}`), el("span", "play", "▶ 플레이"));
+    card.append(link);
+
+    if (medals.has(g.id)) { const m = el("span", "medal", medals.get(g.id)); m.setAttribute("aria-hidden", "true"); card.append(m); }
+    // 새 버전으로 고쳐 올린 게임은 UPDATE, 처음 올라온 게임은 NEW (둘 다 72시간 동안)
+    const upd = Date.parse(g.updatedAt) || 0;
+    if (upd - time(g) > 60000 && now - upd < NEW_MS) card.append(el("span", "new", "UPDATE"));
+    else if (now - time(g) < NEW_MS) card.append(el("span", "new", "NEW"));
+
+    const btn = el("button", "like");
+    btn.type = "button";
+    btn.dataset.id = g.id;
+    paintLike(btn, g);
+    btn.addEventListener("click", () => onLike(g, btn));
+    card.append(btn);
+    return card;
+  });
+  grid.replaceChildren(...cards);
+}
+function repaintLike(g) {
+  const btn = grid.querySelector(`.like[data-id="${CSS.escape(g.id)}"]`);
+  if (btn) paintLike(btn, g);
+  updateSummary();
+  return btn;
+}
+function celebrate(btn) {
+  if (!btn || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  btn.classList.remove("pop"); void btn.offsetWidth; btn.classList.add("pop");
+  for (let i = 0; i < 6; i++) {
+    const s = el("span", "spark", "♥");
+    const a = (-150 + i * 24) * Math.PI / 180;
+    s.style.setProperty("--dx", `${Math.cos(a) * 34}px`);
+    s.style.setProperty("--dy", `${Math.sin(a) * 38 - 6}px`);
+    btn.append(s);
+    setTimeout(() => s.remove(), 650);
+  }
+}
+
+// ---------- 좋아요 ----------
+async function setLike(g, on) {
+  if (state.busy.has(g.id)) return;
+  const { db, api } = fb;
+  const uid = state.user.uid;
+  const ref = api.doc(db, "likes", `${g.id}_${uid}`);
+  const before = state.counts.get(g.id);
+  state.busy.add(g.id);
+  if (on) state.myLikes.add(g.id); else state.myLikes.delete(g.id);
+  if (typeof before === "number") state.counts.set(g.id, Math.max(0, before + (on ? 1 : -1)));
+  const btn = repaintLike(g);
+  if (on) celebrate(btn);
+  else if (btn) { btn.classList.remove("unpop"); void btn.offsetWidth; btn.classList.add("unpop"); }
+  try {
+    if (on) await api.setDoc(ref, { gameId: g.id, uid, createdAt: api.serverTimestamp() });
+    else await api.deleteDoc(ref);
+  } catch (e) {
+    console.warn("좋아요 저장 실패", e);
+    if (on) state.myLikes.delete(g.id); else state.myLikes.add(g.id);
+    if (before !== undefined) state.counts.set(g.id, before);
+    repaintLike(g);
+    toast("저장하지 못했어요. 다시 눌러 주세요");
+  } finally {
+    state.busy.delete(g.id);
+  }
+}
+async function onLike(g) {
+  if (!fb) { toast("좋아요 기능 준비 중이에요"); return; }
+  if (!state.user) { state.likeAfterLogin = g.id; await login(); return; }
+  await setLike(g, !state.myLikes.has(g.id));
+}
+async function login() {
+  const { auth, api } = fb;
+  const provider = new api.GoogleAuthProvider();
+  provider.setCustomParameters({ hd: DOMAIN, prompt: "select_account" });
+  try {
+    await api.signInWithPopup(auth, provider);
+  } catch (e) {
+    state.likeAfterLogin = null;
+    if (e.code === "auth/popup-blocked") toast("팝업을 허용한 뒤 다시 눌러 주세요");
+    else if (e.code !== "auth/popup-closed-by-user" && e.code !== "auth/cancelled-popup-request") {
+      console.warn("로그인 실패", e);
+      toast("로그인하지 못했어요. 다시 시도해 주세요");
+    }
+  }
+}
+async function loadCounts() {
+  if (!fb || !state.loaded) return;
+  const { db, api } = fb;
+  const col = api.collection(db, "likes");
+  const results = await Promise.allSettled(
+    state.games.map((g) => api.getCountFromServer(api.query(col, api.where("gameId", "==", g.id))))
+  );
+  let failed = false;
+  results.forEach((r, i) => {
+    const id = state.games[i].id;
+    if (state.busy.has(id)) return;
+    if (r.status === "fulfilled") state.counts.set(id, r.value.data().count);
+    else { state.counts.set(id, null); failed = true; }
+  });
+  state.countsReady = true;
+  if (failed) toast("좋아요를 불러오지 못했어요");
+  render();
+}
+async function loadMyLikes() {
+  const { db, api } = fb;
+  const uid = state.user.uid;
+  try {
+    const snap = await api.getDocs(api.query(api.collection(db, "likes"), api.where("uid", "==", uid)));
+    if (state.user?.uid !== uid) return;
+    state.myLikes = new Set(snap.docs.map((d) => d.data().gameId));
+  } catch (e) {
+    console.warn("내 좋아요 읽기 실패", e);
+  }
+  render();
+  const pending = state.likeAfterLogin;
+  state.likeAfterLogin = null;
+  if (pending && !state.myLikes.has(pending)) {
+    const g = state.games.find((x) => x.id === pending);
+    if (g) await setLike(g, true);
+  }
+}
+function paintLogin() {
+  loginBtn.hidden = !fb;
+  loginBtn.classList.toggle("in", Boolean(state.user));
+  loginBtn.textContent = state.user ? `${state.user.displayName || "로그인됨"} · 로그아웃` : "학교 계정 로그인";
+}
+
+async function initFirebase() {
+  if (!CFG.firebase || !CFG.firebase.apiKey) return;
+  try {
+    const base = `https://www.gstatic.com/firebasejs/${FB_VER}/`;
+    const [appM, authM, fsM] = await Promise.all([
+      import(base + "firebase-app.js"),
+      import(base + "firebase-auth.js"),
+      import(base + "firebase-firestore.js"),
+    ]);
+    const app = appM.initializeApp(CFG.firebase);
+    fb = { auth: authM.getAuth(app), db: fsM.getFirestore(app), api: { ...authM, ...fsM } };
+  } catch (e) {
+    console.warn("Firebase 를 불러오지 못했어요", e);
+    fb = null;
+    return;
+  }
+  paintLogin();
+  render();
+  fb.api.onAuthStateChanged(fb.auth, async (user) => {
+    if (user && !String(user.email || "").toLowerCase().endsWith("@" + DOMAIN)) {
+      state.likeAfterLogin = null;
+      await fb.api.signOut(fb.auth);
+      toast(`학교 계정(@${DOMAIN})으로만 좋아요를 누를 수 있어요`);
+      return;
+    }
+    const wasOut = !state.user;
+    state.user = user;
+    paintLogin();
+    if (user) {
+      if (wasOut && state.likeAfterLogin) toast(`${user.displayName || ""}님, 환영해요!`.trim());
+      await loadMyLikes();
+    } else {
+      state.myLikes = new Set();
+      render();
+    }
+  });
+}
+
+// ---------- 시작 ----------
+try {
+  const saved = localStorage.getItem("gallery.sort");
+  if (["popular", "recent", "number"].includes(saved)) state.sort = saved;
+} catch {}
+const sortBtns = [...document.querySelectorAll(".sort")];
+const paintSort = () => sortBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.sort === state.sort)));
+sortBtns.forEach((b) => b.addEventListener("click", () => {
+  state.sort = b.dataset.sort;
+  try { localStorage.setItem("gallery.sort", state.sort); } catch {}
+  paintSort();
+  render();
+}));
+paintSort();
+searchEl.addEventListener("input", () => { state.q = searchEl.value; render(); });
+loginBtn.addEventListener("click", () => {
+  if (!fb) return;
+  if (state.user) fb.api.signOut(fb.auth); else login();
+});
+
+render();
+const fbReady = initFirebase();
+try {
+  const res = await fetch("./games.json", { cache: "no-store" });
+  if (!res.ok) throw new Error(String(res.status));
+  const data = await res.json();
+  window.__dataUpdatedAt = String(data.updatedAt || "");
+  state.games = (Array.isArray(data.games) ? data.games : [])
+    .filter((g) => g && typeof g.id === "string" && typeof g.file === "string" && FILE_RE.test(g.file))
+    .map((g) => ({ ...g, title: String(g.title || ""), name: String(g.name || ""), studentNo: String(g.studentNo || "") }));
+  // 표지 고르기: 제목에 어울리는 그림이 있으면 그것, 없으면 아직 덜 쓰인 그림을 등록 순서대로 돌려 쓴다
+  const used = new Array(COVERS).fill(0);
+  let next = 0;
+  const ordered = [...state.games].sort((a, b) => time(a) - time(b) || a.id.localeCompare(b.id));
+  // 1차: 제목에 어울리는 그림을 먼저 준다 (그 그림을 아직 아무도 안 썼을 때만 — 같은 그림이 몰리지 않게)
+  for (const g of ordered) {
+    const t = g.title.toLowerCase();
+    const c = COVER_KEYWORDS.find(([re, i]) => re.test(t) && used[i] === 0)?.[1];
+    if (c != null) { used[c]++; state.coverOf.set(g.id, c); }
+  }
+  // 2차: 나머지는 가장 덜 쓰인 그림을 차례로
+  for (const g of ordered) {
+    if (state.coverOf.has(g.id)) continue;
+    const least = Math.min(...used);
+    let c = 0;
+    for (let k = 0; k < COVERS; k++) {
+      const i = (next + k) % COVERS;
+      if (used[i] === least) { c = i; next = i + 1; break; }
+    }
+    used[c]++;
+    state.coverOf.set(g.id, c);
+  }
+  state.rejected = (Array.isArray(data.rejected) ? data.rejected : [])
+    .filter((r) => r && r.who)
+    .map((r) => ({ who: String(r.who), reason: String(r.reason || ""), fix: String(r.fix || "") }));
+  renderNotice();
+} catch (e) {
+  console.warn("games.json 읽기 실패", e);
+  state.loadError = true;
+}
+state.loaded = true;
+render();
+// 방문할 때 자동 반영: 제출 폴더에 새 파일이 있으면 서버가 동기화를 시작하고, 새 목록이 올라오면 화면을 새로 고친다
+fetch("./api/refresh", { cache: "no-store" })
+  .then((r) => (r.ok ? r.json() : {}))
+  .then(async (r) => {
+    if (!r.started && !r.running) return;
+    toast(r.started ? `새로 올라온 파일 ${r.newFiles}개를 가져오는 중이에요. 1~2분 뒤 저절로 나타나요` : "새 파일을 가져오는 중이에요. 잠시 뒤 저절로 나타나요");
+    for (let i = 0; i < 24; i++) { // 최대 약 3분
+      await new Promise((ok) => setTimeout(ok, 7500));
+      try {
+        const d = await (await fetch(`./games.json?t=${Date.now()}`, { cache: "no-store" })).json();
+        if (String(d.updatedAt || "") !== window.__dataUpdatedAt) { location.reload(); return; }
+      } catch {}
+    }
+  })
+  .catch(() => {});
+await fbReady;
+loadCounts();
+</script>
+</body>
+</html>

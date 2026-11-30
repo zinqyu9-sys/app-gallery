@@ -1,0 +1,36 @@
+rules_version = '2';
+
+// ★ Firebase 콘솔 → Firestore → 규칙 에 이 내용 전체를 붙여넣고 [게시] (매뉴얼 5-4단계)
+// ★ 아래 'school.kr' 한 곳만 우리 학교 구글 계정의 @ 뒤 주소로 바꾸세요. (예: 'happy.ms.kr')
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSchoolAccount() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower().split('@')[1] == 'school.kr';
+    }
+
+    match /likes/{likeId} {
+      allow read: if true;
+
+      allow create: if isSchoolAccount()
+        && request.resource.data.keys().hasOnly(['gameId', 'uid', 'createdAt'])
+        && request.resource.data.keys().hasAll(['gameId', 'uid', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.gameId is string
+        && request.resource.data.gameId.matches('^[0-9]{4}(-[0-9]{1,2})?$')
+        && likeId == request.resource.data.gameId + '_' + request.auth.uid
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if false;
+
+      allow delete: if request.auth != null
+        && resource.data.uid == request.auth.uid;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

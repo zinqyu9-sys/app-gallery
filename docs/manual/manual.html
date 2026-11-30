@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>학생 게임 갤러리 만들기 — 따라 하기 매뉴얼</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 18mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Pretendard", sans-serif; color: #1f2937; font-size: 10pt; line-height: 1.55; }
+  h1, h2, h3 { color: #12355b; line-height: 1.3; }
+  h2 { font-size: 19pt; margin: 0 0 6px; padding-bottom: 8px; border-bottom: 3px solid #14b8a6; }
+  h2 .no { display: inline-block; min-width: 1.8em; margin-right: 8px; padding: 2px 10px; border-radius: 10px; background: #14b8a6; color: #fff; text-align: center; }
+  h3 { font-size: 12.5pt; margin: 14px 0 4px; }
+  p { margin: 6px 0; }
+  a { color: #0b66c3; word-break: break-all; }
+  .chapter { page-break-before: always; }
+  .lead { color: #4b5563; margin-bottom: 10px; }
+  .time { display: inline-block; padding: 1px 10px; border-radius: 999px; background: #e0f2f1; color: #0f766e; font-weight: 700; font-size: 9pt; margin-left: 6px; vertical-align: middle; }
+  ol.steps { padding-left: 0; list-style: none; counter-reset: s; margin: 8px 0; }
+  ol.steps > li { counter-increment: s; position: relative; padding: 4px 0 4px 38px; break-inside: avoid; }
+  ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 5px; width: 26px; height: 26px; border-radius: 50%; background: #12355b; color: #fff; font-weight: 800; text-align: center; line-height: 26px; font-size: 10pt; }
+  .btn { display: inline-block; padding: 0 8px; border-radius: 6px; border: 1px solid #c7ced8; background: #f8fafc; font-weight: 700; font-size: 9.5pt; white-space: nowrap; }
+  .btn.green { background: #1f883d; border-color: #1f883d; color: #fff; }
+  .btn.black { background: #111; border-color: #111; color: #fff; }
+  .btn.blue { background: #1a73e8; border-color: #1a73e8; color: #fff; }
+  .btn.orange { background: #f57c00; border-color: #f57c00; color: #fff; }
+  code { padding: 1px 6px; border-radius: 5px; background: #f1f5f9; font-family: Consolas, "D2Coding", monospace; font-size: 9.5pt; color: #b42318; word-break: break-all; }
+  .box { border-radius: 12px; padding: 8px 12px; margin: 8px 0; break-inside: avoid; }
+  .tip { background: #ecfdf5; border: 1px solid #a7f3d0; }
+  .warn { background: #fff7ed; border: 1px solid #fdba74; }
+  .stop { background: #fef2f2; border: 1px solid #fca5a5; }
+  .box b.t { display: block; margin-bottom: 2px; }
+  .memo { background: #fffbeb; border: 2px dashed #f59e0b; }
+  .memo table td { padding: 4px 6px; }
+  .memo .line { display: inline-block; min-width: 250px; border-bottom: 1px solid #b45309; }
+  table.t { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.8pt; break-inside: avoid; }
+  table.t th, table.t td { border: 1px solid #d6dbe3; padding: 4px 7px; text-align: left; vertical-align: top; }
+  table.t th { background: #f1f5f9; }
+  img.shot { display: block; max-width: 100%; border: 1px solid #d6dbe3; border-radius: 10px; margin: 6px auto; break-inside: avoid; }
+  .cap { text-align: center; color: #6b7280; font-size: 9pt; margin-top: -2px; }
+
+  /* 화면 그림(모형) */
+  .screen { border: 1px solid #c9d1db; border-radius: 10px; overflow: hidden; margin: 6px 0 2px; break-inside: avoid; box-shadow: 0 2px 8px rgba(15,23,42,.08); background: #fff; font-size: 9.5pt; }
+  .screen .bar { display: flex; align-items: center; gap: 6px; padding: 6px 10px; background: #eef1f5; border-bottom: 1px solid #d6dbe3; }
+  .screen .bar i { width: 9px; height: 9px; border-radius: 50%; background: #ef4444; display: inline-block; }
+  .screen .bar i:nth-child(2) { background: #f59e0b; } .screen .bar i:nth-child(3) { background: #22c55e; }
+  .screen .url { flex: 1; margin-left: 6px; padding: 2px 10px; border-radius: 999px; background: #fff; color: #4b5563; font-size: 8.5pt; }
+  .screen .body { padding: 8px 12px; position: relative; }
+  .screen .row { display: flex; align-items: center; gap: 10px; margin: 4px 0; flex-wrap: wrap; }
+  .screen .field { display: flex; flex-direction: column; gap: 1px; margin: 3px 0; }
+  .screen .field label { font-size: 8.5pt; color: #4b5563; font-weight: 700; }
+  .screen .input { border: 1px solid #c9d1db; border-radius: 6px; padding: 2px 8px; min-height: 22px; color: #111; background: #fff; }
+  .screen .muted { color: #6b7280; font-size: 8.5pt; }
+  .screen .side { width: 150px; border-right: 1px solid #e5e7eb; padding-right: 8px; color: #374151; font-size: 8.8pt; }
+  .screen .side div { padding: 3px 6px; border-radius: 6px; }
+  .screen .side .on { background: #e8f0fe; color: #174ea6; font-weight: 700; }
+  .screen .cols { display: flex; gap: 12px; }
+  .screen .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 8px 10px; }
+  .hl { outline: 3px solid #e11d48; outline-offset: 2px; border-radius: 6px; position: relative; }
+  .n { display: inline-block; width: 20px; height: 20px; border-radius: 50%; background: #e11d48; color: #fff; font-weight: 800; font-size: 9pt; text-align: center; line-height: 20px; margin: 0 2px; vertical-align: middle; }
+  .gh .bar { background: #24292f; } .gh .url { background: #32383f; color: #d0d7de; }
+  .code { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 10px 12px; font-family: Consolas, monospace; font-size: 8.8pt; line-height: 1.5; white-space: pre; overflow: hidden; }
+  .code .k { color: #93c5fd; } .code .s { color: #fca5a5; } .code .c { color: #94a3b8; } .code .y { background: #854d0e; color: #fef08a; padding: 0 2px; border-radius: 3px; }
+
+  /* 표지 */
+  .cover { height: 255mm; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+  .cover h1 { font-size: 30pt; margin: 6px 0 4px; }
+  .cover .sub { font-size: 14pt; color: #0f766e; font-weight: 700; }
+  .cover img { width: 78%; margin: 18px auto; }
+  .cover .meta { color: #6b7280; font-size: 10pt; }
+  .flow { display: flex; align-items: stretch; justify-content: center; gap: 6px; margin: 10px 0; break-inside: avoid; }
+  .flow .f { flex: 1; border-radius: 12px; padding: 10px 8px; text-align: center; font-weight: 700; font-size: 9.5pt; }
+  .flow .f small { display: block; font-weight: 400; color: #4b5563; margin-top: 4px; }
+  .flow .ar { align-self: center; color: #94a3b8; font-size: 16pt; }
+  .toc li { margin: 4px 0; }
+  .check li { list-style: none; margin: 4px 0; }
+  .check li::before { content: "☐ "; font-size: 12pt; }
+</style>
+</head>
+<body>
+
+<!-- ===================== 표지 ===================== -->
+<section class="cover">
+  <div class="sub">학생들이 만든 웹 게임을 한곳에 모으는</div>
+  <h1>🎮 학생 게임 갤러리 만들기</h1>
+  <div class="sub">처음부터 끝까지 따라 하기 매뉴얼</div>
+  <img src="img/cover.png" alt="">
+  <div class="meta">코딩 지식이 없어도 됩니다 · 약 40~60분 · 모두 무료<br>GitHub · Vercel · Firebase · 구글 설문</div>
+</section>
+
+<!-- ===================== 0. 시작하기 전에 ===================== -->
+<section class="chapter">
+  <h2><span class="no">0</span>시작하기 전에</h2>
+  <p class="lead">완성하면 이런 사이트가 생깁니다. 학생이 구글 설문으로 게임 파일(.html)을 내면, 잠시 뒤 이 화면에 카드로 나타납니다.</p>
+  <img class="shot" src="img/gallery-demo.png" alt="" style="width:66%">
+  <p class="cap">완성된 갤러리 예시 (가상의 학교 "행복중", 이름은 모두 예시)</p>
+
+  <h3>어떻게 돌아가나요?</h3>
+  <div class="flow">
+    <div class="f" style="background:#ede9fe">📝 구글 설문<small>학생이 게임 파일 제출</small></div><div class="ar">→</div>
+    <div class="f" style="background:#e0f2fe">📁 구글 드라이브<small>제출 폴더에 자동 저장</small></div><div class="ar">→</div>
+    <div class="f" style="background:#f3f4f6">🐙 GitHub<small>파일을 가져와 보관<br>(자동)</small></div><div class="ar">→</div>
+    <div class="f" style="background:#e7f8ee">▲ Vercel<small>사이트로 보여 줌<br>(자동)</small></div>
+  </div>
+  <p>좋아요는 <b>Firebase</b>(구글의 무료 저장소)에 저장되고, 학교 구글 계정으로 로그인한 학생만 게임마다 1번 누를 수 있습니다.</p>
+
+  <h3>준비물</h3>
+  <table class="t">
+    <tr><th style="width:28%">필요한 것</th><th>설명</th></tr>
+    <tr><td>컴퓨터 + 크롬 브라우저</td><td>휴대폰으로는 하기 어렵습니다.</td></tr>
+    <tr><td>학교 구글 계정</td><td>구글 설문·드라이브를 만들 계정 (예: <code>teacher@happy.ms.kr</code>)</td></tr>
+    <tr><td>이메일 하나</td><td>GitHub 가입용. 학교 계정 이메일을 그대로 써도 됩니다.</td></tr>
+    <tr><td>휴대폰</td><td>가입할 때 인증 코드 확인용 (이메일로 옵니다)</td></tr>
+  </table>
+
+  <h3>만들 계정은 2개입니다 (모두 무료)</h3>
+  <table class="t">
+    <tr><th style="width:18%">서비스</th><th>하는 일</th><th style="width:28%">가입 방법</th></tr>
+    <tr><td>GitHub</td><td>사이트 파일을 보관하고, 학생 파일을 자동으로 가져옵니다.</td><td>1장에서 이메일로 가입</td></tr>
+    <tr><td>Vercel</td><td>보관된 파일을 인터넷 주소가 있는 사이트로 보여 줍니다.</td><td>1장에서 GitHub 계정으로 가입 (클릭 몇 번)</td></tr>
+    <tr><td>Firebase</td><td>좋아요를 저장합니다.</td><td>가입 없음. 구글 계정으로 바로 사용</td></tr>
+  </table>
+
+  <div class="box memo">
+    <b class="t">✍️ 메모 칸 — 진행하면서 여기에 적어 두세요 (나중에 계속 씁니다)</b>
+    <table>
+      <tr><td>① GitHub 사용자 이름</td><td><span class="line"></span></td></tr>
+      <tr><td>② 제출 폴더 ID (2장)</td><td><span class="line"></span></td></tr>
+      <tr><td>③ 갤러리 주소 (4장)</td><td><span class="line"></span></td></tr>
+      <tr><td>④ 게임 실행 주소 (4장)</td><td><span class="line"></span></td></tr>
+      <tr><td>⑤ 학교 계정 @ 뒤 주소</td><td><span class="line"></span> (예: happy.ms.kr)</td></tr>
+    </table>
+  </div>
+
+  <h3>전체 순서</h3>
+  <ol class="toc">
+    <li><b>1장</b> GitHub · Vercel 가입하기 <span class="time">10분</span></li>
+    <li><b>2장</b> 구글 설문(제출함) 만들고 폴더 공유하기 <span class="time">10분</span></li>
+    <li><b>3장</b> 갤러리 템플릿 복사하기 <span class="time">2분</span></li>
+    <li><b>4장</b> Vercel에 사이트 2개 올리기 <span class="time">10분</span></li>
+    <li><b>5장</b> Firebase(좋아요 저장소) 만들기 <span class="time">10분</span></li>
+    <li><b>6장</b> 설정 파일 두 개 고치기 <span class="time">5분</span></li>
+    <li><b>7장</b> 자동 반영 켜기 (GitHub 토큰) <span class="time">5분</span></li>
+    <li><b>8장</b> 확인하고 학생에게 안내하기 · 문제 해결</li>
+  </ol>
+  <div class="box tip"><b class="t">💡 영어 화면이 나와도 괜찮아요</b>GitHub와 Vercel은 영어 화면입니다. 이 매뉴얼에 <span class="btn">이렇게</span> 적힌 글자와 똑같은 버튼을 찾아 누르면 됩니다. 크롬에서 오른쪽 클릭 → "한국어로 번역"을 써도 되지만, 그러면 버튼 이름이 매뉴얼과 달라지니 <b>번역하지 않는 것</b>을 권합니다.</div>
+</section>
+
+<!-- ===================== 1. 가입 ===================== -->
+<section class="chapter">
+  <h2><span class="no">1</span>GitHub · Vercel 가입하기 <span class="time">10분</span></h2>
+
+  <h3>1-1. GitHub 가입</h3>
+  <ol class="steps">
+    <li>크롬 주소창에 <a href="https://github.com/signup">https://github.com/signup</a> 을 입력합니다.</li>
+    <li><b>Email</b>(이메일), <b>Password</b>(비밀번호, 15자 이상 또는 8자 이상+숫자+소문자), <b>Username</b>(사용자 이름, 영어·숫자·<code>-</code>만, 예: <code>happy-teacher</code>)을 입력합니다. → 메모 칸 ①에 사용자 이름을 적어 두세요.</li>
+    <li><b>Your Country/Region</b>은 <b>South Korea</b>로 두고 <span class="btn black">Continue</span> 또는 <span class="btn green">Create account</span>를 누릅니다.</li>
+    <li>"사람인지 확인" 퍼즐이 나오면 화면의 안내대로 풉니다(그림 고르기 등).</li>
+    <li>이메일로 온 <b>8자리 숫자 코드</b>를 입력합니다. (메일이 안 보이면 스팸함 확인)</li>
+    <li>"How many team members…" 같은 설문이 나오면 <b>Just me</b>, <b>Student/Teacher</b> 등을 고르거나 맨 아래 <span class="btn">Skip personalization</span>을 누릅니다. 요금제는 <b>Free</b>(무료)입니다.</li>
+  </ol>
+  <div class="screen gh"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/signup</span></div>
+    <div class="body" style="background:#0d1117;color:#e6edf3">
+      <div style="font-size:12pt;font-weight:800;margin-bottom:6px">Sign up to GitHub</div>
+      <div class="field"><label style="color:#9da7b3">Email*</label><div class="input" style="background:#0d1117;color:#e6edf3;border-color:#30363d">teacher@happy.ms.kr</div></div>
+      <div class="field"><label style="color:#9da7b3">Username*</label><div class="input hl" style="background:#0d1117;color:#e6edf3;border-color:#30363d">happy-teacher</div></div>
+      <div class="row"><span class="btn black hl" style="background:#238636;border-color:#238636">Continue ›</span> <span class="n">3</span></div>
+    </div></div>
+  <p class="cap">그림: GitHub 가입 화면 (실제 화면은 조금 다를 수 있습니다)</p>
+
+  <h3>1-2. Vercel 가입 (GitHub 계정으로)</h3>
+  <div style="display:flex;gap:12px;align-items:flex-start;break-inside:avoid">
+  <div style="flex:1">
+  <ol class="steps">
+    <li>새 탭에서 <a href="https://vercel.com/signup">https://vercel.com/signup</a> 을 엽니다.</li>
+    <li><span class="btn">Continue with GitHub</span>를 누릅니다. (아래 실제 화면의 두 번째 버튼)</li>
+    <li>GitHub 화면이 뜨면 초록색 <span class="btn green">Authorize Vercel</span>을 누릅니다.</li>
+    <li>"Plan Type"을 물으면 <b>Hobby</b>(무료, 개인용)를 고르고 이름(Your Name)을 적은 뒤 <span class="btn black">Continue</span>. 전화번호 인증을 요구하면 휴대폰 번호를 넣고 문자로 온 코드를 입력합니다.</li>
+    <li>Vercel 첫 화면(대시보드)이 보이면 가입 끝입니다.</li>
+  </ol>
+  </div>
+  <div style="width:34%;text-align:center"><div style="position:relative;margin:4px 0"><img class="shot" src="img/vercel-signup-crop.png" alt="" style="width:100%;margin:0"><span style="position:absolute;left:14%;top:38.2%;width:72%;height:8%;border:3px solid #e11d48;border-radius:8px"></span><span class="n" style="position:absolute;right:2%;top:39.5%">2</span></div><p class="cap" style="margin:0">실제 Vercel 가입 화면<br><b>Continue with GitHub</b> 클릭</p></div>
+  </div>
+</section>
+
+<!-- ===================== 2. 구글 설문 ===================== -->
+<section class="chapter">
+  <h2><span class="no">2</span>구글 설문(제출함) 만들고 폴더 공유하기 <span class="time">10분</span></h2>
+  <p class="lead">학생이 게임 파일을 내는 곳입니다. <b>학교 구글 계정</b>으로 로그인한 상태에서 하세요.</p>
+
+  <h3>2-1. 설문 만들기</h3>
+  <ol class="steps">
+    <li><a href="https://forms.google.com">https://forms.google.com</a> → <span class="btn">+ 내용 없음</span>(빈 양식)을 누릅니다.</li>
+    <li>제목을 적습니다. 예: <code>게임 제출함</code></li>
+    <li>첫 질문 오른쪽의 질문 유형 상자(기본 "객관식 질문")를 눌러 <b>파일 업로드</b>를 고릅니다.</li>
+    <li>"응답자가 드라이브에 파일을 업로드하게 합니다" 안내가 나오면 <span class="btn blue">계속</span>을 누릅니다.</li>
+    <li>질문 제목을 적습니다. 예: <code>게임 파일(.html)</code><br>"특정 파일 형식만 허용"은 <b>끈 채로</b> 둡니다 (html은 목록에 없어서 켜면 못 냅니다). <b>최대 파일 크기</b>는 <code>10MB</code>로 바꿉니다.</li>
+    <li>오른쪽 아래 <b>필수</b>를 켭니다.</li>
+    <li>위쪽 <b>설정</b> 탭 → <b>응답</b> → "<b>(학교 이름) 및 신뢰할 수 있는 조직의 사용자로 제한</b>"이 켜져 있는지 확인합니다.</li>
+    <li>오른쪽 위 <span class="btn blue">게시</span>(또는 보내기)를 눌러 설문을 엽니다.</li>
+  </ol>
+  <div class="screen"><div class="bar"><i></i><i></i><i></i><span class="url">docs.google.com/forms/…/edit</span></div>
+    <div class="body" style="background:#f0ebf8">
+      <div class="card" style="background:#fff;border-top:8px solid #673ab7"><b style="font-size:13pt">게임 제출함</b><div class="muted">설문지 설명</div></div>
+      <div class="card" style="background:#fff;margin-top:8px;border-left:5px solid #4285f4">
+        <div class="row"><div class="input" style="flex:1">게임 파일(.html)</div><div class="input hl">☁️ 파일 업로드 ▾</div><span class="n">3</span></div>
+        <div class="row"><span class="muted">특정 파일 형식만 허용</span> <span class="input" style="min-height:auto">⚪ 끔</span><span class="n">5</span></div>
+        <div class="row"><span class="muted">최대 파일 수</span><span class="input">1</span><span class="muted">최대 파일 크기</span><span class="input hl">10MB ▾</span></div>
+        <div class="row" style="justify-content:flex-end"><span class="muted">필수</span><span class="input" style="min-height:auto;background:#e8def8">🔵 켬</span><span class="n">6</span></div>
+      </div>
+    </div></div>
+  <p class="cap">그림: 파일 업로드 질문 설정</p>
+
+  <h3>2-2. 시험 제출 한 번 하기 (폴더를 만들기 위해)</h3>
+  <ol class="steps">
+    <li>설문 편집 화면 위쪽 <b>👁 미리보기</b>를 누르고, 아무 html 파일이나 하나 올려 <span class="btn blue">제출</span>합니다. 그래야 드라이브에 제출 폴더가 확실히 만들어집니다.</li>
+  </ol>
+
+  <h3>2-3. 제출 폴더 공유하고 ID 적기 ★중요</h3>
+  <ol class="steps">
+    <li><a href="https://drive.google.com">https://drive.google.com</a> → <b>내 드라이브</b>에서 <code>게임 제출함 (File responses)</code> 폴더를 엽니다.</li>
+    <li>그 안의 <code>게임 파일(.html) (File responses)</code> 폴더(질문 이름 폴더)가 <b>진짜 제출 폴더</b>입니다. 이 폴더를 <b>오른쪽 클릭 → 공유 → 공유</b>.</li>
+    <li>"일반 액세스"를 <b>링크가 있는 모든 사용자</b> · <b>뷰어</b>로 바꾸고 <span class="btn blue">완료</span>.</li>
+    <li>다시 오른쪽 클릭 → <b>공유 → 링크 복사</b>. 복사된 주소에서 <code>folders/</code> 뒤부터 <code>?</code> 앞까지가 <b>폴더 ID</b>입니다. → 메모 칸 ②에 적습니다.</li>
+  </ol>
+  <div class="screen"><div class="bar"><i></i><i></i><i></i><span class="url">drive.google.com</span></div>
+    <div class="body">
+      <div style="font-weight:800;font-size:11pt;margin-bottom:6px">'게임 파일(.html) (File responses)' 공유</div>
+      <div class="muted">일반 액세스</div>
+      <div class="row"><span style="font-size:14pt">🌐</span><div class="input hl">링크가 있는 모든 사용자 ▾</div><span class="n">3</span><div class="input">뷰어 ▾</div></div>
+      <div class="row" style="justify-content:space-between"><span class="btn">🔗 링크 복사</span><span class="btn blue">완료</span></div>
+    </div></div>
+  <div class="code">https://drive.google.com/drive/folders/<span class="y">1AbCdEfGh_이부분이_폴더ID_xYz</span>?usp=sharing</div>
+  <p class="cap">노란 부분만 복사해 둡니다</p>
+  <div class="box stop"><b class="t">⛔ "링크가 있는 모든 사용자"가 회색이라 안 눌려요</b>학교 관리자가 외부 공유를 막아 둔 경우입니다. 정보부장님(학교 구글 관리자)께 "이 폴더 하나만 외부 링크 공유가 필요하다"고 요청하세요. 공유가 안 되면 갤러리가 파일을 가져올 수 없습니다.</div>
+</section>
+
+<!-- ===================== 3. 템플릿 복사 ===================== -->
+<section class="chapter">
+  <h2><span class="no">3</span>갤러리 템플릿 복사하기 <span class="time">2분</span></h2>
+  <p class="lead">갤러리 프로그램이 이미 만들어져 있습니다. 내 GitHub로 복사만 하면 됩니다.</p>
+  <ol class="steps">
+    <li>GitHub에 로그인한 채로 <a href="https://github.com/Parkdongbae/school-game-gallery">https://github.com/Parkdongbae/school-game-gallery</a> 을 엽니다.</li>
+    <li>오른쪽 위 초록색 <span class="btn green">Use this template ▾</span> → <b>Create a new repository</b>를 누릅니다.</li>
+    <li><b>Repository name</b>에 영어로 이름을 적습니다. 예: <code>game-gallery</code></li>
+    <li><b>Public</b>(공개)을 고릅니다. ★ <b>Private을 고르면 자동 반영이 동작하지 않습니다.</b></li>
+    <li>맨 아래 <span class="btn green">Create repository</span>를 누릅니다. 내 저장소가 만들어집니다.</li>
+  </ol>
+  <div class="screen gh"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/Parkdongbae/school-game-gallery</span></div>
+    <div class="body">
+      <div class="row" style="justify-content:space-between"><b>📦 school-game-gallery</b><span><span class="btn green hl">Use this template ▾</span> <span class="n">2</span></span></div>
+      <div class="row" style="justify-content:flex-end"><div class="card" style="width:230px"><div class="hl" style="padding:3px 6px">Create a new repository</div><div class="muted" style="padding:3px 6px">Open in a codespace</div></div></div>
+    </div></div>
+  <div class="screen gh"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/new?template_name=school-game-gallery</span></div>
+    <div class="body">
+      <div style="font-size:12pt;font-weight:800">Create a new repository</div>
+      <div class="row"><div class="field"><label>Owner</label><div class="input">happy-teacher ▾</div></div><div style="font-size:16pt;margin-top:12px">/</div><div class="field"><label>Repository name *</label><div class="input hl">game-gallery</div></div><span class="n">3</span></div>
+      <div class="row"><span class="hl" style="padding:2px 6px">◉ <b>Public</b> <span class="muted">Anyone on the internet can see this repository</span></span><span class="n">4</span></div>
+      <div class="row"><span>○ Private</span></div>
+      <div class="row" style="justify-content:flex-end"><span class="btn green hl">Create repository</span><span class="n">5</span></div>
+    </div></div>
+  <p class="cap">그림: 템플릿으로 내 저장소 만들기</p>
+  <div class="box tip"><b class="t">💡 공개 저장소라도 괜찮나요?</b>저장소에는 학생 게임 파일과 이름(학번·이름)이 올라갑니다. 갤러리 사이트 자체가 공개이므로 같은 수준입니다. 학생 개인정보가 걱정되면 학생들에게 실명 대신 별명을 쓰게 하는 방법도 있습니다.</div>
+</section>
+
+<!-- ===================== 4. Vercel ===================== -->
+<section class="chapter">
+  <h2><span class="no">4</span>Vercel에 사이트 2개 올리기 <span class="time">10분</span></h2>
+  <p class="lead">같은 저장소로 사이트를 <b>두 번</b> 만듭니다. ① 갤러리 화면 ② 게임 실행용. (학생 게임이 좋아요 로그인 정보에 손대지 못하게 일부러 나눕니다)</p>
+
+  <h3>4-1. 첫 번째: 갤러리 사이트</h3>
+  <ol class="steps">
+    <li><a href="https://vercel.com/new">https://vercel.com/new</a> 을 엽니다. (또는 Vercel 첫 화면 → <span class="btn">Add New…</span> → <b>Project</b>)</li>
+    <li>"Import Git Repository" 목록에서 3장에서 만든 <code>game-gallery</code> 옆의 <span class="btn black">Import</span>를 누릅니다.<br><span class="muted">목록에 안 보이면 <b>Adjust GitHub App Permissions →</b> 를 눌러 저장소 접근을 허용(All repositories)하세요.</span></li>
+    <li><b>Project Name</b>은 그대로 두거나 원하는 이름(영어)으로 바꿉니다. 예: <code>happy-game-gallery</code> → 이것이 주소가 됩니다.</li>
+    <li><b>Framework Preset</b>은 <b>Other</b>로 둡니다.</li>
+    <li><b>Root Directory</b> 옆 <span class="btn">Edit</span> → <code>site</code> 폴더를 고르고 <span class="btn black">Continue</span>. ★가장 중요한 칸입니다.</li>
+    <li><span class="btn black">Deploy</span>를 누르고 1분쯤 기다립니다. 축하 화면이 나오면 <span class="btn">Continue to Dashboard</span>.</li>
+    <li>대시보드의 <b>Domains</b> 에 보이는 주소(예: <code>happy-game-gallery.vercel.app</code>)를 메모 칸 ③에 적습니다.</li>
+  </ol>
+  <div class="screen"><div class="bar"><i></i><i></i><i></i><span class="url">vercel.com/new/import?…</span></div>
+    <div class="body">
+      <div style="font-size:12pt;font-weight:800">New Project</div>
+      <div class="muted">Importing from GitHub · happy-teacher/game-gallery · main</div>
+      <div class="field"><label>Project Name</label><div class="input hl">happy-game-gallery</div></div><span class="n">3</span>
+      <div class="field"><label>Framework Preset</label><div class="input">△ Other ▾</div></div>
+      <div class="field"><label>Root Directory</label><div class="row" style="margin:0"><div class="input hl" style="flex:1">site</div><span class="btn">Edit</span><span class="n">5</span></div></div>
+      <div class="muted">▸ Build and Output Settings ▸ Environment Variables</div>
+      <div class="row"><span class="btn black hl" style="flex:1;text-align:center">Deploy</span><span class="n">6</span></div>
+    </div></div>
+  <p class="cap">그림: Vercel 가져오기 설정 (Root Directory를 꼭 <b>site</b>로)</p>
+
+  <h3>4-2. 두 번째: 게임 실행 사이트</h3>
+  <ol class="steps">
+    <li>다시 <a href="https://vercel.com/new">https://vercel.com/new</a> → 같은 <code>game-gallery</code> 저장소 <span class="btn black">Import</span>.</li>
+    <li><b>Project Name</b>을 첫 번째와 <b>다르게</b> 바꿉니다. 예: <code>happy-game-gallery-play</code></li>
+    <li><b>Root Directory</b> → <span class="btn">Edit</span> → 이번에는 <code>play</code> 폴더 → <span class="btn black">Continue</span> → <span class="btn black">Deploy</span>.</li>
+    <li>이 사이트 주소(예: <code>happy-game-gallery-play.vercel.app</code>)를 메모 칸 ④에 적습니다.</li>
+  </ol>
+  <div class="box tip">💡 지금 갤러리 주소를 열면 "아직 올라온 게임이 없어요"가 보이면 정상입니다(좋아요는 5~6장 후 동작). 주소 뒤에 글자가 붙어 나왔다면(예: <code>…-ab12.vercel.app</code>) 이미 같은 이름이 있어서이니, 대시보드에 보이는 주소 그대로 적으세요.</div>
+</section>
+
+<!-- ===================== 5. Firebase ===================== -->
+<section class="chapter">
+  <h2><span class="no">5</span>Firebase(좋아요 저장소) 만들기 <span class="time">10분</span></h2>
+  <p class="lead">구글 계정으로 바로 씁니다. 화면은 한국어입니다.</p>
+  <div class="box warn"><b class="t">⚠️ 학교 계정으로 "프로젝트를 만들 권한이 없습니다"가 나오면</b>학교 관리자가 막아 둔 것입니다. <b>개인 Gmail 계정</b>으로 Firebase를 만들어도 됩니다. 좋아요는 여전히 학교 계정 학생만 누를 수 있습니다(6장에서 학교 주소를 정하기 때문).</div>
+
+  <h3>5-1. 프로젝트 만들기</h3>
+  <ol class="steps">
+    <li><a href="https://console.firebase.google.com">https://console.firebase.google.com</a> → <span class="btn blue">Firebase 프로젝트 만들기</span>(또는 "프로젝트 추가").</li>
+    <li>프로젝트 이름: 예 <code>happy-game-gallery</code> → 약관 동의 → <span class="btn blue">계속</span>.</li>
+    <li>"Gemini" · "Google 애널리틱스" 질문은 모두 <b>사용 안 함</b>으로 두고 <span class="btn blue">프로젝트 만들기</span> → 끝나면 <span class="btn blue">계속</span>.</li>
+  </ol>
+
+  <h3>5-2. 웹 앱 등록하고 설정값 복사</h3>
+  <ol class="steps">
+    <li>프로젝트 첫 화면 가운데 <span class="btn">+ 앱 추가</span> → 동그란 <b>&lt;/&gt;</b>(웹) 아이콘을 누릅니다.</li>
+    <li>앱 닉네임: <code>gallery</code> → <span class="btn blue">앱 등록</span>. ("Firebase 호스팅도 설정" 체크는 하지 않습니다)</li>
+    <li>아래처럼 <code>firebaseConfig</code> 가 보입니다. <b>apiKey, authDomain, projectId, appId</b> 네 줄의 따옴표 안 값을 메모장에 복사해 둡니다(6장에서 씁니다). → <span class="btn blue">콘솔로 이동</span>.</li>
+  </ol>
+  <div class="code"><span class="k">const</span> firebaseConfig = {
+  apiKey: <span class="s y">"AIzaSyA…여기 복사…"</span>,
+  authDomain: <span class="s y">"happy-game-gallery.firebaseapp.com"</span>,
+  projectId: <span class="s y">"happy-game-gallery"</span>,
+  storageBucket: <span class="s">"…"</span>,          <span class="c">// 필요 없음</span>
+  messagingSenderId: <span class="s">"…"</span>,      <span class="c">// 필요 없음</span>
+  appId: <span class="s y">"1:1234567890:web:abc…"</span>
+};</div>
+  <p class="cap">노란 4개만 필요합니다. 이 값은 공개되어도 괜찮은 값입니다.</p>
+
+  <h3>5-3. 데이터베이스 만들기</h3>
+  <ol class="steps">
+    <li>왼쪽 메뉴 <b>데이터베이스 및 스토리지</b> → <b>Firestore Database</b> → <span class="btn blue">데이터베이스 만들기</span>.</li>
+    <li>위치: <b>asia-northeast3 (Seoul)</b> → <span class="btn blue">다음</span>.</li>
+    <li><b>프로덕션 모드에서 시작</b> → <span class="btn blue">만들기</span>.</li>
+  </ol>
+
+  <h3>5-4. 보안 규칙 붙여넣기</h3>
+  <ol class="steps">
+    <li>Firestore 화면 위쪽 <b>규칙</b> 탭을 누릅니다.</li>
+    <li>새 탭에서 내 저장소의 <code>firestore.rules</code> 파일을 엽니다: <code>github.com/(내 사용자 이름)/game-gallery/blob/main/firestore.rules</code> → 오른쪽 위 <b>복사 아이콘(⧉ Copy raw file)</b>.</li>
+    <li>Firebase 규칙 편집 칸을 클릭 → <b>Ctrl+A</b>(전체 선택) → <b>Ctrl+V</b>(붙여넣기).</li>
+    <li>붙여넣은 글에서 <code>'school.kr'</code> 을 찾아 <b>우리 학교 계정의 @ 뒤 주소</b>로 바꿉니다. 예: <code>'happy.ms.kr'</code> (따옴표는 그대로)</li>
+    <li><span class="btn blue">게시</span>를 누릅니다.</li>
+  </ol>
+  <div class="code">        &amp;&amp; request.auth.token.email.lower().split('@')[1] == <span class="y">'happy.ms.kr'</span>;</div>
+  <p class="cap">바꿀 곳은 이 한 줄뿐입니다</p>
+
+  <h3>5-5. 구글 로그인 켜기</h3>
+  <ol class="steps">
+    <li>왼쪽 <b>보안</b>(또는 프로젝트 바로가기) → <b>Authentication</b> → <span class="btn blue">시작하기</span>.</li>
+    <li><b>로그인 방법</b> 탭 → <b>Google</b> → 오른쪽 위 <b>사용 설정</b> 켬 → "프로젝트 지원 이메일"에서 내 이메일 선택 → <span class="btn blue">저장</span>.</li>
+    <li>위쪽 <b>설정</b> 탭 → 왼쪽 <b>승인된 도메인</b> → <span class="btn">도메인 추가</span> → 메모 칸 ③의 갤러리 주소를 <b>https:// 없이</b> 입력(예: <code>happy-game-gallery.vercel.app</code>) → <span class="btn blue">추가</span>.</li>
+  </ol>
+  <div class="screen"><div class="bar"><i></i><i></i><i></i><span class="url">console.firebase.google.com/project/…/authentication/settings</span></div>
+    <div class="body"><div class="cols">
+      <div class="side"><div>사용자 활동 로깅</div><div class="on">승인된 도메인</div><div>사용자 작업</div></div>
+      <div style="flex:1"><div class="row" style="justify-content:space-between"><b>승인된 도메인</b><span class="btn hl">도메인 추가</span></div>
+        <div class="card"><div>localhost</div><div>happy-game-gallery.firebaseapp.com</div><div class="hl" style="padding:2px 4px">happy-game-gallery.vercel.app</div></div></div>
+    </div></div></div>
+  <p class="cap">그림: 승인된 도메인에 갤러리 주소 추가</p>
+</section>
+
+<!-- ===================== 6. 설정 파일 ===================== -->
+<section class="chapter">
+  <h2><span class="no">6</span>설정 파일 두 개 고치기 <span class="time">5분</span></h2>
+  <p class="lead">GitHub 웹 화면에서 바로 고칩니다. 저장하면 사이트가 1분 안에 저절로 다시 올라갑니다.</p>
+
+  <h3>공통: GitHub에서 파일 고치는 방법</h3>
+  <ol class="steps">
+    <li>내 저장소(<code>github.com/(내 사용자 이름)/game-gallery</code>)에서 파일 이름을 눌러 엽니다.</li>
+    <li>오른쪽 위 <b>연필 아이콘 ✏️</b>(Edit this file)을 누릅니다.</li>
+    <li>내용을 고친 뒤 오른쪽 위 초록색 <span class="btn green">Commit changes…</span> → 창이 뜨면 다시 <span class="btn green">Commit changes</span>.</li>
+  </ol>
+  <div class="screen gh"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/happy-teacher/game-gallery/edit/main/site/config.js</span></div>
+    <div class="body"><div class="row" style="justify-content:space-between;margin:0"><span>game-gallery / site / <b>config.js</b> ✏️</span><span><span class="btn">Cancel changes</span> <span class="btn green hl">Commit changes…</span></span></div></div></div>
+
+  <h3>6-1. <code>sync.config.json</code> — 제출 폴더 ID</h3>
+  <p><code>"여기에_제출폴더_ID"</code> 를 메모 칸 ②의 폴더 ID로 바꿉니다. <b>따옴표는 남겨 두세요.</b></p>
+  <div class="code">{
+  "folderIds": [
+    <span class="s y">"1AbCdEfGh_이부분이_폴더ID_xYz"</span>
+  ]
+}</div>
+
+  <h3>6-2. <code>site/config.js</code> — 학교 정보와 Firebase 값</h3>
+  <p><code>site</code> 폴더를 누른 뒤 <code>config.js</code> 를 엽니다. 따옴표 안만 바꿉니다.</p>
+  <table class="t">
+    <tr><th style="width:24%">항목</th><th>넣을 값</th><th style="width:30%">예</th></tr>
+    <tr><td><code>schoolName</code></td><td>화면 맨 위 학교 이름</td><td><code>"행복중"</code></td></tr>
+    <tr><td><code>allowedDomain</code></td><td>메모 칸 ⑤ (학교 계정 @ 뒤)</td><td><code>"happy.ms.kr"</code></td></tr>
+    <tr><td><code>playBase</code></td><td>메모 칸 ④ 게임 실행 주소. <b>https:// 로 시작, 끝에 / 꼭</b></td><td><code>"https://happy-game-gallery-play.vercel.app/"</code></td></tr>
+    <tr><td><code>apiKey</code> 등 4개</td><td>5-2에서 복사한 값</td><td><code>"AIzaSyA…"</code></td></tr>
+  </table>
+  <div class="code" style="font-size:8.3pt">window.APP_CONFIG = {   <span class="c">// 고친 뒤 모습 (예)</span>
+  schoolName: <span class="s y">"행복중"</span>,
+  allowedDomain: <span class="s y">"happy.ms.kr"</span>,
+  playBase: <span class="s y">"https://happy-game-gallery-play.vercel.app/"</span>,
+  firebase: {
+    apiKey: <span class="s y">"AIzaSyA…"</span>,
+    authDomain: <span class="s y">"happy-game-gallery.firebaseapp.com"</span>,
+    projectId: <span class="s y">"happy-game-gallery"</span>,
+    appId: <span class="s y">"1:1234567890:web:abc…"</span>
+  }
+};</div>
+  <div class="box warn">⚠️ <b>가장 흔한 실수</b>: 따옴표(<code>"</code>)나 쉼표(<code>,</code>)를 지우면 사이트가 하얗게 나옵니다. 위 예시와 한 글자씩 비교해 보세요.</div>
+</section>
+
+<!-- ===================== 7. 토큰 ===================== -->
+<section class="chapter">
+  <h2><span class="no">7</span>자동 반영 켜기 (GitHub 토큰) <span class="time">5분</span></h2>
+  <p class="lead">학생이 파일을 내면 누군가 갤러리를 여는 순간 새 파일을 가져오게 하는 장치입니다. "토큰"은 Vercel이 내 GitHub에 "지금 새 파일 가져와"라고 말할 수 있게 해 주는 <b>전용 열쇠</b>입니다.</p>
+
+  <h3>7-1. 토큰(열쇠) 만들기</h3>
+  <ol class="steps">
+    <li>GitHub에 로그인한 채로 아래 주소를 엽니다. 이름·기간·권한이 미리 채워진 화면이 열립니다.<br><a href="https://github.com/settings/personal-access-tokens/new?name=gallery-sync&amp;expires_in=366&amp;actions=write">https://github.com/settings/personal-access-tokens/new?name=gallery-sync&amp;expires_in=366&amp;actions=write</a><br><span class="muted">(직접 찾아가려면: 오른쪽 위 내 사진 → Settings → 왼쪽 맨 아래 Developer settings → Personal access tokens → Fine-grained tokens → Generate new token)</span></li>
+    <li><b>Repository access</b>에서 <b>Only select repositories</b>를 고르고, <b>Select repositories</b> 상자에서 <code>game-gallery</code>를 선택합니다.</li>
+    <li><b>Permissions</b>에서 <b>Actions</b>가 <b>Read and write</b> 인지 확인합니다. (없으면 <span class="btn">+ Add permissions</span> → Actions → Access를 Read and write로)</li>
+    <li>맨 아래 <span class="btn green">Generate token</span> → 확인 창에서 다시 <span class="btn green">Generate token</span>.</li>
+    <li><code>github_pat_</code>로 시작하는 긴 글자가 나옵니다. 옆의 <b>복사 아이콘 ⧉</b>을 누릅니다. ★<b>이 화면을 닫으면 다시 볼 수 없으니</b> 바로 다음 단계로 가세요.</li>
+  </ol>
+  <div class="screen gh"><div class="bar"><i></i><i></i><i></i><span class="url">github.com/settings/personal-access-tokens/new</span></div>
+    <div class="body">
+      <div style="font-size:12pt;font-weight:800">New fine-grained personal access token</div>
+      <div class="field"><label>Token name *</label><div class="input">gallery-sync</div></div>
+      <div class="field"><label>Repository access</label>
+        <div class="muted">○ Public repositories &nbsp; ○ All repositories</div>
+        <div class="hl" style="padding:2px 6px;display:inline-block">◉ <b>Only select repositories</b> &nbsp;<span class="input">game-gallery ✕</span></div> <span class="n">2</span></div>
+      <div class="field"><label>Permissions → Repository permissions</label>
+        <div class="row"><span>Actions</span><span class="input hl">Read and write ▾</span><span class="n">3</span><span class="muted">Metadata: Read-only (자동)</span></div></div>
+      <div class="row"><span class="btn green hl">Generate token</span><span class="n">4</span></div>
+    </div></div>
+
+  <h3>7-2. Vercel에 토큰 넣기</h3>
+  <ol class="steps">
+    <li><a href="https://vercel.com/dashboard">https://vercel.com/dashboard</a> → <b>첫 번째(갤러리) 프로젝트</b>(예: <code>happy-game-gallery</code>)를 누릅니다. <span class="muted">-play 프로젝트가 아닙니다!</span></li>
+    <li>위쪽 메뉴 <b>Settings</b> → 왼쪽 <b>Environment Variables</b>.</li>
+    <li><b>Key</b> 칸에 <code>GITHUB_TOKEN</code> (대문자, 그대로)을, <b>Value</b> 칸에 복사한 토큰을 붙여넣고 <span class="btn black">Save</span>.</li>
+    <li>위쪽 메뉴 <b>Deployments</b> → 맨 위 줄 오른쪽 <b>⋯</b> → <b>Redeploy</b> → <span class="btn black">Redeploy</span>. (토큰을 넣은 뒤 한 번 다시 올려야 적용됩니다)</li>
+  </ol>
+  <div class="screen"><div class="bar"><i></i><i></i><i></i><span class="url">vercel.com/happy-teacher/happy-game-gallery/settings/environment-variables</span></div>
+    <div class="body"><div class="cols">
+      <div class="side"><div>General</div><div>Domains</div><div class="on hl">Environment Variables</div><div>Git</div></div>
+      <div style="flex:1"><b>Environment Variables</b>
+        <div class="row"><div class="field" style="flex:1"><label>Key</label><div class="input hl">GITHUB_TOKEN</div></div><div class="field" style="flex:2"><label>Value</label><div class="input hl">github_pat_11ABC…</div></div></div>
+        <div class="muted">Environments: ☑ Production ☑ Preview ☑ Development</div>
+        <div class="row" style="justify-content:flex-end"><span class="btn black hl">Save</span><span class="n">3</span></div></div>
+    </div></div></div>
+  <div class="box tip"><b class="t">💡 잘 들어갔는지 확인</b>갤러리 주소 끝에 <code>/api/refresh</code> 를 붙여 열어 보세요. 예: <code>https://happy-game-gallery.vercel.app/api/refresh</code><br><code>"tokenOk":true</code> 가 보이면 성공입니다. <code>"disabled":true</code> 면 Redeploy를 안 한 것, <code>토큰 확인 실패</code> 면 7-1의 저장소 선택·권한을 다시 확인하세요.</div>
+</section>
+
+<!-- ===================== 8. 확인·안내·문제 해결 ===================== -->
+<section class="chapter">
+  <h2><span class="no">8</span>확인하고 학생에게 안내하기</h2>
+
+  <h3>8-1. 마지막 점검</h3>
+  <ul class="check">
+    <li>갤러리 주소를 열면 맨 위에 우리 학교 이름이 보인다</li>
+    <li>2-2에서 시험으로 낸 파일이 카드로 보이거나 "다시 제출이 필요해요"에 보인다 (1~2분 걸릴 수 있음, 새로고침)</li>
+    <li>카드를 누르면 새 창에서 게임이 열리고 주소가 <b>-play</b> 주소다</li>
+    <li>♡ 를 누르면 구글 로그인 창 → 학교 계정 로그인 → 하트가 채워진다</li>
+    <li><code>/api/refresh</code> 에서 <code>"tokenOk":true</code></li>
+  </ul>
+
+  <h3>8-2. 학생 안내문 (복사해서 쓰세요)</h3>
+  <div class="box tip" style="font-size:10.5pt">
+    <b>🎮 게임 제출 방법</b><br>
+    1. 완성한 게임을 <b>HTML 파일 하나</b>로 저장합니다. 파일 이름은 <b>내 학번</b>으로 합니다. 예) <code>3115.html</code><br>
+    2. 제출함 설문(링크: ______________)에서 파일을 올리고 제출합니다. (학교 계정으로 로그인)<br>
+    3. 1~2분 뒤 갤러리(주소: ______________)를 열면 내 게임이 보입니다.<br>
+    4. 갤러리 맨 위 <b>"다시 제출이 필요해요"</b>에 내 이름이 있으면, 적힌 방법대로 고쳐서 다시 냅니다.<br>
+    5. 고친 버전은 그냥 다시 내면 됩니다. 새 버전만 보이고 좋아요는 그대로 남아요.<br>
+    ⚠️ AI와 대화한 화면을 통째로 저장한 파일은 게임이 아니라서 올라가지 않아요. AI가 만들어 준 <b>게임 코드</b>를 html 파일로 저장해서 내세요.
+  </div>
+  <div class="box tip"><b class="t">💡 파일 이름이 "3115.html"이면 왜 되나요?</b>구글 설문은 올린 파일 이름 뒤에 " - 응답자 이름"을 자동으로 붙입니다. 그래서 <code>3115 - 홍길동.html</code> 이 되고, 갤러리가 이것을 "3115 홍길동"으로 읽습니다.</div>
+
+  <h3>8-3. 평소 관리</h3>
+  <table class="t">
+    <tr><th style="width:30%">하고 싶은 일</th><th>방법</th></tr>
+    <tr><td>새 게임 반영</td><td>할 일 없음. 누군가 갤러리를 열면 자동으로 가져옵니다(1~2분).</td></tr>
+    <tr><td>지금 바로 반영</td><td>GitHub 내 저장소 → 위쪽 <b>Actions</b> → 왼쪽 "드라이브 동기화" → <span class="btn">Run workflow</span> → <span class="btn green">Run workflow</span></td></tr>
+    <tr><td>게임 숨기기 / 제목 고치기</td><td>저장소의 <code>overrides.json</code> 을 연필로 고칩니다.<br><code>{ "3115": { "hide": true }, "3102": { "title": "새 제목" } }</code><br>(숫자는 게임 ID = 보통 학번)</td></tr>
+    <tr><td>좋아요 초기화</td><td>Firebase 콘솔 → Firestore → 데이터 → <code>likes</code> 컬렉션 삭제</td></tr>
+    <tr><td>1년 뒤 토큰 만료</td><td>자동 반영만 멈춥니다. 7장을 다시 하고 Vercel의 GITHUB_TOKEN 값을 새 토큰으로 바꾼 뒤 Redeploy.</td></tr>
+  </table>
+</section>
+
+<section class="chapter">
+  <h2><span class="no">?</span>문제가 생겼을 때</h2>
+  <table class="t">
+    <tr><th style="width:34%">증상</th><th style="width:30%">원인</th><th>해결</th></tr>
+    <tr><td>갤러리가 하얗게 나오거나 "목록을 불러오지 못했어요"</td><td><code>site/config.js</code> 의 따옴표·쉼표가 지워짐</td><td>6장 예시와 비교해 고치고 Commit</td></tr>
+    <tr><td>Vercel 주소가 404</td><td>Root Directory 를 <code>site</code>/<code>play</code>로 안 바꿈</td><td>Vercel 프로젝트 → Settings → General(Build and Deployment) → Root Directory 고치고 Redeploy</td></tr>
+    <tr><td>카드를 누르면 404</td><td><code>playBase</code> 주소가 틀리거나 끝에 <code>/</code> 없음</td><td>메모 칸 ④와 비교</td></tr>
+    <tr><td>학생 파일이 안 올라옴</td><td>제출 폴더가 비공개 / 폴더 ID가 틀림 / 상위 폴더 ID를 넣음</td><td>2-3을 다시 확인 (질문 이름 폴더의 ID여야 함)</td></tr>
+    <tr><td>로그인 창에 <code>auth/unauthorized-domain</code></td><td>승인된 도메인 누락</td><td>5-5의 3번</td></tr>
+    <tr><td>로그인했는데 "학교 계정으로만…"</td><td>개인 계정으로 로그인 / <code>allowedDomain</code> 오타</td><td>학교 계정으로 다시 로그인, 6-2 확인</td></tr>
+    <tr><td>♡ 가 "저장하지 못했어요"</td><td>규칙의 <code>'school.kr'</code> 을 안 바꿈 / 게시 안 함</td><td>5-4 다시</td></tr>
+    <tr><td>Actions 에 빨간 ✕</td><td>폴더를 못 읽음(공유 설정) 등</td><td>빨간 줄을 눌러 맨 아래 빨간 글을 확인. "목록을 읽지 못했습니다"면 2-3 공유 설정</td></tr>
+    <tr><td><code>/api/refresh</code> 가 <code>disabled</code></td><td>토큰을 안 넣었거나 Redeploy 안 함</td><td>7-2 다시</td></tr>
+  </table>
+
+  <h3>용어 풀이</h3>
+  <table class="t">
+    <tr><th style="width:24%">용어</th><th>뜻</th></tr>
+    <tr><td>저장소 (repository)</td><td>GitHub에 있는 프로젝트 폴더. 갤러리 프로그램과 학생 파일이 들어 있음</td></tr>
+    <tr><td>Commit</td><td>"고친 내용 저장" 버튼</td></tr>
+    <tr><td>Deploy / Redeploy</td><td>사이트로 올리기 / 다시 올리기</td></tr>
+    <tr><td>Root Directory</td><td>저장소 안의 어느 폴더를 사이트로 쓸지 정하는 칸</td></tr>
+    <tr><td>토큰 (token)</td><td>프로그램끼리 쓰는 전용 열쇠. 비밀번호처럼 남에게 보여 주지 않기</td></tr>
+    <tr><td>Firestore</td><td>Firebase의 데이터 저장 칸(좋아요 기록)</td></tr>
+  </table>
+
+  <div class="box tip" style="margin-top:14px"><b class="t">🎉 다 됐습니다!</b>이제 학생들이 제출할 때마다 갤러리가 저절로 채워집니다. 처음 한 번만 고생하면 이후에는 손댈 일이 거의 없습니다.</div>
+</section>
+
+</body>
+</html>
