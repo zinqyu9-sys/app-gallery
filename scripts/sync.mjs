@@ -1,5 +1,5 @@
 // 구글 드라이브 공개 폴더 → play/{id}.html + site/games.json
-// 학생 게임 갤러리 템플릿
+// 학생 생활 프로그램 갤러리 템플릿
 // 사용: node scripts/sync.mjs   (외부 패키지 없음, Node 20+)
 
 import { readFile, writeFile, readdir, unlink, mkdir, appendFile } from "node:fs/promises";
@@ -17,16 +17,100 @@ const REPORT_JSON = path.join(ROOT, "sync-report.json"); // 건너뛴 파일 목
 const NAME_RE = /(\d{4})\s*(?:-\s*)?([가-힣][가-힣\s]*[가-힣])\s*\.html$/i;
 const ID_RE = /^\d{4}(-\d+)?$/;
 const AI_CHAT_HOSTS = ["gemini.google.com", "chatgpt.com", "chat.openai.com", "claude.ai"];
-const REASON_AI = "AI 대화 화면 저장본 (게임 파일 아님)";
+const REASON_AI = "AI 대화 화면 저장본 (프로그램 파일 아님)";
 const REASON_DUP = "같은 파일을 두 번 올림 (한 번만 게시)";
 const REASON_OLD = "새 버전으로 교체됨 (옛 파일)";
 const FIXES = {
-  [REASON_AI]: "AI와 대화한 화면을 저장한 파일이에요. AI가 만들어 준 게임 코드를 HTML 파일로 내려받아(또는 복사해서 .html로 저장해) 다시 올려 주세요.",
+  [REASON_AI]: "AI와 대화한 화면을 저장한 파일이에요. AI가 만들어 준 프로그램 코드를 HTML 파일로 내려받아(또는 복사해서 .html로 저장해) 다시 올려 주세요.",
   "파일명에서 학번·이름을 찾지 못함": "파일 이름을 내 학번으로 저장해서 다시 올려 주세요. 예) 3115.html",
-  "HTML 파일이 아님": "게임이 들어 있는 .html 파일로 다시 올려 주세요.",
+  "HTML 파일이 아님": "프로그램이 들어 있는 .html 파일로 다시 올려 주세요.",
   "내려받기 실패": "잠시 뒤 자동으로 다시 시도해요. 계속 보이면 선생님께 알려 주세요.",
 };
 const HEADERS = { "Accept-Language": "ko", "User-Agent": "Mozilla/5.0" };
+
+// ---------- 분류 ----------
+// 갤러리의 분류 단추와 같은 이름이어야 한다 (site/index.html 의 CATEGORIES)
+const CATEGORIES = ["학습", "시간·일정", "돈 관리", "건강", "환경·안전", "생활 편의", "계산·도구"];
+const DEFAULT_CATEGORY = "계산·도구";
+// 학생이 <meta name="category" content="건강"> 처럼 직접 적을 때 받아 주는 다른 이름들
+const CATEGORY_ALIASES = {
+  공부: "학습", 교육: "학습", 시간: "시간·일정", 일정: "시간·일정", 시간관리: "시간·일정",
+  돈: "돈 관리", 경제: "돈 관리", 돈관리: "돈 관리", 금융: "돈 관리", 운동: "건강",
+  환경: "환경·안전", 안전: "환경·안전", 생활: "생활 편의", 생활편의: "생활 편의",
+  계산: "계산·도구", 도구: "계산·도구", 기타: "계산·도구",
+};
+// 제목 > 설명 > 본문 순서로 보고, 먼저 걸리는 낱말의 분류를 쓴다. 위에 있는 줄이 우선.
+const CATEGORY_KEYWORDS = [
+  ["환경·안전", /분리수거|재활용|탄소|에너지|전기\s*절약|환경|기후|쓰레기|플라스틱|안전|재난|지진|화재|응급|미세먼지|대피/],
+  ["돈 관리", /용돈|가계부|환율|저축|할인|가격|정산|더치|n빵|엔빵|세금|이자|예산|지출|소비|쇼핑|money|budget/i],
+  ["건강", /운동|건강|물\s*마시|수분|수면|잠|칼로리|bmi|걸음|만보|스트레칭|식단|다이어트|체중|키\s*성장|심박|명상|호흡/i],
+  ["시간·일정", /타이머|스톱워치|시계|알람|일정|시간표|플래너|할\s*일|투두|todo|to-do|뽀모도로|pomodoro|디데이|d-day|달력|캘린더|calendar|습관|루틴|체크리스트/i],
+  ["학습", /단어|영어|수학|공부|시험|암기|퀴즈|quiz|구구단|플래시\s*카드|flashcard|맞춤법|한자|과학|역사|사회|문제\s*풀|오답|학습|받아쓰기|발음|번역/i],
+  ["생활 편의", /날씨|레시피|요리|메뉴|급식|추천|뽑기|룰렛|자리\s*배치|모둠|짝|청소\s*당번|당번|분실물|메모|일기|투표|설문|길\s*찾기|버스|지도/],
+  ["계산·도구", /계산기|계산|변환|단위|환산|랜덤|난수|비밀번호|qr|글자\s*수|카운터|측정|calculator|converter/i],
+];
+
+function htmlToText(html) {
+  return decodeEntities(
+    html
+      .replace(/<(script|style|noscript|svg|template)\b[\s\S]*?<\/\1>/gi, " ")
+      .replace(/<!--[\s\S]*?-->/g, " ")
+      .replace(/<[^>]+>/g, " ")
+  ).replace(/\s+/g, " ").trim();
+}
+function metaContent(html, name) {
+  const re = new RegExp(`<meta\\b[^>]*\\bname\\s*=\\s*["']${name}["'][^>]*>`, "i");
+  const tag = re.exec(html)?.[0];
+  if (!tag) return "";
+  return decodeEntities(/\bcontent\s*=\s*["']([^"']*)["']/i.exec(tag)?.[1] ?? "").replace(/\s+/g, " ").trim();
+}
+function normalizeCategory(raw) {
+  const k = String(raw ?? "").replace(/\s+/g, "");
+  if (!k) return "";
+  const hit = CATEGORIES.find((c) => c.replace(/\s+/g, "") === k);
+  return hit ?? CATEGORY_ALIASES[k] ?? "";
+}
+function guessCategory(title, desc, body) {
+  for (const part of [title, desc, body.slice(0, 1500)]) {
+    if (!part) continue;
+    for (const [cat, re] of CATEGORY_KEYWORDS) if (re.test(part)) return cat;
+  }
+  return DEFAULT_CATEGORY;
+}
+// 카드에 보일 한 줄 설명: <meta name="description"> → 첫 <p>/<h2> 중 알맞은 길이의 글
+function guessDescription(html, title) {
+  const clip = (s) => ([...s].length > 70 ? [...s].slice(0, 69).join("") + "…" : s);
+  const meta = metaContent(html, "description");
+  if (meta) return clip(meta);
+  const body = html.replace(/<(script|style|noscript|svg|template)\b[\s\S]*?<\/\1>/gi, " ");
+  const re = /<(p|h2|h3)\b[^>]*>([\s\S]*?)<\/\1>/gi;
+  let m;
+  for (let i = 0; (m = re.exec(body)) && i < 6; i++) {
+    const t = htmlToText(m[2]);
+    const len = [...t].length;
+    if (len >= 8 && len <= 90 && /[가-힣]/.test(t) && normTitle(t) !== normTitle(title)) return clip(t);
+  }
+  return "";
+}
+
+// ---------- 저장 공간 나누기 ----------
+// 모든 프로그램이 같은 실행 주소(-play)에서 열리므로, 그냥 두면 '할 일 목록' 두 개가 같은 저장 칸(localStorage)을
+// 함께 써서 서로 덮어쓴다. 파일 맨 앞에 작은 코드를 넣어 저장 칸 이름 앞에 프로그램 ID 를 붙인다.
+const STORAGE_MARK = "data-gallery-storage";
+function storageShim(id) {
+  return `<script ${STORAGE_MARK}="${id}">(function(){try{var P="app:${id}:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>`;
+}
+function withStorageShim(buf, id) {
+  const html = buf.toString("utf8");
+  const shim = storageShim(id);
+  // <head> 바로 뒤 → 없으면 <html ...> 뒤 → 없으면 맨 앞 (단, <!DOCTYPE> 은 맨 앞에 남긴다)
+  let out;
+  if (/<head\b[^>]*>/i.test(html)) out = html.replace(/<head\b[^>]*>/i, (m) => m + shim);
+  else if (/<html\b[^>]*>/i.test(html)) out = html.replace(/<html\b[^>]*>/i, (m) => m + shim);
+  else if (/^\s*<!doctype[^>]*>/i.test(html)) out = html.replace(/^\s*<!doctype[^>]*>/i, (m) => m + shim);
+  else out = shim + html;
+  return Buffer.from(out, "utf8");
+}
 
 async function readJson(file, fallback) {
   try {
@@ -60,7 +144,7 @@ function parseClock(text) {
   return h * 60 + Number(m[2]);
 }
 
-// 두 게임 파일이 "같은 게임의 다른 버전"인지 판단하기 위한 줄 단위 유사도 (0~1)
+// 두 프로그램 파일이 "같은 프로그램의 다른 버전"인지 판단하기 위한 줄 단위 유사도 (0~1)
 const lineCache = new WeakMap();
 function linesOf(buf) {
   if (!lineCache.has(buf)) {
@@ -76,7 +160,7 @@ function similarity(bufA, bufB) {
   return n / (a.size + b.size - n);
 }
 const normTitle = (t) => String(t).replace(/\s+/g, "").toLowerCase();
-// 서로 다른 게임끼리는 실측 최대 0.13. 제목까지 같으면 0.15, 제목이 달라도 0.4 이상이면 같은 게임의 수정본으로 본다.
+// 서로 다른 프로그램끼리는 실측 최대 0.13. 제목까지 같으면 0.15, 제목이 달라도 0.4 이상이면 같은 프로그램의 수정본으로 본다.
 function sameGameScore(a, b) {
   if (!a.buf || !b.buf) return 0;
   const s = similarity(a.buf, b.buf);
@@ -159,13 +243,18 @@ function analyze(sourceName, buf) {
       .replace(/^[\s\-_]+|[\s\-_]+$/g, "")
       .replace(/\s+/g, " ");
   }
-  if (!title) title = `${name}의 게임`;
+  if (!title) title = `${name}의 프로그램`;
   if ([...title].length > 60) title = [...title].slice(0, 59).join("") + "…";
+
+  const description = guessDescription(text, title);
+  const category = normalizeCategory(metaContent(text, "category")) || guessCategory(title, description, htmlToText(text));
 
   return {
     studentNo,
     name,
     title,
+    description,
+    category,
     hash: createHash("sha256").update(buf).digest("hex").slice(0, 16),
     size: buf.length,
   };
@@ -237,6 +326,8 @@ async function main() {
       studentNo: c.studentNo,
       name: c.name,
       title: c.title,
+      description: c.description,
+      category: c.category,
       file: `${id}.html`,
       driveId: c.driveId,
       sourceName: c.sourceName,
@@ -247,7 +338,7 @@ async function main() {
       buf: c.buf,
       isNew: !old,
       isChanged: Boolean(old) && old.hash !== c.hash,
-      // 이 게임의 옛 버전 파일들(폴더에 아직 남아 있는 것만 기억)
+      // 이 프로그램의 옛 버전 파일들(폴더에 아직 남아 있는 것만 기억)
       replaced: (old?.replaced ?? []).filter((d) => d !== c.driveId && presentDriveIds.has(d)),
     });
   };
@@ -258,9 +349,9 @@ async function main() {
     if (old && ID_RE.test(old.id)) finish(c, old.id, old.addedAt, old);
     else fresh.push(c);
   }
-  // 이미 새 버전으로 교체된 옛 파일 (그 게임의 현재 파일이 폴더에 있는 동안만 유효)
+  // 이미 새 버전으로 교체된 옛 파일 (그 프로그램의 현재 파일이 폴더에 있는 동안만 유효)
   const retired = new Set(results.flatMap((r) => r.replaced));
-  // 오래된 파일부터 처리해서, 같은 게임이면 나중 파일이 앞 파일을 대체하게 한다
+  // 오래된 파일부터 처리해서, 같은 프로그램이면 나중 파일이 앞 파일을 대체하게 한다
   // (최신 파일이 폴더에서 지워져 옛 버전들이 되살아나는 경우에는, 기억해 둔 교체 순서를 그대로 따른다)
   const pastOrder = new Map();
   for (const g of prev) (g.replaced ?? []).forEach((d, i) => pastOrder.set(d, i));
@@ -277,7 +368,7 @@ async function main() {
       skipped.push({ sourceName: c.sourceName, driveId: c.driveId, reason: REASON_OLD, studentNo: c.studentNo, name: c.name });
       continue;
     }
-    // 같은 학생의 같은 게임을 고쳐서 또 올린 경우: 새 파일만 보이고, ID(=좋아요)는 그대로 이어받는다
+    // 같은 학생의 같은 프로그램을 고쳐서 또 올린 경우: 새 파일만 보이고, ID(=좋아요)는 그대로 이어받는다
     if (!results.some((r) => r.studentNo === c.studentNo && r.hash === c.hash)) {
       const match = results
         .filter((r) => r.studentNo === c.studentNo)
@@ -288,11 +379,11 @@ async function main() {
         skipped.push({ sourceName: match.sourceName, driveId: match.driveId, reason: REASON_OLD, studentNo: match.studentNo, name: match.name });
         match.replaced = [...match.replaced.filter((d) => d !== c.driveId), match.driveId];
         retired.add(match.driveId);
-        Object.assign(match, { driveId: c.driveId, sourceName: c.sourceName, title: c.title, hash: c.hash, size: c.size, buf: c.buf, updatedAt: now, isChanged: !match.isNew });
+        Object.assign(match, { driveId: c.driveId, sourceName: c.sourceName, title: c.title, description: c.description, category: c.category, hash: c.hash, size: c.size, buf: c.buf, updatedAt: now, isChanged: !match.isNew });
         continue;
       }
     }
-    // 같은 학생이 똑같은 파일을 두 번 올린 경우: 한 번만 게시 (서로 다른 게임은 몇 개든 허용)
+    // 같은 학생이 똑같은 파일을 두 번 올린 경우: 한 번만 게시 (서로 다른 프로그램은 몇 개든 허용)
     if (results.some((r) => r.studentNo === c.studentNo && r.hash === c.hash)) {
       skipped.push({ sourceName: c.sourceName, driveId: c.driveId, reason: REASON_DUP, studentNo: c.studentNo, name: c.name });
       continue;
@@ -316,6 +407,8 @@ async function main() {
   for (const g of results) {
     const o = overrides[g.id];
     if (o && typeof o.title === "string" && o.title.trim()) g.title = o.title.trim();
+    if (o && typeof o.description === "string") g.description = o.description.trim();
+    if (o && normalizeCategory(o.category)) g.category = normalizeCategory(o.category);
     if (o && o.hide === true) skipped.push({ sourceName: g.sourceName, driveId: g.driveId, reason: "교사가 숨김" });
     else games.push(g);
   }
@@ -332,15 +425,16 @@ async function main() {
   await mkdir(path.dirname(GAMES_JSON), { recursive: true });
   const keepFiles = new Set(["index.html"]);
   for (const g of games) {
-    if (!ID_RE.test(g.id)) throw new Error(`잘못된 게임 ID: ${g.id}`);
+    if (!ID_RE.test(g.id)) throw new Error(`잘못된 프로그램 ID: ${g.id}`);
     keepFiles.add(g.file);
     if (!g.buf) continue;
     const target = path.join(PLAY_DIR, g.file);
+    const out = withStorageShim(g.buf, g.id);
     let same = false;
     try {
-      same = (await readFile(target)).equals(g.buf);
+      same = (await readFile(target)).equals(out);
     } catch {}
-    if (!same) await writeFile(target, g.buf);
+    if (!same) await writeFile(target, out);
   }
   const removed = [];
   for (const f of await readdir(PLAY_DIR)) {
@@ -351,7 +445,7 @@ async function main() {
   }
 
   const clean = games.map(({ buf, isNew, isChanged, replaced, ...g }) => (replaced?.length ? { ...g, replaced } : g));
-  // 갤러리에 보여 줄 "다시 제출이 필요해요" 목록 (교사가 숨긴 게임은 제외)
+  // 갤러리에 보여 줄 "다시 제출이 필요해요" 목록 (교사가 숨긴 프로그램은 제외)
   const rejected = skipped
     .filter((s) => ![ "교사가 숨김", REASON_DUP, REASON_OLD ].includes(s.reason))
     .map((s) => ({
@@ -369,7 +463,7 @@ async function main() {
   // 6. 보고
   const added = games.filter((g) => g.isNew);
   const changed = games.filter((g) => g.isChanged);
-  const lines = [`게임 ${games.length}개 (새로 추가 ${added.length}, 내용 변경 ${changed.length}, 삭제 ${removed.length})`];
+  const lines = [`프로그램 ${games.length}개 (새로 추가 ${added.length}, 내용 변경 ${changed.length}, 삭제 ${removed.length})`];
   for (const g of added) lines.push(`+ ${g.id} ${g.name} — ${g.title}`);
   for (const g of changed) lines.push(`~ ${g.id} ${g.name} — ${g.title}`);
   for (const f of removed) lines.push(`- ${f}`);
