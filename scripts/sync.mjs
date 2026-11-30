@@ -14,8 +14,8 @@ const GAMES_JSON = path.join(ROOT, "site", "games.json");
 const REPORT_JSON = path.join(ROOT, "sync-report.json"); // 건너뛴 파일 목록 (사이트에는 올리지 않음)
 
 // 파일 이름 끝이 "학번이름.html" 또는 (구글 설문이 붙이는 형식) "학번 - 이름.html" 이면 인식
-const NAME_RE = /(\d{4})\s*(?:-\s*)?([가-힣][가-힣\s]*[가-힣])\s*\.html$/i;
-const ID_RE = /^\d{4}(-\d+)?$/;
+const NAME_RE = /(?:^|\D)(\d{4,5})\s*(?:-\s*)?([가-힣][가-힣\s]*[가-힣])\s*\.html$/i; // 학번 4자리(3115) 또는 5자리(21214)
+const ID_RE = /^\d{4,5}(-\d+)?$/;
 const AI_CHAT_HOSTS = ["gemini.google.com", "chatgpt.com", "chat.openai.com", "claude.ai"];
 const REASON_AI = "AI 대화 화면 저장본 (프로그램 파일 아님)";
 const REASON_DUP = "같은 파일을 두 번 올림 (한 번만 게시)";
@@ -216,11 +216,11 @@ async function mapLimit(items, limit, fn) {
 }
 
 // ---------- 3단계: 해석 ----------
-// 학교 계정 이름이 실명이 아닌 경우(예: "ID 3101")를 위해, 이름 없이 학번 4자리만으로도 인식한다.
-// 구글 설문이 붙인 " - 계정이름" 부분은 떼고, 남은 파일 이름에서 마지막 4자리 숫자를 학번으로 쓴다.
+// 학교 계정 이름이 실명이 아닌 경우(예: "ID 3101")를 위해, 이름 없이 학번(4~5자리)만으로도 인식한다.
+// 구글 설문이 붙인 " - 계정이름" 부분은 떼고, 남은 파일 이름에서 마지막 4~5자리 숫자를 학번으로 쓴다.
 function findStudentNo(sourceName) {
   const base = sourceName.replace(/\.html$/i, "").replace(/\s+-\s+[^-]*$/, "");
-  const all = [...base.matchAll(/(?:^|\D)(\d{4})(?!\d)/g)];
+  const all = [...base.matchAll(/(?:^|\D)(\d{4,5})(?!\d)/g)];
   return all.length ? all[all.length - 1][1] : "";
 }
 
@@ -246,7 +246,7 @@ function analyze(sourceName, buf) {
   if (!title) {
     title = sourceName
       .replace(/\.html$/i, "")
-      .replace(/\d{4}\s*[가-힣][가-힣\s]*[가-힣]\s*$/, "")
+      .replace(/\d{4,5}\s*[가-힣][가-힣\s]*[가-힣]\s*$/, "")
       .replace(/\s+-\s+[^-]*$/, "") // 구글 설문이 붙인 계정 이름
       .replace(new RegExp(`(^|\\D)${studentNo}(?!\\d)`), "$1")
       .replace(/code_artifact|index/gi, "")
