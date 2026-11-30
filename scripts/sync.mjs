@@ -22,7 +22,7 @@ const REASON_DUP = "같은 파일을 두 번 올림 (한 번만 게시)";
 const REASON_OLD = "새 버전으로 교체됨 (옛 파일)";
 const FIXES = {
   [REASON_AI]: "AI와 대화한 화면을 저장한 파일이에요. AI가 만들어 준 프로그램 코드를 HTML 파일로 내려받아(또는 복사해서 .html로 저장해) 다시 올려 주세요.",
-  "파일명에서 학번·이름을 찾지 못함": "파일 이름을 내 학번으로 저장해서 다시 올려 주세요. 예) 3115.html",
+  "파일명에서 학번을 찾지 못함": "파일 이름을 내 학번으로 저장해서 다시 올려 주세요. 예) 3115.html",
   "HTML 파일이 아님": "프로그램이 들어 있는 .html 파일로 다시 올려 주세요.",
   "내려받기 실패": "잠시 뒤 자동으로 다시 시도해요. 계속 보이면 선생님께 알려 주세요.",
 };
@@ -216,11 +216,20 @@ async function mapLimit(items, limit, fn) {
 }
 
 // ---------- 3단계: 해석 ----------
+// 학교 계정 이름이 실명이 아닌 경우(예: "ID 3101")를 위해, 이름 없이 학번 4자리만으로도 인식한다.
+// 구글 설문이 붙인 " - 계정이름" 부분은 떼고, 남은 파일 이름에서 마지막 4자리 숫자를 학번으로 쓴다.
+function findStudentNo(sourceName) {
+  const base = sourceName.replace(/\.html$/i, "").replace(/\s+-\s+[^-]*$/, "");
+  const all = [...base.matchAll(/(?:^|\D)(\d{4})(?!\d)/g)];
+  return all.length ? all[all.length - 1][1] : "";
+}
+
 function analyze(sourceName, buf) {
   const m = NAME_RE.exec(sourceName);
-  if (!m) return { skip: "파일명에서 학번·이름을 찾지 못함" };
-  const studentNo = m[1];
-  const name = m[2].replace(/\s+/g, "");
+  const studentNo = m ? m[1] : findStudentNo(sourceName);
+  if (!studentNo) return { skip: "파일명에서 학번을 찾지 못함" };
+  // 화면에는 실명이 있을 때만 이름을 보이고, 계정 표시 이름("ID 61" 등)은 내보내지 않는다
+  const name = m ? m[2].replace(/\s+/g, "") : "";
 
   const text = buf.toString("utf8");
   const head = text.slice(0, 2000);
@@ -238,12 +247,14 @@ function analyze(sourceName, buf) {
     title = sourceName
       .replace(/\.html$/i, "")
       .replace(/\d{4}\s*[가-힣][가-힣\s]*[가-힣]\s*$/, "")
+      .replace(/\s+-\s+[^-]*$/, "") // 구글 설문이 붙인 계정 이름
+      .replace(new RegExp(`(^|\\D)${studentNo}(?!\\d)`), "$1")
       .replace(/code_artifact|index/gi, "")
       .replace(/\(\d+\)/g, "")
       .replace(/^[\s\-_]+|[\s\-_]+$/g, "")
       .replace(/\s+/g, " ");
   }
-  if (!title) title = `${name}의 프로그램`;
+  if (!title) title = `${name || studentNo}의 프로그램`;
   if ([...title].length > 60) title = [...title].slice(0, 59).join("") + "…";
 
   const description = guessDescription(text, title);
@@ -449,7 +460,8 @@ async function main() {
   const rejected = skipped
     .filter((s) => ![ "교사가 숨김", REASON_DUP, REASON_OLD ].includes(s.reason))
     .map((s) => ({
-      who: s.studentNo ? `${s.studentNo} ${s.name}` : s.sourceName,
+      // 계정 이름(구글 설문이 붙인 " - 이름")은 빼고 보여 준다
+      who: s.studentNo ? `${s.studentNo} ${s.name ?? ""}`.trim() : s.sourceName.replace(/\s+-\s+[^-]*(\.html)$/i, "$1"),
       reason: s.reason,
       fix: FIXES[s.reason] ?? "선생님께 문의해 주세요.",
     }));
