@@ -1,12 +1,23 @@
 {
-  "updatedAt": "2026-11-30T10:05:29.979Z",
-  "games": [],
-  "rejected": [
+  "updatedAt": "2026-11-30T10:07:01.428Z",
+  "games": [
     {
-      "who": "21214.html",
-      "reason": "파일명에서 학번을 찾지 못함",
-      "fix": "파일 이름을 내 학번으로 저장해서 다시 올려 주세요. 예) 3115.html"
-    },
+      "id": "21214",
+      "studentNo": "21214",
+      "name": "",
+      "title": "공부 집중 타이머",
+      "description": "",
+      "category": "시간·일정",
+      "file": "21214.html",
+      "driveId": "1Ti63zG_DtbhY1yHvUMXpzNHxT7MFnGy1",
+      "sourceName": "21214 - ID 61.html",
+      "hash": "9f242f3d68326174",
+      "size": 8506,
+      "addedAt": "2026-11-30T10:07:01.428Z",
+      "updatedAt": "2026-11-30T10:07:01.428Z"
+    }
+  ],
+  "rejected": [
     {
       "who": "공부 집중 타이머.html",
       "reason": "파일명에서 학번을 찾지 못함",

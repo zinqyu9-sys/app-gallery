@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="21214">(function(){try{var P="app:21214:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>공부 집중 타이머</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#eef3f8;--card:#fff;--ink:#1b2a41;--sub:#5d6b82;--line:#d6dfeb;--acc:#2f6fed;--acc2:#e8f0ff;--ok:#1f9d6b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a28;--card:#1b2538;--ink:#e8eef9;--sub:#93a2bd;--line:#2c3a54;--acc:#6b9bff;--acc2:#24324f;--ok:#4cd39b}}
+:root[data-theme="dark"]{--bg:#121a28;--card:#1b2538;--ink:#e8eef9;--sub:#93a2bd;--line:#2c3a54;--acc:#6b9bff;--acc2:#24324f;--ok:#4cd39b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.5}
+main{max-width:880px;margin:0 auto;padding:24px 16px 48px;display:grid;gap:16px;grid-template-columns:1fr 1fr}
+@media(max-width:720px){main{grid-template-columns:1fr}}
+h1{grid-column:1/-1;margin:0;font-size:1.5rem;font-weight:800}
+h1 small{display:block;font-size:.9rem;font-weight:400;color:var(--sub)}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+h2{margin:0 0 14px;font-size:1.05rem}
+.modes{display:flex;gap:6px;margin-bottom:16px}
+.modes button{flex:1;padding:8px 4px;border:1px solid var(--line);background:none;color:var(--sub);border-radius:8px;font:inherit;font-size:.9rem;cursor:pointer}
+.modes button.on{background:var(--acc2);color:var(--acc);border-color:var(--acc);font-weight:600}
+.ring{position:relative;width:230px;height:230px;margin:0 auto 16px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}
+.ring .bg{stroke:var(--line)}
+.ring .fg{stroke:var(--acc);stroke-linecap:round;transition:stroke-dashoffset .4s linear}
+.time{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.time b{font-size:3rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.time span{color:var(--sub);font-size:.85rem;margin-top:6px}
+.ctl{display:flex;gap:8px;justify-content:center}
+button{font:inherit}
+.main{padding:10px 28px;border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+.ghost{padding:10px 18px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.stats{display:flex;gap:10px;margin-top:18px}
+.stats div{flex:1;background:var(--bg);border-radius:10px;padding:10px;text-align:center}
+.stats b{display:block;font-size:1.3rem}
+.stats span{font-size:.8rem;color:var(--sub)}
+form{display:flex;gap:8px;margin-bottom:12px}
+input[type=text]{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)}
+li input{width:18px;height:18px;accent-color:var(--ok)}
+li span{flex:1;word-break:break-all}
+li.done span{text-decoration:line-through;color:var(--sub)}
+li button{border:0;background:none;color:var(--sub);cursor:pointer;font-size:1.1rem}
+.empty{color:var(--sub);text-align:center;padding:18px 0;font-size:.9rem}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:.85rem;color:var(--sub)}
+.foot button{border:0;background:none;color:var(--acc);cursor:pointer;font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+<h1>공부 집중 타이머<small>25분 집중 · 5분 휴식, 오늘 할 일까지 한 번에 관리해요.</small></h1>
+
+<section aria-label="타이머">
+  <div class="modes" id="modes">
+    <button data-m="25" class="on">집중 25분</button>
+    <button data-m="5">짧은 휴식 5분</button>
+    <button data-m="15">긴 휴식 15분</button>
+  </div>
+  <div class="ring">
+    <svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="54"/><circle class="fg" id="fg" cx="60" cy="60" r="54"/></svg>
+    <div class="time"><b id="clock">25:00</b><span id="label">집중할 시간이에요</span></div>
+  </div>
+  <div class="ctl">
+    <button class="main" id="start">시작</button>
+    <button class="ghost" id="reset">초기화</button>
+  </div>
+  <div class="stats">
+    <div><b id="cnt">0</b><span>오늘 집중 횟수</span></div>
+    <div><b id="mins">0</b><span>오늘 공부(분)</span></div>
+  </div>
+</section>
+
+<section aria-label="할 일">
+  <h2>오늘 할 일</h2>
+  <form id="f"><input type="text" id="in" placeholder="예: 수학 문제집 20쪽" maxlength="60" aria-label="할 일 입력"><button class="main" style="padding:10px 16px">추가</button></form>
+  <ul id="list"></ul>
+  <div class="foot"><span id="prog"></span><button id="clr">완료 항목 지우기</button></div>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const C=2*Math.PI*54, fg=$('fg');
+fg.style.strokeDasharray=C;
+const today=new Date().toISOString().slice(0,10);
+let S={todos:[],date:today,cnt:0,mins:0};
+try{const r=JSON.parse(localStorage.getItem('studyfocus')||'null');if(r){S=r;if(S.date!==today){S.date=today;S.cnt=0;S.mins=0}}}catch(e){}
+const save=()=>{try{localStorage.setItem('studyfocus',JSON.stringify(S))}catch(e){}};
+
+let mode=25,total=25*60,left=total,end=0,timer=null;
+const labels={25:'집중할 시간이에요',5:'잠깐 쉬어가요',15:'푹 쉬어가요'};
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function draw(){
+  $('clock').textContent=fmt(left);
+  fg.style.strokeDashoffset=C*(1-left/total);
+  document.title=(timer?fmt(left)+' · ':'')+'공부 집중 타이머';
+  $('cnt').textContent=S.cnt;$('mins').textContent=S.mins;
+}
+function beep(){
+  try{const a=new (window.AudioContext||window.webkitAudioContext)();
+  [0,.25,.5].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);
+  g.gain.setValueAtTime(.2,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.2);o.start(a.currentTime+t);o.stop(a.currentTime+t+.2)})}catch(e){}
+}
+function stop(){clearInterval(timer);timer=null;$('start').textContent='시작'}
+function tick(){
+  left=Math.max(0,Math.round((end-Date.now())/1000));
+  if(left===0){
+    stop();beep();
+    if(mode===25){S.cnt++;S.mins+=25;save();$('label').textContent='수고했어요! 휴식하세요'}
+    else $('label').textContent='휴식 끝! 다시 집중해요';
+  }
+  draw();
+}
+$('start').onclick=()=>{
+  if(timer){stop();$('label').textContent='일시정지';draw();return}
+  if(left===0)left=total;
+  end=Date.now()+left*1000;timer=setInterval(tick,250);
+  $('start').textContent='일시정지';$('label').textContent=labels[mode];tick();
+};
+function setMode(m){
+  stop();mode=m;total=left=m*60;
+  document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',+b.dataset.m===m));
+  $('label').textContent=labels[m];draw();
+}
+$('modes').onclick=e=>{if(e.target.dataset.m)setMode(+e.target.dataset.m)};
+$('reset').onclick=()=>setMode(mode);
+
+function render(){
+  const l=$('list');l.innerHTML='';
+  if(!S.todos.length){l.innerHTML='<div class="empty">아직 할 일이 없어요. 위에 하나 적어보세요.</div>'}
+  S.todos.forEach((t,i)=>{
+    const li=document.createElement('li');if(t.d)li.className='done';
+    const c=document.createElement('input');c.type='checkbox';c.checked=t.d;c.setAttribute('aria-label','완료');
+    c.onchange=()=>{t.d=c.checked;save();render()};
+    const s=document.createElement('span');s.textContent=t.t;
+    const x=document.createElement('button');x.textContent='✕';x.setAttribute('aria-label','삭제');
+    x.onclick=()=>{S.todos.splice(i,1);save();render()};
+    li.append(c,s,x);l.append(li);
+  });
+  const d=S.todos.filter(t=>t.d).length;
+  $('prog').textContent=S.todos.length?`${d} / ${S.todos.length} 완료`:'';
+}
+$('f').onsubmit=e=>{e.preventDefault();const v=$('in').value.trim();if(!v)return;S.todos.push({t:v,d:false});$('in').value='';save();render()};
+$('clr').onclick=()=>{S.todos=S.todos.filter(t=>!t.d);save();render()};
+
+render();draw();
+</script>
+</body>
+</html>
