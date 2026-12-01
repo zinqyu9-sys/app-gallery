@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="21214">(function(){try{var P="app:21214:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>💰 용돈 기록장</title>
+<meta name="description" content="들어온 돈과 쓴 돈을 적으면 남은 용돈을 바로 계산해 줘요">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, "Malgun Gothic", sans-serif; background: #fff8e8; color: #2b2b2b; }
+  .wrap { max-width: 460px; margin: 0 auto; padding: 24px 16px; }
+  h1 { margin: 0 0 4px; font-size: 1.6rem; }
+  p.sub { margin: 0 0 20px; color: #7a6a4a; }
+  .left { background: #f2a900; color: #fff; border-radius: 18px; padding: 18px 20px; margin-bottom: 18px; }
+  .left small { display: block; opacity: .9; }
+  .left strong { font-size: 2rem; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+  input { padding: 12px; font-size: 1rem; border: 1px solid #e6d9b8; border-radius: 12px; }
+  input[name=memo] { grid-column: 1 / -1; }
+  button { padding: 12px; font-size: 1rem; font-weight: 700; border: 0; border-radius: 12px; cursor: pointer; }
+  .in { background: #2f9e5b; color: #fff; }
+  .out { background: #e5484d; color: #fff; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { display: flex; justify-content: space-between; align-items: center; background: #fff; border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; }
+  li .plus { color: #2f9e5b; font-weight: 700; }
+  li .minus { color: #e5484d; font-weight: 700; }
+  li button { background: none; color: #aaa; padding: 4px 8px; }
+  .empty { text-align: center; color: #a09070; padding: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>💰 용돈 기록장</h1>
+  <p class="sub">들어온 돈과 쓴 돈을 적으면 남은 용돈을 바로 계산해 줘요</p>
+
+  <div class="left"><small>남은 용돈</small><strong id="total">0원</strong></div>
+
+  <form id="f">
+    <input name="memo" placeholder="내용 (예: 간식, 용돈 받음)" required>
+    <input name="amount" type="number" min="1" placeholder="금액(원)" required style="grid-column: 1 / -1">
+    <button type="button" class="in" data-sign="1">+ 들어온 돈</button>
+    <button type="button" class="out" data-sign="-1">− 쓴 돈</button>
+  </form>
+
+  <ul id="list"></ul>
+</div>
+
+<script>
+  const KEY = "allowance";
+  let items = [];
+  try { items = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+
+  const form = document.getElementById("f");
+  const list = document.getElementById("list");
+  const total = document.getElementById("total");
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {} }
+
+  function render() {
+    const sum = items.reduce((s, it) => s + it.amount, 0);
+    total.textContent = sum.toLocaleString() + "원";
+    list.innerHTML = "";
+    if (items.length === 0) {
+      list.innerHTML = '<li class="empty">아직 기록이 없어요</li>';
+      return;
+    }
+    items.slice().reverse().forEach((it) => {
+      const li = document.createElement("li");
+      const name = document.createElement("span");
+      name.textContent = it.memo;
+      const money = document.createElement("span");
+      money.className = it.amount > 0 ? "plus" : "minus";
+      money.textContent = (it.amount > 0 ? "+" : "") + it.amount.toLocaleString() + "원";
+      const del = document.createElement("button");
+      del.textContent = "✕";
+      del.title = "지우기";
+      del.onclick = () => { items = items.filter((x) => x.id !== it.id); save(); render(); };
+      li.append(name, money, del);
+      list.append(li);
+    });
+  }
+
+  form.querySelectorAll("button[data-sign]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!form.reportValidity()) return;
+      const memo = form.memo.value.trim();
+      const amount = Number(form.amount.value) * Number(btn.dataset.sign);
+      items.push({ id: Date.now(), memo, amount });
+      save();
+      render();
+      form.reset();
+      form.memo.focus();
+    });
+  });
+
+  render();
+</script>
+</body>
+</html>
