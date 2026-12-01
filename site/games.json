@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T05:48:21.045Z",
+  "updatedAt": "2026-12-01T06:16:22.618Z",
   "games": [
     {
       "id": "21214",
@@ -47,6 +47,51 @@
       "updatedAt": "2026-12-01T04:58:09.471Z"
     },
     {
+      "id": "30601",
+      "studentNo": "30601",
+      "name": "고은서",
+      "title": "과제 해체기",
+      "description": "막막한 과제도, 작은 단계로 나누면 시작할 수 있어요!",
+      "category": "건강",
+      "file": "30601.html",
+      "driveId": "1u0eopublt8CLvxnHUJc3W-g7xUbrztcS",
+      "sourceName": "30601 고은서  - 30601 ID.html",
+      "hash": "84818ddff1a6ac11",
+      "size": 13002,
+      "addedAt": "2026-12-01T06:16:22.618Z",
+      "updatedAt": "2026-12-01T06:16:22.618Z"
+    },
+    {
+      "id": "30609",
+      "studentNo": "30609",
+      "name": "",
+      "title": "적정기술 2탄: 태양광 병 무드등 시뮬레이터 & 가이드",
+      "description": "낮의 태양빛을 저장해 밤의 책상을 밝히는 초저비용 야간 학습 조명 시뮬레이터 & 가이드",
+      "category": "학습",
+      "file": "30609.html",
+      "driveId": "1cmutWA_f08qkMi1oVKGD4sb3xO4O0lwx",
+      "sourceName": "30609배윤슬-에코무드등 - 30609 ID.html",
+      "hash": "3e2f475f40058be5",
+      "size": 77000,
+      "addedAt": "2026-12-01T06:16:22.618Z",
+      "updatedAt": "2026-12-01T06:16:22.618Z"
+    },
+    {
+      "id": "30612",
+      "studentNo": "30612",
+      "name": "안가윤",
+      "title": "나만의 커스텀 클리커",
+      "description": "원하는 사진을 넣어 무한히 클릭하세요!",
+      "category": "계산·도구",
+      "file": "30612.html",
+      "driveId": "1qQaQomiei6VyUg6kmgo8ocsS3PcGju9l",
+      "sourceName": "30612안가윤 - Gayoon An.html",
+      "hash": "67f98fda638864de",
+      "size": 47150,
+      "addedAt": "2026-12-01T06:16:22.618Z",
+      "updatedAt": "2026-12-01T06:16:22.618Z"
+    },
+    {
       "id": "30614",
       "studentNo": "30614",
       "name": "",
@@ -90,9 +135,34 @@
       "size": 10651,
       "addedAt": "2026-12-01T05:48:21.045Z",
       "updatedAt": "2026-12-01T05:48:21.045Z"
+    },
+    {
+      "id": "30629",
+      "studentNo": "30629",
+      "name": "허시은",
+      "title": "오늘 뭐 입지? - 데일리 코디",
+      "description": "내 옷장 속 아이템과 실제 날씨를 바탕으로 오늘의 코디를 추천해 줘!",
+      "category": "생활 편의",
+      "file": "30629.html",
+      "driveId": "1xY2i33AIY1S5Txnkk64F6UocuKAboD_6",
+      "sourceName": "30629 허시은 - 30629 ID.html",
+      "hash": "9a92ee7b6e81fa12",
+      "size": 11479,
+      "addedAt": "2026-12-01T06:16:22.618Z",
+      "updatedAt": "2026-12-01T06:16:22.618Z"
     }
   ],
   "rejected": [
+    {
+      "who": "3.html",
+      "reason": "파일명에서 학번을 찾지 못함",
+      "fix": "파일 이름을 내 학번과 이름으로 저장해서 다시 올려 주세요. 예) 21214홍길동.html"
+    },
+    {
+      "who": "ai_studio_code.html",
+      "reason": "파일명에서 학번을 찾지 못함",
+      "fix": "파일 이름을 내 학번과 이름으로 저장해서 다시 올려 주세요. 예) 21214홍길동.html"
+    },
     {
       "who": "code_artifact (1).html",
       "reason": "파일명에서 학번을 찾지 못함",

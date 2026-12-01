@@ -1,6 +1,16 @@
 {
-  "updatedAt": "2026-12-01T05:48:21.045Z",
+  "updatedAt": "2026-12-01T06:16:22.618Z",
   "skipped": [
+    {
+      "sourceName": "3 - 배윤슬.html",
+      "driveId": "1beRN6Cd-k_5j3jh8pYEHZB0muqPhEGGB",
+      "reason": "파일명에서 학번을 찾지 못함"
+    },
+    {
+      "sourceName": "ai_studio_code - 30602 ID.html",
+      "driveId": "100PPJN4a_H1obXiyx3sKj6e7pQJn9Wm8",
+      "reason": "파일명에서 학번을 찾지 못함"
+    },
     {
       "sourceName": "code_artifact (1) - 배흘림.html",
       "driveId": "11j7UVgLSkQmwKuJhqoNdoknUqWlQ5jWa",

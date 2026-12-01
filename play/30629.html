@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<head><script data-gallery-storage="30629">(function(){try{var P="app:30629:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오늘 뭐 입지? - 데일리 코디</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:#292735;background:#faf8f5}
+*{box-sizing:border-box}body{margin:0;padding:20px;max-width:850px;margin-inline:auto}
+header,.box{background:white;border:1px solid #e9e3df;border-radius:18px;padding:18px;margin:14px 0}
+header{background:linear-gradient(130deg,#f8e9e8,#edf1fa)}h1{margin:5px 0;font-size:27px}
+.sub,.muted{color:#706c78;font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}
+label{display:block;font-size:13px;font-weight:700;margin:8px 0 5px}
+input,select,button{font:inherit;border-radius:10px;padding:11px;border:1px solid #dcd6d2;width:100%;background:white}
+button{cursor:pointer;font-weight:700}.primary{background:#6656a6;color:white;border:0}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{width:auto}.chip.active{background:#eee9fb;border-color:#7968b5}
+#closet{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:10px}
+.item{border:1px solid #e5dfdc;border-radius:12px;padding:8px;font-size:13px}.item img{width:100%;height:110px;object-fit:cover;border-radius:8px}
+.pieces{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}.piece{background:#f7f5f3;border-radius:12px;padding:9px;text-align:center;font-size:13px}.piece img{width:100%;height:125px;object-fit:cover;border-radius:8px}
+.status{padding:10px;border-radius:10px;background:#f2effa;font-size:14px;margin-top:10px}
+@media(max-width:480px){body{padding:12px}.row{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header>
+<div class="sub">YOUR PERSONAL STYLE ASSISTANT</div>
+<h1>오늘 뭐 입지? ☁️</h1>
+<p>내 옷장 속 아이템과 실제 날씨를 바탕으로 오늘의 코디를 추천해 줘!</p>
+</header>
+
+<section class="box">
+<h2>01. 나만의 옷장</h2>
+<p class="muted">옷 사진을 등록하고 종류와 분위기를 선택해 줘.</p>
+<label>옷 사진 업로드</label><input id="photos" type="file" accept="image/*" multiple>
+<div class="grid">
+<div><label>옷 종류</label><select id="category"><option value="top">상의</option><option value="bottom">하의</option><option value="outer">아우터</option><option value="shoes">신발</option><option value="accessory">액세서리</option></select></div>
+<div><label>분위기</label><select id="itemStyle"><option>캐주얼</option><option>청순</option><option>귀여운</option><option>스트릿</option><option>깔끔한</option><option>편안한</option></select></div>
+</div>
+<p><button class="primary" id="add">선택한 사진 옷장에 등록</button></p>
+<div class="muted" id="count">0개 등록</div><div id="closet" class="muted">등록된 옷이 아직 없어.</div>
+</section>
+
+<section class="box">
+<h2>02. 실제 날씨 자동 가져오기</h2>
+<p class="muted">도시 이름을 검색하거나, 위치 권한을 허용하면 현재 위치의 날씨를 불러와.</p>
+<div class="row"><input id="city" value="Cheongju" aria-label="도시 이름" placeholder="도시 이름 (예: Cheongju)"><button id="searchCity" class="primary">도시 날씨 찾기</button></div>
+<p><button id="locate">📍 현재 위치로 날씨 가져오기</button></p>
+<div id="weatherStatus" class="status" aria-live="polite">도시를 검색하거나 현재 위치 버튼을 눌러 줘.</div>
+<div class="grid">
+<div><label>기온 (℃)</label><input id="temp" type="number" value="12"></div>
+<div><label>습도 (%)</label><input id="humidity" type="number" value="55"></div>
+<div><label>날씨</label><select id="weather"><option>맑음</option><option>흐림</option><option>비</option><option>눈</option><option>바람</option></select></div>
+<div><label>계절</label><select id="season"><option>봄</option><option>여름</option><option selected>가을</option><option>겨울</option></select></div>
+</div>
+<p class="muted">날씨 자동 조회에 실패하면 위 항목을 직접 수정해서 사용할 수 있어.</p>
+</section>
+
+<section class="box">
+<h2>03. 오늘의 분위기</h2>
+<div class="chips" id="moods">
+<button class="chip active" data-mood="캐주얼">🌿 캐주얼</button><button class="chip" data-mood="청순">🌸 청순</button><button class="chip" data-mood="귀여운">🐰 귀여운</button><button class="chip" data-mood="스트릿">🖤 스트릿</button><button class="chip" data-mood="깔끔한">🤍 깔끔한</button><button class="chip" data-mood="편안한">☁️ 편안한</button>
+</div>
+<label>오늘의 일정</label><select id="occasion"><option>학교 가는 날</option><option>친구와 약속</option><option>학원 가는 날</option><option>주말 나들이</option><option>특별한 외출</option></select>
+<p><button id="recommend" class="primary">✨ 오늘의 코디 추천받기</button></p>
+</section>
+<section class="box" id="result" aria-live="polite"><h2>04. 오늘의 코디</h2><p class="muted">옷을 등록하고 날씨를 불러온 뒤 추천 버튼을 눌러 봐!</p></section>
+<p class="muted">날씨 데이터: Open-Meteo · 날씨 정보는 예보 모델 기반이며 실제 체감과 다를 수 있어.</p>
+
+<script>
+const $=id=>document.getElementById(id);
+let items=[],mood='캐주얼',weatherLoaded=false;
+const labels={top:'상의',bottom:'하의',outer:'아우터',shoes:'신발',accessory:'액세서리'};
+const codeText=c=>c===0?'맑음':[1,2,3].includes(c)?'흐림':[45,48].includes(c)?'흐림':[51,53,55,56,57,61,63,65,66,67,80,81,82].includes(c)?'비':[71,73,75,77,85,86].includes(c)?'눈':[95,96,99].includes(c)?'비':'흐림';
+function seasonFromMonth(){let m=new Date().getMonth()+1;return m>=3&&m<=5?'봄':m>=6&&m<=8?'여름':m>=9&&m<=11?'가을':'겨울'}
+$('season').value=seasonFromMonth();
+function setWeather(w,place){
+ $('temp').value=Math.round(w.temperature_2m);$('humidity').value=w.relative_humidity_2m;
+ $('weather').value=codeText(w.weather_code);weatherLoaded=true;
+ $('weatherStatus').textContent=`${place} 현재 날씨 · ${w.time.replace('T',' ')} · ${Math.round(w.temperature_2m)}℃ · 습도 ${w.relative_humidity_2m}% · ${codeText(w.weather_code)}`;
+}
+async function getWeather(lat,lon,place){
+ $('weatherStatus').textContent='실제 날씨를 불러오는 중…';
+ try{
+  const url=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto`;
+  const r=await fetch(url);if(!r.ok)throw new Error('날씨 서버 응답 오류');
+  const data=await r.json();if(!data.current)throw new Error('날씨 정보를 찾지 못했어.');
+  setWeather(data.current,place);
+ }catch(e){$('weatherStatus').textContent='날씨를 불러오지 못했어. 인터넷 연결을 확인하거나 기온과 습도를 직접 입력해 줘.';}
+}
+async function searchCity(){
+ const name=$('city').value.trim();if(!name){alert('도시 이름을 입력해 줘.');return;}
+ $('weatherStatus').textContent='도시를 찾는 중…';
+ try{
+  const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(name)+'&count=1&language=ko&format=json');
+  if(!r.ok)throw new Error();const d=await r.json();if(!d.results?.length)throw new Error();
+  const p=d.results[0];await getWeather(p.latitude,p.longitude,[p.name,p.admin1,p.country].filter(Boolean).join(', '));
+ }catch(e){$('weatherStatus').textContent='도시를 찾지 못했어. 도시 이름을 다시 확인해 줘.';}
+}
+$('searchCity').addEventListener('click',searchCity);
+$('city').addEventListener('keydown',e=>{if(e.key==='Enter')searchCity();});
+$('locate').addEventListener('click',()=>{
+ if(!navigator.geolocation){$('weatherStatus').textContent='이 브라우저에서는 위치 기능을 사용할 수 없어. 도시 이름으로 검색해 줘.';return;}
+ $('weatherStatus').textContent='위치 권한을 확인하는 중…';
+ navigator.geolocation.getCurrentPosition(p=>getWeather(p.coords.latitude,p.coords.longitude,'현재 위치'),()=>{$('weatherStatus').textContent='위치 권한을 받지 못했어. 도시 이름으로 검색해 줘.';},{timeout:12000,maximumAge:600000});
+});
+$('add').addEventListener('click',()=>{
+ const files=[...$('photos').files];if(!files.length){alert('먼저 사진을 선택해 줘.');return;}
+ files.forEach(f=>{if(f.type.startsWith('image/'))items.push({url:URL.createObjectURL(f),name:f.name,cat:$('category').value,style:$('itemStyle').value});});
+ $('photos').value='';renderCloset();
+});
+function renderCloset(){
+ $('count').textContent=items.length+'개 등록';
+ $('closet').innerHTML=items.length?items.map((x,i)=>`<div class="item"><img src="${x.url}" alt="${labels[x.cat]}"><b>${labels[x.cat]}</b><br>${x.style}<button data-del="${i}" style="margin-top:7px;padding:5px">삭제</button></div>`).join(''):'등록된 옷이 아직 없어.';
+}
+$('closet').addEventListener('click',e=>{let b=e.target.closest('[data-del]');if(!b)return;URL.revokeObjectURL(items[+b.dataset.del].url);items.splice(+b.dataset.del,1);renderCloset();});
+$('moods').addEventListener('click',e=>{let b=e.target.closest('[data-mood]');if(!b)return;mood=b.dataset.mood;document.querySelectorAll('[data-mood]').forEach(x=>x.classList.toggle('active',x===b));});
+function choose(cat){let a=items.filter(x=>x.cat===cat);if(!a.length)return null;let exact=a.filter(x=>x.style===mood);let pool=exact.length?exact:a;return pool[Math.floor(Math.random()*pool.length)];}
+$('recommend').addEventListener('click',()=>{
+ const t=Number($('temp').value),h=Number($('humidity').value),w=$('weather').value;
+ if(!Number.isFinite(t)||t< -40||t>55||!Number.isFinite(h)||h<0||h>100){alert('기온과 습도 값을 확인해 줘.');return;}
+ const top=choose('top'),bottom=choose('bottom');if(!top||!bottom){$('result').innerHTML='<h2>04. 오늘의 코디</h2><p>상의와 하의를 각각 한 개 이상 등록해 줘!</p>';return;}
+ const outer=choose('outer'),shoes=choose('shoes'),acc=choose('accessory');
+ let selected=[top,bottom];if(t<=16&&outer)selected.push(outer);if(shoes)selected.push(shoes);if(acc)selected.push(acc);
+ let advice=t<=5?'따뜻한 아우터와 보온 아이템을 챙겨 줘.':t<=12?'쌀쌀하니 겉옷을 추천해.':t<=20?'가벼운 겉옷을 준비하면 좋아.':t<=26?'가볍고 편안한 옷차림이 좋아.':'통풍이 잘되는 시원한 옷차림을 추천해.';
+ if(h>=75)advice+=' 습도가 높으니 통풍이 잘되는 소재를 골라 줘.';
+ if(w==='비')advice+=' 비가 오니 우산과 젖어도 관리하기 쉬운 신발을 챙겨 줘.';
+ if(w==='눈')advice+=' 눈길에는 미끄럽지 않은 신발을 신어 줘.';
+ if(w==='바람')advice+=' 바람에 대비해 겉옷을 챙겨 줘.';
+ $('result').innerHTML=`<h2>04. 오늘의 코디 ✨</h2><p><b>${mood}</b> 분위기 · ${$('occasion').value}</p><div class="pieces">${selected.map(x=>`<div class="piece"><img src="${x.url}" alt="${labels[x.cat]}"><b>${labels[x.cat]}</b><br>${x.style}</div>`).join('')}</div><div class="status"><b>추천 이유</b><br>${advice}<br>기준 날씨: ${t}℃ · 습도 ${h}% · ${w}</div><p><button class="primary" id="again">다른 코디 조합 보기</button></p>`;
+ $('again').addEventListener('click',()=>$('recommend').click());
+});
+searchCity();
+</script>
+</body></html>
