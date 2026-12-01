@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T06:16:22.618Z",
+  "updatedAt": "2026-12-01T06:20:53.793Z",
   "games": [
     {
       "id": "21214",
@@ -64,13 +64,13 @@
     {
       "id": "30609",
       "studentNo": "30609",
-      "name": "",
+      "name": "배윤슬",
       "title": "적정기술 2탄: 태양광 병 무드등 시뮬레이터 & 가이드",
       "description": "낮의 태양빛을 저장해 밤의 책상을 밝히는 초저비용 야간 학습 조명 시뮬레이터 & 가이드",
       "category": "학습",
       "file": "30609.html",
       "driveId": "1cmutWA_f08qkMi1oVKGD4sb3xO4O0lwx",
-      "sourceName": "30609배윤슬-에코무드등 - 30609 ID.html",
+      "sourceName": "30609배윤슬 - 30609 ID.html",
       "hash": "3e2f475f40058be5",
       "size": 77000,
       "addedAt": "2026-12-01T06:16:22.618Z",
