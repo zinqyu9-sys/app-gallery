@@ -1,6 +1,11 @@
 {
-  "updatedAt": "2026-12-01T05:42:25.095Z",
+  "updatedAt": "2026-12-01T05:48:21.045Z",
   "skipped": [
+    {
+      "sourceName": "code_artifact (1) - 배흘림.html",
+      "driveId": "11j7UVgLSkQmwKuJhqoNdoknUqWlQ5jWa",
+      "reason": "파일명에서 학번을 찾지 못함"
+    },
     {
       "sourceName": "green_recycling_helper - 30613 ID.html",
       "driveId": "1z4VBBd_7qTgOaDHOxTfCRIg8TvB_eiq6",

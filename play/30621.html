@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head><script data-gallery-storage="30621">(function(){try{var P="app:30621:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>말랑번역소 | 말 속의 마음 찾기</title>
+<style>
+:root{--ink:#303044;--muted:#77778b;--pink:#ff8eae;--lav:#a99aff;--paper:#fffaff;--line:#eee8f4}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(135deg,#fff1f6,#f4f1ff 60%,#effaff);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:var(--ink);min-height:100vh;padding:28px 16px}
+.wrap{max-width:820px;margin:auto}.top{text-align:center;padding:26px 10px 18px}.badge{display:inline-block;background:#fff;padding:7px 13px;border-radius:99px;color:#9a78b7;font-size:12px;font-weight:800;letter-spacing:.04em}
+h1{font-size:clamp(32px,7vw,48px);margin:13px 0 8px;letter-spacing:-.06em}.top p{color:var(--muted);margin:0;line-height:1.6}
+.card{background:#ffffffdf;border:1px solid #fff;border-radius:25px;padding:23px;box-shadow:0 15px 45px #6b578d12;margin:15px 0}
+label{display:block;font-weight:800;margin:0 0 10px}.modes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.mode{border:1px solid var(--line);background:white;padding:9px 13px;border-radius:99px;color:#696579;font-weight:700;cursor:pointer}
+.mode.active{background:#f5efff;border-color:#c9b8ff;color:#7357b7}
+textarea{width:100%;min-height:112px;resize:vertical;border:1.5px solid #e8e0f1;border-radius:17px;padding:15px;font:inherit;outline:none;background:#fff;line-height:1.6}
+textarea:focus{border-color:#b5a2ff;box-shadow:0 0 0 4px #b5a2ff22}
+.actions{display:flex;gap:10px;align-items:center;margin-top:13px;flex-wrap:wrap}
+button.primary{border:0;border-radius:14px;padding:13px 21px;background:linear-gradient(100deg,#ff91b2,#a695ff);color:white;font-weight:900;font-size:15px;cursor:pointer}
+button.secondary{border:1px solid var(--line);border-radius:14px;padding:12px 15px;background:white;color:#716b82;font-weight:700;cursor:pointer}
+.hint{font-size:12px;color:var(--muted);margin-left:auto}
+.result{display:none}.result.show{display:block;animation:up .25s ease}@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.result h2{margin:0 0 14px;font-size:21px}.box{padding:15px 17px;border-radius:17px;margin:10px 0;background:#faf7ff;border:1px solid #eee7ff}
+.box small{display:block;color:#947fc0;font-weight:900;margin-bottom:6px}.box p{margin:0;line-height:1.65}.reply{background:#fff5f8;border-color:#ffe0e9}
+.note{font-size:12px;color:#858094;line-height:1.6;margin-top:14px}
+.examples{display:flex;gap:8px;flex-wrap:wrap}.example{background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 12px;font-size:13px;cursor:pointer;color:#696579}
+footer{text-align:center;color:#8a8497;font-size:12px;line-height:1.7;padding:12px}
+a{color:#8b73c7}
+@media(max-width:520px){.card{padding:18px}.hint{width:100%;margin-left:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <span class="badge">말의 뉘앙스를 읽는 작은 연구소</span>
+ <h1>말랑번역소</h1>
+ <p>“그 말 무슨 뜻이지?” 싶을 때<br>문장을 넣으면 가능한 속뜻을 같이 살펴봐요.</p>
+</header>
+<section class="card">
+ <label>어떤 대화를 해석해 볼까요?</label>
+ <div class="modes" id="modes">
+  <button class="mode active" data-mode="여친 말">여친 말</button>
+  <button class="mode" data-mode="여자어 밈">여자어 밈</button>
+  <button class="mode" data-mode="남친 말">남친 말</button>
+  <button class="mode" data-mode="썸·친구">썸·친구</button>
+ </div>
+ <label for="phrase">상대가 한 말을 입력해 봐!</label>
+ <textarea id="phrase" placeholder="예: 아무거나 먹자"></textarea>
+ <div class="actions">
+  <button class="primary" id="go">속뜻 해석하기</button>
+  <button class="secondary" id="clear">다시 쓰기</button>
+  <span class="hint">예시를 눌러도 돼요</span>
+ </div>
+</section>
+<section class="card">
+ <label>이런 문장도 해석할 수 있어요</label>
+ <div class="examples">
+  <button class="example">나 화 안 났어</button>
+  <button class="example">아무거나 먹자</button>
+  <button class="example">뭐해?</button>
+  <button class="example">됐어, 괜찮아</button>
+  <button class="example">너 하고 싶은 대로 해</button>
+  <button class="example">집 가서 연락할게</button>
+ </div>
+</section>
+<section class="card result" id="result" aria-live="polite">
+ <h2>번역 결과</h2>
+ <div class="box"><small>겉으로 한 말</small><p id="literal"></p></div>
+ <div class="box"><small>가능한 속뜻</small><p id="meaning"></p></div>
+ <div class="box reply"><small>이렇게 답해 보면 어때?</small><p id="response"></p></div>
+ <p class="note" id="caution"></p>
+</section>
+<footer>
+ 말랑번역소는 재미와 대화 이해를 돕는 참고용이에요. 여자·남자라고 모두 같은 뜻으로 말하는 건 아니고, 표정·상황·평소 말투에 따라 의미가 달라져요.<br>
+ 정답을 맞히려 하기보다 “혹시 이런 뜻이야?” 하고 직접 물어보는 게 가장 정확해요.
+</footer>
+</div>
+<script>
+const data = [
+ {keys:["나 화 안 났어","화 안났어","화 안 났어"],literal:"화가 나지 않았다고 말하고 있어요.",meaning:"말투가 평소보다 짧거나 차갑다면 실제로는 서운하거나 화가 났지만 아직 설명할 마음이 없을 수도 있어요. 정말 괜찮다는 뜻일 수도 있어요.",response:"알겠어. 혹시 마음에 걸리는 게 있으면 편할 때 말해줘. 들어볼게.",caution:"말 한마디만으로 화가 났다고 단정할 수는 없어요. 표정과 앞뒤 대화를 함께 봐요."},
+ {keys:["아무거나 먹자","아무거나"],literal:"메뉴는 특별히 정해 둔 게 없다는 뜻이에요.",meaning:"정말 아무거나 괜찮을 수도 있고, 고르기 귀찮아서 후보를 제안해 주길 바라는 걸 수도 있어요.",response:"그럼 파스타랑 돈가스 중에는 뭐가 더 끌려?",caution:"'아무거나'가 숨은 정답을 맞히라는 뜻은 아니에요. 선택지를 좁혀 물어보면 편해요."},
+ {keys:["뭐해","뭐 해"],literal:"지금 무엇을 하고 있는지 묻는 말이에요.",meaning:"그냥 근황이 궁금하거나 대화를 시작하고 싶은 걸 수 있어요. 같이 놀고 싶다는 신호일 수도 있지만 확실하진 않아요.",response:"그냥 쉬고 있어! 너는 뭐 해? 얘기할래?",caution:"관심 표현일 수도, 단순한 질문일 수도 있어요."},
+ {keys:["됐어","괜찮아"],literal:"일단 괜찮다거나 이쯤에서 마무리하자는 말이에요.",meaning:"정말 괜찮을 수도 있고, 더 이야기하면 감정이 상할 것 같아 잠깐 멈추고 싶은 걸 수도 있어요.",response:"알겠어. 지금은 쉬고 싶으면 기다릴게. 나중에 이야기하고 싶으면 말해줘.",caution:"상대가 멈춰 달라고 하면 계속 캐묻거나 몰아붙이지 않는 게 좋아요."},
+ {keys:["너 하고 싶은 대로 해","하고 싶은 대로 해"],literal:"네가 원하는 대로 결정하라는 말이에요.",meaning:"진심으로 선택을 맡긴 걸 수도 있고, 자기 의견을 이미 말했는데 반영되지 않아 서운한 걸 수도 있어요.",response:"나는 이렇게 하고 싶은데, 너는 어떤 쪽이 더 좋아?",caution:"무조건 '하지 말라는 뜻'으로 번역하면 오해가 생길 수 있어요."},
+ {keys:["집 가서 연락할게","연락할게"],literal:"집에 도착하거나 시간이 생기면 연락하겠다는 말이에요.",meaning:"말 그대로 나중에 연락하겠다는 뜻일 가능성이 커요. 지금은 이동 중이거나 바쁠 수도 있어요.",response:"응 조심히 가! 편할 때 연락해.",caution:"답장이 늦다고 해서 마음이 식었다고 바로 결론 내리지는 말아요."},
+ {keys:["보고 싶어","보고싶어"],literal:"네가 그립고 만나고 싶다는 표현이에요.",meaning:"애정이나 친밀감을 표현하는 말일 수 있어요. 어떤 방식으로 답해주길 바라는지는 관계와 상황에 따라 달라요.",response:"나도 보고 싶어. 언제 시간 괜찮아?",caution:"상대의 마음을 추측하기보다 서로 편한 방식으로 표현해요."},
+ {keys:["읽씹","답장 없어","답장이 없어"],literal:"메시지를 읽었지만 아직 답이 오지 않은 상황이에요.",meaning:"바쁘거나 답을 생각 중이거나, 나중에 답하려다 잊었을 수 있어요. 이유는 이것만으로 알 수 없어요.",response:"급한 얘기 아니면 조금 기다려 보고, 필요하면 나중에 한 번 더 물어봐도 좋아요.",caution:"읽음 표시 하나만으로 상대의 마음이나 의도를 확정할 수 없어요."}
+];
+let mode="여친 말";
+document.querySelectorAll(".mode").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".mode").forEach(x=>x.classList.remove("active"));b.classList.add("active");mode=b.dataset.mode;}));
+document.querySelectorAll(".example").forEach(b=>b.addEventListener("click",()=>{document.getElementById("phrase").value=b.textContent;}));
+document.getElementById("clear").addEventListener("click",()=>{document.getElementById("phrase").value="";document.getElementById("result").classList.remove("show");});
+function interpret(){
+ const input=document.getElementById("phrase").value.trim();
+ if(!input){document.getElementById("phrase").focus();return;}
+ const found=data.find(item=>item.keys.some(k=>input.includes(k)));
+ let result;
+ if(found) result=found;
+ else result={literal:"입력한 문장을 그대로 보면: “"+input+"”",meaning:"이 문장은 상황에 따라 여러 뜻일 수 있어요. 장난인지, 서운함인지, 단순한 질문인지 앞뒤 대화와 말투를 함께 살펴봐야 해요.",response:"“혹시 이런 뜻으로 말한 거야? 내가 잘 이해하고 싶어서 물어봐.”",caution:"아직 등록된 대표 표현은 아니에요. 문장만으로 상대의 속마음을 단정하지 않는 게 좋아요."};
+ document.getElementById("literal").textContent=found?found.literal:result.literal;
+ document.getElementById("meaning").textContent=result.meaning;
+ document.getElementById("response").textContent=result.response;
+ document.getElementById("caution").textContent="참고: "+result.caution+"  ·  해석 모드: "+mode;
+ document.getElementById("result").classList.add("show");
+}
+document.getElementById("go").addEventListener("click",interpret);
+document.getElementById("phrase").addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter")interpret();});
+</script>
+</body>
+</html>

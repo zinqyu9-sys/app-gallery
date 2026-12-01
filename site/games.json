@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T05:42:25.095Z",
+  "updatedAt": "2026-12-01T05:48:21.045Z",
   "games": [
     {
       "id": "21214",
@@ -75,9 +75,29 @@
       "size": 8862,
       "addedAt": "2026-12-01T05:42:25.095Z",
       "updatedAt": "2026-12-01T05:42:25.095Z"
+    },
+    {
+      "id": "30621",
+      "studentNo": "30621",
+      "name": "장현선",
+      "title": "말랑번역소 | 말 속의 마음 찾기",
+      "description": "“그 말 무슨 뜻이지?” 싶을 때 문장을 넣으면 가능한 속뜻을 같이 살펴봐요.",
+      "category": "학습",
+      "file": "30621.html",
+      "driveId": "1uCFJiWk2urSnZVI0iS0S5bzUDAJoQt9z",
+      "sourceName": "30621장현선 - 0.0.html",
+      "hash": "aef186d26a34788e",
+      "size": 10651,
+      "addedAt": "2026-12-01T05:48:21.045Z",
+      "updatedAt": "2026-12-01T05:48:21.045Z"
     }
   ],
   "rejected": [
+    {
+      "who": "code_artifact (1).html",
+      "reason": "파일명에서 학번을 찾지 못함",
+      "fix": "파일 이름을 내 학번과 이름으로 저장해서 다시 올려 주세요. 예) 21214홍길동.html"
+    },
     {
       "who": "green_recycling_helper.html",
       "reason": "파일명에서 학번을 찾지 못함",
