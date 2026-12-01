@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30000">(function(){try{var P="app:30000:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>📅 시험 공부 플래너</title>
+<meta name="description" content="시험 날짜와 과목 분량을 넣으면 오늘부터 시험 전날까지 공부 계획을 자동으로 짜 줘요">
+<style>
+  :root {
+    --bg: #f4f6fb; --card: #fff; --ink: #1d2433; --muted: #667085; --line: #e3e7ef;
+    --brand: #3f5fd9; --brand-soft: #e8edfc; --good: #23874c; --warn: #c2410c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
+  header { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  header h1 { margin: 0; font-size: 1.5rem; }
+  header p { margin: 2px 0 0; color: var(--muted); font-size: .92rem; }
+  .dday { margin-left: auto; text-align: center; background: var(--brand); color: #fff; border-radius: 16px; padding: 8px 16px; min-width: 92px; }
+  .dday small { display: block; font-size: .75rem; opacity: .85; }
+  .dday b { font-size: 1.6rem; letter-spacing: -.02em; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-bottom: 16px; }
+  .card h2 { margin: 0 0 12px; font-size: 1.1rem; }
+  label { display: block; font-size: .85rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  input, select { width: 100%; padding: 10px 12px; font: inherit; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+  table { width: 100%; border-collapse: collapse; }
+  table.subs { table-layout: fixed; }
+  table.subs select { padding-left: 6px; padding-right: 2px; }
+  th { text-align: left; font-size: .8rem; color: var(--muted); padding: 0 6px 6px; }
+  td { padding: 4px 6px; }
+  td.del { width: 36px; }
+  .x { border: 0; background: none; color: #98a2b3; font-size: 1.1rem; cursor: pointer; padding: 6px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  button.main, button.sub { border: 0; border-radius: 12px; padding: 12px 18px; font: inherit; font-weight: 700; cursor: pointer; }
+  button.main { background: var(--brand); color: #fff; }
+  button.sub { background: var(--brand-soft); color: var(--brand); }
+  .note { font-size: .85rem; color: var(--muted); margin: 10px 0 0; }
+  .alert { background: #fff4ec; color: var(--warn); border-radius: 12px; padding: 10px 14px; font-size: .9rem; margin: 0 0 16px; }
+  .alert.ok { background: #e8f6ee; color: var(--good); }
+  .bars { display: grid; gap: 10px; }
+  .bar-top { display: flex; justify-content: space-between; font-size: .9rem; margin-bottom: 4px; }
+  .bar { height: 12px; background: #edf0f6; border-radius: 99px; overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 99px; transition: width .3s; }
+  .today { border: 2px solid var(--brand); }
+  .day { border-top: 1px solid var(--line); padding: 12px 0; }
+  .day:first-child { border-top: 0; padding-top: 0; }
+  .day.today { padding: 14px 16px; margin: 4px 0 8px; border-radius: 14px; }
+  .day-h { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+  .day-h b { font-size: 1rem; }
+  .day-h span { color: var(--muted); font-size: .85rem; }
+  .day-h em { margin-left: auto; font-style: normal; font-size: .8rem; color: var(--muted); }
+  .task { display: flex; align-items: center; gap: 10px; padding: 6px 0; cursor: pointer; }
+  .task input { width: 20px; height: 20px; flex: none; accent-color: var(--good); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .task .t { flex: 1; }
+  .task .m { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+  .task.done .t { text-decoration: line-through; color: #98a2b3; }
+  .past { opacity: .6; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+  .tabs button { border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 6px 14px; font: inherit; font-size: .9rem; cursor: pointer; }
+  .tabs button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .hidden { display: none; }
+  @media (max-width: 560px) {
+    .row { grid-template-columns: 1fr; }
+    header h1 { font-size: 1.25rem; }
+    td input, td select { padding: 9px 6px; font-size: 15px; }
+    td { padding: 3px 3px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>📅 시험 공부 플래너</h1>
+      <p>시험 날짜와 과목 분량을 넣으면 오늘부터 시험 전날까지 공부 계획을 자동으로 짜 줘요</p>
+    </div>
+    <div class="dday" id="dday"><small>시험까지</small><b>D-?</b></div>
+  </header>
+
+  <!-- 1. 설정 -->
+  <section class="card" id="setup">
+    <h2>1. 시험 정보 입력</h2>
+    <div class="row">
+      <div><label for="exam">시험 첫날</label><input type="date" id="exam"></div>
+      <div><label for="hours">하루에 공부할 수 있는 시간</label>
+        <select id="hours">
+          <option value="60">1시간</option><option value="90">1시간 30분</option>
+          <option value="120" selected>2시간</option><option value="150">2시간 30분</option>
+          <option value="180">3시간</option><option value="210">3시간 30분</option>
+          <option value="240">4시간</option><option value="270">4시간 30분</option>
+          <option value="300">5시간</option><option value="330">5시간 30분</option>
+          <option value="360">6시간</option>
+        </select>
+      </div>
+    </div>
+    <label>과목별 시험 범위</label>
+    <table class="subs">
+      <colgroup><col style="width:30%"><col style="width:20%"><col style="width:24%"><col style="width:19%"><col style="width:36px"></colgroup>
+      <thead><tr><th>과목</th><th>쪽수</th><th>자신감</th><th>회독(번)</th><th></th></tr></thead>
+      <tbody id="subjects"></tbody>
+    </table>
+    <div class="btns">
+      <button class="sub" id="addSub" type="button">+ 과목 추가</button>
+      <button class="main" id="make" type="button">계획 만들기 ✨</button>
+    </div>
+    <p class="note">자신감: 1 전혀 모름 ~ 5 자신 있음. 자신감이 낮을수록 쪽당 시간을 더 잡아요.<br>회독: 범위를 처음부터 끝까지 몇 번 볼지 정해요. 두 번째부터는 더 빨리 읽는 걸로 계산해요.<br>정한 회독을 다 끝내고 시간이 남으면 문제 풀이를, 시험 전날은 전 과목 총복습을 넣어요.</p>
+  </section>
+
+  <div id="msg"></div>
+
+  <!-- 2. 진행률 -->
+  <section class="card hidden" id="progressCard">
+    <h2>2. 진행률</h2>
+    <div class="bars" id="bars"></div>
+  </section>
+
+  <!-- 3. 계획 -->
+  <section class="card hidden" id="planCard">
+    <h2>3. 날짜별 계획</h2>
+    <div class="tabs" role="group" aria-label="보기">
+      <button type="button" data-view="today" aria-pressed="true">오늘</button>
+      <button type="button" data-view="all" aria-pressed="false">전체</button>
+    </div>
+    <div id="plan"></div>
+    <div class="btns">
+      <button class="sub" id="edit" type="button">범위 고치기</button>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const KEY = "exam-planner";
+  const COLORS = ["#3f5fd9", "#d6404a", "#23874c", "#b07800", "#7a4fd6", "#d0621c", "#0f766e", "#be185d"];
+  const CONF = ["", "😰1", "😟2", "😐3", "🙂4", "😎5"];
+  const $ = (id) => document.getElementById(id);
+
+  // ---------- 날짜 도구 ----------
+  const pad = (n) => String(n).padStart(2, "0");
+  const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const parse = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+  const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const today = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
+  const daysBetween = (a, b) => Math.round((b - a) / 86400000);
+  const WEEK = "일월화수목금토";
+  const label = (s) => { const d = parse(s); return `${d.getMonth() + 1}월 ${d.getDate()}일 (${WEEK[d.getDay()]})`; };
+  const fmtMin = (m) => (m >= 60 ? `${Math.floor(m / 60)}시간${m % 60 ? " " + (m % 60) + "분" : ""}` : `${m}분`);
+
+  // ---------- 상태 ----------
+  let state = load() || {
+    exam: ymd(addDays(today(), 14)),
+    hours: 120,
+    subjects: [
+      { id: 1, name: "국어", pages: 40, conf: 3, reads: 2 },
+      { id: 2, name: "수학", pages: 30, conf: 2, reads: 3 },
+      { id: 3, name: "영어", pages: 35, conf: 4, reads: 2 },
+      { id: 4, name: "과학", pages: 45, conf: 3, reads: 2 },
+    ],
+    plan: null,
+    view: "today",
+  };
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  // 쪽당 걸리는 시간(분): 1회독은 자신감 5 → 2분, 1 → 6분.
+  // 두 번째부터는 이미 본 내용이라 빨라진다 (2회독 60%, 3회독부터 45%)
+  const minPerPage = (conf, pass = 1) => {
+    const base = 2 + (5 - conf);
+    return pass === 1 ? base : Math.max(1, Math.round(base * (pass === 2 ? 0.6 : 0.45)));
+  };
+  const readsOf = (s) => Math.min(5, Math.max(1, Number(s.reads) || 1));
+
+  // ---------- 계획 만들기 ----------
+  function makePlan() {
+    const subs = state.subjects.filter((s) => s.name.trim() && s.pages > 0);
+    if (!subs.length) return { error: "과목을 하나 이상 입력해 주세요." };
+    const start = today();
+    const exam = parse(state.exam);
+    const total = daysBetween(start, exam); // 오늘 ~ 시험 전날까지의 날 수
+    if (total < 1) return { error: "시험 날짜는 내일 이후로 골라 주세요." };
+
+    const reviewDay = total >= 3 ? ymd(addDays(exam, -1)) : null; // 전날은 총복습
+    const studyDays = [];
+    for (let i = 0; i < total - (reviewDay ? 1 : 0); i++) studyDays.push(ymd(addDays(start, i)));
+
+    // 과목별 진행 상황: 지금 몇 회독째인지(pass), 이번 회독에서 다음에 읽을 쪽(next), 남은 쪽(left)
+    const rem = subs.map((s) => ({ ...s, reads: readsOf(s), pass: 1, next: 1, left: s.pages }));
+    const mpp = (s) => minPerPage(s.conf, s.pass);
+    // 이 과목에 남은 전체 시간 = 이번 회독의 남은 쪽 + 앞으로 남은 회독 전체
+    const need = (s) => {
+      if (s.left <= 0) return 0;
+      let m = s.left * mpp(s);
+      for (let p = s.pass + 1; p <= s.reads; p++) m += s.pages * minPerPage(s.conf, p);
+      return m;
+    };
+    const needTotal = rem.reduce((a, s) => a + need(s), 0);
+    // 하루 공부 시간을 꽉 채워 정한 회독을 먼저 끝낸다. 시간이 모자라면 남은 날에 고르게 나눈다.
+    const enough = needTotal <= state.hours * studyDays.length;
+    const perDay = enough ? state.hours : Math.ceil(needTotal / studyDays.length);
+
+    // 회독이 다 끝난 뒤 남는 시간에 넣을 '문제 풀이' 과목 순서: 자신감 낮은 과목이 자주 나오게
+    // (가중치 돌림: 자신감 1이면 5만큼, 5면 1만큼 자주 나온다. 같은 과목이 몰리지 않게 골고루 섞는다)
+    const practiceOrder = [];
+    const credit = new Map(subs.map((s) => [s.id, 0]));
+    const wsum = subs.reduce((a, s) => a + (6 - s.conf), 0);
+    for (let k = 0; k < wsum * 4; k++) {
+      subs.forEach((s) => credit.set(s.id, credit.get(s.id) + (6 - s.conf)));
+      const best = subs.reduce((a, s) => (credit.get(s.id) > credit.get(a.id) ? s : a));
+      credit.set(best.id, credit.get(best.id) - wsum);
+      practiceOrder.push(best.id);
+    }
+    let pi = 0;
+    let readEnd = null;
+
+    const tasks = [];
+    studyDays.forEach((date, di) => {
+      const last = di === studyDays.length - 1;
+      const active = rem.filter((s) => s.left > 0);
+      if (!active.length) {
+        // 회독 끝: 하루 시간을 두 과목 문제 풀이·오답 정리로 나눈다
+        const ids = [];
+        while (ids.length < Math.min(2, subs.length)) {
+          const id = practiceOrder[pi++ % practiceOrder.length];
+          if (!ids.includes(id)) ids.push(id);
+        }
+        ids.forEach((sid) => tasks.push({ date, sid, practice: true, min: Math.round(state.hours / ids.length), done: false }));
+        return;
+      }
+      let dayLeft = perDay;
+      // 이번 회독에서 pages 쪽을 읽는다. 회독이 끝나면 다음 회독을 1쪽부터 시작한다.
+      const read = (s, pages) => {
+        const m = mpp(s);
+        const prev = tasks.find((t) => t.date === date && t.sid === s.id && !t.practice && t.pass === s.pass && t.to === s.next - 1);
+        if (prev) { prev.to += pages; prev.min += pages * m; }
+        else tasks.push({ date, sid: s.id, pass: s.pass, reads: s.reads, from: s.next, to: s.next + pages - 1, min: pages * m, done: false });
+        s.next += pages; s.left -= pages; dayLeft -= pages * m;
+        if (s.left === 0 && s.pass < s.reads) { s.pass++; s.next = 1; s.left = s.pages; }
+      };
+      // minutes 분 동안 이 과목을 읽는다 (회독이 바뀌어도 이어서)
+      const study = (s, minutes, all) => {
+        let first = true;
+        while (s.left > 0) {
+          if (all) { read(s, s.left); continue; }
+          const m = mpp(s);
+          let pages = Math.min(s.left, Math.floor(minutes / m));
+          if (pages < 1) { if (!first) break; pages = 1; }
+          read(s, pages); minutes -= pages * m; first = false;
+          if (minutes < m) break;
+        }
+      };
+      const remNeed = active.reduce((a, s) => a + need(s), 0);
+      // 하루에 과목이 너무 많지 않게: 남은 공부량이 많은 순서로 최대 3과목
+      const pick = last ? active : active.sort((a, b) => need(b) - need(a)).slice(0, 3);
+      const pickNeed = pick.reduce((a, s) => a + need(s), 0) || 1;
+      pick.forEach((s) => {
+        const all = last || remNeed <= perDay; // 마지막 날이거나 남은 게 적으면 한 번에
+        study(s, (perDay * need(s)) / pickNeed, all);
+      });
+      if (!last && enough) {
+        // 시간이 남으면 다른 과목을 조금 더 읽고, 회독이 다 끝났으면 남는 시간은 문제 풀이로 채운다
+        for (const s of rem.filter((x) => x.left > 0).sort((a, b) => need(b) - need(a))) {
+          if (dayLeft < 10) break;
+          if (Math.floor(dayLeft / mpp(s)) >= 1) study(s, dayLeft, false);
+        }
+        if (rem.every((s) => s.left === 0) && dayLeft >= 20) {
+          tasks.push({ date, sid: practiceOrder[pi++ % practiceOrder.length], practice: true, min: dayLeft, done: false });
+        }
+      }
+      if (!readEnd && rem.every((s) => s.left === 0)) readEnd = date;
+    });
+    if (reviewDay) subs.forEach((s) => tasks.push({ date: reviewDay, sid: s.id, review: true, min: Math.round(state.hours / subs.length), done: false }));
+
+    const maxDay = Math.max(...studyDays.map((d) => tasks.filter((t) => t.date === d).reduce((a, t) => a + t.min, 0)));
+    return { tasks, made: ymd(start), needTotal, maxDay, enough, firstPassEnd: readEnd };
+  }
+
+  // ---------- 그리기: 설정 ----------
+  function renderSubjects() {
+    const tb = $("subjects");
+    tb.innerHTML = "";
+    state.subjects.forEach((s) => {
+      const tr = document.createElement("tr");
+      const name = Object.assign(document.createElement("input"), { value: s.name, placeholder: "과목 이름" });
+      name.oninput = () => { s.name = name.value; save(); };
+      const pages = Object.assign(document.createElement("input"), { type: "number", min: 1, value: s.pages });
+      pages.oninput = () => { s.pages = Math.max(0, Number(pages.value) || 0); save(); };
+      const conf = document.createElement("select");
+      for (let i = 1; i <= 5; i++) conf.add(new Option(CONF[i], i, false, s.conf === i));
+      conf.onchange = () => { s.conf = Number(conf.value); save(); };
+      const reads = document.createElement("select");
+      for (let i = 1; i <= 5; i++) reads.add(new Option(String(i), i, false, readsOf(s) === i));
+      reads.onchange = () => { s.reads = Number(reads.value); save(); };
+      const del = Object.assign(document.createElement("button"), { className: "x", type: "button", textContent: "✕", title: "과목 지우기" });
+      del.onclick = () => { state.subjects = state.subjects.filter((x) => x.id !== s.id); save(); renderSubjects(); };
+      [name, pages, conf, reads].forEach((el) => { const td = document.createElement("td"); td.append(el); tr.append(td); });
+      const td = document.createElement("td"); td.className = "del"; td.append(del); tr.append(td);
+      tb.append(tr);
+    });
+  }
+
+  // ---------- 그리기: 계획 ----------
+  const subOf = (id) => state.subjects.find((s) => s.id === id) || { name: "(지운 과목)" };
+  const colorOf = (id) => COLORS[state.subjects.findIndex((s) => s.id === id) % COLORS.length] || "#999";
+
+  function renderDday() {
+    const n = daysBetween(today(), parse(state.exam));
+    $("dday").querySelector("b").textContent = n > 0 ? `D-${n}` : n === 0 ? "D-Day" : "끝!";
+  }
+
+  function renderPlan() {
+    const p = state.plan;
+    $("progressCard").classList.toggle("hidden", !p);
+    $("planCard").classList.toggle("hidden", !p);
+    if (!p) return;
+
+    // 진행률
+    const bars = $("bars");
+    bars.innerHTML = "";
+    const groups = [{ name: "전체", color: "#1d2433", list: p.tasks }].concat(
+      [...new Set(p.tasks.map((t) => t.sid))].map((sid) => ({ name: subOf(sid).name, color: colorOf(sid), list: p.tasks.filter((t) => t.sid === sid) }))
+    );
+    groups.forEach((g) => {
+      const done = g.list.filter((t) => t.done).reduce((a, t) => a + t.min, 0);
+      const all = g.list.reduce((a, t) => a + t.min, 0) || 1;
+      const pct = Math.round((done / all) * 100);
+      const wrap = document.createElement("div");
+      wrap.innerHTML = `<div class="bar-top"><b></b><span>${pct}%</span></div><div class="bar"><i style="width:${pct}%;background:${g.color}"></i></div>`;
+      wrap.querySelector("b").textContent = g.name;
+      bars.append(wrap);
+    });
+
+    // 날짜별 목록
+    const view = state.view;
+    document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
+    const t0 = ymd(today());
+    let dates = [...new Set(p.tasks.map((t) => t.date))].sort();
+    if (view === "today") {
+      const upcoming = dates.filter((d) => d >= t0);
+      const overdue = dates.filter((d) => d < t0 && p.tasks.some((t) => t.date === d && !t.done));
+      dates = [...overdue, ...upcoming.slice(0, 1)];
+    }
+    const box = $("plan");
+    box.innerHTML = "";
+    if (!dates.length) { box.innerHTML = '<p class="note">오늘은 할 일이 없어요. 시험 잘 보세요! 🍀</p>'; return; }
+    dates.forEach((d) => {
+      const list = p.tasks.filter((t) => t.date === d);
+      const day = document.createElement("div");
+      day.className = "day" + (d === t0 ? " today card" : "") + (d < t0 && list.every((t) => t.done) ? " past" : "");
+      const left = list.filter((t) => !t.done).length;
+      const h = document.createElement("div");
+      h.className = "day-h";
+      h.innerHTML = `<b></b><span></span><em></em>`;
+      h.querySelector("b").textContent = label(d);
+      h.querySelector("span").textContent = d === t0 ? "오늘" : d < t0 ? (left ? `밀린 공부 ${left}개` : "완료") : list[0].review ? "총복습 데이" : "";
+      h.querySelector("em").textContent = "약 " + fmtMin(list.reduce((a, t) => a + t.min, 0));
+      day.append(h);
+      list.forEach((t) => {
+        const row = document.createElement("label");
+        row.className = "task" + (t.done ? " done" : "");
+        const cb = Object.assign(document.createElement("input"), { type: "checkbox", checked: t.done });
+        cb.onchange = () => { t.done = cb.checked; save(); renderPlan(); };
+        const dot = document.createElement("span"); dot.className = "dot"; dot.style.background = colorOf(t.sid);
+        const tx = document.createElement("span"); tx.className = "t";
+        tx.textContent = t.review ? `${subOf(t.sid).name} 전체 복습 + 오답 정리`
+          : t.practice ? `${subOf(t.sid).name} 문제 풀이 · 틀린 부분 다시 보기`
+          : `${subOf(t.sid).name}${t.reads > 1 ? ` ${t.pass}회독` : ""} ${t.from}~${t.to}쪽`;
+        const m = document.createElement("span"); m.className = "m"; m.textContent = fmtMin(t.min);
+        row.append(cb, dot, tx, m);
+        day.append(row);
+      });
+      box.append(day);
+    });
+  }
+
+  function showMsg(text, ok) {
+    $("msg").innerHTML = text ? `<div class="alert${ok ? " ok" : ""}"></div>` : "";
+    if (text) $("msg").firstChild.textContent = text;
+  }
+
+  // ---------- 이벤트 ----------
+  $("exam").value = state.exam;
+  $("hours").value = String(state.hours);
+  $("exam").onchange = () => { state.exam = $("exam").value; save(); renderDday(); };
+  $("hours").onchange = () => { state.hours = Number($("hours").value); save(); };
+  $("addSub").onclick = () => {
+    const id = Math.max(0, ...state.subjects.map((s) => s.id)) + 1;
+    state.subjects.push({ id, name: "", pages: 20, conf: 3, reads: 2 });
+    save(); renderSubjects();
+    $("subjects").lastChild.querySelector("input").focus();
+  };
+  $("make").onclick = () => {
+    const r = makePlan();
+    if (r.error) { showMsg(r.error); return; }
+    state.plan = r;
+    state.view = "today";
+    save();
+    const days = new Set(r.tasks.map((t) => t.date)).size;
+    if (!r.enough) {
+      showMsg(`⚠️ 하루 ${fmtMin(state.hours)}으로는 정한 회독을 다 못 끝내요. 하루 약 ${fmtMin(r.maxDay)}씩 해야 해요. 공부 시간을 늘리거나 회독 수·분량을 줄여 보세요.`);
+    } else {
+      const readDays = r.firstPassEnd ? daysBetween(today(), parse(r.firstPassEnd)) + 1 : days;
+      const rest = days - readDays - 1;
+      showMsg(`✅ ${days}일 계획을 만들었어요! 하루 ${fmtMin(state.hours)}씩 하면 ${readDays}일 만에 정한 회독이 모두 끝나요.` +
+        (rest > 0 ? ` 남은 ${rest}일은 약한 과목 위주로 문제 풀이를 넣었어요. 회독 수를 늘려도 돼요.` : ""), true);
+    }
+    $("setup").classList.add("hidden");
+    renderPlan();
+    $("planCard").scrollIntoView({ behavior: "smooth" });
+  };
+  $("edit").onclick = () => { $("setup").classList.remove("hidden"); $("setup").scrollIntoView({ behavior: "smooth" }); };
+  document.querySelectorAll(".tabs button").forEach((b) => (b.onclick = () => { state.view = b.dataset.view; save(); renderPlan(); }));
+
+  renderSubjects();
+  renderDday();
+  if (state.plan) $("setup").classList.add("hidden");
+  renderPlan();
+})();
+</script>
+</body>
+</html>
