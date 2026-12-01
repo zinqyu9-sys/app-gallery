@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30614">(function(){try{var P="app:30614:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>영단어 퀴즈 게임</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,'Noto Sans KR',sans-serif;background:#f5f6fb;color:#25263a;margin:0;padding:20px}
+.app{max-width:620px;margin:25px auto;background:#fff;border:1px solid #e3e5ef;border-radius:22px;padding:24px;box-shadow:0 8px 28px #2020440d}
+h1{margin:0 0 6px;font-size:26px}p{color:#666;margin:8px 0 16px}.label{display:block;font-weight:700;margin:12px 0 8px}
+textarea,input{width:100%;font:inherit;padding:13px;border:1px solid #d3d5e2;border-radius:12px;background:#fff;color:#25263a}
+textarea{min-height:170px;resize:vertical}button{font:inherit;font-weight:700;border:0;border-radius:11px;padding:11px 16px;background:#6268d8;color:white;cursor:pointer;margin:5px 5px 5px 0}button.secondary{background:#ececf8;color:#383a56}button:disabled{opacity:.55;cursor:default}
+.card{margin:14px 0;padding:22px;background:#f0f1ff;border-radius:16px;text-align:center}.prompt{font-size:13px;color:#5c5e7b}.question{font-size:30px;font-weight:800;margin:10px 0;overflow-wrap:anywhere}.status{min-height:26px;margin:12px 0;font-weight:700}.scoreline{font-size:14px;color:#686a82}.progress{height:9px;background:#e6e7f0;border-radius:20px;overflow:hidden;margin:12px 0}.fill{height:100%;width:0;background:#7778e2;transition:width .2s}.hide{display:none!important}.note{font-size:13px;color:#777}.result h2{margin-top:0}.resultScore{font-size:32px;font-weight:800}
+</style>
+</head>
+<body>
+<div class="app">
+<h1>📚 영단어 퀴즈</h1>
+<p>단어와 뜻을 입력해 나만의 퀴즈를 만들어 보세요.</p>
+<label class="label" for="wordList">단어장 (한 줄에 하나씩: 영어 - 뜻)</label>
+<textarea id="wordList" placeholder="apple - 사과&#10;brave - 용감한&#10;discover - 발견하다"></textarea>
+<div><button id="sampleBtn" class="secondary">예시 단어 넣기</button><button id="startBtn">게임 시작</button></div>
+<section id="game" class="hide">
+<div class="scoreline" id="scoreLine"></div><div class="progress"><div class="fill" id="progressFill"></div></div>
+<div class="card"><div class="prompt" id="direction"></div><div class="question" id="question"></div></div>
+<input id="answer" type="text" autocomplete="off" placeholder="정답 입력 후 Enter">
+<div class="status" id="status" aria-live="polite"></div>
+<button id="checkBtn">정답 확인</button><button id="nextBtn" class="hide">다음 문제 →</button><button id="restartBtn" class="secondary">다시 시작</button>
+</section>
+<section id="result" class="card result hide"></section>
+<p class="note">※ 뜻이 여러 개인 단어는 쉼표로 구분해 입력하면 해당 뜻 중 하나를 정답으로 인정합니다.</p>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let deck = [], index = 0, score = 0, direction = 0, locked = false;
+  function parseWords() {
+    return $('wordList').value.split(/\n/).map(line => line.trim()).filter(Boolean).map(line => {
+      const split = line.match(/^(.+?)\s*[-—:]\s*(.+)$/);
+      return split ? {en:split[1].trim(), ko:split[2].trim()} : null;
+    }).filter(w => w && w.en && w.ko);
+  }
+  function shuffle(arr) {
+    for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}
+    return arr;
+  }
+  function start() {
+    const words=parseWords();
+    if(words.length<2){$('status').textContent='영어-뜻 형식으로 단어를 2개 이상 입력해 주세요.'; $('game').classList.remove('hide'); $('result').classList.add('hide'); return;}
+    deck=shuffle([...words]); index=0; score=0; $('game').classList.remove('hide'); $('result').classList.add('hide'); showQuestion();
+  }
+  function showQuestion() {
+    if(index>=deck.length){finish();return;}
+    locked=false;direction=Math.random()<.5?0:1;const word=deck[index];
+    $('direction').textContent=direction===0?'영어 단어의 뜻을 입력하세요':'한국어 뜻에 맞는 영어 단어를 입력하세요';
+    $('question').textContent=direction===0?word.en:word.ko;
+    $('answer').value='';$('answer').disabled=false;$('status').textContent='';
+    $('checkBtn').classList.remove('hide');$('nextBtn').classList.add('hide');
+    $('scoreLine').textContent=`${index+1} / ${deck.length} 문제 · 점수 ${score}`;
+    $('progressFill').style.width=`${index/deck.length*100}%`;$('answer').focus();
+  }
+  function checkAnswer() {
+    if(locked)return;const entered=$('answer').value.trim().toLowerCase();if(!entered){$('status').textContent='답을 입력해 주세요!';return;}
+    const word=deck[index];const target=(direction===0?word.ko:word.en).toLowerCase();
+    const alternatives=target.split(/[,/;]/).map(s=>s.trim());
+    if(alternatives.includes(entered)){$('status').textContent='🎉 정답입니다!';score++;}
+    else $('status').textContent=`아쉽네요! 정답: ${direction===0?word.ko:word.en}`;
+    locked=true;$('answer').disabled=true;$('checkBtn').classList.add('hide');$('nextBtn').classList.remove('hide');
+    $('scoreLine').textContent=`${index+1} / ${deck.length} 문제 · 점수 ${score}`;
+  }
+  function next(){index++;showQuestion();}
+  function finish(){
+    $('game').classList.add('hide');$('result').classList.remove('hide');$('progressFill').style.width='100%';
+    const pct=Math.round(score/deck.length*100);
+    $('result').innerHTML=`<h2>🎊 퀴즈 완료!</h2><div class="resultScore">${score} / ${deck.length}</div><p>${pct}% 정답</p><p>${pct===100?'완벽해요! 모든 단어를 맞혔어요!':pct>=70?'훌륭해요! 조금 더 복습해 보세요.':'틀린 단어를 복습하고 다시 도전해 보세요!'}</p><button id="againBtn">다시 도전하기</button>`;
+    $('againBtn').addEventListener('click',start);
+  }
+  $('sampleBtn').addEventListener('click',()=>{$('wordList').value='apple - 사과\nbrave - 용감한\ndiscover - 발견하다\nancient - 고대의\nimprove - 향상시키다\njourney - 여행\nprotect - 보호하다\ncurious - 호기심이 많은\nsilent - 조용한\nwonder - 궁금해하다';});
+  $('startBtn').addEventListener('click',start);$('checkBtn').addEventListener('click',checkAnswer);$('nextBtn').addEventListener('click',next);$('restartBtn').addEventListener('click',start);
+  $('answer').addEventListener('keydown',e=>{if(e.key==='Enter'){locked?next():checkAnswer();}});
+})();
+</script>
+</body>
+</html>
