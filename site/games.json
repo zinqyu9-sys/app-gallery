@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T23:16:53.382Z",
+  "updatedAt": "2026-12-01T23:19:35.715Z",
   "games": [
     {
       "id": "21214",
@@ -90,21 +90,6 @@
       "size": 77000,
       "addedAt": "2026-12-01T06:16:22.618Z",
       "updatedAt": "2026-12-01T06:16:22.618Z"
-    },
-    {
-      "id": "30611",
-      "studentNo": "30611",
-      "name": "성재이",
-      "title": "적정기술 2탄: 태양광 병 무드등 시뮬레이터 & 가이드",
-      "description": "낮의 태양빛을 저장해 밤의 책상을 밝히는 초저비용 야간 학습 조명 시뮬레이터 & 가이드",
-      "category": "학습",
-      "file": "30611.html",
-      "driveId": "11j7UVgLSkQmwKuJhqoNdoknUqWlQ5jWa",
-      "sourceName": "30611 성재이 - 배흘림.html",
-      "hash": "3e2f475f40058be5",
-      "size": 77000,
-      "addedAt": "2026-12-01T23:16:53.382Z",
-      "updatedAt": "2026-12-01T23:16:53.382Z"
     },
     {
       "id": "30612",
