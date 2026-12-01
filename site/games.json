@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T06:48:50.155Z",
+  "updatedAt": "2026-12-01T23:16:53.382Z",
   "games": [
     {
       "id": "21214",
@@ -62,6 +62,21 @@
       "updatedAt": "2026-12-01T06:16:22.618Z"
     },
     {
+      "id": "30602",
+      "studentNo": "30602",
+      "name": "기은서",
+      "title": "코지톡(CozyTalk) - AI 영어 회화 튜터",
+      "description": "원어민처럼 배우는 실전 영어 튜터",
+      "category": "학습",
+      "file": "30602.html",
+      "driveId": "100PPJN4a_H1obXiyx3sKj6e7pQJn9Wm8",
+      "sourceName": "30602기은서 - 30602 ID.html",
+      "hash": "93ee31eb214c059f",
+      "size": 39805,
+      "addedAt": "2026-12-01T23:16:53.382Z",
+      "updatedAt": "2026-12-01T23:16:53.382Z"
+    },
+    {
       "id": "30609",
       "studentNo": "30609",
       "name": "배윤슬",
@@ -77,6 +92,21 @@
       "updatedAt": "2026-12-01T06:16:22.618Z"
     },
     {
+      "id": "30611",
+      "studentNo": "30611",
+      "name": "성재이",
+      "title": "적정기술 2탄: 태양광 병 무드등 시뮬레이터 & 가이드",
+      "description": "낮의 태양빛을 저장해 밤의 책상을 밝히는 초저비용 야간 학습 조명 시뮬레이터 & 가이드",
+      "category": "학습",
+      "file": "30611.html",
+      "driveId": "11j7UVgLSkQmwKuJhqoNdoknUqWlQ5jWa",
+      "sourceName": "30611 성재이 - 배흘림.html",
+      "hash": "3e2f475f40058be5",
+      "size": 77000,
+      "addedAt": "2026-12-01T23:16:53.382Z",
+      "updatedAt": "2026-12-01T23:16:53.382Z"
+    },
+    {
       "id": "30612",
       "studentNo": "30612",
       "name": "안가윤",
@@ -90,6 +120,21 @@
       "size": 47150,
       "addedAt": "2026-12-01T06:16:22.618Z",
       "updatedAt": "2026-12-01T06:16:22.618Z"
+    },
+    {
+      "id": "30613",
+      "studentNo": "30613",
+      "name": "양정윤",
+      "title": "초록 분리수거 도우미",
+      "description": "버릴 물건을 검색하고, 올바른 분리배출 방법을 확인해 보세요!",
+      "category": "환경·안전",
+      "file": "30613.html",
+      "driveId": "1z4VBBd_7qTgOaDHOxTfCRIg8TvB_eiq6",
+      "sourceName": "30613 양정윤 - 30613 ID.html",
+      "hash": "ff0bf6549d213d36",
+      "size": 11382,
+      "addedAt": "2026-12-01T23:16:53.382Z",
+      "updatedAt": "2026-12-01T23:16:53.382Z"
     },
     {
       "id": "30614",
@@ -152,31 +197,5 @@
       "updatedAt": "2026-12-01T06:16:22.618Z"
     }
   ],
-  "rejected": [
-    {
-      "who": "3.html",
-      "reason": "파일명에서 학번을 찾지 못함",
-      "fix": "파일 이름을 내 학번과 이름으로 저장해서 다시 올려 주세요. 예) 21214홍길동.html"
-    },
-    {
-      "who": "ai_studio_code.html",
-      "reason": "파일명에서 학번을 찾지 못함",
-      "fix": "파일 이름을 내 학번과 이름으로 저장해서 다시 올려 주세요. 예) 21214홍길동.html"
-    },
-    {
-      "who": "code_artifact (1).html",
-      "reason": "파일명에서 학번을 찾지 못함",
-      "fix": "파일 이름을 내 학번과 이름으로 저장해서 다시 올려 주세요. 예) 21214홍길동.html"
-    },
-    {
-      "who": "green_recycling_helper.html",
-      "reason": "파일명에서 학번을 찾지 못함",
-      "fix": "파일 이름을 내 학번과 이름으로 저장해서 다시 올려 주세요. 예) 21214홍길동.html"
-    },
-    {
-      "who": "task_breaker.html",
-      "reason": "파일명에서 학번을 찾지 못함",
-      "fix": "파일 이름을 내 학번과 이름으로 저장해서 다시 올려 주세요. 예) 21214홍길동.html"
-    }
-  ]
+  "rejected": []
 }

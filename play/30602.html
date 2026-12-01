@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30602">(function(){try{var P="app:30602:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>코지톡(CozyTalk) - AI 영어 회화 튜터</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FFFBF2;
+      color: #3D342B;
+    }
+    .duo-btn {
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .duo-btn:active {
+      transform: translateY(3px);
+    }
+    .pop-in {
+      animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .mic-pulse {
+      animation: micPulse 1.2s infinite;
+    }
+    @keyframes micPulse {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+      70% { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 상단 헤더 -->
+  <header class="bg-[#FFF8EA]/90 backdrop-blur border-b-2 border-[#EFE5D2] sticky top-0 z-30">
+    <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between">
+      <button onclick="goHome()" class="flex items-center gap-2.5 text-left group">
+        <div class="w-10 h-10 rounded-2xl bg-emerald-500 border-b-4 border-emerald-700 text-white flex items-center justify-center text-lg group-hover:scale-105 transition">
+          <i class="fa-solid fa-comments"></i>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-lg text-[#3D342B] leading-none">CozyTalk AI</h1>
+          <p class="text-xs text-[#8A7968] mt-1">원어민처럼 배우는 실전 영어 튜터</p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <span id="tutorModeBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+          시뮬레이션 모드
+        </span>
+        <button onclick="openSettings()" class="duo-btn px-3 py-2 rounded-xl bg-white border-2 border-[#E6DAC3] border-b-4 hover:bg-[#FAF3E6] text-sm font-bold text-[#5C4F42] flex items-center gap-1.5">
+          <i class="fa-solid fa-sliders"></i>
+          <span class="hidden sm:inline">API 설정</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 콘텐츠 -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-6 flex flex-col">
+
+    <!-- [1] 상황 선택 화면 -->
+    <section id="homeScreen" class="pop-in space-y-6 my-auto py-4">
+      <div class="text-center space-y-2">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold tracking-wide">
+          ROLE-PLAYING ENGLISH
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#3D342B]">오늘 어떤 상황에서 영어를 써볼까요?</h2>
+        <p class="text-sm sm:text-base text-[#7D6E5D]">원하는 상황을 고르면 AI 튜터가 먼저 영어로 말을 걸어드려요.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+        <!-- 카드 1: 카페 -->
+        <button onclick="startScenario('cafe')" class="duo-btn text-left bg-white hover:bg-[#FFFDF9] rounded-3xl p-5 border-2 border-[#E8DCC6] border-b-[6px] hover:border-amber-400 flex items-start gap-4 group">
+          <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition">
+            ☕
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">초급 · 일상</span>
+            </div>
+            <h3 class="font-extrabold text-lg text-[#3D342B] mt-1">카페에서 주문하기</h3>
+            <p class="text-xs text-[#8A7968] mt-1 leading-relaxed">음료 사이즈, 얼음/우유 옵션 변경 및 테이크아웃 요청하기</p>
+          </div>
+        </button>
+
+        <!-- 카드 2: 호텔 -->
+        <button onclick="startScenario('hotel')" class="duo-btn text-left bg-white hover:bg-[#FFFDF9] rounded-3xl p-5 border-2 border-[#E8DCC6] border-b-[6px] hover:border-sky-400 flex items-start gap-4 group">
+          <div class="w-14 h-14 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition">
+            🏨
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full">초중급 · 여행</span>
+            </div>
+            <h3 class="font-extrabold text-lg text-[#3D342B] mt-1">해외 호텔 체크인</h3>
+            <p class="text-xs text-[#8A7968] mt-1 leading-relaxed">예약 확인, 조식 시간 문의, 고층/금연 객실 요청하기</p>
+          </div>
+        </button>
+
+        <!-- 카드 3: 비즈니스 -->
+        <button onclick="startScenario('business')" class="duo-btn text-left bg-white hover:bg-[#FFFDF9] rounded-3xl p-5 border-2 border-[#E8DCC6] border-b-[6px] hover:border-emerald-400 flex items-start gap-4 group">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition">
+            💼
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">중급 · 비즈니스</span>
+            </div>
+            <h3 class="font-extrabold text-lg text-[#3D342B] mt-1">비즈니스 스몰토크</h3>
+            <p class="text-xs text-[#8A7968] mt-1 leading-relaxed">미팅 시작 전 자연스러운 안부 인사와 주말/날씨 대화 나누기</p>
+          </div>
+        </button>
+
+        <!-- 카드 4: 공항 -->
+        <button onclick="startScenario('airport')" class="duo-btn text-left bg-white hover:bg-[#FFFDF9] rounded-3xl p-5 border-2 border-[#E8DCC6] border-b-[6px] hover:border-rose-400 flex items-start gap-4 group">
+          <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition">
+            🛂
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full">초중급 · 입국</span>
+            </div>
+            <h3 class="font-extrabold text-lg text-[#3D342B] mt-1">공항 입국 심사</h3>
+            <p class="text-xs text-[#8A7968] mt-1 leading-relaxed">방문 목적, 체류 기간, 숙소 정보 등 심사관 질문에 대답하기</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- [2] 대화 및 실시간 교정 화면 -->
+    <section id="chatScreen" class="hidden flex-1 flex flex-col bg-[#F7EFE1] rounded-3xl border-2 border-[#E8DCC6] shadow-sm overflow-hidden" style="min-height: 76vh; max-height: 82vh;">
+      <!-- 상황 상단 바 -->
+      <div class="bg-white px-4 py-3 border-b-2 border-[#E8DCC6] flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <button onclick="goHome()" class="w-9 h-9 rounded-xl bg-[#FAF3E6] hover:bg-[#EFE5D2] flex items-center justify-center text-[#5C4F42]">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="scenarioEmoji" class="text-lg">☕</span>
+              <h2 id="scenarioTitle" class="font-extrabold text-sm sm:text-base text-[#3D342B]">카페에서 주문하기</h2>
+            </div>
+            <p id="scenarioPartner" class="text-xs text-[#8A7968]">AI 파트너: 친절한 바리스타</p>
+          </div>
+        </div>
+        <button onclick="restartScenario()" class="text-xs font-bold text-[#7D6E5D] hover:text-[#3D342B] bg-[#FAF3E6] px-3 py-1.5 rounded-xl">
+          <i class="fa-solid fa-rotate-right mr-1"></i>처음부터
+        </button>
+      </div>
+
+      <!-- 채팅 말풍선 영역 -->
+      <div id="chatLog" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4"></div>
+
+      <!-- 힌트 팝업 패널 -->
+      <div id="hintPanel" class="hidden mx-3 sm:mx-4 mb-2 bg-white rounded-2xl border-2 border-amber-300 p-3.5 shadow-lg pop-in">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-extrabold text-amber-700 flex items-center gap-1.5">
+            <i class="fa-solid fa-lightbulb"></i> 이런 표현으로 답해보세요! (클릭하면 자동 입력)
+          </span>
+          <button onclick="toggleHints(false)" class="text-slate-400 hover:text-slate-600 text-xs"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="hintList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+      </div>
+
+      <!-- 입력 바 -->
+      <div class="bg-white p-3 sm:p-4 border-t-2 border-[#E8DCC6]">
+        <form onsubmit="sendMessage(event)" class="flex items-center gap-2">
+          <!-- 힌트 보기 버튼 -->
+          <button type="button" onclick="toggleHints()" title="힌트 보기 (추천 답변 2가지)"
+            class="duo-btn shrink-0 px-3 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-b-4 border-amber-300 text-amber-800 font-extrabold text-xs sm:text-sm flex items-center gap-1.5">
+            <i class="fa-regular fa-lightbulb"></i>
+            <span class="hidden sm:inline">힌트</span>
+          </button>
+
+          <!-- STT 마이크 버튼 -->
+          <button id="micBtn" type="button" onclick="toggleSpeechRecognition()" title="음성으로 말하기"
+            class="duo-btn shrink-0 w-11 h-11 rounded-2xl bg-[#FAF3E6] hover:bg-[#EFE5D2] border-b-4 border-[#DFD2BA] text-[#5C4F42] flex items-center justify-center">
+            <i id="micIcon" class="fa-solid fa-microphone"></i>
+          </button>
+
+          <!-- 영어 텍스트 입력창 -->
+          <input id="userInput" type="text" placeholder="영어로 답변을 입력하거나 마이크로 말해보세요..."
+            class="flex-1 min-w-0 px-4 py-2.5 rounded-2xl bg-[#FFFBF2] border-2 border-[#E6DAC3] focus:border-emerald-500 outline-none text-sm font-medium text-[#3D342B]" />
+
+          <!-- 전송 버튼 -->
+          <button id="sendBtn" type="submit"
+            class="duo-btn shrink-0 px-4 sm:px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 border-b-4 border-emerald-700 text-white font-extrabold text-sm">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- API 설정 모달 -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border-2 border-[#E8DCC6] shadow-xl pop-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-extrabold text-lg text-[#3D342B]">튜터 AI 설정</h3>
+        <button onclick="closeSettings()" class="text-[#8A7968] hover:text-[#3D342B]"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div class="space-y-4 text-sm">
+        <div>
+          <label class="block font-bold text-[#5C4F42] mb-1.5">대화 엔진 선택</label>
+          <select id="tutorProvider" onchange="toggleTutorKey()" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-[#E6DAC3] outline-none bg-[#FFFBF2]">
+            <option value="demo">시뮬레이션 모드 (API 키 없이 체험)</option>
+            <option value="gemini">Google Gemini API (gemini-2.5-flash)</option>
+            <option value="openai">OpenAI API (gpt-4o-mini)</option>
+          </select>
+        </div>
+        <div id="tutorKeyBox" class="hidden">
+          <label class="block font-bold text-[#5C4F42] mb-1.5">API Key</label>
+          <input id="tutorApiKey" type="password" placeholder="API 키를 입력하세요"
+            class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-[#E6DAC3] outline-none bg-[#FFFBF2]" />
+          <p class="text-xs text-[#8A7968] mt-1.5">브라우저 로컬에만 저장되며 서버로 전송되지 않습니다.</p>
+        </div>
+      </div>
+      <div class="mt-6 flex justify-end gap-2">
+        <button onclick="closeSettings()" class="px-4 py-2 rounded-xl font-bold text-[#7D6E5D]">취소</button>
+        <button onclick="saveSettings()" class="duo-btn px-5 py-2.5 rounded-2xl bg-emerald-500 border-b-4 border-emerald-700 text-white font-extrabold">저장하기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== 시나리오 데이터 & 시뮬레이션 스크립트 =====
+    const SCENARIOS = {
+      cafe: {
+        title: '카페에서 주문하기',
+        emoji: '☕',
+        partner: '친절한 바리스타 (Alex)',
+        rolePrompt: 'a friendly barista at a cozy coffee shop in Seattle',
+        opening: {
+          en: "Hi there! Welcome to Sunny Cafe. What can I get started for you today?",
+          ko: "안녕하세요! 써니 카페에 오신 걸 환영합니다. 오늘 어떤 걸로 준비해 드릴까요?"
+        },
+        initialHints: [
+          { en: "I'd like an iced Americano, please.", ko: "아이스 아메리카노 한 잔 주세요." },
+          { en: "Can I get a tall oat milk latte?", ko: "톨 사이즈 오트밀크 라떼 한 잔 주시겠어요?" }
+        ],
+        turns: [
+          {
+            en: "Sure thing! Would you like that hot or iced? And what size would you prefer — tall, grande, or venti?",
+            ko: "물론이죠! 따뜻하게 드릴까요, 차갑게 드릴까요? 사이즈는 톨, 그란데, 벤티 중 어떤 걸로 할까요?",
+            hints: [
+              { en: "Iced, grande size, please.", ko: "아이스 그란데 사이즈로 주세요." },
+              { en: "Make it hot, and a tall size is fine.", ko: "따뜻한 걸로, 톨 사이즈면 충분해요." }
+            ]
+          },
+          {
+            en: "Got it! Would you like anything else, like a freshly baked croissant, or is it for here or to go?",
+            ko: "알겠습니다! 갓 구운 크루아상 같은 다른 메뉴도 필요하신가요? 아니면 매장에서 드시나요, 포장해 드릴까요?",
+            hints: [
+              { en: "To go, please. That'll be all.", ko: "포장해 주세요. 그게 다예요." },
+              { en: "For here, please. Can I also get a chocolate chip cookie?", ko: "매장에서 먹고 갈게요. 초코칩 쿠키도 하나 주실래요?" }
+            ]
+          },
+          {
+            en: "Sounds great! Your total comes to $5.50. You can tap your card whenever you're ready. Have a wonderful day!",
+            ko: "좋습니다! 총 5달러 50센트입니다. 준비되시면 카드를 태그해 주세요. 좋은 하루 보내세요!",
+            hints: [
+              { en: "Thanks! Have a great day too.", ko: "감사합니다! 좋은 하루 보내세요." },
+              { en: "Here is my card. Could I get a receipt, please?", ko: "여기 카드 있습니다. 영수증 받을 수 있을까요?" }
+            ]
+          }
+        ]
+      },
+      hotel: {
+        title: '해외 호텔 체크인',
+        emoji: '🏨',
+        partner: '호텔 리셉셔니스트 (Sophia)',
+        rolePrompt: 'a polite hotel front desk receptionist',
+        opening: {
+          en: "Good afternoon! Welcome to Grand Horizon Hotel. Checking in today?",
+          ko: "안녕하세요! 그랜드 호라이즌 호텔에 오신 것을 환영합니다. 오늘 체크인하시나요?"
+        },
+        initialHints: [
+          { en: "Yes, I have a reservation under Minsoo Kim.", ko: "네, 김민수 이름으로 예약했습니다." },
+          { en: "Hi! I'd like to check in, please.", ko: "안녕하세요! 체크인하고 싶습니다." }
+        ],
+        turns: [
+          {
+            en: "Welcome! May I see your passport and a credit card for the security deposit, please?",
+            ko: "환영합니다! 여권과 보증금 결제용 신용카드를 보여주실 수 있나요?",
+            hints: [
+              { en: "Sure, here you go. By the way, is breakfast included?", ko: "네, 여기 있습니다. 그런데 조식이 포함되어 있나요?" },
+              { en: "Here they are. Could I request a quiet room on a high floor?", ko: "여기 있습니다. 조용한 고층 객실로 요청할 수 있을까요?" }
+            ]
+          },
+          {
+            en: "Thank you! I've assigned you a quiet room on the 12th floor. Breakfast is served from 7 to 10 AM on the 2nd floor.",
+            ko: "감사합니다! 12층의 조용한 방으로 배정해 드렸습니다. 조식은 2층에서 오전 7시부터 10시까지 제공됩니다.",
+            hints: [
+              { en: "Awesome! What's the Wi-Fi password?", ko: "좋아요! 와이파이 비밀번호가 뭔가요?" },
+              { en: "Thanks! What time is check-out?", ko: "감사합니다! 체크아웃 시간은 몇 시인가요?" }
+            ]
+          }
+        ]
+      },
+      business: {
+        title: '비즈니스 스몰토크',
+        emoji: '💼',
+        partner: '해외 파트너사 매니저 (David)',
+        rolePrompt: 'a friendly business partner before starting a video meeting',
+        opening: {
+          en: "Hey! Good to see you again. Thanks for hopping on the call. How has your week been going so far?",
+          ko: "안녕하세요! 다시 뵙게 되어 반갑습니다. 통화에 참여해 주셔서 감사해요. 이번 주 어떻게 보내고 계신가요?"
+        },
+        initialHints: [
+          { en: "It's been pretty busy, but productive! How about you?", ko: "꽤 바빴지만 보람찼어요! 그쪽은 어떠세요?" },
+          { en: "Doing great, thanks! Looking forward to today's meeting.", ko: "잘 지내고 있어요, 감사합니다! 오늘 미팅이 기대되네요." }
+        ],
+        turns: [
+          {
+            en: "Same here, lots of projects wrapping up this quarter. By the way, how is the weather over there in Seoul?",
+            ko: "저도 마찬가지예요, 이번 분기에 마무리할 프로젝트가 많네요. 그나저나 서울 날씨는 어떤가요?",
+            hints: [
+              { en: "It's a bit chilly today, actually. How's the weather on your end?", ko: "사실 오늘은 좀 쌀쌀해요. 그쪽 날씨는 어떤가요?" },
+              { en: "It's sunny and pleasant! Great weather for a walk.", ko: "화창하고 쾌적해요! 산책하기 딱 좋은 날씨네요." }
+            ]
+          },
+          {
+            en: "Nice! Well, I appreciate you making time today. Shall we dive right into the agenda?",
+            ko: "좋네요! 오늘 시간 내주셔서 감사합니다. 그럼 바로 오늘 안건으로 들어가 볼까요?",
+            hints: [
+              { en: "Sounds good. Let's get started!", ko: "좋습니다. 시작해 보죠!" },
+              { en: "Yes, let's walk through the first item.", ko: "네, 첫 번째 항목부터 살펴보시죠." }
+            ]
+          }
+        ]
+      },
+      airport: {
+        title: '공항 입국 심사',
+        emoji: '🛂',
+        partner: '공항 입국 심사관 (Officer Miller)',
+        rolePrompt: 'a professional airport immigration officer',
+        opening: {
+          en: "Next, please. Passport and boarding pass. What is the purpose of your visit?",
+          ko: "다음 분 오세요. 여권과 탑승권 주세요. 방문 목적이 무엇입니까?"
+        },
+        initialHints: [
+          { en: "I'm here for sightseeing and vacation.", ko: "관광 및 휴가차 왔습니다." },
+          { en: "I'm attending a business conference.", ko: "비즈니스 컨퍼런스에 참석하러 왔습니다." }
+        ],
+        turns: [
+          {
+            en: "Okay. How long will you be staying, and where will you be staying during your trip?",
+            ko: "알겠습니다. 얼마나 머무르실 예정이며, 여행 기간 동안 어디서 지내시나요?",
+            hints: [
+              { en: "I'll be staying for five days at a hotel downtown.", ko: "시내에 있는 호텔에서 5일간 머무를 예정입니다." },
+              { en: "For one week. Here is my hotel reservation.", ko: "일주일 동안요. 여기 호텔 예약 내역서입니다." }
+            ]
+          },
+          {
+            en: "Everything looks good. Do you have a return ticket booked already?",
+            ko: "모두 확인되었습니다. 귀국 항공권은 이미 예약하셨나요?",
+            hints: [
+              { en: "Yes, I fly back next Sunday.", ko: "네, 다음 주 일요일에 돌아갑니다." },
+              { en: "Yes, here is my return flight confirmation.", ko: "네, 여기 귀국 항공편 확인서 있습니다." }
+            ]
+          }
+        ]
+      }
+    };
+
+    // ===== 상태 변수 =====
+    let tutorConfig = {
+      provider: localStorage.getItem('tutor_provider') || 'demo',
+      apiKey: localStorage.getItem('tutor_apikey') || ''
+    };
+    let state = {
+      scenarioKey: 'cafe',
+      turnIndex: 0,
+      messages: [], // { role: 'ai'|'user', text }
+      currentHints: [],
+      isWaiting: false
+    };
+
+    updateModeBadge();
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    // ===== 설정 모달 =====
+    function openSettings() {
+      document.getElementById('tutorProvider').value = tutorConfig.provider;
+      document.getElementById('tutorApiKey').value = tutorConfig.apiKey;
+      toggleTutorKey();
+      document.getElementById('settingsModal').classList.remove('hidden');
+    }
+    function closeSettings() {
+      document.getElementById('settingsModal').classList.add('hidden');
+    }
+    function toggleTutorKey() {
+      const val = document.getElementById('tutorProvider').value;
+      document.getElementById('tutorKeyBox').classList.toggle('hidden', val === 'demo');
+    }
+    function saveSettings() {
+      const p = document.getElementById('tutorProvider').value;
+      const k = document.getElementById('tutorApiKey').value.trim();
+      if (p !== 'demo' && !k) { alert('API 키를 입력하거나 시뮬레이션 모드를 선택해주세요.'); return; }
+      tutorConfig = { provider: p, apiKey: k };
+      localStorage.setItem('tutor_provider', p);
+      localStorage.setItem('tutor_apikey', k);
+      updateModeBadge();
+      closeSettings();
+    }
+    function updateModeBadge() {
+      const el = document.getElementById('tutorModeBadge');
+      if (tutorConfig.provider === 'demo' || !tutorConfig.apiKey) {
+        el.textContent = '시뮬레이션 모드';
+        el.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200';
+      } else {
+        el.textContent = tutorConfig.provider === 'gemini' ? 'Gemini 실시간 교정' : 'OpenAI 실시간 교정';
+        el.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200';
+      }
+    }
+
+    // ===== 화면 전환 및 시나리오 시작 =====
+    function goHome() {
+      window.speechSynthesis && window.speechSynthesis.cancel();
+      document.getElementById('chatScreen').classList.add('hidden');
+      document.getElementById('homeScreen').classList.remove('hidden');
+    }
+
+    function restartScenario() {
+      startScenario(state.scenarioKey);
+    }
+
+    function startScenario(key) {
+      const sc = SCENARIOS[key];
+      state.scenarioKey = key;
+      state.turnIndex = 0;
+      state.messages = [];
+      state.currentHints = sc.initialHints;
+
+      document.getElementById('homeScreen').classList.add('hidden');
+      document.getElementById('chatScreen').classList.remove('hidden');
+      document.getElementById('hintPanel').classList.add('hidden');
+
+      document.getElementById('scenarioEmoji').textContent = sc.emoji;
+      document.getElementById('scenarioTitle').textContent = sc.title;
+      document.getElementById('scenarioPartner').textContent = `AI 파트너: ${sc.partner}`;
+      document.getElementById('chatLog').innerHTML = '';
+
+      addAIMessage(sc.opening.en, sc.opening.ko);
+      state.messages.push({ role: 'ai', text: sc.opening.en });
+    }
+
+    // ===== 말풍선 렌더링 =====
+    function addAIMessage(enText, koText) {
+      const log = document.getElementById('chatLog');
+      const sc = SCENARIOS[state.scenarioKey];
+      const msgId = 'ai_' + Date.now() + Math.random().toString(36).slice(2, 6);
+
+      const div = document.createElement('div');
+      div.className = 'flex items-start gap-2.5 pop-in';
+      div.innerHTML = `
+        <div class="w-9 h-9 rounded-2xl bg-white border-2 border-[#E6DAC3] flex items-center justify-center text-lg shrink-0 shadow-sm">
+          ${sc.emoji}
+        </div>
+        <div class="max-w-[82%] bg-white rounded-3xl rounded-tl-md px-4 py-3 border-2 border-[#E6DAC3] shadow-sm space-y-2">
+          <p class="text-sm sm:text-[15px] font-bold text-[#3D342B] leading-relaxed">${escapeHTML(enText)}</p>
+          <div class="flex items-center gap-2 pt-0.5">
+            <button onclick="speakText(this, '${encodeURIComponent(enText)}')"
+              class="duo-btn inline-flex items-center gap-1.5 text-xs font-extrabold text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-2.5 py-1 rounded-xl">
+              <i class="fa-solid fa-volume-high"></i> 듣기
+            </button>
+            <button onclick="document.getElementById('${msgId}_ko').classList.toggle('hidden')"
+              class="text-xs font-bold text-[#8A7968] hover:text-[#3D342B] px-2 py-1 rounded-xl hover:bg-[#FAF3E6]">
+              한국어 뜻
+            </button>
+          </div>
+          <p id="${msgId}_ko" class="hidden text-xs text-[#7D6E5D] bg-[#FFFBF2] px-3 py-2 rounded-xl border border-[#EFE5D2]">
+            ${escapeHTML(koText)}
+          </p>
+        </div>`;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function addUserMessageWithCorrection(userText, correction) {
+      const log = document.getElementById('chatLog');
+      const corrId = 'corr_' + Date.now();
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'flex flex-col items-end space-y-2 pop-in';
+      wrapper.innerHTML = `
+        <!-- 사용자 말풍선 -->
+        <div class="max-w-[82%] bg-emerald-500 text-white rounded-3xl rounded-tr-md px-4 py-3 border-b-4 border-emerald-700 shadow-sm">
+          <p class="text-sm sm:text-[15px] font-bold leading-relaxed">${escapeHTML(userText)}</p>
+        </div>
+
+        <!-- [더 자연스러운 표현 교정] 토글 박스 -->
+        <div class="max-w-[90%] sm:max-w-[80%] w-full sm:w-auto">
+          <button onclick="toggleCorrection('${corrId}')"
+            class="ml-auto flex items-center gap-1.5 text-xs font-extrabold text-amber-800 bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 px-3 py-1.5 rounded-2xl transition">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>[더 자연스러운 표현 교정]</span>
+            <i id="${corrId}_arrow" class="fa-solid fa-chevron-down text-[10px] transition-transform"></i>
+          </button>
+
+          <div id="${corrId}" class="hidden mt-2 bg-white rounded-2xl border-2 border-amber-300 p-4 shadow-sm text-left space-y-2.5 pop-in">
+            <div>
+              <span class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">✓ 문법 다듬기</span>
+              <p class="text-sm font-bold text-[#3D342B] mt-1">${escapeHTML(correction.corrected)}</p>
+            </div>
+            <div class="pt-2 border-t border-[#F2E9D8]">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-extrabold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full">★ 원어민 추천 표현</span>
+                <button onclick="speakText(this, '${encodeURIComponent(correction.nativeExpr)}')" class="text-xs font-bold text-sky-600 hover:text-sky-800">
+                  <i class="fa-solid fa-volume-high mr-1"></i>발음
+                </button>
+              </div>
+              <p class="text-sm font-extrabold text-sky-900 mt-1">${escapeHTML(correction.nativeExpr)}</p>
+            </div>
+            <div class="pt-2 border-t border-[#F2E9D8] bg-[#FFFBF2] -mx-1 px-3 py-2 rounded-xl">
+              <p class="text-xs font-bold text-[#6E5F50] leading-relaxed">💡 ${escapeHTML(correction.explanation)}</p>
+            </div>
+          </div>
+        </div>
+      `;
+      log.appendChild(wrapper);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function toggleCorrection(id) {
+      const box = document.getElementById(id);
+      const arrow = document.getElementById(id + '_arrow');
+      box.classList.toggle('hidden');
+      arrow.style.transform = box.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+    }
+
+    // ===== 메시지 전송 & 응답 생성 =====
+    async function sendMessage(e) {
+      e.preventDefault();
+      if (state.isWaiting) return;
+      const input = document.getElementById('userInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      input.value = '';
+      toggleHints(false);
+      state.isWaiting = true;
+      document.getElementById('sendBtn').disabled = true;
+
+      let resData;
+      try {
+        if (tutorConfig.provider !== 'demo' && tutorConfig.apiKey) {
+          resData = await fetchTutorAI(text);
+        } else {
+          await new Promise(r => setTimeout(r, 550));
+          resData = generateMockTutorTurn(text);
+        }
+      } catch (err) {
+        console.error(err);
+        alert('AI API 연결에 실패하여 시뮬레이션 모드로 응답합니다.');
+        resData = generateMockTutorTurn(text);
+      }
+
+      addUserMessageWithCorrection(text, resData.correction);
+      state.messages.push({ role: 'user', text });
+
+      setTimeout(() => {
+        addAIMessage(resData.aiReply.en, resData.aiReply.ko);
+        state.messages.push({ role: 'ai', text: resData.aiReply.en });
+        state.currentHints = resData.nextHints;
+        state.isWaiting = false;
+        document.getElementById('sendBtn').disabled = false;
+      }, 350);
+    }
+
+    // ===== 시뮬레이션 모드 교정 & 다음 대화 =====
+    function generateMockTutorTurn(userText) {
+      const sc = SCENARIOS[state.scenarioKey];
+      const turn = sc.turns[state.turnIndex % sc.turns.length];
+      state.turnIndex++;
+
+      // 간단한 문장 다듬기 휴리스틱 + 원어민 추천 표현
+      let corrected = userText.trim();
+      if (!/[.!?]$/.test(corrected)) corrected += '.';
+      corrected = corrected.charAt(0).toUpperCase() + corrected.slice(1).replace(/\bi\b/g, 'I');
+
+      const lower = userText.toLowerCase();
+      let nativeExpr = sc.initialHints[0].en;
+      let explanation = '상황에 잘 맞는 답변이에요! 문장 끝을 부드럽게 마무리하고 "please"나 "Could I~"를 활용하면 훨씬 공손하고 자연스러운 원어민 뉘앙스가 됩니다.';
+
+      if (lower.includes('give me') || lower.includes('want')) {
+        nativeExpr = "Could I possibly get " + userText.replace(/i want|give me/gi, '').trim().replace(/\.$/, '') + ", please?";
+        explanation = '"I want"나 "Give me"는 직설적으로 들릴 수 있어요. 카페나 서비스 상황에서는 "Could I get ~" 또는 "I\'d like ~"을 쓰는 것이 원어민들이 가장 즐겨 쓰는 정중한 표현입니다.';
+      } else if (state.turnIndex > 1 && sc.turns[(state.turnIndex - 2) % sc.turns.length]?.hints) {
+        const ref = sc.turns[(state.turnIndex - 2) % sc.turns.length].hints[0];
+        nativeExpr = ref.en;
+        explanation = `전달하고자 하는 의미가 잘 통합니다! 원어민들은 이 상황에서 "${ref.en}"(${ref.ko})처럼 간결하게 말하는 편이에요.`;
+      }
+
+      return {
+        correction: { corrected, nativeExpr, explanation },
+        aiReply: { en: turn.en, ko: turn.ko },
+        nextHints: turn.hints
+      };
+    }
+
+    // ===== LLM API 호출 =====
+    async function fetchTutorAI(userText) {
+      const sc = SCENARIOS[state.scenarioKey];
+      const systemPrompt = `You are ${sc.rolePrompt} doing an English role-play ("${sc.title}") with a Korean learner.
+Analyze the user's latest English message, provide natural corrections in Korean, reply naturally in character to continue the role-play, and suggest 2 helpful next response hints.
+Output ONLY valid JSON in this exact schema:
+{
+  "correction": {
+    "corrected": "Grammatically fixed version of user's sentence",
+    "nativeExpr": "A more natural, idiomatic native speaker expression with the same intent",
+    "explanation": "Friendly Korean explanation of grammar fixes and why the native expression sounds natural (2-3 sentences)"
+  },
+  "aiReply": {
+    "en": "Your next in-character English reply",
+    "ko": "Korean translation of your reply"
+  },
+  "nextHints": [
+    { "en": "Suggested English reply 1", "ko": "Korean meaning 1" },
+    { "en": "Suggested English reply 2", "ko": "Korean meaning 2" }
+  ]
+}`;
+      const historyText = state.messages.map(m => `${m.role === 'ai' ? 'Partner' : 'User'}: ${m.text}`).join('\n');
+      const userPrompt = `Conversation so far:\n${historyText}\nUser's new message: "${userText}"`;
+
+      if (tutorConfig.provider === 'openai') {
+        const res = await fetch('https://api.openai.com/v1/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${tutorConfig.apiKey}` },
+          body: JSON.stringify({
+            model: 'gpt-4o-mini',
+            response_format: { type: 'json_object' },
+            messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: userPrompt }],
+            temperature: 0.7
+          })
+        });
+        if (!res.ok) throw new Error('OpenAI Error');
+        const data = await res.json();
+        return JSON.parse(data.choices[0].message.content);
+      } else {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(tutorConfig.apiKey)}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: systemPrompt + '\n\n' + userPrompt }] }],
+            generationConfig: { responseMimeType: 'application/json', temperature: 0.7 }
+          })
+        });
+        if (!res.ok) throw new Error('Gemini Error');
+        const data = await res.json();
+        const raw = data.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim();
+        return JSON.parse(raw);
+      }
+    }
+
+    // ===== 힌트 보기 기능 =====
+    function toggleHints(force) {
+      const panel = document.getElementById('hintPanel');
+      const shouldShow = typeof force === 'boolean' ? force : panel.classList.contains('hidden');
+      if (!shouldShow) {
+        panel.classList.add('hidden');
+        return;
+      }
+      const list = document.getElementById('hintList');
+      list.innerHTML = state.currentHints.map(h => `
+        <button type="button" onclick="applyHint('${encodeURIComponent(h.en)}')"
+          class="text-left p-2.5 rounded-xl bg-[#FFFBF2] hover:bg-amber-50 border border-[#E8DCC6] hover:border-amber-400 transition">
+          <p class="text-xs sm:text-sm font-extrabold text-[#3D342B]">${escapeHTML(h.en)}</p>
+          <p class="text-[11px] text-[#8A7968] mt-0.5">${escapeHTML(h.ko)}</p>
+        </button>
+      `).join('');
+      panel.classList.remove('hidden');
+    }
+
+    function applyHint(encodedEn) {
+      document.getElementById('userInput').value = decodeURIComponent(encodedEn);
+      toggleHints(false);
+      document.getElementById('userInput').focus();
+    }
+
+    // ===== Web Speech API: TTS (음성 합성) =====
+    function speakText(btn, encodedText) {
+      if (!('speechSynthesis' in window)) {
+        alert('현재 브라우저는 음성 합성(TTS)을 지원하지 않습니다.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(decodeURIComponent(encodedText));
+      utter.lang = 'en-US';
+      utter.rate = 0.95;
+
+      const voices = window.speechSynthesis.getVoices();
+      const enVoice = voices.find(v => v.lang.startsWith('en-US') && v.localService) || voices.find(v => v.lang.startsWith('en'));
+      if (enVoice) utter.voice = enVoice;
+
+      const icon = btn.querySelector('i');
+      if (icon) icon.classList.add('fa-beat');
+      utter.onend = () => { if (icon) icon.classList.remove('fa-beat'); };
+      utter.onerror = () => { if (icon) icon.classList.remove('fa-beat'); };
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    // ===== Web Speech API: STT (음성 인식) =====
+    let recognition = null;
+    let isListening = false;
+
+    function toggleSpeechRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert('음성 인식(STT)은 Chrome, Edge, Safari 등 지원 브라우저에서 HTTPS 또는 로컬 파일 환경으로 이용 가능합니다.');
+        return;
+      }
+
+      if (isListening && recognition) {
+        recognition.stop();
+        return;
+      }
+
+      recognition = new SpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      const micBtn = document.getElementById('micBtn');
+      const micIcon = document.getElementById('micIcon');
+
+      recognition.onstart = () => {
+        isListening = true;
+        micBtn.classList.add('bg-rose-500', 'text-white', 'border-rose-700', 'mic-pulse');
+        micBtn.classList.remove('bg-[#FAF3E6]', 'text-[#5C4F42]');
+        micIcon.className = 'fa-solid fa-stop';
+        document.getElementById('userInput').placeholder = '지금 영어로 말씀해 주세요...';
+      };
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        const input = document.getElementById('userInput');
+        input.value = input.value ? `${input.value} ${transcript}` : transcript;
+      };
+
+      recognition.onerror = (event) => {
+        if (event.error !== 'aborted') {
+          alert('음성 인식 중 오류가 발생했습니다: ' + event.error);
+        }
+      };
+
+      recognition.onend = () => {
+        isListening = false;
+        micBtn.classList.remove('bg-rose-500', 'text-white', 'border-rose-700', 'mic-pulse');
+        micBtn.classList.add('bg-[#FAF3E6]', 'text-[#5C4F42]');
+        micIcon.className = 'fa-solid fa-microphone';
+        document.getElementById('userInput').placeholder = '영어로 답변을 입력하거나 마이크로 말해보세요...';
+      };
+
+      recognition.start();
+    }
+  </script>
+</body>
+</html>

@@ -1,30 +1,4 @@
 {
-  "updatedAt": "2026-12-01T06:16:22.618Z",
-  "skipped": [
-    {
-      "sourceName": "3 - 배윤슬.html",
-      "driveId": "1beRN6Cd-k_5j3jh8pYEHZB0muqPhEGGB",
-      "reason": "파일명에서 학번을 찾지 못함"
-    },
-    {
-      "sourceName": "ai_studio_code - 30602 ID.html",
-      "driveId": "100PPJN4a_H1obXiyx3sKj6e7pQJn9Wm8",
-      "reason": "파일명에서 학번을 찾지 못함"
-    },
-    {
-      "sourceName": "code_artifact (1) - 배흘림.html",
-      "driveId": "11j7UVgLSkQmwKuJhqoNdoknUqWlQ5jWa",
-      "reason": "파일명에서 학번을 찾지 못함"
-    },
-    {
-      "sourceName": "green_recycling_helper - 30613 ID.html",
-      "driveId": "1z4VBBd_7qTgOaDHOxTfCRIg8TvB_eiq6",
-      "reason": "파일명에서 학번을 찾지 못함"
-    },
-    {
-      "sourceName": "task_breaker - 30601 ID.html",
-      "driveId": "19AfAa5fXAR1Z0Lihec5h9Ck9GDIKeV7H",
-      "reason": "파일명에서 학번을 찾지 못함"
-    }
-  ]
+  "updatedAt": "2026-12-01T23:16:53.382Z",
+  "skipped": []
 }
