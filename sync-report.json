@@ -1,4 +1,15 @@
 {
-  "updatedAt": "2026-11-30T10:14:00.339Z",
-  "skipped": []
+  "updatedAt": "2026-12-01T05:42:25.095Z",
+  "skipped": [
+    {
+      "sourceName": "green_recycling_helper - 30613 ID.html",
+      "driveId": "1z4VBBd_7qTgOaDHOxTfCRIg8TvB_eiq6",
+      "reason": "파일명에서 학번을 찾지 못함"
+    },
+    {
+      "sourceName": "task_breaker - 30601 ID.html",
+      "driveId": "19AfAa5fXAR1Z0Lihec5h9Ck9GDIKeV7H",
+      "reason": "파일명에서 학번을 찾지 못함"
+    }
+  ]
 }

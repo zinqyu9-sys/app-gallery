@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30618">(function(){try{var P="app:30618:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>마음 통역소 - 감정 번역기</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 28px 16px;
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    background: linear-gradient(135deg, #fff1f5, #eef4ff);
+    color: #303044; display: flex; justify-content: center; align-items: center;
+  }
+  .app {
+    width: min(100%, 620px); background: rgba(255,255,255,.96);
+    border-radius: 28px; padding: 30px; box-shadow: 0 14px 40px #6570a322;
+  }
+  header { text-align: center; margin-bottom: 24px; }
+  .logo { font-size: 42px; }
+  h1 { margin: 8px 0 6px; font-size: 30px; color: #6254a5; }
+  .subtitle { margin: 0; color: #77758b; }
+  h2 { font-size: 17px; margin: 22px 0 12px; }
+  .feelings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .feeling {
+    border: 2px solid #eceaf5; background: #fff; border-radius: 16px;
+    padding: 13px 6px; font-size: 15px; cursor: pointer; color: #444257;
+    transition: .15s;
+  }
+  .feeling span { display: block; font-size: 29px; margin-bottom: 5px; }
+  .feeling.selected { border-color: #8878d6; background: #f4f1ff; transform: translateY(-2px); }
+  .levels { display: flex; gap: 9px; }
+  .level {
+    flex: 1; padding: 11px 5px; border-radius: 12px; border: 1px solid #e4e1f0;
+    background: white; cursor: pointer; color: #55536b;
+  }
+  .level.selected { background: #eae5ff; border-color: #8878d6; color: #514397; font-weight: bold; }
+  textarea {
+    width: 100%; min-height: 78px; resize: vertical; border: 1px solid #e5e2ef;
+    border-radius: 14px; padding: 12px; font: inherit; outline-color: #8878d6;
+  }
+  .translate {
+    width: 100%; border: 0; border-radius: 15px; padding: 15px; margin-top: 18px;
+    background: #7566c4; color: white; font-size: 17px; font-weight: bold; cursor: pointer;
+  }
+  .translate:hover { background: #6253ae; }
+  .result {
+    display: none; margin-top: 20px; padding: 20px; border-radius: 18px;
+    background: #f5f2ff; border: 1px solid #e5defe; text-align: center;
+  }
+  .result small { color: #77718f; }
+  #resultText { font-size: 20px; line-height: 1.6; font-weight: bold; color: #554796; margin: 10px 0; }
+  #resultTip { color: #66627a; font-size: 14px; margin: 0; }
+  footer { text-align: center; color: #9692a5; font-size: 12px; margin-top: 22px; }
+  @media (max-width: 420px) {
+    .app { padding: 22px 17px; }
+    h1 { font-size: 26px; }
+    .feeling { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<main class="app">
+  <header>
+    <div class="logo">💗</div>
+    <h1>마음 통역소</h1>
+    <p class="subtitle">말로 표현하기 어려운 내 마음을 문장으로 번역해 봐요!</p>
+  </header>
+
+  <section>
+    <h2>1. 지금 내 기분은 어떤가요?</h2>
+    <div class="feelings" id="feelings">
+      <button class="feeling" data-feeling="happy"><span>😊</span>행복해요</button>
+      <button class="feeling" data-feeling="sad"><span>😢</span>슬퍼요</button>
+      <button class="feeling" data-feeling="angry"><span>😡</span>화나요</button>
+      <button class="feeling" data-feeling="nervous"><span>😰</span>불안해요</button>
+      <button class="feeling" data-feeling="tired"><span>😴</span>지쳤어요</button>
+      <button class="feeling" data-feeling="excited"><span>🤩</span>설레요</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. 감정의 크기는 어느 정도인가요?</h2>
+    <div class="levels" id="levels">
+      <button class="level" data-level="small">살짝</button>
+      <button class="level selected" data-level="medium">보통</button>
+      <button class="level" data-level="big">아주 많이</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. 하고 싶은 말이 있나요? (선택)</h2>
+    <textarea id="extra" placeholder="예: 친구와 오해가 생겼어요."></textarea>
+  </section>
+
+  <button class="translate" id="translate">내 마음 번역하기 ✨</button>
+
+  <section class="result" id="result" aria-live="polite">
+    <small>💌 마음 통역 결과</small>
+    <p id="resultText"></p>
+    <p id="resultTip"></p>
+  </section>
+  <footer>마음 통역소 · 모든 감정에는 이유가 있어요.</footer>
+</main>
+
+<script>
+const messages = {
+  happy: {
+    small: ["내 마음에 작은 햇살이 반짝이고 있어요. ☀️", "소소한 기쁨이 마음을 간질이고 있어요."],
+    medium: ["오늘 내 마음은 따뜻한 햇살로 가득해요! 🌈", "행복 에너지가 마음속에서 반짝반짝 빛나요!"],
+    big: ["기쁨이 마음속에서 팡팡 터지고 있어요! 🎉", "지금 내 마음은 행복 축제 중이에요!"]
+  },
+  sad: {
+    small: ["마음에 작은 구름이 지나가고 있어요. ☁️", "조금 속상해서 따뜻한 위로가 필요해요."],
+    medium: ["오늘은 마음에 비가 내리는 중이에요. 🌧️", "누군가 내 이야기를 다정하게 들어주면 좋겠어요."],
+    big: ["마음이 많이 무거워요. 잠시 쉬면서 위로받고 싶어요.", "지금은 내 마음을 천천히 보살펴 줄 시간이 필요해요."]
+  },
+  angry: {
+    small: ["마음속에 작은 불꽃이 톡 튀었어요. 🔥", "조금 불편한 일이 있어서 마음이 찡그려졌어요."],
+    medium: ["내 마음에 화산이 부글부글 끓고 있어요!", "내 마음은 지금 잠깐의 거리와 차분한 시간이 필요해요."],
+    big: ["속상함과 화가 한꺼번에 몰려왔어요. 잠시 진정할 시간이 필요해요.", "내 마음이 '내 이야기도 들어 줘!'라고 말하고 있어요."]
+  },
+  nervous: {
+    small: ["마음속 나비가 살짝 날갯짓하고 있어요. 🦋", "조금 걱정되지만 천천히 해 볼 수 있어요."],
+    medium: ["마음이 여러 가지 생각으로 바쁘게 움직이고 있어요.", "무슨 일이 생길지 몰라 마음이 조심스러워요."],
+    big: ["걱정이 마음을 가득 채웠어요. 한 번에 하나씩 생각하고 싶어요.", "지금은 잠깐 멈춰 숨을 고르고 차근차근 살펴보고 싶어요."]
+  },
+  tired: {
+    small: ["에너지가 조금 줄었어요. 충전이 필요해요. 🔋", "잠깐 쉬면 다시 힘이 날 것 같아요."],
+    medium: ["마음과 몸이 '잠시 쉬어 가자!'고 말하고 있어요.", "오늘은 나에게 여유와 휴식이 필요해요."],
+    big: ["에너지가 바닥에 가까워요. 충분히 쉬고 싶어요.", "지금은 무리하지 않고 나를 돌보는 시간이 필요해요."]
+  },
+  excited: {
+    small: ["마음속에 작은 두근거림이 생겼어요. 💓", "좋은 일이 기다리는 것 같아 살짝 기대돼요."],
+    medium: ["기대감으로 마음이 두근두근 뛰고 있어요!", "얼른 새로운 순간을 만나 보고 싶어요!"],
+    big: ["설렘이 마음속에서 폭죽처럼 팡팡 터져요! 🎆", "기대감이 가득해서 가만히 있기 어려울 만큼 신나요!"]
+  }
+};
+const tips = {
+  happy: "이 기분을 오래 간직하고, 기쁨을 누군가와 나눠 보세요.",
+  sad: "믿을 수 있는 사람에게 마음을 이야기해도 좋아요.",
+  angry: "잠깐 쉬고, 어떤 점이 속상했는지 차분히 정리해 봐요.",
+  nervous: "천천히 숨을 고르고, 지금 할 수 있는 것부터 해 봐요.",
+  tired: "잠깐 쉬어도 괜찮아요. 휴식도 꼭 필요한 일이에요.",
+  excited: "기대되는 일을 떠올리며 이 설렘을 즐겨 봐요."
+};
+let selectedFeeling = "";
+let selectedLevel = "medium";
+
+document.querySelectorAll(".feeling").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".feeling").forEach(b => b.classList.remove("selected"));
+    button.classList.add("selected");
+    selectedFeeling = button.dataset.feeling;
+  });
+});
+document.querySelectorAll(".level").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".level").forEach(b => b.classList.remove("selected"));
+    button.classList.add("selected");
+    selectedLevel = button.dataset.level;
+  });
+});
+document.getElementById("translate").addEventListener("click", () => {
+  if (!selectedFeeling) {
+    alert("먼저 지금 내 기분을 선택해 주세요!");
+    return;
+  }
+  const choices = messages[selectedFeeling][selectedLevel];
+  const message = choices[Math.floor(Math.random() * choices.length)];
+  const extra = document.getElementById("extra").value.trim();
+  document.getElementById("resultText").textContent = message;
+  document.getElementById("resultTip").textContent =
+    tips[selectedFeeling] + (extra ? " 내가 덧붙인 이야기: “" + extra + "”" : "");
+  document.getElementById("result").style.display = "block";
+});
+</script>
+</body>
+</html>
