@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30725">(function(){try{var P="app:30725:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오늘 뭐 입지? - 코디 추천</title>
+<style>
+:root{--pink:#e98eaa;--ink:#453b40;--soft:#fff2f6;--line:#f0dce4}
+*{box-sizing:border-box}
+body{margin:0;padding:24px 14px;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;background:linear-gradient(135deg,#fff4f7,#f7f2ff);color:var(--ink)}
+main{max-width:850px;margin:auto}
+header{text-align:center;margin:8px 0 24px}
+h1{font-size:clamp(28px,6vw,40px);margin:0;color:#cf6689}
+header p{color:#806d76}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 8px 24px #b98da51a}
+h2{font-size:20px;margin:0 0 14px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.look-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.look-card img{width:100%;height:230px;object-fit:cover;display:block}
+.look-card div{padding:11px;font-weight:700}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:7px}
+select,input[type=file]{width:100%;padding:12px;border:1px solid #e5cbd5;border-radius:12px;background:#fff;color:var(--ink);font:inherit}
+button{border:0;border-radius:13px;padding:14px 18px;background:var(--pink);color:white;font-weight:800;font-size:16px;cursor:pointer}
+button:hover{filter:brightness(.96)}
+.primary{width:100%;margin-top:18px}
+#preview{display:none;max-width:100%;max-height:260px;object-fit:contain;border-radius:14px;margin-top:12px}
+#result{display:none}
+.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;align-items:start}
+.result-grid img{width:100%;height:260px;object-fit:cover;border-radius:15px}
+.details{background:var(--soft);padding:15px;border-radius:15px;line-height:1.9}
+.note{font-size:13px;color:#806d76;line-height:1.6}
+footer{text-align:center;color:#8b7780;font-size:12px;padding:12px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>👗 오늘 뭐 입지?</h1>
+  <p>사진을 보고 영감을 얻고, 상황에 맞는 코디를 골라봐!</p>
+</header>
+
+<section class="panel">
+  <h2>📸 코디 사진 구경하기</h2>
+  <div class="gallery">
+    <article class="look-card">
+      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=700&q=85" alt="옷과 패션 아이템 참고 사진">
+      <div>🤍 미니멀 스타일</div>
+    </article>
+    <article class="look-card">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85" alt="캐주얼 패션 참고 사진">
+      <div>🧸 캐주얼 스타일</div>
+    </article>
+    <article class="look-card">
+      <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=85" alt="스트릿 패션 참고 사진">
+      <div>🛹 스트릿 스타일</div>
+    </article>
+  </div>
+  <p class="note">사진은 패션 참고용 예시 이미지이며, 인터넷 연결이 필요해.</p>
+</section>
+
+<section class="panel">
+  <h2>🖼️ 내 옷 사진 올리기</h2>
+  <label for="photo">기기에서 사진 선택</label>
+  <input id="photo" type="file" accept="image/*">
+  <img id="preview" alt="내가 선택한 옷 사진 미리보기">
+  <p class="note">선택한 사진은 이 페이지 안에서 미리보기로만 표시돼.</p>
+</section>
+
+<section class="panel">
+  <h2>✨ 코디 조건 선택</h2>
+  <div class="fields">
+    <div><label for="style">원하는 스타일</label>
+      <select id="style">
+        <option value="minimal">🤍 미니멀</option>
+        <option value="casual">🧸 캐주얼</option>
+        <option value="street">🛹 스트릿</option>
+        <option value="lovely">🌸 러블리</option>
+        <option value="sporty">🏃 스포티</option>
+        <option value="classic">🧥 클래식</option>
+      </select>
+    </div>
+    <div><label for="weather">오늘 날씨</label>
+      <select id="weather">
+        <option value="mild">🌤️ 선선한 날</option>
+        <option value="hot">☀️ 더운 날</option>
+        <option value="cold">❄️ 추운 날</option>
+        <option value="rain">🌧️ 비 오는 날</option>
+      </select>
+    </div>
+    <div><label for="place">어디에 갈 예정인가요?</label>
+      <select id="place">
+        <option value="school">🏫 학교</option>
+        <option value="friend">🎡 친구와 외출</option>
+        <option value="daily">☕ 일상</option>
+        <option value="event">🎉 특별한 약속</option>
+      </select>
+    </div>
+  </div>
+  <button class="primary" id="recommend">💖 코디 추천받기</button>
+</section>
+
+<section class="panel" id="result" aria-live="polite">
+  <h2>🌷 오늘의 추천 코디</h2>
+  <div class="result-grid">
+    <img id="resultPhoto" src="" alt="추천 패션 참고 사진">
+    <div class="details" id="details"></div>
+  </div>
+  <p class="note" id="tip"></p>
+</section>
+
+<section class="panel">
+  <h2>💡 이 프로그램의 아이디어</h2>
+  <p>인터넷이나 고성능 장비가 없어도 간단한 선택 메뉴와 코디 조합 규칙으로 활용할 수 있는 패션 도우미야. 새 옷을 사기보다 이미 가지고 있는 옷을 조합해 보도록 도와줘.</p>
+  <p class="note">참고: 이 파일은 선택한 조건에 따라 코디를 추천하는 간단한 프로그램이야. 사진 속 옷을 자동으로 인식하거나 실제 착용 모습을 AI로 생성하는 기능은 포함되어 있지 않아.</p>
+</section>
+<footer>오늘 뭐 입지? · 나만의 코디 도우미</footer>
+</main>
+<script>
+const outfits = {
+ minimal:{top:"무지 니트 또는 깔끔한 셔츠",bottom:"일자 슬랙스나 청바지",shoes:"심플한 스니커즈 또는 로퍼",point:"작은 가방",photo:0,tip:"베이지·화이트·네이비처럼 차분한 색을 두세 가지로 맞춰 봐."},
+ casual:{top:"맨투맨 또는 기본 티셔츠",bottom:"와이드 청바지",shoes:"캔버스화",point:"백팩이나 에코백",photo:1,tip:"편안한 옷에 색상 하나를 포인트로 더해 봐."},
+ street:{top:"오버핏 티셔츠",bottom:"카고 팬츠 또는 와이드 데님",shoes:"스니커즈",point:"볼캡",photo:2,tip:"넉넉한 실루엣과 운동화로 활동적인 느낌을 완성해 봐."},
+ lovely:{top:"가디건 또는 부드러운 블라우스",bottom:"플리츠 스커트나 편한 팬츠",shoes:"플랫 슈즈 또는 스니커즈",point:"헤어핀",photo:0,tip:"파스텔이나 크림 계열 색을 활용하면 부드러운 분위기가 나."},
+ sporty:{top:"기능성 티셔츠 또는 후드",bottom:"조거 팬츠",shoes:"운동화",point:"캡 모자",photo:1,tip:"움직이기 편한 옷과 신발을 우선으로 골라 봐."},
+ classic:{top:"단정한 셔츠 또는 니트",bottom:"일자 팬츠",shoes:"로퍼 또는 단정한 운동화",point:"심플한 시계나 가방",photo:0,tip:"기본 아이템을 깔끔하게 맞추면 단정한 코디가 돼."}
+};
+const photos=[
+ "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=700&q=85",
+ "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85",
+ "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=85"
+];
+document.getElementById("photo").addEventListener("change",e=>{
+ const file=e.target.files[0]; if(!file)return;
+ if(!file.type.startsWith("image/")){alert("이미지 파일을 선택해 주세요.");return;}
+ const reader=new FileReader();
+ reader.onload=event=>{const img=document.getElementById("preview");img.src=event.target.result;img.style.display="block";};
+ reader.readAsDataURL(file);
+});
+document.getElementById("recommend").addEventListener("click",()=>{
+ const style=document.getElementById("style").value;
+ const weather=document.getElementById("weather").value;
+ const place=document.getElementById("place").value;
+ const outfit={...outfits[style]};
+ if(weather==="hot"){outfit.top="시원한 반팔 티셔츠";outfit.bottom="가벼운 면바지 또는 반바지";outfit.shoes="통풍이 좋은 신발";}
+ if(weather==="cold"){outfit.top="따뜻한 니트와 겉옷";outfit.bottom="따뜻한 긴바지";outfit.point="목도리";}
+ if(weather==="rain"){outfit.top="가벼운 긴팔 상의";outfit.bottom="편안한 긴바지";outfit.shoes="미끄럼에 주의할 수 있는 신발";outfit.point="우산";}
+ const places={school:"학교",friend:"친구와 외출",daily:"일상",event:"특별한 약속"};
+ document.getElementById("resultPhoto").src=photos[outfit.photo];
+ document.getElementById("details").innerHTML=
+  `<strong>👕 상의</strong>: ${outfit.top}<br><strong>👖 하의</strong>: ${outfit.bottom}<br><strong>👟 신발</strong>: ${outfit.shoes}<br><strong>🎀 포인트</strong>: ${outfit.point}<br><strong>📍 상황</strong>: ${places[place]}`;
+ document.getElementById("tip").textContent="💡 코디 팁: "+outfit.tip;
+ document.getElementById("result").style.display="block";
+ document.getElementById("result").scrollIntoView({behavior:"smooth",block:"start"});
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30716">(function(){try{var P="app:30716:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>스마트 쇼핑 비교 (Smart Shopping)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Pretendard / Inter / Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Scrollbar & Utility Styles */
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+    .card-hover {
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px -6px rgba(37, 99, 235, 0.12), 0 4px 10px -3px rgba(15, 23, 42, 0.06);
+    }
+    /* Custom Skeleton Shimmer */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .skeleton {
+      background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+    }
+    /* Hide scrollbar for horizontal chips on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#" onclick="resetToHome(event)" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-md shadow-brand-600/20 group-hover:bg-brand-700 transition-colors">
+          <i class="fa-solid fa-bag-shopping text-lg"></i>
+        </div>
+        <div>
+          <span class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900">스마트 쇼핑 비교</span>
+          <span class="hidden sm:inline-block ml-1.5 text-xs font-semibold text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full">Smart Shopping</span>
+        </div>
+      </a>
+
+      <!-- Right Status & Settings Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Data Mode Indicator Pill -->
+        <button onclick="openApiModal()" id="modeStatusBadge" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 transition-colors" title="데이터 연동 상태 확인">
+          <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          <span>테스트 데이터 (샘플 모드)</span>
+        </button>
+
+        <!-- API & Platform Status Settings Button -->
+        <button onclick="openApiModal()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors">
+          <i class="fa-solid fa-server text-brand-600"></i>
+          <span class="hidden md:inline">API 연동 및 플랫폼 상태</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+    <!-- Hero & Search Section -->
+    <section class="bg-white border-b border-slate-200 pt-8 pb-8 sm:pt-12 sm:pb-10">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+          한 번의 검색으로 <span class="text-brand-600">최저가 · 베스트셀러 · 최고 평점</span> 비교
+        </h1>
+        <p class="text-sm sm:text-base text-slate-500 mb-7 max-w-2xl mx-auto">
+          여러 쇼핑몰을 일일이 찾아다니지 마세요. 상품명만 입력하면 가격, 판매량, 구매자 평점을 분석해 가장 합리적인 상품을 추천해 드립니다.
+        </p>
+
+        <!-- Search Form -->
+        <form id="searchForm" onsubmit="handleSearchSubmit(event)" class="relative max-w-2xl mx-auto">
+          <div class="relative flex items-center w-full rounded-2xl border-2 border-brand-600 bg-white shadow-lg shadow-brand-600/10 focus-within:ring-4 focus-within:ring-brand-500/20 transition-all overflow-hidden">
+            <div class="pl-4 sm:pl-5 text-slate-400">
+              <i class="fa-solid fa-magnifying-glass text-lg"></i>
+            </div>
+            <input
+              type="text"
+              id="searchInput"
+              autocomplete="off"
+              placeholder="상품명 입력 (예: 무선 이어폰, 로봇청소기, 커피머신, 모니터, 영양제 등)"
+              class="w-full py-3.5 sm:py-4 px-3 sm:px-4 text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:outline-none"
+            />
+            <button
+              type="button"
+              id="clearInputBtn"
+              onclick="clearSearchInput()"
+              class="hidden p-2 text-slate-400 hover:text-slate-600 focus:outline-none"
+              aria-label="검색어 지우기"
+            >
+              <i class="fa-solid fa-circle-xmark"></i>
+            </button>
+            <button
+              type="submit"
+              class="m-1.5 px-5 sm:px-7 py-2.5 sm:py-3 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white font-bold text-sm sm:text-base transition-all whitespace-nowrap shadow-sm"
+            >
+              검색
+            </button>
+          </div>
+        </form>
+
+        <!-- Quick Category Suggestion Chips (확장된 인기 검색어) -->
+        <div class="mt-4 max-w-3xl mx-auto">
+          <div class="flex items-center justify-center flex-wrap gap-1.5 sm:gap-2">
+            <span class="text-xs font-semibold text-slate-400 mr-1">인기 검색어:</span>
+            <button type="button" onclick="quickSearch('무선 이어폰')" class="px-2.5 py-1 rounded-full text-xs font-medium bg-brand-50 text-brand-700 hover:bg-brand-100 border border-brand-200/70 transition-colors">🎧 무선 이어폰</button>
+            <button type="button" onclick="quickSearch('운동화')" class="px-2.5 py-1 rounded-full text-xs font-medium bg-brand-50 text-brand-700 hover:bg-brand-100 border border-brand-200/70 transition-colors">👟 운동화</button>
+            <button type="button" onclick="quickSearch('노트북')" class="px-2.5 py-1 rounded-full text-xs font-medium bg-brand-50 text-brand-700 hover:bg-brand-100 border border-brand-200/70 transition-colors">💻 노트북</button>
+            <button type="button" onclick="quickSearch('키보드')" class="px-2.5 py-1 rounded-full text-xs font-medium bg-brand-50 text-brand-700 hover:bg-brand-100 border border-brand-200/70 transition-colors">⌨️ 키보드</button>
+            <button type="button" onclick="quickSearch('가방')" class="px-2.5 py-1 rounded-full text-xs font-medium bg-brand-50 text-brand-700 hover:bg-brand-100 border border-brand-200/70 transition-colors">🎒 가방</button>
+            <button type="button" onclick="quickSearch('스마트폰')" class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700 border border-slate-200/80 transition-colors">📱 스마트폰</button>
+            <button type="button" onclick="quickSearch('스마트워치')" class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700 border border-slate-200/80 transition-colors">⌚ 스마트워치</button>
+            <button type="button" onclick="quickSearch('마우스')" class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700 border border-slate-200/80 transition-colors">🖱️ 마우스</button>
+            <button type="button" onclick="quickSearch('모니터')" class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700 border border-slate-200/80 transition-colors">🖥️ 모니터</button>
+            <button type="button" onclick="quickSearch('로봇청소기')" class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700 border border-slate-200/80 transition-colors">🤖 로봇청소기</button>
+            <button type="button" onclick="quickSearch('공기청정기')" class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700 border border-slate-200/80 transition-colors">🌬️ 공기청정기</button>
+            <button type="button" onclick="quickSearch('커피머신')" class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700 border border-slate-200/80 transition-colors">☕ 커피머신</button>
+            <button type="button" onclick="quickSearch('에어프라이어')" class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700 border border-slate-200/80 transition-colors">🍳 에어프라이어</button>
+            <button type="button" onclick="quickSearch('의자')" class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700 border border-slate-200/80 transition-colors">🪑 사무용 의자</button>
+            <button type="button" onclick="quickSearch('선크림')" class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700 border border-slate-200/80 transition-colors">🧴 선크림</button>
+            <button type="button" onclick="quickSearch('영양제')" class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-brand-50 hover:text-brand-700 border border-slate-200/80 transition-colors">💊 영양제</button>
+          </div>
+        </div>
+
+        <!-- Recent Search History Bar -->
+        <div id="recentHistoryContainer" class="mt-5 max-w-2xl mx-auto hidden">
+          <div class="flex items-center justify-between text-xs text-slate-500 mb-2 px-1">
+            <span class="font-semibold flex items-center gap-1.5">
+              <i class="fa-regular fa-clock text-slate-400"></i> 최근 검색 기록
+            </span>
+            <button type="button" onclick="clearAllHistory()" class="text-slate-400 hover:text-rose-600 transition-colors">
+              전체 삭제
+            </button>
+          </div>
+          <div id="recentHistoryList" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 justify-start sm:justify-center flex-wrap">
+            <!-- History chips injected by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Platform Integration Policy Banner -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+            <i class="fa-solid fa-circle-info"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-sm font-bold text-slate-800">쇼핑 플랫폼 API 연동 현황</h2>
+              <span id="bannerModeLabel" class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">현재: 테스트 샘플 데이터 모드</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">
+              실제 상품 검색을 위해서는 별도 백엔드 프록시 서버(.env 환경변수 API 키 관리) 연결이 필요하며, 미연결 시 테스트 샘플 데이터로 동작합니다.
+            </p>
+          </div>
+        </div>
+        <!-- Platform Badges -->
+        <div class="flex items-center flex-wrap gap-2 text-xs">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium" title="네이버 개발자센터 쇼핑 검색 Open API 연동 가능">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> 네이버 쇼핑 (API 가능)
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium" title="11번가 Open API 상품검색 연동 가능">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> 11번가 (API 가능)
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 font-medium" title="쿠팡 파트너스 가입 및 HMAC 서명 인증 필요">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> 쿠팡 (제휴승인 필요)
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-500 border border-slate-200 font-medium" title="일반 사용자 대상 공개 상품 검색 Open API 미제공">
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> G마켓·옥션 (공개API 미제공)
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Results Area -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+      <!-- Loading Skeleton State -->
+      <div id="loadingState" class="hidden">
+        <div class="flex flex-col items-center justify-center py-8 mb-6">
+          <div class="w-12 h-12 border-4 border-brand-200 border-t-brand-600 rounded-full animate-spin mb-3"></div>
+          <p class="text-base font-bold text-slate-800" id="loadingText">쇼핑몰 상품 데이터를 비교 분석하고 있습니다...</p>
+          <p class="text-xs text-slate-500 mt-1">최저가 · 베스트셀러 · 최고 평점 추출 중</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+            <div class="h-6 w-28 rounded-full skeleton"></div>
+            <div class="h-48 w-full rounded-xl skeleton"></div>
+            <div class="h-5 w-3/4 rounded skeleton"></div>
+            <div class="h-8 w-1/2 rounded skeleton"></div>
+            <div class="h-11 w-full rounded-xl skeleton"></div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+            <div class="h-6 w-28 rounded-full skeleton"></div>
+            <div class="h-48 w-full rounded-xl skeleton"></div>
+            <div class="h-5 w-3/4 rounded skeleton"></div>
+            <div class="h-8 w-1/2 rounded skeleton"></div>
+            <div class="h-11 w-full rounded-xl skeleton"></div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+            <div class="h-6 w-28 rounded-full skeleton"></div>
+            <div class="h-48 w-full rounded-xl skeleton"></div>
+            <div class="h-5 w-3/4 rounded skeleton"></div>
+            <div class="h-8 w-1/2 rounded skeleton"></div>
+            <div class="h-11 w-full rounded-xl skeleton"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty / No Results State -->
+      <div id="emptyState" class="hidden bg-white rounded-3xl border border-slate-200 p-10 sm:p-16 text-center max-w-2xl mx-auto my-6 shadow-sm">
+        <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4 text-2xl">
+          <i class="fa-solid fa-box-open"></i>
+        </div>
+        <h3 class="text-xl font-bold text-slate-900 mb-2">검색 결과가 없습니다</h3>
+        <p class="text-sm text-slate-500 mb-6" id="emptyStateMessage">
+          입력하신 상품과 일치하는 비교 정보를 찾지 못했습니다. 다른 키워드로 다시 검색해 보세요.
+        </p>
+        <div class="flex flex-wrap justify-center gap-2">
+          <button onclick="quickSearch('무선 이어폰')" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 transition-colors">
+            '무선 이어폰' 검색해보기
+          </button>
+          <button onclick="quickSearch('로봇청소기')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold hover:bg-slate-200 transition-colors">
+            '로봇청소기' 검색해보기
+          </button>
+          <button onclick="quickSearch('커피머신')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold hover:bg-slate-200 transition-colors">
+            '커피머신' 검색해보기
+          </button>
+        </div>
+      </div>
+
+      <!-- Results Dashboard (Top 3 Cards + Full Comparison List) -->
+      <div id="resultsDashboard" class="hidden space-y-10">
+
+        <!-- Section Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-brand-600 text-white">핵심 추천</span>
+              <span id="resultDataSourceTag" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                테스트 데이터
+              </span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1.5">
+              '<span id="searchedKeywordDisplay" class="text-brand-600"></span>' 맞춤 비교 추천 TOP 3
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500">
+            총 <strong id="totalMatchCount" class="text-slate-900">0</strong>개 상품 분석 결과 (동일 상품 중복 선정 가능)
+          </p>
+        </div>
+
+        <!-- TOP 3 RECOMMENDATION CARDS GRID -->
+        <div id="topThreeGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Card 1 (최저가 추천), Card 2 (베스트셀러), Card 3 (최고 평점) injected via JS -->
+        </div>
+
+        <!-- ALL COMPARISON ITEMS LIST & SORTING -->
+        <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-sm">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-list-check text-brand-600"></i>
+                전체 검색 상품 비교 목록
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">원하는 기준(가격순, 판매량순, 별점순)으로 정렬하여 세부 스펙을 비교하세요.</p>
+            </div>
+
+            <!-- Sort & Filter Controls -->
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex rounded-xl bg-slate-100 p-1" role="group">
+                <button type="button" onclick="changeSort('price_asc')" data-sort="price_asc" class="sort-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-brand-600 shadow-sm transition-all">
+                  낮은 가격순
+                </button>
+                <button type="button" onclick="changeSort('sales_desc')" data-sort="sales_desc" class="sort-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                  판매량순
+                </button>
+                <button type="button" onclick="changeSort('rating_desc')" data-sort="rating_desc" class="sort-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                  별점순
+                </button>
+                <button type="button" onclick="changeSort('price_desc')" data-sort="price_desc" class="sort-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                  높은 가격순
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Platform Filter Pills -->
+          <div class="flex items-center gap-2 flex-wrap py-3.5 border-b border-slate-100 text-xs">
+            <span class="font-bold text-slate-600 mr-1">쇼핑몰 필터:</span>
+            <button type="button" onclick="toggleMallFilter('ALL')" data-mall="ALL" class="mall-filter-btn px-3 py-1 rounded-full font-bold bg-brand-600 text-white transition-colors">
+              전체
+            </button>
+            <button type="button" onclick="toggleMallFilter('네이버 쇼핑')" data-mall="네이버 쇼핑" class="mall-filter-btn px-3 py-1 rounded-full font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">
+              네이버 쇼핑
+            </button>
+            <button type="button" onclick="toggleMallFilter('쿠팡')" data-mall="쿠팡" class="mall-filter-btn px-3 py-1 rounded-full font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">
+              쿠팡
+            </button>
+            <button type="button" onclick="toggleMallFilter('11번가')" data-mall="11번가" class="mall-filter-btn px-3 py-1 rounded-full font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">
+              11번가
+            </button>
+          </div>
+
+          <!-- Comparison Items Grid/List -->
+          <div id="allProductsList" class="divide-y divide-slate-100 mt-2">
+            <!-- List items injected via JS -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-slate-800">스마트 쇼핑 비교 (Smart Shopping)</span>
+        <span>|</span>
+        <span>합리적인 소비를 위한 다중 쇼핑몰 상품 분석 서비스</span>
+      </div>
+      <div class="text-center sm:text-right">
+        <p>※ 각 쇼핑몰의 Open API 이용 정책을 준수하며, API 키는 백엔드 서버 환경변수로 안전하게 보호됩니다.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- API Connection & Backend Architecture Modal -->
+  <div id="apiModal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:p-0">
+      <!-- Backdrop -->
+      <div onclick="closeApiModal()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"></div>
+
+      <!-- Modal Panel -->
+      <div class="relative inline-block w-full max-w-2xl p-6 sm:p-8 my-8 overflow-hidden text-left align-middle transition-all transform bg-white shadow-2xl rounded-3xl border border-slate-200">
+        <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center">
+              <i class="fa-solid fa-plug-circle-check text-lg"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900" id="modal-title">백엔드 API 연동 및 쇼핑몰 정책 안내</h3>
+              <p class="text-xs text-slate-500">실시간 데이터 연동을 위한 프록시 서버 설정 및 플랫폼별 지원 여부</p>
+            </div>
+          </div>
+          <button onclick="closeApiModal()" class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center transition-colors">
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+
+        <div class="mt-5 space-y-5 max-h-[70vh] overflow-y-auto pr-1">
+          <!-- Mode Switcher & Backend Endpoint Configuration -->
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold text-slate-800">데이터 동작 모드 선택</span>
+              <span id="modalConnectionBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">
+                테스트 샘플 모드 활성
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button type="button" onclick="setDataMode('sample')" id="btnModeSample" class="p-3 rounded-xl border-2 border-brand-600 bg-brand-50/60 text-left transition-all">
+                <div class="text-xs font-extrabold text-brand-700 flex items-center gap-1.5">
+                  <i class="fa-solid fa-flask"></i> 테스트 데이터 (샘플 모드)
+                </div>
+                <p class="text-[11px] text-slate-600 mt-1">백엔드 서버 없이도 검색·정렬·추천 알고리즘을 즉시 테스트합니다.</p>
+              </button>
+
+              <button type="button" onclick="setDataMode('live')" id="btnModeLive" class="p-3 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-left transition-all">
+                <div class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
+                  <i class="fa-solid fa-cloud-arrow-down text-brand-600"></i> 실제 백엔드 API 연동 모드
+                </div>
+                <p class="text-[11px] text-slate-500 mt-1">연결된 Node.js 백엔드 프록시 서버에서 실시간 쇼핑몰 데이터를 가져옵니다.</p>
+              </button>
+            </div>
+
+            <!-- Backend Endpoint Input -->
+            <div class="pt-2">
+              <label for="backendUrlInput" class="block text-xs font-bold text-slate-700 mb-1">
+                백엔드 API 엔드포인트 URL (API 키는 서버 .env 파일에서 관리)
+              </label>
+              <div class="flex gap-2">
+                <input
+                  type="url"
+                  id="backendUrlInput"
+                  value="http://localhost:3000/api/products/search"
+                  class="flex-1 px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:outline-none focus:border-brand-600"
+                  placeholder="http://localhost:3000/api/products/search"
+                />
+                <button type="button" onclick="testBackendConnection()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold whitespace-nowrap transition-colors">
+                  연결 테스트
+                </button>
+              </div>
+              <p id="connectionTestFeedback" class="text-[11px] text-slate-500 mt-1.5">
+                ※ 프론트엔드 코드에는 어떠한 API 키도 저장되지 않습니다.
+              </p>
+            </div>
+          </div>
+
+          <!-- Platform-by-Platform API Policy Table -->
+          <div>
+            <h4 class="text-sm font-extrabold text-slate-900 mb-2.5">주요 쇼핑 플랫폼 API 제공 및 연동 정책</h4>
+            <div class="border border-slate-200 rounded-2xl overflow-hidden text-xs">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-slate-50 text-slate-700 font-bold border-b border-slate-200">
+                  <tr>
+                    <th class="py-2.5 px-3">플랫폼</th>
+                    <th class="py-2.5 px-3">연동 상태</th>
+                    <th class="py-2.5 px-3">API 인증 및 정책 조건</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr>
+                    <td class="py-2.5 px-3 font-bold text-slate-900">네이버 쇼핑</td>
+                    <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold">연동 가능</span></td>
+                    <td class="py-2.5 px-3 text-slate-600">Naver Developers 쇼핑 검색 API (<code class="bg-slate-100 px-1 rounded">X-Naver-Client-Id/Secret</code> 서버 헤더 인증)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-bold text-slate-900">11번가</td>
+                    <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold">연동 가능</span></td>
+                    <td class="py-2.5 px-3 text-slate-600">11번가 Open API 상품검색 서비스 (발급받은 <code class="bg-slate-100 px-1 rounded">openApiKey</code> 서버 호출)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-bold text-slate-900">쿠팡</td>
+                    <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700 font-bold">조건부 가능</span></td>
+                    <td class="py-2.5 px-3 text-slate-600">쿠팡 파트너스 최종 승인 후 Access/Secret Key 기반 HMAC-SHA256 서명 인증 필요</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-bold text-slate-900">G마켓</td>
+                    <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 font-bold">연동 불가</span></td>
+                    <td class="py-2.5 px-3 text-slate-600">일반 개발자 대상 실시간 상품 검색 Open API 미제공 (셀러 전용 ESM API만 존재)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-bold text-slate-900">옥션</td>
+                    <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 font-bold">연동 불가</span></td>
+                    <td class="py-2.5 px-3 text-slate-600">일반 개발자 대상 실시간 상품 검색 Open API 미제공 (무단 크롤링 이용약관 위반)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
+          <button type="button" onclick="closeApiModal()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold transition-colors">
+            확인 및 닫기
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Message / Toast Notification Modal (Replaces alert) -->
+  <div id="noticeModal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true">
+    <div class="flex items-center justify-center min-h-screen px-4 text-center">
+      <div onclick="closeNoticeModal()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs transition-opacity"></div>
+      <div class="relative inline-block w-full max-w-md p-6 overflow-hidden text-left align-middle transition-all transform bg-white shadow-xl rounded-2xl border border-slate-200">
+        <div class="flex items-start gap-3.5">
+          <div id="noticeIconBox" class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 text-lg">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+          <div class="flex-1">
+            <h4 id="noticeTitle" class="text-base font-extrabold text-slate-900">안내</h4>
+            <p id="noticeBody" class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
+          </div>
+        </div>
+        <div class="mt-5 flex justify-end gap-2">
+          <button type="button" onclick="openApiModalFromNotice()" id="noticeConfigBtn" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors">
+            API 연동 설정 보기
+          </button>
+          <button type="button" onclick="closeNoticeModal()" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-colors">
+            확인
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 스마트 쇼핑 비교 (Smart Shopping) - Frontend Application Logic
+     * ============================================================================
+     */
+
+    const state = {
+      mode: localStorage.getItem('smart_shopping_mode') || 'sample', // 'sample' | 'live'
+      backendUrl: localStorage.getItem('smart_shopping_backend_url') || 'http://localhost:3000/api/products/search',
+      currentKeyword: '',
+      rawResults: [],
+      filteredResults: [],
+      sortBy: 'price_asc',
+      selectedMall: 'ALL',
+      searchHistory: JSON.parse(localStorage.getItem('smart_shopping_history') || '[]')
+    };
+
+    /**
+     * 대폭 확장된 인기 상품 테스트 샘플 카탈로그 (16개 카테고리, 49종 상품)
+     * 주의: 실제 API 연결 전 검증용 데이터이므로 productUrl은 null로 설정됩니다.
+     */
+    const TEST_SAMPLE_CATALOG = [
+      // 1. 무선 이어폰
+      {
+        id: 'sample-ear-1',
+        category: '무선 이어폰',
+        keywords: ['무선 이어폰', '이어폰', '블루투스 이어폰', '노이즈캔슬링', '에어팟', '버즈'],
+        title: '소닉프로 ANC 노이즈캔슬링 무선 블루투스 이어폰 S1',
+        price: 54900,
+        salesCount: 18420,
+        rating: 4.8,
+        reviewCount: 3412,
+        mallName: '네이버 쇼핑',
+        imageUrl: 'https://placehold.co/400x400/eff6ff/2563eb?text=SonicPro+ANC',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-ear-2',
+        category: '무선 이어폰',
+        keywords: ['무선 이어폰', '이어폰', '블루투스 이어폰', '가성비 이어폰'],
+        title: '에어버즈 라이트 초경량 커널형 무선 이어폰',
+        price: 32800,
+        salesCount: 9240,
+        rating: 4.5,
+        reviewCount: 1280,
+        mallName: '11번가',
+        imageUrl: 'https://placehold.co/400x400/f1f5f9/334155?text=AirBuds+Lite',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-ear-3',
+        category: '무선 이어폰',
+        keywords: ['무선 이어폰', '이어폰', '블루투스 이어폰', '하이파이'],
+        title: '오디오랩 스튜디오 마스터 무선 이어폰 Pro',
+        price: 129000,
+        salesCount: 6410,
+        rating: 4.9,
+        reviewCount: 2195,
+        mallName: '쿠팡',
+        imageUrl: 'https://placehold.co/400x400/eef2ff/4f46e5?text=AudioLab+Pro',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-ear-4',
+        category: '무선 이어폰',
+        keywords: ['무선 이어폰', '이어폰'],
+        title: '데일리팟 듀얼마이크 통화품질 무선 이어폰',
+        price: 41500,
+        salesCount: 12100,
+        rating: 4.6,
+        reviewCount: 1890,
+        mallName: '네이버 쇼핑',
+        imageUrl: 'https://placehold.co/400x400/f8fafc/0f172a?text=DailyPod',
+        productUrl: null,
+        isTestData: true
+      },
+
+      // 2. 운동화
+      {
+        id: 'sample-shoe-1',
+        category: '운동화',
+        keywords: ['운동화', '러닝화', '스니커즈', '신발', '워킹화'],
+        title: '클라우드런 에어쿠션 초경량 데일리 러닝화',
+        price: 48900,
+        salesCount: 24500,
+        rating: 4.7,
+        reviewCount: 5120,
+        mallName: '쿠팡',
+        imageUrl: 'https://placehold.co/400x400/eff6ff/1d4ed8?text=CloudRun+Air',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-shoe-2',
+        category: '운동화',
+        keywords: ['운동화', '스니커즈', '신발', '단화'],
+        title: '코트클래식 화이트 레더 남녀공용 스니커즈',
+        price: 39000,
+        salesCount: 14300,
+        rating: 4.6,
+        reviewCount: 2940,
+        mallName: '11번가',
+        imageUrl: 'https://placehold.co/400x400/f1f5f9/1e293b?text=Court+Classic',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-shoe-3',
+        category: '운동화',
+        keywords: ['운동화', '러닝화', '마라톤화'],
+        title: '프로페이스 카본플레이트 반발력 마라톤 러닝화',
+        price: 118000,
+        salesCount: 7850,
+        rating: 4.9,
+        reviewCount: 1640,
+        mallName: '네이버 쇼핑',
+        imageUrl: 'https://placehold.co/400x400/ecfdf5/047857?text=ProPace+Carbon',
+        productUrl: null,
+        isTestData: true
+      },
+
+      // 3. 노트북
+      {
+        id: 'sample-laptop-1',
+        category: '노트북',
+        keywords: ['노트북', '울트라북', '사무용 노트북', '랩탑', '맥북'],
+        title: '슬림북 15 인텔 코어 i5 16GB RAM 512GB SSD 사무용 노트북',
+        price: 689000,
+        salesCount: 8320,
+        rating: 4.7,
+        reviewCount: 1520,
+        mallName: '네이버 쇼핑',
+        imageUrl: 'https://placehold.co/400x400/eff6ff/2563eb?text=SlimBook+15',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-laptop-2',
+        category: '노트북',
+        keywords: ['노트북', '가성비 노트북', '인강용 노트북'],
+        title: '에듀북 14 FHD IPS 대학생 인강·문서작업 가성비 노트북',
+        price: 499000,
+        salesCount: 5190,
+        rating: 4.5,
+        reviewCount: 890,
+        mallName: '11번가',
+        imageUrl: 'https://placehold.co/400x400/f1f5f9/334155?text=EduBook+14',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-laptop-3',
+        category: '노트북',
+        keywords: ['노트북', '게이밍 노트북', '영상편집 노트북'],
+        title: '크리에이터 프로 16 OLED 고성능 그래픽 노트북',
+        price: 1490000,
+        salesCount: 3940,
+        rating: 4.9,
+        reviewCount: 1120,
+        mallName: '쿠팡',
+        imageUrl: 'https://placehold.co/400x400/eef2ff/3730a3?text=Creator+Pro+16',
+        productUrl: null,
+        isTestData: true
+      },
+
+      // 4. 키보드
+      {
+        id: 'sample-kbd-1',
+        category: '키보드',
+        keywords: ['키보드', '기계식 키보드', '무선 키보드', '저소음 키보드'],
+        title: '키크래프트 K87 유무선 핫스왑 저소음 적축 기계식 키보드',
+        price: 64000,
+        salesCount: 15600,
+        rating: 4.9,
+        reviewCount: 4120,
+        mallName: '네이버 쇼핑',
+        imageUrl: 'https://placehold.co/400x400/eff6ff/1d4ed8?text=KeyCraft+K87',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-kbd-2',
+        category: '키보드',
+        keywords: ['키보드', '무선 키보드', '사무용 키보드'],
+        title: '오피스슬림 멀티페어링 블루투스 무선 키보드',
+        price: 24900,
+        salesCount: 19800,
+        rating: 4.6,
+        reviewCount: 3810,
+        mallName: '쿠팡',
+        imageUrl: 'https://placehold.co/400x400/f1f5f9/475569?text=OfficeSlim+BT',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-kbd-3',
+        category: '키보드',
+        keywords: ['키보드', '게이밍 키보드'],
+        title: '타이탄 RGB 텐키리스 게이밍 기계식 키보드',
+        price: 49500,
+        salesCount: 8740,
+        rating: 4.7,
+        reviewCount: 1650,
+        mallName: '11번가',
+        imageUrl: 'https://placehold.co/400x400/fef2f2/b91c1c?text=Titan+RGB',
+        productUrl: null,
+        isTestData: true
+      },
+
+      // 5. 가방
+      {
+        id: 'sample-bag-1',
+        category: '가방',
+        keywords: ['가방', '백팩', '노트북 백팩', '직장인 가방'],
+        title: '어반쉴드 16인치 노트북 수납 생활방수 비즈니스 백팩',
+        price: 45900,
+        salesCount: 16200,
+        rating: 4.8,
+        reviewCount: 3290,
+        mallName: '쿠팡',
+        imageUrl: 'https://placehold.co/400x400/eff6ff/1e3a8a?text=UrbanShield+Pack',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-bag-2',
+        category: '가방',
+        keywords: ['가방', '크로스백', '메신저백', '숄더백', '에코백'],
+        title: '모던캔버스 데일리 캐주얼 크로스 메신저백',
+        price: 23500,
+        salesCount: 11400,
+        rating: 4.5,
+        reviewCount: 1950,
+        mallName: '11번가',
+        imageUrl: 'https://placehold.co/400x400/f1f5f9/334155?text=Modern+Canvas',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-bag-3',
+        category: '가방',
+        keywords: ['가방', '백팩', '여행용 백팩', '캐리어'],
+        title: '트래블맥스 기내용 확장형 대용량 여행 백팩',
+        price: 79000,
+        salesCount: 6890,
+        rating: 4.9,
+        reviewCount: 1480,
+        mallName: '네이버 쇼핑',
+        imageUrl: 'https://placehold.co/400x400/ecfdf5/065f46?text=TravelMax+Pack',
+        productUrl: null,
+        isTestData: true
+      },
+
+      // 6. 스마트폰 / 태블릿
+      {
+        id: 'sample-phone-1',
+        category: '스마트폰',
+        keywords: ['스마트폰', '휴대폰', '핸드폰', '갤럭시', '아이폰', '자급제'],
+        title: '갤럭시 S25 256GB 자급제 공기계 공식 인증',
+        price: 1089000,
+        salesCount: 14200,
+        rating: 4.9,
+        reviewCount: 4810,
+        mallName: '쿠팡',
+        imageUrl: 'https://placehold.co/400x400/eff6ff/1d4ed8?text=Galaxy+S25',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-phone-2',
+        category: '스마트폰',
+        keywords: ['스마트폰', '휴대폰', '효도폰', '보급형 스마트폰', '자급제'],
+        title: '갤럭시 A36 5G 128GB 자급제 가성비 스마트폰',
+        price: 429000,
+        salesCount: 19300,
+        rating: 4.7,
+        reviewCount: 3120,
+        mallName: '네이버 쇼핑',
+        imageUrl: 'https://placehold.co/400x400/f1f5f9/334155?text=Galaxy+A36',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-phone-3',
+        category: '스마트폰',
+        keywords: ['스마트폰', '아이폰', '태블릿', '아이패드'],
+        title: '아이폰 16 128GB 자급제 정품 국내발송',
+        price: 1190000,
+        salesCount: 11850,
+        rating: 4.9,
+        reviewCount: 3940,
+        mallName: '11번가',
+        imageUrl: 'https://placehold.co/400x400/eef2ff/4338ca?text=iPhone+16',
+        productUrl: null,
+        isTestData: true
+      },
+
+      // 7. 스마트워치
+      {
+        id: 'sample-watch-1',
+        category: '스마트워치',
+        keywords: ['스마트워치', '애플워치', '갤럭시워치', '스마트밴드', '시계'],
+        title: '핏밴드 프로 AMOLED GPS 심박수·수면측정 스마트워치',
+        price: 59000,
+        salesCount: 22400,
+        rating: 4.6,
+        reviewCount: 4520,
+        mallName: '쿠팡',
+        imageUrl: 'https://placehold.co/400x400/f1f5f9/0f172a?text=FitBand+Pro',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-watch-2',
+        category: '스마트워치',
+        keywords: ['스마트워치', '갤럭시워치', '워치'],
+        title: '갤럭시 워치7 44mm 블루투스 알루미늄 케이스',
+        price: 289000,
+        salesCount: 13700,
+        rating: 4.8,
+        reviewCount: 2890,
+        mallName: '네이버 쇼핑',
+        imageUrl: 'https://placehold.co/400x400/eff6ff/2563eb?text=Galaxy+Watch7',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-watch-3',
+        category: '스마트워치',
+        keywords: ['스마트워치', '애플워치', '워치'],
+        title: '애플워치 시리즈10 46mm GPS 스포츠밴드 정품',
+        price: 569000,
+        salesCount: 9400,
+        rating: 4.9,
+        reviewCount: 2410,
+        mallName: '11번가',
+        imageUrl: 'https://placehold.co/400x400/eef2ff/3730a3?text=Apple+Watch+10',
+        productUrl: null,
+        isTestData: true
+      },
+
+      // 8. 마우스
+      {
+        id: 'sample-mouse-1',
+        category: '마우스',
+        keywords: ['마우스', '무선 마우스', '버티컬 마우스', '게이밍 마우스'],
+        title: '에르고그립 손목보호 저소음 무선 버티컬 마우스',
+        price: 26900,
+        salesCount: 21500,
+        rating: 4.7,
+        reviewCount: 5410,
+        mallName: '쿠팡',
+        imageUrl: 'https://placehold.co/400x400/eff6ff/1d4ed8?text=ErgoGrip+Mouse',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-mouse-2',
+        category: '마우스',
+        keywords: ['마우스', '무소음 마우스', '사무용 마우스'],
+        title: '슬림클릭 블루투스 듀얼모드 초경량 무소음 마우스',
+        price: 15800,
+        salesCount: 28900,
+        rating: 4.5,
+        reviewCount: 6120,
+        mallName: '11번가',
+        imageUrl: 'https://placehold.co/400x400/f1f5f9/475569?text=SlimClick+BT',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-mouse-3',
+        category: '마우스',
+        keywords: ['마우스', '게이밍 마우스', '초경량 마우스'],
+        title: '프로에임 54g 초경량 26000DPI 무선 게이밍 마우스',
+        price: 89000,
+        salesCount: 9850,
+        rating: 4.9,
+        reviewCount: 2340,
+        mallName: '네이버 쇼핑',
+        imageUrl: 'https://placehold.co/400x400/fef2f2/b91c1c?text=ProAim+54g',
+        productUrl: null,
+        isTestData: true
+      },
+
+      // 9. 모니터
+      {
+        id: 'sample-mon-1',
+        category: '모니터',
+        keywords: ['모니터', '게이밍 모니터', '27인치 모니터', '32인치 모니터', '4K 모니터'],
+        title: '비전뷰 27인치 FHD 100Hz 아이케어 사무용 모니터',
+        price: 139000,
+        salesCount: 16400,
+        rating: 4.6,
+        reviewCount: 3290,
+        mallName: '11번가',
+        imageUrl: 'https://placehold.co/400x400/f1f5f9/334155?text=VisionView+27',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-mon-2',
+        category: '모니터',
+        keywords: ['모니터', '게이밍 모니터', 'QHD 모니터'],
+        title: '울트라기어 27인치 QHD 180Hz Fast IPS 게이밍 모니터',
+        price: 329000,
+        salesCount: 14800,
+        rating: 4.9,
+        reviewCount: 4120,
+        mallName: '쿠팡',
+        imageUrl: 'https://placehold.co/400x400/eff6ff/1d4ed8?text=QHD+180Hz',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-mon-3',
+        category: '모니터',
+        keywords: ['모니터', '4K 모니터', 'USB-C 모니터'],
+        title: '크리에이터 32인치 4K UHD USB-C PD65W 전문가용 모니터',
+        price: 449000,
+        salesCount: 6210,
+        rating: 4.8,
+        reviewCount: 1490,
+        mallName: '네이버 쇼핑',
+        imageUrl: 'https://placehold.co/400x400/eef2ff/3730a3?text=4K+UHD+32',
+        productUrl: null,
+        isTestData: true
+      },
+
+      // 10. 로봇청소기 / 청소기
+      {
+        id: 'sample-vac-1',
+        category: '로봇청소기',
+        keywords: ['로봇청소기', '청소기', '물걸레 로봇청소기', '무선청소기'],
+        title: '클린봇 S8 LiDAR 센서 흡입+물걸레 겸용 로봇청소기',
+        price: 279000,
+        salesCount: 11200,
+        rating: 4.6,
+        reviewCount: 2450,
+        mallName: '11번가',
+        imageUrl: 'https://placehold.co/400x400/f1f5f9/334155?text=CleanBot+S8',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-vac-2',
+        category: '로봇청소기',
+        keywords: ['로봇청소기', '청소기', '올인원 로봇청소기'],
+        title: '로보맥스 Q Revo 온수물걸레 세척·열풍건조 올인원 로봇청소기',
+        price: 899000,
+        salesCount: 15900,
+        rating: 4.9,
+        reviewCount: 5380,
+        mallName: '네이버 쇼핑',
+        imageUrl: 'https://placehold.co/400x400/eff6ff/1d4ed8?text=RoboMax+AllInOne',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-vac-3',
+        category: '로봇청소기',
+        keywords: ['로봇청소기', '청소기'],
+        title: '스마트스위프 자동먼지비움 스테이션 로봇청소기',
+        price: 549000,
+        salesCount: 8740,
+        rating: 4.8,
+        reviewCount: 1920,
+        mallName: '쿠팡',
+        imageUrl: 'https://placehold.co/400x400/ecfdf5/047857?text=SmartSweep',
+        productUrl: null,
+        isTestData: true
+      },
+
+      // 11. 공기청정기 / 가습기
+      {
+        id: 'sample-air-1',
+        category: '공기청정기',
+        keywords: ['공기청정기', '원룸 공기청정기', '미세먼지', '가습기'],
+        title: '퓨어브리즈 H13 헤파필터 원룸·침실용 미니 공기청정기',
+        price: 79000,
+        salesCount: 18700,
+        rating: 4.7,
+        reviewCount: 4190,
+        mallName: '쿠팡',
+        imageUrl: 'https://placehold.co/400x400/f1f5f9/334155?text=PureBreeze+Mini',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-air-2',
+        category: '공기청정기',
+        keywords: ['공기청정기', '거실 공기청정기', '대형 공기청정기'],
+        title: '에어마스터 20평형 초미세먼지·탈취 듀얼필터 공기청정기',
+        price: 239000,
+        salesCount: 13400,
+        rating: 4.9,
+        reviewCount: 3650,
+        mallName: '네이버 쇼핑',
+        imageUrl: 'https://placehold.co/400x400/eff6ff/2563eb?text=AirMaster+20',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-air-3',
+        category: '공기청정기',
+        keywords: ['공기청정기', '펫 공기청정기'],
+        title: '펫케어 360도 무드등 공기청정기 (탈취강화 필터)',
+        price: 169000,
+        salesCount: 7920,
+        rating: 4.8,
+        reviewCount: 1580,
+        mallName: '11번가',
+        imageUrl: 'https://placehold.co/400x400/ecfdf5/065f46?text=PetCare+360',
+        productUrl: null,
+        isTestData: true
+      },
+
+      // 12. 커피머신
+      {
+        id: 'sample-coffee-1',
+        category: '커피머신',
+        keywords: ['커피머신', '캡슐커피머신', '에스프레소 머신', '커피메이커'],
+        title: '바리스타 미니 원터치 캡슐 커피머신 (웰컴캡슐 14개 증정)',
+        price: 99000,
+        salesCount: 23100,
+        rating: 4.8,
+        reviewCount: 6420,
+        mallName: '쿠팡',
+        imageUrl: 'https://placehold.co/400x400/fef3c7/92400e?text=Barista+Mini',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-coffee-2',
+        category: '커피머신',
+        keywords: ['커피머신', '반자동 커피머신', '에스프레소 머신'],
+        title: '크레마홈 20기압 스팀밀크 반자동 에스프레소 머신',
+        price: 148000,
+        salesCount: 9640,
+        rating: 4.7,
+        reviewCount: 2180,
+        mallName: '11번가',
+        imageUrl: 'https://placehold.co/400x400/f1f5f9/334155?text=CremaHome+20',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-coffee-3',
+        category: '커피머신',
+        keywords: ['커피머신', '전자동 커피머신', '원두 커피머신'],
+        title: '카페프로 원두분쇄 아메리카노·라떼 전자동 커피머신',
+        price: 489000,
+        salesCount: 7420,
+        rating: 4.9,
+        reviewCount: 2890,
+        mallName: '네이버 쇼핑',
+        imageUrl: 'https://placehold.co/400x400/eff6ff/1e3a8a?text=CafePro+Auto',
+        productUrl: null,
+        isTestData: true
+      },
+
+      // 13. 에어프라이어
+      {
+        id: 'sample-fry-1',
+        category: '에어프라이어',
+        keywords: ['에어프라이어', '스텐 에어프라이어', '오븐형 에어프라이어', '주방가전'],
+        title: '쿡마스터 5.5L 대용량 바스켓형 에어프라이어',
+        price: 58900,
+        salesCount: 26800,
+        rating: 4.7,
+        reviewCount: 7150,
+        mallName: '쿠팡',
+        imageUrl: 'https://placehold.co/400x400/f1f5f9/334155?text=CookMaster+5.5L',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-fry-2',
+        category: '에어프라이어',
+        keywords: ['에어프라이어', '올스텐 에어프라이어', '오븐형 에어프라이어'],
+        title: '퓨어스텐 16L 풀스테인리스 로티세리 오븐형 에어프라이어',
+        price: 139000,
+        salesCount: 14900,
+        rating: 4.9,
+        reviewCount: 4320,
+        mallName: '네이버 쇼핑',
+        imageUrl: 'https://placehold.co/400x400/eff6ff/1d4ed8?text=PureSten+16L',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-fry-3',
+        category: '에어프라이어',
+        keywords: ['에어프라이어', '미니 에어프라이어'],
+        title: '글래스뷰 투명 유리바스켓 4.2L 에어프라이어',
+        price: 74000,
+        salesCount: 9120,
+        rating: 4.8,
+        reviewCount: 1840,
+        mallName: '11번가',
+        imageUrl: 'https://placehold.co/400x400/ecfdf5/047857?text=GlassView+4.2L',
+        productUrl: null,
+        isTestData: true
+      },
+
+      // 14. 의자 (사무용 / 게이밍)
+      {
+        id: 'sample-chair-1',
+        category: '의자',
+        keywords: ['의자', '사무용 의자', '컴퓨터 의자', '게이밍 의자', '메쉬 의자', '책상 의자'],
+        title: '에어메쉬 요추지지 헤드레스트 컴퓨터 사무용 의자',
+        price: 89000,
+        salesCount: 19400,
+        rating: 4.7,
+        reviewCount: 4890,
+        mallName: '쿠팡',
+        imageUrl: 'https://placehold.co/400x400/f1f5f9/334155?text=AirMesh+Chair',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-chair-2',
+        category: '의자',
+        keywords: ['의자', '게이밍 의자', '리클라이너 의자'],
+        title: '프로게이머 165도 틸팅 발받침 리클라이너 게이밍 의자',
+        price: 149000,
+        salesCount: 12300,
+        rating: 4.8,
+        reviewCount: 2940,
+        mallName: '11번가',
+        imageUrl: 'https://placehold.co/400x400/fef2f2/b91c1c?text=ProGamer+Chair',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-chair-3',
+        category: '의자',
+        keywords: ['의자', '인체공학 의자', '사무용 의자'],
+        title: '오피스랩 풀메쉬 4D 팔걸이 인체공학 태스크 체어',
+        price: 259000,
+        salesCount: 6850,
+        rating: 4.9,
+        reviewCount: 1920,
+        mallName: '네이버 쇼핑',
+        imageUrl: 'https://placehold.co/400x400/eff6ff/1d4ed8?text=OfficeLab+Ergo',
+        productUrl: null,
+        isTestData: true
+      },
+
+      // 15. 선크림 / 스킨케어
+      {
+        id: 'sample-sun-1',
+        category: '선크림',
+        keywords: ['선크림', '자외선차단제', '무기자차 선크림', '유기자차 선크림', '화장품'],
+        title: '워터풀 히알루론산 백탁없는 수분 선크림 50ml 1+1',
+        price: 16900,
+        salesCount: 34200,
+        rating: 4.8,
+        reviewCount: 8920,
+        mallName: '네이버 쇼핑',
+        imageUrl: 'https://placehold.co/400x400/eff6ff/2563eb?text=Waterful+SPF50',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-sun-2',
+        category: '선크림',
+        keywords: ['선크림', '톤업 선크림', '무기자차 선크림'],
+        title: '마일드 시카 민감성 피부용 무기자차 톤업 선크림 50ml',
+        price: 12500,
+        salesCount: 21500,
+        rating: 4.6,
+        reviewCount: 4120,
+        mallName: '11번가',
+        imageUrl: 'https://placehold.co/400x400/ecfdf5/047857?text=Mild+Cica+Sun',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-sun-3',
+        category: '선크림',
+        keywords: ['선크림', '선스틱', '자외선차단제'],
+        title: '더마쉴드 보송 세범컨트롤 선크림 대용량 80ml',
+        price: 21900,
+        salesCount: 15800,
+        rating: 4.9,
+        reviewCount: 3740,
+        mallName: '쿠팡',
+        imageUrl: 'https://placehold.co/400x400/fef3c7/92400e?text=DermaShield+80ml',
+        productUrl: null,
+        isTestData: true
+      },
+
+      // 16. 영양제 / 유산균
+      {
+        id: 'sample-sup-1',
+        category: '영양제',
+        keywords: ['영양제', '유산균', '오메가3', '비타민', '멀티비타민', '건강기능식품'],
+        title: '데일리바이오 100억 보장 패밀리 생유산균 60캡슐 (2개월분)',
+        price: 18900,
+        salesCount: 38900,
+        rating: 4.8,
+        reviewCount: 9410,
+        mallName: '쿠팡',
+        imageUrl: 'https://placehold.co/400x400/ecfdf5/047857?text=DailyBio+100B',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-sup-2',
+        category: '영양제',
+        keywords: ['영양제', '오메가3', '알티지 오메가3'],
+        title: '퓨어알티지 초임계 rTG 오메가3 비타민D+E 60캡슐',
+        price: 24500,
+        salesCount: 27400,
+        rating: 4.9,
+        reviewCount: 6820,
+        mallName: '네이버 쇼핑',
+        imageUrl: 'https://placehold.co/400x400/eff6ff/1d4ed8?text=Pure+rTG+Omega3',
+        productUrl: null,
+        isTestData: true
+      },
+      {
+        id: 'sample-sup-3',
+        category: '영양제',
+        keywords: ['영양제', '멀티비타민', '종합비타민', '비타민'],
+        title: '바이탈맥스 23종 고함량 멀티비타민 미네랄 90정',
+        price: 15900,
+        salesCount: 19200,
+        rating: 4.7,
+        reviewCount: 3950,
+        mallName: '11번가',
+        imageUrl: 'https://placehold.co/400x400/fef3c7/92400e?text=VitalMax+Multi',
+        productUrl: null,
+        isTestData: true
+      }
+    ];
+
+    // 초기화
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('clearInputBtn');
+
+      searchInput.addEventListener('input', () => {
+        if (searchInput.value.trim().length > 0) {
+          clearBtn.classList.remove('hidden');
+        } else {
+          clearBtn.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('backendUrlInput').value = state.backendUrl;
+      updateModeUI();
+      renderRecentHistory();
+
+      // 초기 방문 시 사용자에게 즉시 동작 모습을 보여주기 위해 기본 추천 검색어('무선 이어폰') 실행
+      quickSearch('무선 이어폰', false);
+    });
+
+    // 검색 폼 제출 핸들러
+    function handleSearchSubmit(event) {
+      event.preventDefault();
+      const keyword = document.getElementById('searchInput').value.trim();
+      if (!keyword) {
+        showNotice('검색어를 입력해 주세요', '비교하고 싶은 상품명(예: 무선 이어폰, 로봇청소기, 커피머신, 모니터 등)을 입력한 뒤 검색 버튼을 눌러주세요.', false);
+        document.getElementById('searchInput').focus();
+        return;
+      }
+      executeSearch(keyword, true);
+    }
+
+    // 추천 검색어 및 히스토리 클릭 핸들러
+    function quickSearch(keyword, saveHistory = true) {
+      const searchInput = document.getElementById('searchInput');
+      searchInput.value = keyword;
+      document.getElementById('clearInputBtn').classList.remove('hidden');
+      executeSearch(keyword, saveHistory);
+    }
+
+    function clearSearchInput() {
+      const searchInput = document.getElementById('searchInput');
+      searchInput.value = '';
+      document.getElementById('clearInputBtn').classList.add('hidden');
+      searchInput.focus();
+    }
+
+    function resetToHome(event) {
+      if (event) event.preventDefault();
+      quickSearch('무선 이어폰', false);
+    }
+
+    /**
+     * 핵심 검색 실행 함수 (테스트 샘플 모드 / 실제 백엔드 API 모드 분기)
+     */
+    async function executeSearch(keyword, saveToHistory = true) {
+      state.currentKeyword = keyword;
+      state.selectedMall = 'ALL';
+      state.sortBy = 'price_asc';
+
+      if (saveToHistory) {
+        addSearchHistory(keyword);
+      }
+
+      // UI 상태 전환: 로딩 시작
+      document.getElementById('resultsDashboard').classList.add('hidden');
+      document.getElementById('emptyState').classList.add('hidden');
+      document.getElementById('loadingState').classList.remove('hidden');
+      document.getElementById('loadingText').textContent = `'${keyword}' 상품 정보를 비교 분석하고 있습니다...`;
+
+      try {
+        let products = [];
+
+        if (state.mode === 'live') {
+          // 실제 백엔드 API 프록시 서버 호출
+          const url = new URL(state.backendUrl);
+          url.searchParams.set('query', keyword);
+
+          const response = await fetch(url.toString(), {
+            method: 'GET',
+            headers: { 'Accept': 'application/json' }
+          });
+
+          if (!response.ok) {
+            throw new Error(`백엔드 API 응답 오류 (HTTP ${response.status})`);
+          }
+
+          const data = await response.json();
+          products = Array.isArray(data.items) ? data.items : [];
+        } else {
+          // 테스트 샘플 모드: 비동기 네트워크 지연 시뮬레이션 (350ms)
+          await new Promise(resolve => setTimeout(resolve, 350));
+          const normalizedQuery = keyword.toLowerCase().replace(/\s+/g, '');
+
+          products = TEST_SAMPLE_CATALOG.filter(item => {
+            const titleMatch = item.title.toLowerCase().replace(/\s+/g, '').includes(normalizedQuery);
+            const catMatch = item.category.toLowerCase().replace(/\s+/g, '').includes(normalizedQuery);
+            const kwMatch = item.keywords.some(k => k.toLowerCase().replace(/\s+/g, '').includes(normalizedQuery) || normalizedQuery.includes(k.toLowerCase().replace(/\s+/g, '')));
+            return titleMatch || catMatch || kwMatch;
+          });
+        }
+
+        state.rawResults = products;
+        document.getElementById('loadingState').classList.add('hidden');
+
+        if (products.length === 0) {
+          document.getElementById('emptyStateMessage').textContent = `'${keyword}'에 대한 검색 결과를 찾지 못했습니다. 상단의 인기 검색어(무선 이어폰, 로봇청소기, 커피머신, 모니터, 영양제 등)로 시도해 보세요.`;
+          document.getElementById('emptyState').classList.remove('hidden');
+          return;
+        }
+
+        renderDashboard();
+      } catch (error) {
+        document.getElementById('loadingState').classList.add('hidden');
+        document.getElementById('emptyStateMessage').textContent = `백엔드 API 서버(${state.backendUrl})에 연결할 수 없습니다. 서버 실행 상태를 확인하거나 '테스트 데이터 (샘플 모드)'로 전환해 주세요.`;
+        document.getElementById('emptyState').classList.remove('hidden');
+        showNotice(
+          '백엔드 API 서버 연결 실패',
+          `설정된 백엔드 주소(${state.backendUrl})와 통신하지 못했습니다.\n\n[해결 방법]\n1. 제공된 Node.js 백엔드 서버(server.js)를 실행해 주세요.\n2. 서버 없이 테스트하려면 상단 'API 연동 및 플랫폼 상태'에서 [테스트 데이터 (샘플 모드)]를 선택하세요.`,
+          true
+        );
+      }
+    }
+
+    /**
+     * 최저가 / 베스트셀러 / 최고 평점 3대 핵심 상품 선정 알고리즘
+     */
+    function analyzeTopThree(items) {
+      if (!items || items.length === 0) return null;
+
+      const lowestPriceItem = [...items].sort((a, b) => {
+        if (a.price !== b.price) return a.price - b.price;
+        return (b.rating || 0) - (a.rating || 0);
+      })[0];
+
+      const bestSellerItem = [...items].sort((a, b) => {
+        const salesDiff = (b.salesCount || 0) - (a.salesCount || 0);
+        if (salesDiff !== 0) return salesDiff;
+        return (b.reviewCount || 0) - (a.reviewCount || 0);
+      })[0];
+
+      const highestRatingItem = [...items].sort((a, b) => {
+        const ratingDiff = (b.rating || 0) - (a.rating || 0);
+        if (ratingDiff !== 0) return ratingDiff;
+        return (b.reviewCount || 0) - (a.reviewCount || 0);
+      })[0];
+
+      return {
+        lowestPriceItem,
+        bestSellerItem,
+        highestRatingItem
+      };
+    }
+
+    /**
+     * 대시보드 전체 렌더링 (Top 3 카드 + 전체 상품 리스트)
+     */
+    function renderDashboard() {
+      const dashboard = document.getElementById('resultsDashboard');
+      dashboard.classList.remove('hidden');
+
+      document.getElementById('searchedKeywordDisplay').textContent = state.currentKeyword;
+      document.getElementById('totalMatchCount').textContent = state.rawResults.length.toLocaleString();
+
+      const sourceTag = document.getElementById('resultDataSourceTag');
+      if (state.mode === 'live') {
+        sourceTag.textContent = '실시간 API 연동 데이터';
+        sourceTag.className = 'px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200';
+      } else {
+        sourceTag.textContent = '테스트 데이터 (샘플)';
+        sourceTag.className = 'px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200';
+      }
+
+      const topThree = analyzeTopThree(state.rawResults);
+      renderTopThreeCards(topThree);
+      updateSortAndFilterButtons();
+      renderAllProductsList();
+    }
+
+    /**
+     * Top 3 추천 카드 렌더링
+     */
+    function renderTopThreeCards(topThree) {
+      const grid = document.getElementById('topThreeGrid');
+      const { lowestPriceItem, bestSellerItem, highestRatingItem } = topThree;
+
+      const cardsConfig = [
+        {
+          type: 'lowest',
+          badgeText: '🏷️ 최저가 추천',
+          badgeClass: 'bg-blue-600 text-white shadow-blue-600/20',
+          borderClass: 'border-blue-200 ring-1 ring-blue-100',
+          highlightMetricHtml: `
+            <div class="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-xs font-bold">
+              <i class="fa-solid fa-tag"></i> 검색 결과 중 가장 저렴한 가격
+            </div>
+          `,
+          item: lowestPriceItem
+        },
+        {
+          type: 'bestseller',
+          badgeText: '🏆 베스트셀러',
+          badgeClass: 'bg-indigo-600 text-white shadow-indigo-600/20',
+          borderClass: 'border-indigo-200 ring-1 ring-indigo-100',
+          highlightMetricHtml: `
+            <div class="mt-2 flex items-center gap-2 text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1.5 rounded-lg">
+              <i class="fa-solid fa-fire"></i>
+              <span>누적 판매량: ${bestSellerItem.salesCount != null ? Number(bestSellerItem.salesCount).toLocaleString() + '개' : '집계 데이터 기준 1위'}</span>
+            </div>
+          `,
+          item: bestSellerItem
+        },
+        {
+          type: 'rating',
+          badgeText: '⭐ 최고 평점',
+          badgeClass: 'bg-amber-500 text-white shadow-amber-500/20',
+          borderClass: 'border-amber-200 ring-1 ring-amber-100',
+          highlightMetricHtml: `
+            <div class="mt-2 flex items-center gap-2 text-xs font-bold text-amber-800 bg-amber-50 px-2.5 py-1.5 rounded-lg">
+              <span class="text-amber-500 text-sm">★</span>
+              <span class="text-sm font-extrabold">${Number(highestRatingItem.rating || 0).toFixed(1)}</span>
+              <span class="text-amber-700/80 font-medium">(리뷰 ${Number(highestRatingItem.reviewCount || 0).toLocaleString()}건)</span>
+            </div>
+          `,
+          item: highestRatingItem
+        }
+      ];
+
+      grid.innerHTML = cardsConfig.map(cfg => {
+        const item = cfg.item;
+        const formattedPrice = Number(item.price).toLocaleString();
+        const fallbackImg = `https://placehold.co/400x400/f1f5f9/475569?text=${encodeURIComponent(item.mallName)}`;
+
+        return `
+          <article class="bg-white rounded-3xl border ${cfg.borderClass} p-5 sm:p-6 flex flex-col justify-between shadow-sm card-hover relative overflow-hidden">
+            <div>
+              <!-- Top Badge & Data Source Tag -->
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold shadow-sm ${cfg.badgeClass}">
+                  ${cfg.badgeText}
+                </span>
+                ${item.isTestData
+                  ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-500 border border-slate-200">테스트 데이터</span>'
+                  : '<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">실시간 연동</span>'
+                }
+              </div>
+
+              <!-- Product Image -->
+              <div class="aspect-square w-full max-h-56 mx-auto rounded-2xl bg-slate-50 border border-slate-100 overflow-hidden mb-4 flex items-center justify-center">
+                <img
+                  src="${item.imageUrl || fallbackImg}"
+                  onerror="this.onerror=null;this.src='${fallbackImg}';"
+                  alt="${escapeHtml(item.title)}"
+                  class="w-full h-full object-contain p-3 hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+
+              <!-- Mall Name -->
+              <div class="flex items-center gap-1.5 mb-1.5">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold bg-slate-100 text-slate-700">
+                  <i class="fa-solid fa-store text-[10px] text-brand-600"></i>
+                  ${escapeHtml(item.mallName)}
+                </span>
+              </div>
+
+              <!-- Product Title -->
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 line-clamp-2 leading-snug min-h-[2.75rem]" title="${escapeHtml(item.title)}">
+                ${escapeHtml(item.title)}
+              </h3>
+
+              <!-- Category Specific Highlight Metric -->
+              ${cfg.highlightMetricHtml}
+            </div>
+
+            <!-- Price & Action Button -->
+            <div class="mt-5 pt-4 border-t border-slate-100">
+              <div class="flex items-baseline justify-between mb-3.5">
+                <span class="text-xs font-medium text-slate-400">판매가</span>
+                <div class="text-right">
+                  <span class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">${formattedPrice}</span>
+                  <span class="text-base font-bold text-slate-700 ml-0.5">원</span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onclick="handlePurchaseClick('${item.id}')"
+                class="w-full py-3.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-md shadow-brand-600/15 transition-all"
+              >
+                <span>상품 구매하기</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /**
+     * 전체 비교 목록 필터 및 정렬 렌더링
+     */
+    function renderAllProductsList() {
+      let list = [...state.rawResults];
+
+      if (state.selectedMall !== 'ALL') {
+        list = list.filter(item => item.mallName === state.selectedMall);
+      }
+
+      list.sort((a, b) => {
+        switch (state.sortBy) {
+          case 'price_asc':
+            return a.price - b.price;
+          case 'price_desc':
+            return b.price - a.price;
+          case 'sales_desc':
+            return (b.salesCount || 0) - (a.salesCount || 0);
+          case 'rating_desc':
+            return (b.rating || 0) - (a.rating || 0);
+          default:
+            return 0;
+        }
+      });
+
+      state.filteredResults = list;
+      const container = document.getElementById('allProductsList');
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="py-10 text-center text-sm text-slate-500">
+            선택하신 쇼핑몰(${escapeHtml(state.selectedMall)})에 해당하는 상품이 없습니다.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map((item, idx) => {
+        const fallbackImg = `https://placehold.co/200x200/f1f5f9/475569?text=${encodeURIComponent(item.mallName)}`;
+        return `
+          <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/80 px-2 rounded-2xl transition-colors">
+            <div class="flex items-center gap-4 min-w-0">
+              <span class="w-6 text-center text-xs font-extrabold text-slate-400 shrink-0">${idx + 1}</span>
+              <img
+                src="${item.imageUrl || fallbackImg}"
+                onerror="this.onerror=null;this.src='${fallbackImg}';"
+                alt="${escapeHtml(item.title)}"
+                class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-contain bg-white border border-slate-200 p-1.5 shrink-0"
+              />
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap mb-1">
+                  <span class="text-xs font-bold text-brand-600 bg-brand-50 px-2 py-0.5 rounded">${escapeHtml(item.mallName)}</span>
+                  ${item.isTestData ? '<span class="text-[10px] font-semibold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">테스트 데이터</span>' : ''}
+                </div>
+                <h4 class="text-sm sm:text-base font-bold text-slate-900 truncate" title="${escapeHtml(item.title)}">
+                  ${escapeHtml(item.title)}
+                </h4>
+                <div class="flex items-center gap-3 mt-1 text-xs text-slate-500">
+                  <span class="flex items-center gap-1 font-semibold text-slate-700">
+                    <span class="text-amber-500">★</span> ${Number(item.rating || 0).toFixed(1)}
+                    <span class="text-slate-400 font-normal">(${Number(item.reviewCount || 0).toLocaleString()})</span>
+                  </span>
+                  <span>•</span>
+                  <span>판매량 <strong class="text-slate-700">${item.salesCount != null ? Number(item.salesCount).toLocaleString() + '개' : '-'}</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-4 pl-10 sm:pl-0 shrink-0">
+              <div class="text-left sm:text-right">
+                <div class="text-lg sm:text-xl font-extrabold text-slate-900">
+                  ${Number(item.price).toLocaleString()}<span class="text-xs font-bold ml-0.5">원</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="handlePurchaseClick('${item.id}')"
+                class="px-4 py-2.5 rounded-xl bg-white hover:bg-brand-600 text-brand-600 hover:text-white border border-brand-600 font-bold text-xs sm:text-sm transition-colors whitespace-nowrap"
+              >
+                상품 구매하기
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handlePurchaseClick(itemId) {
+      const product = state.rawResults.find(p => p.id === itemId);
+      if (!product) return;
+
+      if (product.productUrl && typeof product.productUrl === 'string' && product.productUrl.startsWith('http')) {
+        window.open(product.productUrl, '_blank', 'noopener,noreferrer');
+      } else {
+        showNotice(
+          '테스트 데이터 모드 안내 (외부 링크 미제공)',
+          `선택하신 [${product.mallName}] "${product.title}" 항목은 현재 API 연결 전 검증용 [테스트 데이터]입니다.\n\n임의의 가짜 쇼핑몰 링크로 이동하지 않도록 차단되어 있습니다. 실제 백엔드 API 서버를 연결하면 해당 쇼핑몰의 실제 상품 상세 페이지로 바로 이동합니다.`,
+          true
+        );
+      }
+    }
+
+    function changeSort(sortKey) {
+      state.sortBy = sortKey;
+      updateSortAndFilterButtons();
+      renderAllProductsList();
+    }
+
+    function toggleMallFilter(mallName) {
+      state.selectedMall = mallName;
+      updateSortAndFilterButtons();
+      renderAllProductsList();
+    }
+
+    function updateSortAndFilterButtons() {
+      document.querySelectorAll('.sort-btn').forEach(btn => {
+        if (btn.dataset.sort === state.sortBy) {
+          btn.className = 'sort-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-brand-600 shadow-sm transition-all';
+        } else {
+          btn.className = 'sort-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
+        }
+      });
+
+      document.querySelectorAll('.mall-filter-btn').forEach(btn => {
+        if (btn.dataset.mall === state.selectedMall) {
+          btn.className = 'mall-filter-btn px-3 py-1 rounded-full font-bold bg-brand-600 text-white transition-colors';
+        } else {
+          btn.className = 'mall-filter-btn px-3 py-1 rounded-full font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors';
+        }
+      });
+    }
+
+    function addSearchHistory(keyword) {
+      const filtered = state.searchHistory.filter(k => k !== keyword);
+      filtered.unshift(keyword);
+      state.searchHistory = filtered.slice(0, 8);
+      localStorage.setItem('smart_shopping_history', JSON.stringify(state.searchHistory));
+      renderRecentHistory();
+    }
+
+    function removeHistoryItem(keyword, event) {
+      if (event) event.stopPropagation();
+      state.searchHistory = state.searchHistory.filter(k => k !== keyword);
+      localStorage.setItem('smart_shopping_history', JSON.stringify(state.searchHistory));
+      renderRecentHistory();
+    }
+
+    function clearAllHistory() {
+      state.searchHistory = [];
+      localStorage.removeItem('smart_shopping_history');
+      renderRecentHistory();
+    }
+
+    function renderRecentHistory() {
+      const container = document.getElementById('recentHistoryContainer');
+      const listEl = document.getElementById('recentHistoryList');
+
+      if (!state.searchHistory || state.searchHistory.length === 0) {
+        container.classList.add('hidden');
+        return;
+      }
+
+      container.classList.remove('hidden');
+      listEl.innerHTML = state.searchHistory.map(kw => `
+        <div
+          onclick="quickSearch('${escapeHtml(kw)}')"
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer transition-colors"
+        >
+          <span>${escapeHtml(kw)}</span>
+          <button
+            type="button"
+            onclick="removeHistoryItem('${escapeHtml(kw)}', event)"
+            class="text-slate-400 hover:text-rose-600 focus:outline-none ml-0.5"
+            aria-label="삭제"
+          >
+            <i class="fa-solid fa-xmark text-[10px]"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function openApiModal() {
+      document.getElementById('apiModal').classList.remove('hidden');
+      updateModeUI();
+    }
+
+    function closeApiModal() {
+      const urlVal = document.getElementById('backendUrlInput').value.trim();
+      if (urlVal) {
+        state.backendUrl = urlVal;
+        localStorage.setItem('smart_shopping_backend_url', urlVal);
+      }
+      document.getElementById('apiModal').classList.add('hidden');
+    }
+
+    function setDataMode(newMode) {
+      state.mode = newMode;
+      localStorage.setItem('smart_shopping_mode', newMode);
+      updateModeUI();
+      if (state.currentKeyword) {
+        executeSearch(state.currentKeyword, false);
+      }
+    }
+
+    function updateModeUI() {
+      const headerBadge = document.getElementById('modeStatusBadge');
+      const bannerLabel = document.getElementById('bannerModeLabel');
+      const modalBadge = document.getElementById('modalConnectionBadge');
+      const btnSample = document.getElementById('btnModeSample');
+      const btnLive = document.getElementById('btnModeLive');
+
+      if (state.mode === 'live') {
+        headerBadge.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors';
+        headerBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>실제 API 연동 모드</span>';
+
+        bannerLabel.className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800';
+        bannerLabel.textContent = '현재: 백엔드 API 실시간 연동 모드';
+
+        modalBadge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+        modalBadge.textContent = '실제 API 연동 모드 활성';
+
+        btnLive.className = 'p-3 rounded-xl border-2 border-brand-600 bg-brand-50/60 text-left transition-all';
+        btnSample.className = 'p-3 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-left transition-all';
+      } else {
+        headerBadge.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 transition-colors';
+        headerBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span><span>테스트 데이터 (샘플 모드)</span>';
+
+        bannerLabel.className = 'text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800';
+        bannerLabel.textContent = '현재: 테스트 샘플 데이터 모드';
+
+        modalBadge.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+        modalBadge.textContent = '테스트 샘플 모드 활성';
+
+        btnSample.className = 'p-3 rounded-xl border-2 border-brand-600 bg-brand-50/60 text-left transition-all';
+        btnLive.className = 'p-3 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-left transition-all';
+      }
+    }
+
+    async function testBackendConnection() {
+      const urlInput = document.getElementById('backendUrlInput').value.trim();
+      const feedback = document.getElementById('connectionTestFeedback');
+
+      if (!urlInput) {
+        feedback.textContent = '백엔드 API URL을 입력해 주세요.';
+        feedback.className = 'text-[11px] text-rose-600 mt-1.5 font-semibold';
+        return;
+      }
+
+      feedback.textContent = '백엔드 서버 상태를 확인하고 있습니다...';
+      feedback.className = 'text-[11px] text-brand-600 mt-1.5 font-semibold';
+
+      try {
+        const testUrl = new URL(urlInput);
+        testUrl.searchParams.set('query', '테스트');
+        const res = await fetch(testUrl.toString());
+        if (res.ok) {
+          state.backendUrl = urlInput;
+          localStorage.setItem('smart_shopping_backend_url', urlInput);
+          feedback.textContent = '✅ 백엔드 API 서버 연결 성공! 이제 [실제 백엔드 API 연동 모드]를 사용할 수 있습니다.';
+          feedback.className = 'text-[11px] text-emerald-600 mt-1.5 font-bold';
+        } else {
+          throw new Error(`HTTP ${res.status}`);
+        }
+      } catch (err) {
+        feedback.textContent = '❌ 서버에 연결할 수 없습니다. Node.js 백엔드 서버(server.js)가 실행 중인지 확인해 주세요.';
+        feedback.className = 'text-[11px] text-rose-600 mt-1.5 font-semibold';
+      }
+    }
+
+    function showNotice(title, message, showConfigButton = false) {
+      document.getElementById('noticeTitle').textContent = title;
+      document.getElementById('noticeBody').innerText = message;
+      const cfgBtn = document.getElementById('noticeConfigBtn');
+      if (showConfigButton) {
+        cfgBtn.classList.remove('hidden');
+      } else {
+        cfgBtn.classList.add('hidden');
+      }
+      document.getElementById('noticeModal').classList.remove('hidden');
+    }
+
+    function closeNoticeModal() {
+      document.getElementById('noticeModal').classList.add('hidden');
+    }
+
+    function openApiModalFromNotice() {
+      closeNoticeModal();
+      openApiModal();
+    }
+
+    function escapeHtml(str) {
+      if (str == null) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
+```[cite: 1]

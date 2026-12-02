@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T04:48:53.988Z",
+  "updatedAt": "2026-12-02T04:53:23.621Z",
   "games": [
     {
       "id": "21214",
@@ -182,6 +182,21 @@
       "updatedAt": "2026-12-01T06:16:22.618Z"
     },
     {
+      "id": "30701",
+      "studentNo": "30701",
+      "name": "강태후",
+      "title": "운명의 저녁 메뉴 추천기",
+      "description": "과연 오늘 당신의 저녁 메뉴는 무엇일까요?",
+      "category": "생활 편의",
+      "file": "30701.html",
+      "driveId": "1ZcKwFJ5bwF2_Yrdahu-ws4BgodQc7N-H",
+      "sourceName": "30701강태후 - 강태후.html",
+      "hash": "04d06b581aabfb12",
+      "size": 41094,
+      "addedAt": "2026-12-02T04:53:23.621Z",
+      "updatedAt": "2026-12-02T04:53:23.621Z"
+    },
+    {
       "id": "30707",
       "studentNo": "30707",
       "name": "김민찬",
@@ -212,6 +227,21 @@
       "updatedAt": "2026-12-02T04:48:53.988Z"
     },
     {
+      "id": "30710",
+      "studentNo": "30710",
+      "name": "김한겸",
+      "title": "STRONG DAY | 헬스 트레이닝",
+      "description": "나에게 맞는 근력 운동을 선택하고, 세트와 휴식 시간을 관리하며 운동 기록을 쌓아 보세요.",
+      "category": "건강",
+      "file": "30710.html",
+      "driveId": "1k4LquJ7TxdoEY4uYF-uXmS4n2aR2PuLh",
+      "sourceName": "30710 김한겸 - 딤한겸.html",
+      "hash": "1b86cbdb372eeb7e",
+      "size": 12967,
+      "addedAt": "2026-12-02T04:53:23.621Z",
+      "updatedAt": "2026-12-02T04:53:23.621Z"
+    },
+    {
       "id": "30713",
       "studentNo": "30713",
       "name": "박건율",
@@ -227,6 +257,36 @@
       "updatedAt": "2026-12-02T04:44:53.735Z"
     },
     {
+      "id": "30716",
+      "studentNo": "30716",
+      "name": "서동우",
+      "title": "스마트 쇼핑 비교 (Smart Shopping)",
+      "description": "여러 쇼핑몰을 일일이 찾아다니지 마세요. 상품명만 입력하면 가격, 판매량, 구매자 평점을 분석해 가장 합리적인 상품을 추천해…",
+      "category": "돈 관리",
+      "file": "30716.html",
+      "driveId": "1Uv77wWFu_1jrG4JxVTT9DNGx8UFQgidW",
+      "sourceName": "30716 서동우 - 30716 ID.html",
+      "hash": "13b7f78f673d7b30",
+      "size": 86871,
+      "addedAt": "2026-12-02T04:53:23.621Z",
+      "updatedAt": "2026-12-02T04:53:23.621Z"
+    },
+    {
+      "id": "30718",
+      "studentNo": "30718",
+      "name": "송현동",
+      "title": "식단 기록",
+      "description": "",
+      "category": "건강",
+      "file": "30718.html",
+      "driveId": "1nH41KBUM9rBVCeOPDzCgGlr5M1Uqv5og",
+      "sourceName": "30718 송현동 - 30718 ID.html",
+      "hash": "5f3e3ecf6f92eb65",
+      "size": 5014,
+      "addedAt": "2026-12-02T04:53:23.621Z",
+      "updatedAt": "2026-12-02T04:53:23.621Z"
+    },
+    {
       "id": "30723",
       "studentNo": "30723",
       "name": "이승훈",
@@ -240,6 +300,21 @@
       "size": 9348,
       "addedAt": "2026-12-02T04:45:10.882Z",
       "updatedAt": "2026-12-02T04:45:10.882Z"
+    },
+    {
+      "id": "30725",
+      "studentNo": "30725",
+      "name": "정인우",
+      "title": "오늘 뭐 입지? - 코디 추천",
+      "description": "사진을 보고 영감을 얻고, 상황에 맞는 코디를 골라봐!",
+      "category": "생활 편의",
+      "file": "30725.html",
+      "driveId": "1NeTKrk0ua83s6g9Qe3cwbH7PnvDKPvhK",
+      "sourceName": "30725정인우 - 30725 ID.html",
+      "hash": "a72f1d99963172a7",
+      "size": 9307,
+      "addedAt": "2026-12-02T04:53:23.621Z",
+      "updatedAt": "2026-12-02T04:53:23.621Z"
     }
   ],
   "rejected": [
@@ -255,6 +330,11 @@
     },
     {
       "who": "solar_mate (1).html",
+      "reason": "파일명에서 학번을 찾지 못함",
+      "fix": "파일 이름을 내 학번과 이름으로 저장해서 다시 올려 주세요. 예) 21214홍길동.html"
+    },
+    {
+      "who": "이중 자막 학습 플레이어 (1).html",
       "reason": "파일명에서 학번을 찾지 못함",
       "fix": "파일 이름을 내 학번과 이름으로 저장해서 다시 올려 주세요. 예) 21214홍길동.html"
     },

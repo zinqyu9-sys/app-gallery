@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30718">(function(){try{var P="app:30718:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>식단 기록</title>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--text:#1f2420;--sub:#6b726c;--line:#e4e2da;--accent:#2f8f5b;--accent-text:#fff;--danger:#c0392b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161a17;--card:#202622;--text:#eef1ee;--sub:#9aa39c;--line:#333b35;--accent:#4cb883;--accent-text:#0d1a12;--danger:#e57366;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161a17;--card:#202622;--text:#eef1ee;--sub:#9aa39c;--line:#333b35;--accent:#4cb883;--accent-text:#0d1a12;--danger:#e57366;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;line-height:1.4}
+main{max-width:520px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:8px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.row{display:flex;gap:8px;margin-bottom:8px}
+input,select,button{font:inherit;color:var(--text)}
+input,select{flex:1;min-width:0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+button.add{width:100%;padding:12px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-text);font-weight:700}
+.day{display:flex;justify-content:space-between;align-items:baseline;margin:18px 4px 8px}
+.day b{font-size:1.05rem}.day span{color:var(--sub);font-size:.9rem}
+.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.tag{font-size:.75rem;padding:3px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--sub);white-space:nowrap}
+.name{flex:1;min-width:0}.name small{display:block;color:var(--sub)}
+.kcal{color:var(--sub);font-size:.9rem;white-space:nowrap}
+.del{border:0;background:none;color:var(--danger);font-size:1.1rem;padding:4px 8px}
+.empty{text-align:center;color:var(--sub);padding:30px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>🍚 식단 기록</h1>
+<div class="card">
+  <div class="row"><input type="date" id="date"><select id="meal"><option>아침</option><option>점심</option><option>저녁</option><option>간식</option></select></div>
+  <div class="row"><input id="food" placeholder="먹은 음식 (예: 김치찌개)"></div>
+  <div class="row"><input id="kcal" type="number" inputmode="numeric" placeholder="칼로리 (선택)"><input id="memo" placeholder="메모 (선택)"></div>
+  <button class="add" id="addBtn">기록하기</button>
+</div>
+<div id="list"></div>
+</main>
+<script>
+const KEY="foodlog:v1";
+const $=id=>document.getElementById(id);
+let items=[];
+try{items=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){items=[]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
+function today(){const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+$("date").value=today();
+const order={"아침":0,"점심":1,"저녁":2,"간식":3};
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function render(){
+  const box=$("list");
+  if(!items.length){box.innerHTML='<div class="empty">아직 기록이 없어요.<br>첫 끼니를 기록해 보세요!</div>';return}
+  const groups={};
+  items.forEach(i=>(groups[i.date]=groups[i.date]||[]).push(i));
+  box.innerHTML=Object.keys(groups).sort().reverse().map(d=>{
+    const list=groups[d].sort((a,b)=>order[a.meal]-order[b.meal]||a.id-b.id);
+    const total=list.reduce((s,i)=>s+(i.kcal||0),0);
+    const w=["일","월","화","수","목","금","토"][new Date(d+"T00:00").getDay()];
+    return `<div class="day"><b>${d} (${w})</b><span>${list.length}건${total?` · ${total.toLocaleString()} kcal`:""}</span></div>
+    <div class="card">${list.map(i=>`<div class="item"><span class="tag">${i.meal}</span>
+      <div class="name">${esc(i.food)}${i.memo?`<small>${esc(i.memo)}</small>`:""}</div>
+      <span class="kcal">${i.kcal?i.kcal+" kcal":""}</span>
+      <button class="del" data-id="${i.id}" aria-label="삭제">✕</button></div>`).join("")}</div>`;
+  }).join("");
+}
+$("addBtn").onclick=()=>{
+  const food=$("food").value.trim();
+  if(!food){$("food").focus();return}
+  items.push({id:Date.now(),date:$("date").value||today(),meal:$("meal").value,food,
+    kcal:parseInt($("kcal").value)||0,memo:$("memo").value.trim()});
+  save();render();
+  ["food","kcal","memo"].forEach(k=>$(k).value="");
+  $("food").focus();
+};
+$("food").addEventListener("keydown",e=>{if(e.key==="Enter")$("addBtn").click()});
+$("list").onclick=e=>{
+  const id=e.target.dataset&&e.target.dataset.id;
+  if(id){items=items.filter(i=>String(i.id)!==id);save();render()}
+};
+render();
+</script>
+</body>
+</html>
