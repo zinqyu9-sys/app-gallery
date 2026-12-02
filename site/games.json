@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T04:45:55.530Z",
+  "updatedAt": "2026-12-02T04:48:53.988Z",
   "games": [
     {
       "id": "21214",
@@ -195,6 +195,21 @@
       "size": 8799,
       "addedAt": "2026-12-02T04:45:55.530Z",
       "updatedAt": "2026-12-02T04:45:55.530Z"
+    },
+    {
+      "id": "30708",
+      "studentNo": "30708",
+      "name": "김재인",
+      "title": "STUDYVERSE — 나만의 학생 라이프",
+      "description": "오늘의 집중 목표",
+      "category": "돈 관리",
+      "file": "30708.html",
+      "driveId": "1n7O46dEAQ1ato5VGRwB10i4jPBDp2Vaa",
+      "sourceName": "30708김재인 - 30708 ID.html",
+      "hash": "f157e1f8ddd5d345",
+      "size": 32960,
+      "addedAt": "2026-12-02T04:48:53.988Z",
+      "updatedAt": "2026-12-02T04:48:53.988Z"
     },
     {
       "id": "30713",
