@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T04:44:53.735Z",
+  "updatedAt": "2026-12-02T04:45:55.530Z",
   "skipped": [
     {
       "sourceName": "dugeuntalk - 딤민찬.html",
@@ -7,8 +7,18 @@
       "reason": "파일명에서 학번을 찾지 못함"
     },
     {
+      "sourceName": "middle_school_study_helper - 김창희.html",
+      "driveId": "1DV2NO3Q5uETBGUWZB7Q2dbOZsNn_jlIS",
+      "reason": "파일명에서 학번을 찾지 못함"
+    },
+    {
       "sourceName": "solar_mate (1) - 30723 ID.html",
       "driveId": "1bnDB4YTnFNvxjhIhMBkPJNe-DT-BCOOH",
+      "reason": "파일명에서 학번을 찾지 못함"
+    },
+    {
+      "sourceName": "이중 자막 학습 플레이어 (1) - 30712 ID.html",
+      "driveId": "1igrC0RTOaFQxe4GCggcDATx8shtFsLxu",
       "reason": "파일명에서 학번을 찾지 못함"
     }
   ]
