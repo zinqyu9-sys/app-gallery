@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30728">(function(){try{var P="app:30728:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>중학생 공부 도우미</title>
+<style>
+:root{--ink:#26324a;--muted:#71809a;--purple:#7567df;--bg:#f5f6ff;--card:#fff;--line:#e8eaf5;--mint:#dff7ef;--pink:#fff0f3}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f4f3ff,#eefaff);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:var(--ink)}
+header{padding:28px 18px 18px;text-align:center}header .tag{display:inline-block;background:#e8e5ff;color:#5d50c4;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700}h1{margin:10px 0 5px;font-size:28px}header p{margin:0;color:var(--muted);font-size:14px}
+main{max-width:900px;margin:0 auto;padding:10px 16px 42px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 7px 22px #505b9510}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:5px}
+.panel{margin-top:14px}.panel h2{font-size:18px;margin:0 0 13px}.subjects{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.subject{border:1px solid var(--line);background:#fff;border-radius:13px;padding:12px 5px;font-weight:700;color:var(--ink);cursor:pointer}.subject.active{background:#eeeaff;border:2px solid var(--purple);color:#5548c4}.subject span{display:block;font-size:22px;margin-bottom:5px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.muted{color:var(--muted);font-size:13px}.btn{border:0;border-radius:12px;padding:11px 16px;background:var(--purple);color:#fff;font-weight:700;cursor:pointer}.btn.secondary{background:#eeedff;color:#5b50c6}.btn:disabled{opacity:.45;cursor:not-allowed}
+#question{font-size:20px;line-height:1.5;font-weight:750;margin:18px 0}.answers{display:grid;gap:9px}.answer{border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px;text-align:left;font-size:15px;color:var(--ink);cursor:pointer}.answer:hover{border-color:#aaa0f0}.answer.correct{background:#e6f8ef;border-color:#72c99d}.answer.wrong{background:#fff0f0;border-color:#e89a9a}.feedback{min-height:28px;margin:12px 0;font-weight:700}.timer{font-variant-numeric:tabular-nums;font-size:20px;font-weight:800;color:#6255c9}.history{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.history:last-child{border:0}.empty{color:var(--muted);font-size:14px;text-align:center;padding:12px}
+@media(max-width:620px){.grid{grid-template-columns:repeat(3,1fr);gap:7px}.stat{padding:12px}.stat strong{font-size:21px}.subjects{grid-template-columns:repeat(3,1fr)}h1{font-size:24px}#question{font-size:18px}}
+</style>
+</head>
+<body>
+<header><span class="tag">STUDY MODE · MIDDLE SCHOOL</span><h1>📚 나의 공부 도우미</h1><p>오늘의 작은 공부가 내일의 실력이 돼요!</p></header>
+<main>
+<div class="grid">
+ <div class="stat"><small>누적 정답</small><strong id="totalCorrect">0</strong></div>
+ <div class="stat"><small>누적 점수</small><strong id="totalScore">0점</strong></div>
+ <div class="stat"><small>이번 퀴즈 정답률</small><strong id="accuracy">-</strong></div>
+</div>
+<section class="panel"><h2>① 과목 선택</h2><div class="subjects" id="subjects">
+<button class="subject active" data-sub="국어"><span>📖</span>국어</button><button class="subject" data-sub="영어"><span>🔤</span>영어</button><button class="subject" data-sub="수학"><span>➗</span>수학</button><button class="subject" data-sub="과학"><span>🧪</span>과학</button><button class="subject" data-sub="사회"><span>🌏</span>사회</button>
+</div></section>
+<section class="panel">
+ <div class="row"><h2 style="margin:0">② 오늘의 퀴즈</h2><div class="timer" id="timer">⏱ 00:00</div></div>
+ <div class="row" style="margin-top:12px"><span class="muted" id="progress">과목을 선택하고 퀴즈를 시작해 보세요.</span><button class="btn secondary" id="startBtn">퀴즈 시작</button></div>
+ <div id="quizArea" style="display:none"><div id="question"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="row"><span class="muted" id="explanation"></span><button class="btn" id="nextBtn" disabled>다음 문제 →</button></div></div>
+ <div id="welcome" class="empty">과목을 고른 뒤 <b>퀴즈 시작</b>을 눌러 주세요. 문제는 과목별 중학교 기초 개념으로 구성되어 있어요.</div>
+</section>
+<section class="panel"><div class="row"><h2 style="margin:0">③ 집중 타이머</h2><span class="muted">공부 시간 재기</span></div><div class="row" style="margin-top:12px"><div class="timer" id="focusTime">25:00</div><div><button class="btn" id="focusStart">시작</button> <button class="btn secondary" id="focusReset">초기화</button></div></div></section>
+<section class="panel"><div class="row"><h2 style="margin:0">④ 학습 기록</h2><button class="btn secondary" id="resetData">기록 초기화</button></div><div id="history"><div class="empty">아직 기록이 없어요. 첫 퀴즈에 도전해 보세요!</div></div></section>
+<p class="muted" style="text-align:center;margin-top:18px">학습 기록은 현재 사용 중인 브라우저에 저장됩니다.</p>
+</main>
+<script>
+const bank={
+'국어':[
+['다음 중 의성어는 무엇일까요?',['반짝반짝','멍멍','살금살금','울긋불긋'],1,'‘멍멍’은 개 짖는 소리를 흉내 낸 말이에요.'],
+['글쓴이가 글을 통해 궁극적으로 전하려는 생각은?',['소재','주제','문단','운율'],1,'글의 중심 생각을 주제라고 해요.'],
+['다음 중 관용 표현은?',['책을 읽다','발이 넓다','물을 마시다','문을 열다'],1,'‘발이 넓다’는 아는 사람이 많다는 뜻의 관용 표현이에요.'],
+['문장에서 동작이나 작용을 나타내는 품사는?',['명사','관형사','동사','감탄사'],2,'동사는 움직임이나 작용을 나타내요.'],
+['시에서 말하는 이의 정서나 태도를 드러내는 요소는?',['화자','배경','갈등','사건'],0,'시 속에서 말하는 이를 화자라고 해요.']],
+'영어':[
+['“나는 매일 학교에 간다.”에 알맞은 영어 문장은?',['I go to school every day.','I goes to school every day.','I going school every day.','I went school every day.'],0,'주어가 I일 때 현재형 동사는 go를 써요.'],
+['빈칸에 알맞은 말은? She ___ a student.',['am','are','is','be'],2,'주어가 3인칭 단수(She)이므로 is가 와요.'],
+['“도서관”을 뜻하는 단어는?',['museum','library','hospital','station'],1,'library는 도서관이라는 뜻이에요.'],
+['과거형이 바르게 쓰인 것은?',['goed','goes','going','went'],3,'go의 과거형은 불규칙 변화인 went예요.'],
+['“더 큰”이라는 뜻으로 알맞은 것은?',['big','bigger','biggest','biger'],1,'짧은 형용사 big의 비교급은 bigger예요.']],
+'수학':[
+['일차방정식 x + 5 = 12일 때 x의 값은?',['5','6','7','8'],2,'양변에서 5를 빼면 x = 7이에요.'],
+['(-3) + 8의 값은?',['-11','-5','5','11'],2,'절댓값이 큰 양수 쪽이므로 8 - 3 = 5예요.'],
+['삼각형의 내각의 합은?',['90°','180°','270°','360°'],1,'모든 삼각형의 내각의 합은 180°예요.'],
+['2의 세제곱은?',['6','8',' 표현','16'],1,'2 × 2 × 2 = 8이에요.'],
+['정비례 관계 y = 3x에서 x = 4일 때 y는?',['7','12','16','24'],1,'y = 3 × 4 = 12예요.']],
+'과학':[
+['식물이 광합성을 할 때 주로 흡수하는 기체는?',['산소','질소','이산화 탄소','수소'],2,'식물은 이산화 탄소와 물을 이용해 양분을 만들어요.'],
+['물의 끓는점은 표준 기압에서 몇 도일까요?',['0℃','50℃','100℃','150℃'],2,'표준 기압에서 물은 100℃에 끓어요.'],
+['전류의 단위는?',['볼트(V)','암페어(A)','옴(Ω)','와트(W)'],1,'전류의 단위는 암페어(A)예요.'],
+['태양계에서 가장 큰 행성은?',['지구','화성','토성','목성'],3,'목성은 태양계에서 가장 큰 행성이에요.'],
+['물질을 이루는 기본 입자 중 원자핵 주위를 도는 것은?',['양성자','중성자','전자','분자'],2,'전자는 원자핵 주위에 분포해요.']],
+'사회':[
+['우리나라의 수도는?',['부산','서울','대전','인천'],1,'대한민국의 수도는 서울특별시예요.'],
+['민주주의에서 국가의 주권이 있는 곳은?',['왕','국민','군대','법원'],1,'민주주의에서는 주권이 국민에게 있어요.'],
+['지구가 하루에 한 바퀴 도는 운동은?',['공전','자전','혁명','이동'],1,'지구가 자전하기 때문에 낮과 밤이 생겨요.'],
+['지도에서 실제 거리를 줄여 나타낸 정도는?',['방위','기호','축척','등고선'],2,'축척은 지도상의 거리와 실제 거리의 비율이에요.'],
+['우리나라의 입법 기관은?',['법원','국회','정부','헌법재판소'],1,'국회는 법률을 만들고 고치는 입법 기관이에요.']]
+};
+let subject='국어',questions=[],idx=0,correct=0,answered=false,elapsed=0,quizInterval=null;
+let saved=JSON.parse(localStorage.getItem('studyStats')||'{"correct":0,"score":0,"history":[]}');
+const $=id=>document.getElementById(id);
+function stats(){ $('totalCorrect').textContent=saved.correct;$('totalScore').textContent=saved.score+'점';$('accuracy').textContent=questions.length&&idx?Math.round(correct/idx*100)+'%':'-';renderHistory();}
+function renderHistory(){let h=$('history');if(!saved.history.length){h.innerHTML='<div class="empty">아직 기록이 없어요. 첫 퀴즈에 도전해 보세요!</div>';return;}h.innerHTML=saved.history.slice(0,8).map(x=>`<div class="history"><span>${x.subject} · ${x.date}</span><b>${x.correct}/${x.total}개 정답 · ${x.score}점</b></div>`).join('');}
+document.querySelectorAll('.subject').forEach(b=>b.onclick=()=>{document.querySelectorAll('.subject').forEach(x=>x.classList.remove('active'));b.classList.add('active');subject=b.dataset.sub;$('progress').textContent=subject+' 선택됨 · 퀴즈를 시작해 보세요.';});
+function start(){clearInterval(quizInterval);questions=[...bank[subject]].sort(()=>Math.random()-.5);idx=0;correct=0;elapsed=0;answered=false;$('welcome').style.display='none';$('quizArea').style.display='block';$('startBtn').textContent='다시 시작';quizInterval=setInterval(()=>{elapsed++;$('timer').textContent='⏱ '+fmt(elapsed);},1000);show();}
+function fmt(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+function show(){answered=false;$('progress').textContent=`${subject} · ${idx+1} / ${questions.length} 문제`;$('question').textContent=questions[idx][0];$('answers').innerHTML='';$('feedback').textContent='';$('explanation').textContent='';$('nextBtn').disabled=true;questions[idx][1].forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(9312+i)+' '+a;b.onclick=()=>choose(i,b);$('answers').appendChild(b);});}
+function choose(i,button){if(answered)return;answered=true;let q=questions[idx],buttons=[...document.querySelectorAll('.answer')];buttons.forEach((b,j)=>{b.disabled=true;if(j===q[2])b.classList.add('correct');});if(i===q[2]){correct++;$('feedback').textContent='정답이에요! +10점 🎉';$('feedback').style.color='#23945d';}else{button.classList.add('wrong');$('feedback').textContent='아쉽지만 괜찮아요. 다음 문제에 도전해 봐요!';$('feedback').style.color='#c35a65';}$('explanation').textContent=q[3];$('nextBtn').disabled=false;$('nextBtn').textContent=idx===questions.length-1?'결과 보기':'다음 문제 →';$('accuracy').textContent=Math.round(correct/(idx+1)*100)+'%';}
+function next(){if(!answered)return;if(idx<questions.length-1){idx++;show();}else finish();}
+function finish(){clearInterval(quizInterval);let score=correct*10;saved.correct+=correct;saved.score+=score;saved.history.unshift({subject,date:new Date().toLocaleDateString('ko-KR'),correct,total:questions.length,score});saved.history=saved.history.slice(0,20);localStorage.setItem('studyStats',JSON.stringify(saved));$('question').textContent=`퀴즈 완료! ${correct}개 정답, ${score}점을 획득했어요. 🌟`;$('answers').innerHTML='';$('feedback').textContent=correct===questions.length?'완벽해요! 모든 문제를 맞혔어요!':'도전하느라 수고했어요. 해설을 다시 읽어 보세요.';$('explanation').textContent=`정답률 ${Math.round(correct/questions.length*100)}% · 소요 시간 ${fmt(elapsed)}`;$('nextBtn').disabled=true;$('nextBtn').textContent='완료';$('progress').textContent='학습 완료';$('accuracy').textContent=Math.round(correct/questions.length*100)+'%';stats();}
+$('startBtn').onclick=start;$('nextBtn').onclick=next;
+let focus=1500,focusInt=null;function drawFocus(){$('focusTime').textContent=fmt(focus)}$('focusStart').onclick=()=>{if(focusInt){clearInterval(focusInt);focusInt=null;$('focusStart').textContent='계속';return;}if(focus<=0)focus=1500;focusInt=setInterval(()=>{focus--;drawFocus();if(focus<=0){clearInterval(focusInt);focusInt=null;$('focusStart').textContent='시작';alert('집중 시간 완료! 잠깐 쉬어 가세요.');}},1000);$('focusStart').textContent='일시정지';};$('focusReset').onclick=()=>{clearInterval(focusInt);focusInt=null;focus=1500;drawFocus();$('focusStart').textContent='시작';};
+$('resetData').onclick=()=>{if(confirm('누적 점수와 학습 기록을 모두 초기화할까요?')){saved={correct:0,score:0,history:[]};localStorage.setItem('studyStats',JSON.stringify(saved));stats();}};
+stats();drawFocus();
+</script>
+</body></html>
