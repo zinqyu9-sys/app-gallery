@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T23:19:35.715Z",
+  "updatedAt": "2026-12-02T04:44:53.735Z",
   "games": [
     {
       "id": "21214",
@@ -180,7 +180,33 @@
       "size": 11479,
       "addedAt": "2026-12-01T06:16:22.618Z",
       "updatedAt": "2026-12-01T06:16:22.618Z"
+    },
+    {
+      "id": "30713",
+      "studentNo": "30713",
+      "name": "박건율",
+      "title": "더치페이 정산기",
+      "description": "누가 얼마 냈는지만 적으면, 최소한의 송금으로 정리해 드려요.",
+      "category": "돈 관리",
+      "file": "30713.html",
+      "driveId": "19z8oLW-lKhkURb_5Zll7NB4_clmXVEuH",
+      "sourceName": "30713 박건율 - 30713 ID.html",
+      "hash": "9d159ec2bcce564e",
+      "size": 10586,
+      "addedAt": "2026-12-02T04:44:53.735Z",
+      "updatedAt": "2026-12-02T04:44:53.735Z"
     }
   ],
-  "rejected": []
+  "rejected": [
+    {
+      "who": "dugeuntalk.html",
+      "reason": "파일명에서 학번을 찾지 못함",
+      "fix": "파일 이름을 내 학번과 이름으로 저장해서 다시 올려 주세요. 예) 21214홍길동.html"
+    },
+    {
+      "who": "solar_mate (1).html",
+      "reason": "파일명에서 학번을 찾지 못함",
+      "fix": "파일 이름을 내 학번과 이름으로 저장해서 다시 올려 주세요. 예) 21214홍길동.html"
+    }
+  ]
 }
