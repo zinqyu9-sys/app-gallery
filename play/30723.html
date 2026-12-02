@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30723">(function(){try{var P="app:30723:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>솔라메이트 | Solar Mate</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:#18313d;background:#f2f7f7}
+*{box-sizing:border-box}
+body{margin:0;padding:24px 14px 40px}
+main{max-width:760px;margin:auto}
+.hero{background:linear-gradient(130deg,#173e58,#276c78);color:white;border-radius:22px;padding:26px;margin-bottom:18px}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.eyebrow{font-size:12px;letter-spacing:2px;opacity:.8}
+h1{font-size:30px;margin:8px 0}
+.sun{font-size:48px}
+.hero p{line-height:1.6;margin-bottom:0}
+.panel{background:white;border:1px solid #dce7e8;border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 4px 14px #173e5809}
+h2{font-size:20px;margin:0 0 8px}
+.muted{color:#627780;font-size:14px;line-height:1.6}
+label{display:block;font-weight:650;font-size:14px;margin:14px 0 7px}
+input{width:100%;padding:12px;border:1px solid #cbd9dc;border-radius:10px;font-size:16px}
+button{width:100%;margin-top:18px;padding:13px;border:0;border-radius:11px;background:#176c78;color:white;font-size:16px;font-weight:700;cursor:pointer}
+button:hover{background:#105560}
+.result{background:#edf5f5;border-radius:13px;padding:16px;margin-top:16px}
+.metric{font-size:28px;font-weight:800;margin:5px 0}
+.device{margin:17px 0}
+.device-head{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.track{height:9px;border-radius:20px;background:#e5ebed;margin-top:8px;overflow:hidden}
+.bar{height:100%;border-radius:20px;background:#d8a83c;width:0}
+.bar.phone{background:#6ca9a0}.bar.laptop{background:#7d9bce}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}
+.step{background:#edf5f5;border-radius:12px;text-align:center;padding:14px 6px;font-size:14px}
+.icon{font-size:27px;display:block;margin-bottom:5px}
+ul{padding-left:21px;line-height:1.9;margin-bottom:0}
+.note{font-size:12px;color:#65777d;line-height:1.65;margin:16px 3px}
+@media(max-width:420px){body{padding:16px 10px}.panel{padding:16px}.hero{padding:21px}.steps{gap:5px}.step{font-size:12px;padding:12px 3px}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+ <div class="hero-top">
+  <div><div class="eyebrow">APPROPRIATE TECHNOLOGY</div><h1>Solar Mate</h1><div>햇빛으로 만드는 더 나은 내일</div></div>
+  <div class="sun" aria-hidden="true">☀️</div>
+ </div>
+ <p>태양광 에너지를 계산하고 전기가 부족한 지역에 도움이 되는 친환경 기술을 알아보세요.</p>
+</header>
+
+<section class="panel">
+ <h2>⚡ 태양광 발전량 계산기</h2>
+ <p class="muted">태양광 패널의 조건을 입력해 예상 발전량을 확인해 보세요.</p>
+ <label for="solar-watt">태양광 패널 용량 (W)</label>
+ <input id="solar-watt" type="number" min="1" max="100000" value="100">
+ <label for="solar-hours">하루 평균 햇빛 시간</label>
+ <input id="solar-hours" type="number" min="0" max="24" step="0.5" value="4">
+ <label for="solar-eff">시스템 효율 (%)</label>
+ <input id="solar-eff" type="number" min="1" max="100" value="80">
+ <button id="solar-calc" type="button">발전량 계산하기</button>
+ <div id="solar-result" class="result" aria-live="polite">
+  <div class="muted">예상 하루 발전량</div><div class="metric">320 Wh</div>
+  <div>한 달 예상 발전량: <b>9.6 kWh</b></div>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>🔋 전기로 무엇을 할 수 있을까?</h2>
+ <p class="muted">예상 하루 발전량으로 작동할 수 있는 시간입니다. 실제 사용 시간은 기기 소비전력에 따라 달라집니다.</p>
+ <div class="device">
+  <div class="device-head"><span>💡 LED 조명 (10W)</span><b data-device="10">32시간</b></div>
+  <div class="track"><div class="bar" data-bar="10"></div></div>
+ </div>
+ <div class="device">
+  <div class="device-head"><span>📱 스마트폰 충전 (15W)</span><b data-device="15">21.3시간</b></div>
+  <div class="track"><div class="bar phone" data-bar="15"></div></div>
+ </div>
+ <div class="device">
+  <div class="device-head"><span>💻 노트북 (60W)</span><b data-device="60">5.3시간</b></div>
+  <div class="track"><div class="bar laptop" data-bar="60"></div></div>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>🔌 전기제품 사용 가능 시간 계산기</h2>
+ <p class="muted">사용하려는 전기제품의 소비전력(W)을 입력하면, 위에서 계산한 하루 태양광 발전량으로 몇 시간 사용할 수 있는지 알려줍니다.</p>
+ <label for="device-watt">전기제품 소비전력 (W)</label>
+ <input id="device-watt" type="number" min="1" max="100000" value="50" placeholder="예: 50">
+ <button id="device-calc" type="button">사용 가능 시간 계산하기</button>
+ <div id="device-result" class="result" aria-live="polite">
+  <div class="muted">예상 사용 가능 시간</div><div class="metric">6.4시간</div>
+  <div class="muted">현재 기본 설정(하루 발전량 320Wh)을 기준으로 계산한 값입니다.</div>
+ </div>
+ <p class="muted">계산식: 하루 발전량(Wh) ÷ 전기제품 소비전력(W) = 사용 가능 시간</p>
+</section>
+
+<section class="panel">
+ <h2>🌍 적정기술 알아보기</h2>
+ <p><b>태양광 발전이란?</b></p>
+ <p class="muted">태양전지가 햇빛을 받아 빛에너지를 전기에너지로 바꾸는 기술입니다.</p>
+ <div class="steps">
+  <div class="step"><span class="icon">☀️</span><b>햇빛</b><br><span class="muted">빛에너지</span></div>
+  <div class="step"><span class="icon">🔆</span><b>태양전지</b><br><span class="muted">전기에너지 변환</span></div>
+  <div class="step"><span class="icon">🔋</span><b>전기 활용</b><br><span class="muted">저장 및 사용</span></div>
+ </div>
+ <p class="muted">태양광 발전은 전력 공급이 어려운 지역에서 조명, 통신, 소형 전자기기 등에 전기를 공급하는 데 도움을 줄 수 있습니다.</p>
+</section>
+
+<section class="panel">
+ <h2>💡 솔라메이트의 핵심 가치</h2>
+ <ul>
+  <li>햇빛이라는 재생 가능한 에너지 활용</li>
+  <li>전력 공급이 어려운 지역의 에너지 접근성 향상</li>
+  <li>화석연료 사용과 탄소 배출 감소에 기여</li>
+  <li>지역 환경과 상황에 맞는 지속 가능한 기술</li>
+ </ul>
+</section>
+<p class="note">※ 계산 결과는 패널 용량 × 햇빛 시간 × 시스템 효율로 구한 단순 예상치입니다. 날씨, 설치 방향, 온도, 그림자, 배터리 손실 등에 따라 실제 발전량은 달라집니다. 기기 작동 시간도 단순 환산값입니다.</p>
+</main>
+<script>
+(function(){
+ const watt=document.getElementById('solar-watt');
+ const hours=document.getElementById('solar-hours');
+ const efficiency=document.getElementById('solar-eff');
+ const result=document.getElementById('solar-result');
+ const deviceWatt=document.getElementById('device-watt');
+ const deviceResult=document.getElementById('device-result');
+ let dailyEnergyWh=320;
+ function calculateDeviceTime(){
+  const power=Number(deviceWatt.value);
+  if(deviceWatt.value===''||!Number.isFinite(power)||power<=0||power>100000){
+   deviceResult.innerHTML='<p style="color:#b42318">소비전력을 1~100000W 사이로 입력해 주세요.</p>';
+   return;
+  }
+  const runtime=dailyEnergyWh/power;
+  deviceResult.innerHTML='<div class="muted">예상 사용 가능 시간</div><div class="metric">'+runtime.toLocaleString('ko-KR',{maximumFractionDigits:2})+'시간</div><div class="muted">하루 발전량 '+dailyEnergyWh.toLocaleString('ko-KR',{maximumFractionDigits:1})+'Wh ÷ 소비전력 '+power.toLocaleString('ko-KR')+'W</div>';
+ }
+ function calculate(){
+  const w=Number(watt.value),h=Number(hours.value),e=Number(efficiency.value);
+  if(watt.value===''||hours.value===''||efficiency.value===''||
+     !Number.isFinite(w)||!Number.isFinite(h)||!Number.isFinite(e)||
+     w<=0||w>100000||h<0||h>24||e<=0||e>100){
+   result.innerHTML='<p style="color:#b42318">용량은 1~100000W, 햇빛 시간은 0~24시간, 효율은 1~100%로 입력해 주세요.</p>';
+   return;
+  }
+  const wh=w*h*e/100;
+  dailyEnergyWh=wh;
+  const kwh=wh/1000;
+  result.innerHTML='<div class="muted">예상 하루 발전량</div><div class="metric">'+wh.toLocaleString('ko-KR',{maximumFractionDigits:1})+' Wh</div><div>한 달 예상 발전량: <b>'+ (kwh*30).toLocaleString('ko-KR',{maximumFractionDigits:2})+' kWh</b></div>';
+  calculateDeviceTime();
+  [10,15,60].forEach(function(power){
+   const runtime=wh/power;
+   document.querySelector('[data-device="'+power+'"]').textContent=runtime.toLocaleString('ko-KR',{maximumFractionDigits:1})+'시간';
+   document.querySelector('[data-bar="'+power+'"]').style.width=Math.min(100,runtime/Math.max(wh/10,1)*100)+'%';
+  });
+ }
+ document.getElementById('solar-calc').addEventListener('click',calculate);
+ document.getElementById('device-calc').addEventListener('click',calculateDeviceTime);
+ deviceWatt.addEventListener('keydown',function(event){if(event.key==='Enter')calculateDeviceTime();});
+ [watt,hours,efficiency].forEach(function(input){input.addEventListener('keydown',function(event){if(event.key==='Enter')calculate();});});
+ calculate();
+})();
+</script>
+</body>
+</html>

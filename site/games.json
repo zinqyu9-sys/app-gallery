@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T04:44:53.735Z",
+  "updatedAt": "2026-12-02T04:45:10.882Z",
   "games": [
     {
       "id": "21214",
@@ -195,6 +195,21 @@
       "size": 10586,
       "addedAt": "2026-12-02T04:44:53.735Z",
       "updatedAt": "2026-12-02T04:44:53.735Z"
+    },
+    {
+      "id": "30723",
+      "studentNo": "30723",
+      "name": "이승훈",
+      "title": "솔라메이트 | Solar Mate",
+      "description": "태양광 에너지를 계산하고 전기가 부족한 지역에 도움이 되는 친환경 기술을 알아보세요.",
+      "category": "환경·안전",
+      "file": "30723.html",
+      "driveId": "13gSPi9E68N5mAHqnaBJyGvpvHA6fB_r_",
+      "sourceName": "30723이승훈 - 30723 ID.html",
+      "hash": "99e0aa659055c24d",
+      "size": 9348,
+      "addedAt": "2026-12-02T04:45:10.882Z",
+      "updatedAt": "2026-12-02T04:45:10.882Z"
     }
   ],
   "rejected": [
