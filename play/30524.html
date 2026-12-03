@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30524">(function(){try{var P="app:30524:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>미니 계산기</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    background: linear-gradient(135deg, #e0f2fe, #f3e8ff);
+    font-family: system-ui, -apple-system, "Noto Sans KR", sans-serif;
+    color: #1f2937; padding: 20px;
+  }
+  .calculator {
+    width: min(100%, 360px); background: white; padding: 24px;
+    border-radius: 24px; box-shadow: 0 18px 45px #33415522;
+  }
+  h1 { margin: 0 0 18px; font-size: 24px; }
+  .display {
+    min-height: 92px; padding: 16px; margin-bottom: 18px;
+    border-radius: 16px; background: #f1f5f9; text-align: right;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .display small { color: #64748b; }
+  #result { font-size: 32px; font-weight: 700; overflow-wrap: anywhere; }
+  label { display: block; margin: 12px 0 6px; font-weight: 600; }
+  input {
+    width: 100%; padding: 12px; border: 1px solid #cbd5e1;
+    border-radius: 12px; font-size: 18px;
+  }
+  .buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-top: 18px; }
+  button {
+    border: 0; border-radius: 12px; padding: 14px 8px;
+    font-size: 20px; font-weight: 700; cursor: pointer;
+    background: #e2e8f0; color: #1e293b;
+  }
+  button:hover { filter: brightness(.96); }
+  button.active, .clear { background: #6366f1; color: white; }
+  .clear { width: 100%; margin-top: 12px; font-size: 15px; }
+</style>
+</head>
+<body>
+<main class="calculator">
+  <h1>🧮 미니 계산기</h1>
+  <div class="display" aria-live="polite">
+    <small>계산 결과</small>
+    <div id="result">15</div>
+  </div>
+  <label for="first">첫 번째 숫자</label>
+  <input id="first" type="number" value="10" step="any">
+  <label for="second">두 번째 숫자</label>
+  <input id="second" type="number" value="5" step="any">
+  <div class="buttons">
+    <button class="active" data-op="+">+</button>
+    <button data-op="-">−</button>
+    <button data-op="*">×</button>
+    <button data-op="/">÷</button>
+  </div>
+  <button class="clear" id="clear">초기화</button>
+</main>
+<script>
+const first = document.getElementById('first');
+const second = document.getElementById('second');
+const result = document.getElementById('result');
+const operationButtons = [...document.querySelectorAll('[data-op]')];
+
+function calculate(op) {
+  const x = Number(first.value), y = Number(second.value);
+  if (first.value.trim() === '' || second.value.trim() === '' ||
+      !Number.isFinite(x) || !Number.isFinite(y)) {
+    result.textContent = '숫자를 입력해 줘';
+    return;
+  }
+  if (op === '/' && y === 0) {
+    result.textContent = '0으로 나눌 수 없어!';
+    return;
+  }
+  let answer;
+  if (op === '+') answer = x + y;
+  if (op === '-') answer = x - y;
+  if (op === '*') answer = x * y;
+  if (op === '/') answer = x / y;
+  result.textContent = String(Number(answer.toFixed(8)));
+}
+operationButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    operationButtons.forEach(item => item.classList.remove('active'));
+    button.classList.add('active');
+    calculate(button.dataset.op);
+  });
+});
+document.getElementById('clear').addEventListener('click', () => {
+  first.value = '0';
+  second.value = '0';
+  result.textContent = '0';
+  operationButtons.forEach(item => item.classList.toggle('active', item.dataset.op === '+'));
+});
+</script>
+</body>
+</html>
