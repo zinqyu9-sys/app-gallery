@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30721">(function(){try{var P="app:30721:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스마트 용돈 관리</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:#202938;background:#f4f6fa}
+*{box-sizing:border-box}body{margin:0;padding:24px 14px}.app{max-width:620px;margin:auto;background:white;border-radius:22px;padding:24px;box-shadow:0 8px 30px #17255412}
+h1{font-size:25px;margin:0 0 5px}.sub{color:#6b7280;font-size:14px;margin:0 0 22px}
+h2{font-size:17px;margin:22px 0 12px}.field{margin:12px 0}label{display:block;font-size:13px;font-weight:650;margin-bottom:6px;color:#4b5563}
+input,select{width:100%;padding:12px;border:1px solid #d8dee9;border-radius:10px;font-size:16px;background:white}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#f3f5f9;padding:15px;border-radius:13px}.stat span{display:block;color:#6b7280;font-size:12px}.stat strong{display:block;font-size:21px;margin-top:5px;overflow-wrap:anywhere}
+.balance{border:1px solid #e5e7eb;border-radius:14px;padding:16px;margin-top:12px}.balance strong{display:block;font-size:28px;color:#159447;margin:5px 0 12px}.balance strong.negative{color:#dc2626}
+.track{height:10px;background:#e8ebf1;border-radius:20px;overflow:hidden}.bar{height:100%;width:0;background:#16a34a;transition:width .2s}
+button{border:0;border-radius:10px;padding:12px 15px;font-size:15px;font-weight:700;cursor:pointer;background:#2563eb;color:white;width:100%}button:hover{filter:brightness(.96)}
+.entry{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #edf0f4}.entry-info{flex:1;min-width:0}.entry-info b{display:block;overflow-wrap:anywhere}.entry-info small{color:#6b7280}.entry-amount{font-weight:700;white-space:nowrap}.delete{width:auto;padding:8px 10px;background:#fee2e2;color:#b91c1c;font-size:13px}
+.empty{text-align:center;color:#6b7280;background:#f3f5f9;padding:22px;border-radius:12px;font-size:14px}
+.note{font-size:12px;color:#6b7280;margin-top:18px;line-height:1.5}
+@media(max-width:420px){.app{padding:18px}.stat strong{font-size:18px}}
+</style>
+</head>
+<body>
+<main class="app">
+  <h1>💰 스마트 용돈 관리</h1>
+  <p class="sub">한 달 예산과 지출을 간편하게 관리해 보세요.</p>
+
+  <h2>1. 예산 설정</h2>
+  <div class="field"><label for="budget">한 달 용돈 (원)</label><input id="budget" type="number" min="0" step="1" value="100000"></div>
+  <div class="field"><label for="income">추가 수입 (원)</label><input id="income" type="number" min="0" step="1" value="0"></div>
+
+  <h2>2. 나의 용돈 현황</h2>
+  <div class="stats">
+    <div class="stat"><span>총 사용 가능 금액</span><strong id="available">100,000원</strong></div>
+    <div class="stat"><span>총 지출</span><strong id="spent">0원</strong></div>
+  </div>
+  <section class="balance">
+    <span style="color:#6b7280;font-size:13px">남은 용돈</span>
+    <strong id="remaining">100,000원</strong>
+    <div class="track"><div class="bar" id="bar"></div></div>
+    <small id="percent" style="color:#6b7280">예산 대비 0% 사용</small>
+  </section>
+
+  <h2>3. 지출 내역 추가</h2>
+  <form id="expenseForm">
+    <div class="field"><label for="itemName">무엇을 구매했나요?</label><input id="itemName" maxlength="80" placeholder="예: 편의점 간식" required></div>
+    <div class="field"><label for="amount">지출 금액 (원)</label><input id="amount" type="number" min="1" step="1" placeholder="예: 3000" required></div>
+    <div class="field"><label for="category">지출 종류</label>
+      <select id="category"><option>식비</option><option>교통비</option><option>쇼핑</option><option>문화생활</option><option>기타</option></select>
+    </div>
+    <button type="submit">＋ 지출 기록하기</button>
+  </form>
+
+  <h2>4. 지출 기록</h2>
+  <div id="records"><div class="empty">아직 기록된 지출이 없습니다.</div></div>
+  <p class="note">※ 예산과 지출 기록은 이 브라우저에 자동 저장됩니다. 같은 기기와 브라우저에서 다시 열면 기록을 확인할 수 있습니다.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const money = n => Math.round(n).toLocaleString('ko-KR') + '원';
+let records = [];
+try { records = JSON.parse(localStorage.getItem('smartAllowanceRecords') || '[]'); } catch { records = []; }
+const saved = (() => { try { return JSON.parse(localStorage.getItem('smartAllowanceSettings') || '{}'); } catch { return {}; } })();
+if (saved.budget !== undefined) $('budget').value = saved.budget;
+if (saved.income !== undefined) $('income').value = saved.income;
+
+function save() {
+  localStorage.setItem('smartAllowanceRecords', JSON.stringify(records));
+  localStorage.setItem('smartAllowanceSettings', JSON.stringify({budget:$('budget').value, income:$('income').value}));
+}
+function render() {
+  const budget = Math.max(0, Number($('budget').value) || 0);
+  const income = Math.max(0, Number($('income').value) || 0);
+  const available = budget + income;
+  const spent = records.reduce((sum, r) => sum + r.amount, 0);
+  const remaining = available - spent;
+  const percent = available > 0 ? Math.round(spent / available * 100) : (spent > 0 ? 100 : 0);
+  $('available').textContent = money(available);
+  $('spent').textContent = money(spent);
+  $('remaining').textContent = money(remaining);
+  $('remaining').classList.toggle('negative', remaining < 0);
+  $('bar').style.width = Math.min(100, Math.max(0, percent)) + '%';
+  $('percent').textContent = `예산 대비 ${percent}% 사용`;
+  $('records').replaceChildren();
+  if (!records.length) {
+    const empty = document.createElement('div'); empty.className = 'empty'; empty.textContent = '아직 기록된 지출이 없습니다.';
+    $('records').append(empty);
+  } else {
+    records.forEach(record => {
+      const row = document.createElement('div'); row.className = 'entry';
+      const info = document.createElement('div'); info.className = 'entry-info';
+      const title = document.createElement('b'); title.textContent = record.name;
+      const category = document.createElement('small'); category.textContent = record.category;
+      info.append(title, category);
+      const amount = document.createElement('span'); amount.className = 'entry-amount'; amount.textContent = money(record.amount);
+      const del = document.createElement('button'); del.type = 'button'; del.className = 'delete'; del.textContent = '삭제';
+      del.setAttribute('aria-label', record.name + ' 지출 기록 삭제');
+      del.addEventListener('click', () => { records = records.filter(r => r.id !== record.id); save(); render(); });
+      row.append(info, amount, del); $('records').append(row);
+    });
+    const clear = document.createElement('button'); clear.type = 'button'; clear.className = 'delete'; clear.style.width = '100%'; clear.style.marginTop = '12px'; clear.textContent = '전체 기록 삭제';
+    clear.addEventListener('click', () => {
+      if (confirm('모든 지출 기록을 삭제할까요?')) { records = []; save(); render(); }
+    });
+    $('records').append(clear);
+  }
+}
+$('expenseForm').addEventListener('submit', event => {
+  event.preventDefault();
+  const name = $('itemName').value.trim();
+  const amount = Number($('amount').value);
+  if (!name || !Number.isFinite(amount) || amount <= 0) return;
+  records.unshift({id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())), name, amount, category:$('category').value});
+  $('itemName').value = ''; $('amount').value = '';
+  save(); render();
+});
+$('budget').addEventListener('input', () => { save(); render(); });
+$('income').addEventListener('input', () => { save(); render(); });
+render();
+</script>
+</body>
+</html>
