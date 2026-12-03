@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T07:19:54.318Z",
+  "updatedAt": "2026-12-03T01:31:42.895Z",
   "games": [
     {
       "id": "21214",
@@ -242,6 +242,21 @@
       "updatedAt": "2026-12-02T04:53:23.621Z"
     },
     {
+      "id": "30712",
+      "studentNo": "30712",
+      "name": "문찬웅",
+      "title": "이중 자막 학습 플레이어",
+      "description": "자막은 .srt / .vtt 파일을 지원해요. 영상은 기기 안에서만 재생되고 업로드되지 않아요.",
+      "category": "학습",
+      "file": "30712.html",
+      "driveId": "1igrC0RTOaFQxe4GCggcDATx8shtFsLxu",
+      "sourceName": "30712 문찬웅 - 30712 ID.html",
+      "hash": "b7966ce1b9970c2b",
+      "size": 15528,
+      "addedAt": "2026-12-03T01:31:42.895Z",
+      "updatedAt": "2026-12-03T01:31:42.895Z"
+    },
+    {
       "id": "30713",
       "studentNo": "30713",
       "name": "박건율",
@@ -332,11 +347,5 @@
       "updatedAt": "2026-12-02T04:56:51.918Z"
     }
   ],
-  "rejected": [
-    {
-      "who": "이중 자막 학습 플레이어 (1).html",
-      "reason": "파일명에서 학번을 찾지 못함",
-      "fix": "파일 이름을 내 학번과 이름으로 저장해서 다시 올려 주세요. 예) 21214홍길동.html"
-    }
-  ]
+  "rejected": []
 }
