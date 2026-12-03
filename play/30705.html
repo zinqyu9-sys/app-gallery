@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script data-gallery-storage="30705">(function(){try{var P="app:30705:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matrix Quest</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
+<style>
+:root{--bg:#eef3ee;--grid:#d3ddd5;--card:#fbfdfb;--tx:#13213c;--mu:#5d6b80;--ac:#e0457b;--ok:#13875a;--bad:#c9302c;--bd:#b9c7bd;--hi:#fff1b8;--bl:#2a6fdb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1828;--grid:#17273d;--card:#132036;--tx:#e6eefc;--mu:#8fa3c0;--ac:#ff6b9d;--ok:#4cd694;--bad:#ff7b72;--bd:#2c4262;--hi:#3a3412;--bl:#6aa6ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1828;--grid:#17273d;--card:#132036;--tx:#e6eefc;--mu:#8fa3c0;--ac:#ff6b9d;--ok:#4cd694;--bad:#ff7b72;--bd:#2c4262;--hi:#3a3412;--bl:#6aa6ff;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--tx);font-family:"Bricolage Grotesque",system-ui,sans-serif;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:30px;margin:0;font-weight:800;letter-spacing:-.02em}
+h2{margin:0 0 8px;font-size:22px}
+.sub{color:var(--mu);margin:2px 0 14px}
+nav{display:flex;gap:8px;margin-bottom:12px}
+nav button{flex:1;padding:10px;border:2px solid var(--tx);background:var(--card);color:var(--tx);font:700 15px inherit;font-family:inherit;border-radius:10px;cursor:pointer}
+nav button[aria-pressed="true"]{background:var(--tx);color:var(--bg)}
+.dots{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.dots button{width:40px;height:40px;border:2px solid var(--tx);border-radius:50%;background:var(--card);color:var(--tx);font-size:18px;cursor:pointer}
+.dots button[aria-current="true"]{background:var(--ac);color:#fff}
+.dots button:disabled{opacity:.35;cursor:not-allowed}
+.card{background:var(--card);border:2px solid var(--tx);border-radius:14px;padding:16px;box-shadow:4px 4px 0 var(--tx)}
+.stats{display:flex;justify-content:space-between;font-weight:700;margin-bottom:8px}
+p{line-height:1.5;margin:8px 0}
+.eq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;font-family:"STIX Two Text",Georgia,serif;font-size:24px;padding:12px 6px;margin:8px 0;background:var(--hi);border-radius:10px}
+.op{font-size:28px}
+table.m{border-collapse:separate;border-spacing:6px 4px;border-left:3px solid var(--tx);border-right:3px solid var(--tx);border-radius:8px;padding:2px 4px;font-style:normal}
+table.m td{min-width:30px;text-align:center}
+.cell{width:52px;font:inherit;font-size:20px;text-align:center;padding:6px 2px;border:2px solid var(--tx);border-radius:8px;background:var(--card);color:var(--tx)}
+.cell.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--card))}
+.cell.good{border-color:var(--ok)}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{font:inherit;font-size:17px;padding:12px;border:2px solid var(--tx);background:var(--card);color:var(--tx);border-radius:10px;cursor:pointer}
+.opt:hover:not(:disabled){background:var(--hi)}
+.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.no{background:var(--bad);color:#fff;border-color:var(--bad);opacity:.8}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{padding:10px 16px;border:2px solid var(--tx);background:var(--ac);color:#fff;font:700 15px inherit;font-family:inherit;border-radius:10px;cursor:pointer}
+.btn.alt{background:var(--card);color:var(--tx)}
+.msg{margin-top:12px;padding:12px;border-radius:10px;border:2px dashed var(--bd);line-height:1.45}
+.msg b.g{color:var(--ok)}.msg b.r{color:var(--bad)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.big{font-size:54px;text-align:center}
+canvas{width:100%;max-width:360px;aspect-ratio:1;display:block;margin:8px auto;border:2px solid var(--tx);border-radius:10px}
+label{display:flex;align-items:center;gap:10px;margin-top:6px;font-weight:700}
+label input{flex:1}
+.ctr{text-align:center}
+.st{stroke:var(--tx);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.tf{fill:var(--tx)}.nf{fill:none}
+.mini{display:inline-flex;width:44px;height:44px}.petbox{display:flex;justify-content:center}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:2px solid var(--tx);border-radius:10px;background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
+.item.on{background:var(--hi);box-shadow:inset 0 0 0 2px var(--ac)}.item:disabled{cursor:not-allowed}.item small{color:var(--mu)}
+.tut{display:flex;align-items:flex-start;gap:12px;margin-top:14px}.mini2{flex:none;width:56px;height:56px}
+.bub{position:relative;flex:1;padding:10px 12px;border:2px solid var(--tx);border-radius:14px;background:var(--hi);line-height:1.45}
+.bub::before{content:"";position:absolute;left:-9px;top:20px;width:14px;height:14px;background:var(--hi);border-left:2px solid var(--tx);border-bottom:2px solid var(--tx);transform:rotate(45deg)}
+.bub small{color:var(--mu)}
+.top{display:flex;justify-content:space-between;align-items:center}.aud{display:flex;gap:6px}.aud button{width:40px;height:40px;border:2px solid var(--tx);border-radius:10px;background:var(--card);font-size:18px;cursor:pointer}.aud button[aria-pressed="false"]{opacity:.45}
+.hud{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-weight:700}
+.bar{flex:1;height:12px;border:2px solid var(--tx);border-radius:8px;overflow:hidden;background:var(--card)}
+.bar i{display:block;height:100%;background:var(--ac);transition:width .35s}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><h1>Matrix Quest</h1><div class="aud"><button id="mus" aria-pressed="true" aria-label="Music on or off">🎵</button><button id="sfx" aria-pressed="true" aria-label="Sound effects on or off">🔊</button></div></div>
+<p class="sub">From “what is a matrix?” to gradients. Level up, beat three bosses.</p>
+<nav><button id="tl" aria-pressed="true">Lessons</button><button id="tc" aria-pressed="false">Companion</button><button id="tp" aria-pressed="false">Playground</button></nav>
+<section id="learn"></section>
+<section id="play" hidden></section>
+<section id="pet" hidden></section>
+</main>
+<script>
+function $(i){return document.getElementById(i)}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function rm(r,c,lo,hi){var m=[];for(var i=0;i<r;i++){m.push([]);for(var j=0;j<c;j++)m[i].push(ri(lo,hi))}return m}
+function mul(A,B){return A.map(function(row){return B[0].map(function(_,j){return row.reduce(function(s,x,k){return s+x*B[k][j]},0)})})}
+function tr(A){return A[0].map(function(_,j){return A.map(function(r){return r[j]})})}
+function zip(A,B,f){return A.map(function(r,i){return r.map(function(x,j){return f(x,B[i][j])})})}
+function uniq(a){return a.filter(function(x,i){return a.indexOf(x)===i})}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function M(m){return '<table class="m">'+m.map(function(r){return '<tr>'+r.map(function(x){return '<td>'+x+'</td>'}).join('')+'</tr>'}).join('')+'</table>'}
+function G(r,c){var h='<table class="m">';for(var i=0;i<r;i++){h+='<tr>';for(var j=0;j<c;j++)h+='<td><input class="cell" inputmode="text" autocomplete="off" aria-label="row '+(i+1)+', column '+(j+1)+'" data-r="'+i+'" data-c="'+j+'"></td>';h+='</tr>'}return h+'</table>'}
+function op(s){return '<span class="op">'+s+'</span>'}
+function eq(a){return '<div class="eq">'+a.join('')+'</div>'}
+function fillP(parts,sol,why,hint){return {kind:"fill",q:eq(parts.concat([op("="),G(sol.length,sol[0].length)])),sol:sol,why:why,hint:hint}}
+function mcP(q,ans,wrong,why,hint){return {kind:"mc",q:q,ans:ans,opts:shuf(uniq([ans].concat(wrong))),why:why,hint:hint}}
+function nums(ans,wrong){var w=wrong.filter(function(x){return x!==ans}),k=1;w=uniq(w);while(w.length<3){var v=ans+k*(k%2?1:-1);if(v!==ans&&w.indexOf(v)<0&&v>=0)w.push(v);k++}return mcP.bind(null)}
+
+function bg(ids){return ids.map(function(i){return function(){var g=L[i].gens,q=g[ri(0,g.length-1)]();q.li=i;return q}})}
+function inv1(){var a,b,c,d;do{a=ri(1,3);b=ri(1,3);c=ri(1,3);d=(1+b*c)/a}while(d%1);return [[a,b],[c,d]]}
+function same(X,Y){return JSON.stringify(X)===JSON.stringify(Y)}
+function pickMc(l){var s=l[ri(0,l.length-1)];return mcP('<div class="eq">'+s[0]+'</div><p>Pick the correct result:</p>',s[1],s[2],s[3],s[4])}
+var EZ=[["f(x) = aᵀx","a",["aᵀ","x","Ax"],"Each xᵢ is multiplied by aᵢ, so the rate of change in direction i is aᵢ. Stack them up: a.","The gradient has x’s shape: a column."],["f(x) = xᵀx","2x",["x","2xᵀ","xxᵀ"],"f = x₁² + x₂² + …, so each entry of the gradient is 2xᵢ.","Like d(x²)/dx = 2x."],["f(x) = bᵀAx","Aᵀb",["Ab","bᵀA","Ax"],"Rewrite f = (Aᵀb)ᵀx, then use the aᵀx rule.","Gradient w.r.t. x must be a column the size of x."]];
+var MD=[["f(x) = xᵀAx","(A + Aᵀ)x",["2Ax","Ax","Aᵀx"],"The product rule gives Ax + Aᵀx. Only when A is symmetric does it become 2Ax.","Trap: 2Ax needs A = Aᵀ."],["f(X) = tr(AX), gradient w.r.t. X","Aᵀ",["A","AX","XAᵀ"],"tr(AX) = Σ Aᵢⱼ Xⱼᵢ, so the derivative for Xⱼᵢ is Aᵢⱼ. Put back in X’s shape, that is Aᵀ.","The gradient has X’s shape."],["f(x) = ½xᵀAx, A symmetric","Ax",["½Ax","2Ax","A + Aᵀ"],"The ½ cancels the 2 from the symmetric rule.","Like ½ax² → ax."],["f(x) = ‖Ax − b‖², gradient","2Aᵀ(Ax − b)",["2A(Ax − b)","2(Ax − b)","Aᵀ(Ax − b)ᵀ"],"Let r = Ax − b. Then f = rᵀr and df = 2rᵀA dx, so ∇f = 2Aᵀr. Setting it to 0 gives least squares.","Chain rule: outer 2r, inner A, then transpose."],["f(x) = ‖Ax − b‖², Hessian","2AᵀA",["2A","AAᵀ","2Aᵀb"],"Differentiate the gradient 2Aᵀ(Ax − b) once more: 2AᵀA.","The Hessian is n×n."]];
+var L=[
+{t:"Meet the matrix",e:"🧱",teach:'<p>A <b>matrix</b> is a grid of numbers. Its size is <b>rows × columns</b>: rows run across, columns run down.</p>'+eq([M([[1,2,3],[4,5,6]])])+'<p>This one has 2 rows and 3 columns, so it is a <b>2×3</b> matrix. The 5 sits in row 2, column 2.</p>',
+gens:[
+function(){var r=ri(2,3),c=r+ri(1,2),A=rm(r,c,1,9);return mcP("<p>What size is this matrix? (rows × columns)</p>"+eq([M(A)]),r+"×"+c,[c+"×"+r,(r+1)+"×"+c,r+"×"+(c+1)],"It has "+r+" rows (across) and "+c+" columns (down), so "+r+"×"+c+". Rows always come first.","Count the horizontal lines of numbers first: those are the rows.")},
+function(){var A=rm(3,3,1,9),i=ri(1,3),j=(i%3)+1,a=A[i-1][j-1];return mcP("<p>Which number is in <b>row "+i+", column "+j+"</b>?</p>"+eq([M(A)]),String(a),[String(A[j-1][i-1]),String(A[i-1][i-1]),String(A[j-1][j-1]),String(ri(1,9))],"Go down to row "+i+", then across to column "+j+": that is "+a+".","Row first (count down), then column (count across).")},
+function(){var r=ri(2,4),c=ri(2,4);return mcP("<p>How many numbers are inside a <b>"+r+"×"+c+"</b> matrix?</p>",String(r*c),[String(r+c),String(r*c+r),String(r*c-1)],"Each of the "+r+" rows has "+c+" numbers: "+r+" × "+c+" = "+(r*c)+".","Rows times columns.")}]},
+{t:"Add and subtract",e:"➕",teach:'<p>To add matrices, add the numbers that sit in the <b>same spot</b>. Both matrices must be the same size.</p>'+eq([M([[1,2],[3,4]]),op("+"),M([[5,6],[7,8]]),op("="),M([[6,8],[10,12]])])+'<p>Top-left: 1+5 = 6. Top-right: 2+6 = 8. And so on. Subtraction works the same way.</p>',
+gens:[
+function(){var A=rm(2,2,1,9),B=rm(2,2,1,9);return fillP([M(A),op("+"),M(B)],zip(A,B,function(a,b){return a+b}),"Add each spot: top-left "+A[0][0]+"+"+B[0][0]+" = "+(A[0][0]+B[0][0])+", and so on.","Top-left: "+A[0][0]+" + "+B[0][0]+".")},
+function(){var A=rm(2,3,1,9),B=rm(2,3,1,9);return fillP([M(A),op("+"),M(B)],zip(A,B,function(a,b){return a+b}),"Same size, so add spot by spot.","Top-left: "+A[0][0]+" + "+B[0][0]+".")},
+function(){var A=rm(2,2,5,9),B=rm(2,2,1,5);return fillP([M(A),op("−"),M(B)],zip(A,B,function(a,b){return a-b}),"Subtract spot by spot: A minus B.","Top-left: "+A[0][0]+" − "+B[0][0]+".")}]},
+{t:"Scaling",e:"🔍",teach:'<p>Multiplying a matrix by a plain number (a <b>scalar</b>) multiplies <b>every</b> entry.</p>'+eq(["3",M([[1,2],[0,4]]),op("="),M([[3,6],[0,12]])])+'<p>Scalars stretch or shrink. A negative scalar also flips the signs.</p>',
+gens:[
+function(){var A=rm(2,2,1,6),k=ri(2,4);return fillP(["<span>"+k+"</span>",M(A)],A.map(function(r){return r.map(function(x){return k*x})}),"Multiply every entry by "+k+".","Top-left: "+k+" × "+A[0][0]+".")},
+function(){var A=rm(2,3,1,5),k=ri(2,3);return fillP(["<span>"+k+"</span>",M(A)],A.map(function(r){return r.map(function(x){return k*x})}),"Every entry gets multiplied by "+k+".","Top-left: "+k+" × "+A[0][0]+".")},
+function(){var A=rm(2,2,1,6);return fillP(["<span>−1</span>",M(A)],A.map(function(r){return r.map(function(x){return -x})}),"Multiplying by −1 flips the sign of every entry.","Type the negative of each number, like −"+A[0][0]+".")}]},
+{t:"Row × column",e:"✖️",teach:'<p>Before multiplying matrices, learn the key move: a <b>row times a column</b>. Multiply matching pairs, then add them up.</p>'+eq([M([[2,3]]),M([[4],[5]]),op("="),"<span>2·4 + 3·5 = 23</span>"])+'<p>This is called a <b>dot product</b>. The answer is a single number.</p>',
+gens:[
+function(){var a=rm(1,2,1,5),b=rm(2,1,1,5);return fillP([M(a),M(b)],[[a[0][0]*b[0][0]+a[0][1]*b[1][0]]],"First×first + second×second: "+a[0][0]+"·"+b[0][0]+" + "+a[0][1]+"·"+b[1][0]+" = "+(a[0][0]*b[0][0]+a[0][1]*b[1][0])+".","Compute "+a[0][0]+"·"+b[0][0]+" and "+a[0][1]+"·"+b[1][0]+", then add.")},
+function(){var a=rm(1,3,1,4),b=rm(3,1,1,4),s=a[0][0]*b[0][0]+a[0][1]*b[1][0]+a[0][2]*b[2][0];return fillP([M(a),M(b)],[[s]],"Three pairs this time, all added: "+s+".","Three products to add: "+a[0][0]+"·"+b[0][0]+", "+a[0][1]+"·"+b[1][0]+", "+a[0][2]+"·"+b[2][0]+".")},
+function(){var a=[[ri(1,5),0]],b=rm(2,1,1,5);return fillP([M(a),M(b)],[[a[0][0]*b[0][0]]],"The 0 kills the second product, so only "+a[0][0]+"·"+b[0][0]+" is left.","Anything times 0 is 0.")}]},
+{t:"Matrix × matrix",e:"🧮",teach:'<p>Each entry of the answer is a <b>row of the left matrix</b> dotted with a <b>column of the right matrix</b>. Row i with column j gives the answer’s row i, column j.</p>'+eq([M([[1,2],[3,4]]),M([[5,6],[7,8]]),op("="),M([[19,22],[43,50]])])+'<p>Top-left: row 1 · column 1 = 1·5 + 2·7 = 19.</p>',
+gens:[
+function(){var A=rm(2,2,0,4),v=rm(2,1,1,4);return fillP([M(A),M(v)],mul(A,v),"Each answer entry is one row of the left matrix dotted with the column.","Top entry: "+A[0][0]+"·"+v[0][0]+" + "+A[0][1]+"·"+v[1][0]+".")},
+function(){var A=rm(2,2,0,4),B=rm(2,2,0,4);return fillP([M(A),M(B)],mul(A,B),"Row i of A dotted with column j of B fills row i, column j.","Top-left: "+A[0][0]+"·"+B[0][0]+" + "+A[0][1]+"·"+B[1][0]+" = "+(A[0][0]*B[0][0]+A[0][1]*B[1][0])+".")},
+function(){var A=rm(2,2,0,3),B=rm(2,2,0,3);return fillP([M(A),M(B)],mul(A,B),"Four dot products, one for each spot in the answer.","Top-left: "+A[0][0]+"·"+B[0][0]+" + "+A[0][1]+"·"+B[1][0]+" = "+(A[0][0]*B[0][0]+A[0][1]*B[1][0])+".")}]},
+{t:"Can we multiply?",e:"📐",teach:'<p>Write the sizes side by side: (m×n)(p×q). The <b>inner</b> numbers n and p must match, or the rows and columns do not line up. The <b>outer</b> numbers give the answer’s size: m×q.</p>'+eq(["<span>(2×<b>3</b>)(<b>3</b>×4) → 2×4</span>"])+'<p>Order matters: AB and BA can be different sizes, or one may not exist at all.</p>',
+gens:[0,1,2].map(function(k){return function(){var m=ri(2,4),n=ri(2,4),q=ri(2,4),ok=k!==1,p=ok?n:(function(){var x=ri(2,4);while(x===n)x=ri(2,4);return x})(),
+ya="Yes, the result is "+m+"×"+q,no="No, the inner numbers do not match";
+return mcP("<p>A is <b>"+m+"×"+n+"</b> and B is <b>"+p+"×"+q+"</b>. Can you compute AB? If so, what size is it?</p>",ok?ya:no,ok?[no,"Yes, the result is "+n+"×"+p,"Yes, the result is "+q+"×"+m]:[ya,"Yes, the result is "+n+"×"+p],ok?"Inner numbers "+n+" and "+p+" match. Outer numbers give "+m+"×"+q+".":"Inner numbers "+n+" and "+p+" differ, so AB does not exist.","Compare the inner pair: "+n+" and "+p+".")}})},
+{t:"Transpose and identity",e:"🪞",teach:'<p>The <b>transpose</b> Aᵀ flips a matrix over its diagonal: rows become columns.</p>'+eq([M([[1,2,3],[4,5,6]]),op("→"),M([[1,4],[2,5],[3,6]])])+'<p>The <b>identity</b> matrix I has 1s on the diagonal and 0s elsewhere. Multiplying by it changes nothing, like ×1.</p>',
+gens:[
+function(){var A=rm(2,3,1,9);return fillP([M(A),"<span>ᵀ</span>"],tr(A),"Row 1 of A becomes column 1 of Aᵀ, and row 2 becomes column 2.","The first row "+A[0].join(", ")+" goes down as the first column.")},
+function(){var A=rm(3,2,1,9);return fillP([M(A),"<span>ᵀ</span>"],tr(A),"Rows become columns, so a 3×2 turns into a 2×3.","The first column "+A.map(function(r){return r[0]}).join(", ")+" becomes the first row.")},
+function(){var A=rm(2,2,1,9);return fillP([M([[1,0],[0,1]]),M(A)],A,"I leaves every matrix unchanged: IA = A.","Top-left: 1·"+A[0][0]+" + 0·"+A[1][0]+".")}]},
+{t:"Boss: Matrix Imp",e:"👹",boss:1,teach:'<p>A boss fights back. You have 3 ❤️ and each wrong answer costs one. Five mixed questions from the lessons so far, double XP. Win to unlock the next world.</p>',gens:bg([0,2,4,5,6])},
+{t:"Determinant",e:"📏",teach:'<p>For a 2×2 matrix, the <b>determinant</b> is <b>ad − bc</b>: main diagonal, minus the other diagonal. It tells you how much the matrix scales area.</p>'+eq([M([[3,1],[2,4]]),op("→"),"<span>3·4 − 1·2 = 10</span>"])+'<p>Det = 0 means everything is squashed flat. A negative det means the shape is flipped.</p>',gens:[
+function(){var A=rm(2,2,1,6),d=A[0][0]*A[1][1]-A[0][1]*A[1][0];return fillP(["<span>det</span>",M(A)],[[d]],"ad − bc = "+A[0][0]+"·"+A[1][1]+" − "+A[0][1]+"·"+A[1][0]+" = "+d+".","Top-left × bottom-right, minus top-right × bottom-left.")},
+function(){var a=ri(1,3),b=ri(1,3),k=ri(2,3);return fillP(["<span>det</span>",M([[a,b],[k*a,k*b]])],[[0]],"Row 2 is "+k+"× row 1, so the matrix squashes everything onto a line and det = 0.","Compute ad − bc. Notice how the two rows relate.")},
+function(){var A,d;do{A=rm(2,2,1,6);d=A[0][0]*A[1][1]-A[0][1]*A[1][0]}while(d>=0);return fillP(["<span>det</span>",M(A)],[[d]],"ad − bc = "+d+". Negative means the shape gets flipped, like the Flip preset in the Playground.","ad is "+A[0][0]*A[1][1]+" and bc is "+A[0][1]*A[1][0]+".")}]},
+{t:"Inverse",e:"↩️",teach:'<p>The <b>inverse</b> A⁻¹ undoes A, so A·A⁻¹ = I. For a 2×2 with det 1: swap a and d, flip the signs of b and c. If det is 0 there is no inverse, because you cannot un-squash a flat shape.</p>'+eq([M([[2,1],[1,1]]),op("→"),M([["1","−1"],["−1","2"]])]),gens:[
+function(){var A=inv1(),a=A[0][0],b=A[0][1],c=A[1][0],d=A[1][1];return fillP(["<span>A⁻¹ for A =</span>",M(A)],[[d,-b],[-c,a]],"Swap a and d, flip b and c. This A has det 1, so no dividing is needed.","The diagonal swaps to "+d+" and "+a+". The other two entries change sign.")},
+function(){var A=inv1(),a=A[0][0],b=A[0][1],c=A[1][0],d=A[1][1];return fillP([M(A),M([[d,-b],[-c,a]])],[[1,0],[0,1]],"A times its inverse always gives the identity matrix I.","Top-left: "+a+"·"+d+" + "+b+"·"+(-c)+".")},
+function(){var s=Math.random()<.5,a=ri(1,4),b=ri(1,4),k=ri(2,3),A,d;if(s)A=[[a,b],[k*a,k*b]];else{do{A=rm(2,2,1,5);d=A[0][0]*A[1][1]-A[0][1]*A[1][0]}while(d===0)}d=A[0][0]*A[1][1]-A[0][1]*A[1][0];var y="Yes, it has an inverse",n="No, it has no inverse";return mcP("<p>Does this matrix have an inverse?</p>"+eq([M(A)]),s?n:y,[s?y:n],"det = "+d+". "+(s?"Det 0 means squashed flat, and a squash cannot be undone.":"Det is not 0, so it can be undone."),"Compute ad − bc. An inverse exists only if it is not 0.")}]},
+{t:"Order matters",e:"🔀",teach:'<p>Unlike ordinary numbers, matrices do <b>not</b> commute: AB and BA are usually different. Always keep the order.</p>'+eq([M([[1,1],[0,1]]),M([[1,0],[1,1]]),op("="),M([[2,1],[1,1]])])+'<p>Swap them and you get [[1,1],[1,2]] instead.</p>',gens:[
+function(){var A=rm(2,2,0,3),B=rm(2,2,0,3);return fillP([M(A),M(B)],mul(A,B),"Row of A, column of B, as before: this is AB.","Top-left: "+A[0][0]+"·"+B[0][0]+" + "+A[0][1]+"·"+B[1][0]+".")},
+function(){var A=rm(2,2,0,3),B=rm(2,2,0,3);return fillP([M(B),M(A)],mul(B,A),"This is BA: B goes on the left. Swapping the order usually changes the answer.","Top-left: "+B[0][0]+"·"+A[0][0]+" + "+B[0][1]+"·"+A[1][0]+".")},
+function(){var c=Math.random()<.35,A,B;if(c){A=[[ri(1,3),0],[0,ri(1,3)]];B=[[ri(1,3),0],[0,ri(1,3)]]}else{do{A=rm(2,2,0,3);B=rm(2,2,0,3)}while(same(mul(A,B),mul(B,A)))}var X=mul(A,B),Y=mul(B,A),s=same(X,Y);return mcP("<p>Is AB the same matrix as BA?</p>"+eq(["<span>A =</span>",M(A),"<span>B =</span>",M(B)]),s?"Yes, AB = BA":"No, AB ≠ BA",[s?"No, AB ≠ BA":"Yes, AB = BA"],s?"Diagonal matrices happen to commute, so here AB = BA. That is the exception.":"AB = "+JSON.stringify(X)+" but BA = "+JSON.stringify(Y)+". Order matters.","Compute the top-left entry of both AB and BA.")}]},
+{t:"Boss: Determinant Demon",e:"😈",boss:1,teach:'<p>Second boss. Same rules: 3 ❤️, five questions, double XP. Expect determinants, inverses and order of multiplication.</p>',gens:bg([8,8,9,9,10])},
+{t:"Gradients",e:"📈",teach:'<p>A function f(x) takes a vector and gives one number. Its <b>gradient</b> ∇f is a column listing how fast f changes along each input: ∂f/∂x₁ on top, ∂f/∂x₂ below.</p>'+eq(["<span>f = x₁² + 3x₂ → ∇f = [2x₁, 3]ᵀ</span>"])+'<p>Trick: treat the other variables as constants, then take the ordinary derivative.</p>',gens:[
+function(){var a=ri(1,5),b=ri(1,5);return fillP(["<span>f = "+a+"x₁ + "+b+"x₂ → ∇f</span>"],[[a],[b]],"x₁ changes f at rate "+a+" and x₂ at rate "+b+".","The derivative of "+a+"x₁ with respect to x₁ is "+a+".")},
+function(){var p=ri(1,4),q=ri(1,4);return fillP(["<span>f = x₁² + x₂² → ∇f at x = ("+p+", "+q+")</span>"],[[2*p],[2*q]],"∂f/∂x₁ = 2x₁ = "+2*p+" and ∂f/∂x₂ = 2x₂ = "+2*q+".","d(x²)/dx = 2x. Then plug in the point.")},
+function(){var a=ri(2,4),b=ri(1,5),p=ri(1,3),q=ri(1,3);return fillP(["<span>f = "+a+"x₁² + "+b+"x₂ → ∇f at x = ("+p+", "+q+")</span>"],[[2*a*p],[b]],"∂f/∂x₁ = "+2*a+"x₁ = "+2*a*p+". ∂f/∂x₂ = "+b+" (no x₂ left to plug in).","Top entry: 2·"+a+"·"+p+".")}]},
+{t:"Matrix calculus",e:"🧬",teach:'<p>The same ideas work for whole vectors and matrices. Three to memorize:</p>'+eq(["<span>∇(aᵀx) = a</span>","<span>∇(xᵀx) = 2x</span>","<span>∇(xᵀAx) = (A + Aᵀ)x</span>"])+'<p>Shape check: a gradient always has the same shape as the thing you differentiate by.</p>',gens:[
+function(){return pickMc(EZ)},
+function(){return pickMc(MD)},
+function(){var A=rm(2,2,0,3),x=rm(2,1,1,3),S2=zip(A,tr(A),function(a,b){return a+b});return fillP(["<span>f = xᵀAx, A =</span>",M(A),"<span>, x =</span>",M(x),"<span>→ ∇f</span>"],mul(S2,x),"∇f = (A + Aᵀ)x. First add A and Aᵀ, then multiply by x.","First build A + Aᵀ = "+M(S2)+"then multiply by x.")}]},
+{t:"Boss: Gradient Dragon",e:"🐉",boss:1,teach:'<p>The final boss. Inverses, gradients and matrix calculus all at once. 3 ❤️, double XP. Beat it and you can read matrix calculus.</p>',gens:bg([9,12,12,13,13])}
+];
+
+var S={l:0,st:"teach",p:0,probs:[],first:0,xp:0,unlock:0,stars:[],tried:0,solved:false,hp:3,streak:0};
+function stars(){return L[S.l].boss?Math.max(1,S.hp):(S.first>=3?3:S.first>=2?2:1)}
+var HOW={0:"Rows run across, columns run down. Say the size as rows × columns. To find a spot, count down to the row first, then across to the column.",1:"Line the two matrices up spot by spot. Add (or subtract) the two numbers sitting in the same position. Take one position at a time, starting top-left.",2:"A scalar multiplies every single entry. Go entry by entry, and keep an eye on signs: a negative scalar flips every sign.",3:"Pair them up: first with first, second with second, and so on. Multiply each pair, then add all the products. You end up with one number.",4:"Each answer entry is a row of the left matrix dotted with a column of the right matrix. For row i, column j of the answer, use row i on the left and column j on the right. Do the top-left first, then move on.",5:"Write the sizes side by side. The two inner numbers must match. If they do, the two outer numbers are the size of the answer.",6:"For a transpose, turn each row into a column (first row becomes first column). The identity matrix I works like ×1, so multiplying by it changes nothing.",8:"Use ad − bc: multiply the main diagonal (top-left × bottom-right), then subtract the other diagonal (top-right × bottom-left). If one row is a multiple of the other, expect 0.",9:"For a 2×2 with det 1: swap the two diagonal numbers and flip the signs of the other two. To check, multiply A by your answer and look for I. No inverse exists when det = 0.",10:"Keep the order: the left matrix supplies the rows, the right matrix supplies the columns. AB and BA are usually different, except in special cases like diagonal matrices.",12:"Treat every other variable as a constant, differentiate one variable at a time, and stack the results into a column. The derivative of x² is 2x. Then plug in the point.",13:"Match the shape: the gradient has the same shape as what you differentiate by. Compare with the rules aᵀx → a, xᵀx → 2x, xᵀAx → (A + Aᵀ)x, and beware the symmetric-A trap. For numbers: build A + Aᵀ first, then multiply by x."};
+function say(t){var m=$("mt");if(m)m.innerHTML=t}
+function startPractice(){S.probs=L[S.l].gens.map(function(g){var q=g();if(q.li===undefined)q.li=S.l;return q});S.p=0;S.first=0;S.hp=3;S.st="prob";S.tried=0;S.solved=false;render()}
+function render(){
+ var el=$("learn"),lv=Math.floor(S.xp/60)+1,h='<div class="hud"><span class="mini">'+pet(44)+'</span><span>Level '+lv+'</span><div class="bar" role="progressbar" aria-label="XP to next level" aria-valuenow="'+(S.xp%60)+'" aria-valuemax="60"><i style="width:'+(S.xp%60)/60*100+'%"></i></div><span>🔥 '+S.streak+'</span></div><div class="dots">';
+ L.forEach(function(x,i){h+='<button aria-label="Lesson '+(i+1)+': '+x.t+'" '+(i===S.l?'aria-current="true" ':'')+(i>S.unlock?'disabled ':'')+'data-i="'+i+'">'+(S.stars[i]?"⭐":x.e)+'</button>'});
+ h+='</div><div class="card">';
+ var x=L[S.l];
+ if(S.st==="teach"){h+='<h2>'+(x.boss?x.e+' '+x.t:'Lesson '+(S.l+1)+': '+x.t)+'</h2>'+x.teach+'<div class="row"><button class="btn" id="go">'+(x.boss?'Fight!':'Start practice')+'</button></div>'}
+ else if(S.st==="prob"){var q=S.probs[S.p];
+  var n=S.probs.length;h+=(x.boss?'<div class="stats"><span>'+x.e+' '+x.t+'</span><span>'+"❤️".repeat(S.hp)+"🖤".repeat(3-S.hp)+'</span></div><div class="bar" role="progressbar" aria-label="Boss health" aria-valuenow="'+(n-S.p)+'" aria-valuemax="'+n+'" style="margin-bottom:8px"><i style="width:'+(n-S.p)/n*100+'%"></i></div>':'<div class="stats"><span>'+x.t+' · question '+(S.p+1)+' of '+n+'</span><span>XP '+S.xp+'</span></div>')+q.q;
+  if(q.kind==="mc"){h+='<div class="opts">'+q.opts.map(function(o,i){return '<button class="opt" data-k="'+i+'">'+o+'</button>'}).join('')+'</div>'}
+  h+='<div class="tut"><span class="mini2">'+pet(56)+'</span><div class="bub" id="mt" aria-live="polite">Hi, I am Matty! Stuck? Tap “Ask Matty” and I will walk you through it.</div></div><div id="fb"></div><div class="row" id="ctl"></div>'}
+ else if(S.st==="lose"){h+='<div class="big">💀</div><h2 class="ctr">'+x.t+' wins this round</h2><p class="ctr">You ran out of hearts. Review the earlier lessons if you like, then fight again with fresh questions.</p><div class="row" style="justify-content:center"><button class="btn" id="rt">Fight again</button></div>'}
+ else{var st=stars();
+  h+='<div class="big">'+"⭐".repeat(st)+'</div><h2 class="ctr">'+(x.boss?x.t+" defeated!":"Lesson complete")+'</h2><p class="ctr">'+(x.boss?S.hp+' ❤️ left.':S.first+' of 3 solved on the first try.')+' XP: '+S.xp+'.</p><div class="row" style="justify-content:center"><button class="btn alt" id="rp">Replay lesson</button>'+(S.l<L.length-1?'<button class="btn" id="nl">Next lesson</button>':'<button class="btn" id="pg">Open playground</button>')+'</div>'}
+ el.innerHTML=h+'</div>';
+ el.querySelectorAll(".dots button").forEach(function(b){b.onclick=function(){S.l=+b.dataset.i;S.st="teach";render()}});
+ if($("go"))$("go").onclick=startPractice;
+ if($("rp"))$("rp").onclick=function(){S.st="teach";render()};
+ if($("rt"))$("rt").onclick=startPractice;
+ if($("nl"))$("nl").onclick=function(){S.l++;S.st="teach";render()};
+ if($("pg"))$("pg").onclick=function(){tab("p")};
+ if(S.st==="prob")wire();if(S.st==="done")sfx(L[S.l].boss?"win":"done");if(S.st==="lose")sfx("lose");mm=(L[S.l].boss&&S.st==="prob")?"boss":"calm";
+}
+function wire(){
+ var q=S.probs[S.p],ctl=$("ctl");S.tried=0;S.solved=false;
+ ctl.innerHTML=(q.kind==="fill"?'<button class="btn" id="chk">Check</button>':'')+'<button class="btn alt" id="hn">Ask Matty</button>';
+ S.ht=0;$("hn").onclick=function(){var b=L[S.l].boss,t=++S.ht;if(t===1)say("Here is how to attack this kind of puzzle: "+HOW[q.li]);else if(t===2){S.tried=Math.max(S.tried,1);say("Try this: "+q.hint+"<br><small>Hints from here on lower the XP a little.</small>")}else{S.tried=Math.max(S.tried,1);say("Here is the full solution: "+q.why)}this.textContent=t===1?"Another hint":t===2&&!b?"Show me how":"No more hints";this.disabled=t>=3||(b&&t>=2)};
+ if(q.kind==="mc")document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){if(S.solved)return;var o=q.opts[+b.dataset.k];if(o===q.ans){b.classList.add("ok");win(q)}else{b.classList.add("no");b.disabled=true;miss(q,"Not quite. Try another answer.")}}});
+ else{var ins=document.querySelectorAll(".cell");ins[0].focus();
+  ins.forEach(function(i){i.onkeydown=function(e){if(e.key==="Enter")check(q)}});$("chk").onclick=function(){check(q)}}
+}
+function check(q){
+ if(S.solved)return;var ok=true;
+ document.querySelectorAll(".cell").forEach(function(i){var v=parseFloat(i.value.replace("−","-")),good=v===q.sol[+i.dataset.r][+i.dataset.c];i.classList.toggle("bad",!good);i.classList.toggle("good",good);if(!good)ok=false});
+ if(ok)win(q);else miss(q,"Red boxes are not right yet. Fix them and check again.");
+}
+function miss(q,t){S.tried++;S.streak=0;if(L[S.l].boss){S.hp--;if(S.hp<=0){S.st="lose";render();return}t+=" You lose a heart.";var hs=document.querySelector(".stats span:last-child");if(hs)hs.textContent="❤️".repeat(S.hp)+"🖤".repeat(3-S.hp)}$("fb").innerHTML='<div class="msg"><b class="r">'+t+'</b>'+(S.tried>=2?'<br>💡 '+q.hint:'')+'</div>';sfx("no");say(S.tried>=2?"No worries, mistakes are how we learn. I put a hint below.":"Close! Check the highlighted spots, or ask me for a hint.")}
+function win(q){
+ S.solved=true;var f=S.tried===0,g;if(f){S.first++;S.streak++}g=(f?10+2*Math.min(S.streak,5):5)*(L[S.l].boss?2:1);var ox=S.xp;S.xp+=g;var nu=ACC.filter(function(a){return a.c>ox&&a.c<=S.xp}).map(function(a){return a.n});
+ document.querySelectorAll(".opt").forEach(function(b){b.disabled=true});
+ document.querySelectorAll(".cell").forEach(function(i){i.disabled=true;i.classList.remove("bad");i.classList.add("good")});
+ $("fb").innerHTML='<div class="msg"><b class="g">'+(f?"Nailed it!":"Got it.")+' +'+g+' XP'+(f&&S.streak>1?" · 🔥 streak "+S.streak:"")+'.</b> '+q.why+(nu.length?'<br>🎁 Matty unlocked: <b>'+nu.join(", ")+'</b>. Open the Companion tab to wear it.':'')+'</div>';
+ var last=S.p>=S.probs.length-1;
+ $("ctl").innerHTML='<button class="btn" id="nx">'+(last?"Finish lesson":"Next question")+'</button>';
+ var lu=Math.floor(S.xp/60)>Math.floor(ox/60);sfx(nu.length?"unlock":lu?"level":"ok");say((f?"Yes! That was a clean solve. 🎉":"You got it! Nice persistence.")+(lu?" ⬆️ Level up!":""));$("nx").focus();
+ $("nx").onclick=function(){if(last){S.stars[S.l]=Math.max(S.stars[S.l]||0,stars());S.unlock=Math.max(S.unlock,Math.min(S.l+1,L.length-1));S.st="done";render()}else{S.p++;render()}};
+}
+/* Playground */
+var F=[[0,0],[0,3],[2,3],[2,2.4],[.6,2.4],[.6,1.8],[1.6,1.8],[1.6,1.2],[.6,1.2],[.6,0]].map(function(p){return [p[0]*.4,p[1]*.4]});
+var T=[1,0,0,1],cv,cx,R=3;
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()||"#888"}
+function pt(x,y){return [(x+R)/(2*R)*cv.width,(R-y)/(2*R)*cv.height]}
+function arrow(x,y,col){var o=pt(0,0),e=pt(x,y);cx.strokeStyle=col;cx.fillStyle=col;cx.lineWidth=4;cx.beginPath();cx.moveTo(o[0],o[1]);cx.lineTo(e[0],e[1]);cx.stroke();cx.beginPath();cx.arc(e[0],e[1],6,0,7);cx.fill()}
+function poly(pts,fill,stroke,w){cx.beginPath();pts.forEach(function(p,i){var q=pt(p[0],p[1]);i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1])});cx.closePath();if(fill){cx.fillStyle=fill;cx.fill()}cx.strokeStyle=stroke;cx.lineWidth=w;cx.stroke()}
+var AG=0,lastT=0,lastFah=0,fahUntil=0,fahLvl=0,raf=0,snd=true,AC,FAH=["fahhh","FAHHHH!","FAAAHHHHH!!","FAAAAAHHHHHH!!!","FAAAAAAAHHHHHHHH!!!!"];
+function fah(){if(!snd)return;try{ac();var t=AC.currentTime,dur=.7+fahLvl*.15,v=t+.08,en=v+dur,pk=2.5+fahLvl*.3,cp=AC.createDynamicsCompressor(),m=AC.createGain(),o=AC.createOscillator(),l=AC.createOscillator(),lg=AC.createGain(),n=AC.createBufferSource(),nb=AC.createBuffer(1,Math.floor(AC.sampleRate*.12),AC.sampleRate),nd=nb.getChannelData(0),nh=AC.createBiquadFilter(),ng=AC.createGain();
+for(var i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+n.buffer=nb;nh.type="highpass";nh.frequency.value=2500;ng.gain.setValueAtTime(.6,t);ng.gain.linearRampToValueAtTime(0,t+.12);n.connect(nh);nh.connect(ng);ng.connect(cp);
+o.type="sawtooth";o.frequency.setValueAtTime(250+fahLvl*20,v);o.frequency.linearRampToValueAtTime(235+fahLvl*20,v+dur*.4);o.frequency.linearRampToValueAtTime(195,en);
+l.frequency.value=5.5;lg.gain.value=3;l.connect(lg);lg.connect(o.frequency);
+m.gain.setValueAtTime(.0001,v);m.gain.exponentialRampToValueAtTime(pk,v+.08);m.gain.setValueAtTime(pk,v+dur*.7);m.gain.exponentialRampToValueAtTime(.0001,en);
+[[800,1.6],[1250,1],[2800,.5]].forEach(function(fm){var f=AC.createBiquadFilter(),g=AC.createGain();f.type="bandpass";f.frequency.value=fm[0];f.Q.value=5;g.gain.value=fm[1];o.connect(f);f.connect(g);g.connect(m)});
+m.connect(cp);cp.connect(AC.destination);n.start(t);o.start(v);l.start(v);o.stop(en+.05);l.stop(en+.05)}catch(x){}}
+function fahOld(){if(!snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime,dur=.6+fahLvl*.12,o=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();o.type="sawtooth";o.frequency.setValueAtTime(300+fahLvl*25,t);o.frequency.exponentialRampToValueAtTime(150,t+dur);l.frequency.value=6;lg.gain.value=8;l.connect(lg);lg.connect(o.frequency);f.type="bandpass";f.frequency.value=850;f.Q.value=1.5;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.9+fahLvl*.1,t+.06);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(f);f.connect(g);var cp=AC.createDynamicsCompressor();g.connect(cp);cp.connect(AC.destination);o.start(t);l.start(t);o.stop(t+dur+.05);l.stop(t+dur+.05)}catch(e){}}
+var MUS=true,mm="calm",cm="calm",nxt=0,stp=0,tmr=0,MB,SB,NB;
+var PRG={calm:{bpm:100,ch:[[48,[60,64,67]],[45,[57,60,64]],[41,[53,57,60]],[43,[55,59,62]]]},boss:{bpm:138,ch:[[45,[57,60,64]],[41,[53,57,60]],[48,[60,64,67]],[40,[56,59,64]]]}};
+function mf(n){return 440*Math.pow(2,(n-69)/12)}
+function ac(){if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();var cp=AC.createDynamicsCompressor();cp.connect(AC.destination);MB=AC.createGain();MB.gain.value=.3;MB.connect(cp);SB=AC.createGain();SB.gain.value=.8;SB.connect(cp);NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);var d=NB.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1}if(AC.state==="suspended")AC.resume();return AC}
+function tone(f,t,d,ty,v,bus,lp){var o=AC.createOscillator(),g=AC.createGain(),fl=AC.createBiquadFilter();o.type=ty;o.frequency.value=f;fl.type="lowpass";fl.frequency.value=lp||3000;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(fl);fl.connect(g);g.connect(bus);o.start(t);o.stop(t+d+.03)}
+function hat(t,v){var s=AC.createBufferSource(),h=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NB;h.type="highpass";h.frequency.value=7000;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.05);s.connect(h);h.connect(g);g.connect(MB);s.start(t,Math.random()*.5,.06)}
+function kick(t){var o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(40,t+.12);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g);g.connect(MB);o.start(t);o.stop(t+.18)}
+function tick(){if(!MUS||!AC)return;while(nxt<AC.currentTime+.3){if(stp%8===0)cm=mm;var P=PRG[cm],sp=60/P.bpm/2,s=stp%32,bar=Math.floor(s/8),pos=s%8,ch=P.ch[bar],boss=cm==="boss";
+ if(pos===0||pos===4)tone(mf(ch[0]),nxt,sp*3.6,"triangle",.55,MB,700);
+ tone(mf(ch[1][[0,1,2,1,0,1,2,1][pos]]+12),nxt,sp*.85,boss?"sawtooth":"square",boss?.06:.07,MB,boss?1800:2400);
+ if(pos===0&&bar%2===0)tone(mf(ch[1][2]+24),nxt,sp*3,"triangle",.16,MB,3500);
+ if(pos===4&&bar%2===1)tone(mf(ch[1][1]+24),nxt,sp*3,"triangle",.16,MB,3500);
+ if(pos%2===1)hat(nxt,boss?.05:.025);
+ if(boss&&pos%2===0)kick(nxt);
+ nxt+=sp;stp++}}
+function startMusic(){if(!MUS)return;ac();if(!tmr){nxt=AC.currentTime+.05;stp=0;tmr=setInterval(tick,90)}}
+function stopMusic(){clearInterval(tmr);tmr=0}
+function sfx(k){if(!snd)return;ac();var t=AC.currentTime,n=function(m,o,d,ty,v){tone(mf(m),t+o,d,ty||"triangle",v||.5,SB,4000)};
+ if(k==="ok"){n(72,0,.16);n(76,.07,.16);n(79,.14,.16);n(84,.21,.3)}
+ else if(k==="no"){n(52,0,.2,"sawtooth",.35);n(46,.14,.35,"sawtooth",.35)}
+ else if(k==="click")n(84,0,.05,"square",.18);
+ else if(k==="level"){[67,71,74,79,83,86].forEach(function(m,i){n(m,i*.06,.25,"square",.28)})}
+ else if(k==="unlock"){[60,64,67,72].forEach(function(m,i){n(m,i*.09,.25,"square",.3)});[72,76,79,84].forEach(function(m){n(m,.4,.7,"triangle",.4)})}
+ else if(k==="done"){[67,72,76,79].forEach(function(m,i){n(m,i*.1,.2)});n(84,.45,.6)}
+ else if(k==="win"){[60,64,67,72,67,72,76,79].forEach(function(m,i){n(m,i*.1,.22,"square",.3)});[72,76,79,84].forEach(function(m){n(m,.9,1,"triangle",.4)})}
+ else if(k==="lose"){[60,57,53,48].forEach(function(m,i){n(m,i*.2,.3,"sawtooth",.3)})}}
+function setSnd(v){snd=v;var a=$("sfx"),b=$("snd");a.setAttribute("aria-pressed",v);a.textContent=v?"🔊":"🔇";if(b){b.textContent=v?"🔊 Sound on":"🔇 Sound off";b.setAttribute("aria-pressed",v)}}
+function agit(d){var n=Date.now();AG=Math.max(0,AG-(n-lastT)/1000*2);lastT=n;AG+=d*4;if(AG>7&&n-lastFah>2200){fahLvl=n-lastFah<7000?Math.min(4,fahLvl+1):0;lastFah=n;fahUntil=n+1800;AG=0;fah()}}
+function drawP(){
+ var w=cv.width;cx.clearRect(0,0,w,w);cx.lineWidth=1;cx.strokeStyle=css("--grid");
+ for(var i=-R;i<=R;i++){var a=pt(i,-R),b=pt(i,R),c=pt(-R,i),d=pt(R,i);cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.moveTo(c[0],c[1]);cx.lineTo(d[0],d[1]);cx.stroke()}
+ var tx=css("--tx");poly(F,null,css("--mu"),2);
+ var a=T[0],b=T[1],c=T[2],d=T[3];
+ var fa=Date.now()<fahUntil,jx=fa&&!matchMedia("(prefers-reduced-motion: reduce)").matches?Math.sin(Date.now()/35)*.07:0,tp=F.map(function(p){return [a*p[0]+b*p[1]+jx,c*p[0]+d*p[1]]});
+ poly(tp,"rgba(224,69,123,.35)",css("--ac"),3);
+ arrow(a,c,css("--ac"));arrow(b,d,css("--bl"));
+ if(fa){var mx=tp.reduce(function(s,p){return s+p[0]},0)/tp.length,my=tp.reduce(function(s,p){return s+p[1]},0)/tp.length,tx=FAH[fahLvl],pp=pt(mx,my),bh=34+fahLvl*3;cx.font="800 "+(18+fahLvl*3)+"px Bricolage Grotesque,sans-serif";var tw=cx.measureText(tx).width+20,bx=Math.max(4,Math.min(cv.width-tw-4,pp[0]-tw/2)),by=Math.max(4,Math.min(cv.height-bh-4,pp[1]-60));cx.fillStyle=css("--hi");cx.strokeStyle=css("--tx");cx.lineWidth=3;cx.beginPath();(cx.roundRect||cx.rect).call(cx,bx,by,tw,bh,12);cx.fill();cx.stroke();cx.fillStyle=css("--tx");cx.textBaseline="middle";cx.fillText(tx,bx+10,by+bh/2);cx.textBaseline="alphabetic";if(!raf)raf=requestAnimationFrame(function(){raf=0;drawP()})}
+ $("pm").innerHTML='<span>'+M([[T[0].toFixed(1),T[1].toFixed(1)],[T[2].toFixed(1),T[3].toFixed(1)]])+'</span>';
+ var det=a*d-b*c;
+ $("pt").textContent="The pink arrow is where (1, 0) lands: the first column ["+a.toFixed(1)+", "+c.toFixed(1)+"]. The blue arrow is where (0, 1) lands: the second column ["+b.toFixed(1)+", "+d.toFixed(1)+"]."+(Math.abs(det)<.05?" The shape is squashed flat!":"")
+}
+function buildP(){
+ $("play").innerHTML='<div class="card"><h2>Playground</h2><p>A 2×2 matrix moves every point on the grid. The grey F is the original, the pink F is after multiplying by your matrix.</p><canvas id="cv" width="360" height="360" aria-label="Grid showing an F shape before and after a matrix transformation"></canvas><div class="eq" id="pm"></div>'+
+ ['a','b','c','d'].map(function(n,i){return '<label>'+n+'<input type="range" id="s'+i+'" min="-2" max="2" step="0.1" value="'+T[i]+'" aria-label="entry '+n+'"></label>'}).join('')+
+ '<div class="row"><button class="btn alt" data-t="1,0,0,1">Identity</button><button class="btn alt" data-t="2,0,0,1">Stretch</button><button class="btn alt" data-t="0,-1,1,0">Rotate 90°</button><button class="btn alt" data-t="-1,0,0,1">Flip</button><button class="btn alt" data-t="1,1,0,1">Shear</button><button class="btn alt" data-t="1,0,0,0">Squash</button></div><div class="msg" id="pt"></div><div class="row"><button class="btn alt" id="snd" aria-pressed="true">🔊 Sound on</button></div></div>';
+ cv=$("cv");cx=cv.getContext("2d");$("snd").onclick=function(){setSnd(!snd)};
+ [0,1,2,3].forEach(function(i){$("s"+i).oninput=function(){var v=+this.value;agit(Math.abs(v-T[i]));T[i]=v;drawP()}});
+ document.querySelectorAll("[data-t]").forEach(function(b){b.onclick=function(){agit(1.5);T=b.dataset.t.split(",").map(Number);[0,1,2,3].forEach(function(i){$("s"+i).value=T[i]});drawP()}});
+ drawP();
+}
+var ACC=[
+{k:"eyes",id:"dot",n:"Dot eyes",c:0},{k:"eyes",id:"happy",n:"Happy eyes",c:40},{k:"eyes",id:"glasses",n:"Round glasses",c:80},{k:"eyes",id:"star",n:"Star eyes",c:150},{k:"eyes",id:"shades",n:"Sunglasses",c:260},
+{k:"hat",id:"none",n:"No hat",c:0},{k:"hat",id:"party",n:"Party hat",c:30},{k:"hat",id:"top",n:"Top hat",c:90},{k:"hat",id:"wizard",n:"Wizard hat",c:160},{k:"hat",id:"prop",n:"Propeller cap",c:220},{k:"hat",id:"crown",n:"Crown",c:300},
+{k:"extra",id:"none",n:"Nothing",c:0},{k:"extra",id:"bow",n:"Bow tie",c:70},{k:"extra",id:"scarf",n:"Scarf",c:130},{k:"extra",id:"cape",n:"Cape",c:200},{k:"extra",id:"wand",n:"Magic wand",c:340},
+{k:"color",id:"mint",n:"Mint",c:0},{k:"color",id:"pink",n:"Pink",c:50},{k:"color",id:"sky",n:"Sky blue",c:110},{k:"color",id:"gold",n:"Gold",c:400}];
+var EQ={eyes:"dot",hat:"none",extra:"none",color:"mint"},COL={mint:"#7fd8b8",pink:"#ff9fc2",sky:"#8cc2ff",gold:"#f4cf4d"},KN={hat:"Hats",eyes:"Eyes",extra:"Extras",color:"Colors"};
+function pet(sz,q){q=q||EQ;var s='',C=COL[q.color],e=q.eyes,d='<circle cx="82" cy="102" r="7" class="tf"/><circle cx="118" cy="102" r="7" class="tf"/>';
+ if(q.extra==="cape")s+='<path d="M48 82Q18 140 38 188L162 188Q182 140 152 82Z" class="st" fill="#7a4ef0"/>';
+ s+='<ellipse cx="78" cy="172" rx="16" ry="8" class="st" fill="'+C+'"/><ellipse cx="122" cy="172" rx="16" ry="8" class="st" fill="'+C+'"/><rect x="45" y="55" width="110" height="115" rx="30" class="st" fill="'+C+'"/><path d="M38 64H29V160H38M162 64H171V160H162" class="st nf"/><circle cx="66" cy="125" r="6" fill="#ff7aa8" opacity=".55"/><circle cx="134" cy="125" r="6" fill="#ff7aa8" opacity=".55"/>';
+ if(e==="happy")s+='<path d="M72 106Q82 90 92 106M108 106Q118 90 128 106" class="st nf"/>';
+ else if(e==="glasses")s+=d+'<circle cx="82" cy="102" r="16" class="st nf"/><circle cx="118" cy="102" r="16" class="st nf"/><path d="M98 102H102" class="st nf"/>';
+ else if(e==="star")s+='<text x="82" y="113" font-size="30" text-anchor="middle" fill="#f4b400">★</text><text x="118" y="113" font-size="30" text-anchor="middle" fill="#f4b400">★</text>';
+ else if(e==="shades")s+='<rect x="64" y="90" width="34" height="22" rx="8" fill="#111"/><rect x="102" y="90" width="34" height="22" rx="8" fill="#111"/><path d="M98 98H102" style="stroke:#111;stroke-width:4"/>';
+ else s+=d;
+ s+='<path d="M90 126Q100 138 110 126" class="st nf"/>';
+ if(q.extra==="bow")s+='<path d="M86 152L100 160L86 168ZM114 152L100 160L114 168Z" class="st" fill="#e0457b"/>';
+ if(q.extra==="scarf")s+='<rect x="50" y="148" width="100" height="14" rx="7" class="st" fill="#e0457b"/><rect x="118" y="152" width="14" height="28" rx="6" class="st" fill="#e0457b"/>';
+ if(q.extra==="wand")s+='<path d="M158 150L188 118" class="st nf" style="stroke:#8a6a3a;stroke-width:6"/><text x="190" y="120" font-size="24" text-anchor="middle" fill="#f4b400">★</text>';
+ var H=q.hat;
+ if(H==="party")s+='<path d="M100 8L78 56H122Z" class="st" fill="#e0457b"/><circle cx="100" cy="8" r="6" class="st" fill="#f4cf4d"/>';
+ if(H==="top")s+='<rect x="76" y="20" width="48" height="36" rx="4" class="st" fill="#2b2b3a"/><rect x="62" y="52" width="76" height="9" rx="4" class="st" fill="#2b2b3a"/><rect x="76" y="42" width="48" height="8" fill="#e0457b"/>';
+ if(H==="wizard")s+='<path d="M100 0L72 56H128Z" class="st" fill="#5b3fd0"/><ellipse cx="100" cy="57" rx="44" ry="8" class="st" fill="#5b3fd0"/><text x="100" y="42" font-size="16" text-anchor="middle" fill="#f4cf4d">★</text>';
+ if(H==="prop")s+='<path d="M74 56Q100 22 126 56Z" class="st" fill="#2a6fdb"/><path d="M100 36V28" class="st nf"/><ellipse cx="80" cy="26" rx="20" ry="5" class="st" fill="#e0457b"/><ellipse cx="120" cy="26" rx="20" ry="5" class="st" fill="#f4cf4d"/>';
+ if(H==="crown")s+='<path d="M72 58V28L86 42L100 20L114 42L128 28V58Z" class="st" fill="#f4cf4d"/>';
+ return '<svg viewBox="0 0 200 200" width="'+sz+'" height="'+sz+'" role="img" aria-label="Matty, your matrix buddy">'+s+'</svg>'}
+function renderPet(){
+ var lv=Math.floor(S.xp/60)+1,nx=ACC.filter(function(a){return a.c>S.xp}).sort(function(a,b){return a.c-b.c})[0];
+ var h='<div class="card ctr"><h2>Matty, your matrix buddy</h2><div class="petbox">'+pet(200)+'</div><p>'+S.xp+' XP · Level '+lv+'</p>'+(nx?'<p>Next unlock: <b>'+nx.n+'</b> at '+nx.c+' XP ('+(nx.c-S.xp)+' to go)</p><div class="bar" style="max-width:260px;margin:0 auto"><i style="width:'+Math.min(100,S.xp/nx.c*100)+'%"></i></div>':'<p>Everything unlocked. Matty is fully dressed!</p>')+'</div>';
+ ["hat","eyes","extra","color"].forEach(function(k){h+='<div class="card" style="margin-top:14px"><h2>'+KN[k]+'</h2><div class="items">';
+  ACC.filter(function(a){return a.k===k}).forEach(function(a){var ok=S.xp>=a.c,on=EQ[k]===a.id,m={eyes:EQ.eyes,hat:EQ.hat,extra:EQ.extra,color:EQ.color};m[k]=a.id;
+   h+='<button class="item'+(on?' on':'')+'" data-k="'+k+'" data-id="'+a.id+'"'+(ok?'':' disabled')+' aria-pressed="'+on+'"><span'+(ok?'':' style="opacity:.35"')+'>'+pet(64,m)+'</span><b>'+a.n+'</b><small>'+(ok?(on?'Wearing':'Unlocked'):'🔒 '+a.c+' XP')+'</small></button>'});
+  h+='</div></div>'});
+ $("pet").innerHTML=h;
+ document.querySelectorAll(".item").forEach(function(b){b.onclick=function(){EQ[b.dataset.k]=b.dataset.id;renderPet()}});
+}
+function tab(t){
+ $("learn").hidden=t!=="l";$("play").hidden=t!=="p";$("pet").hidden=t!=="c";$("tc").setAttribute("aria-pressed",t==="c");
+ $("tl").setAttribute("aria-pressed",t==="l");$("tp").setAttribute("aria-pressed",t==="p");
+ if(t==="p"){if(!cv)buildP();else drawP()}
+ if(t==="c")renderPet();
+ if(t==="l"){var mi=document.querySelector(".mini");if(mi)mi.innerHTML=pet(44)}
+}
+$("tl").onclick=function(){tab("l")};$("tp").onclick=function(){tab("p")};$("tc").onclick=function(){tab("c")};
+$("mus").onclick=function(){MUS=!MUS;this.setAttribute("aria-pressed",MUS);if(MUS)startMusic();else stopMusic()};
+$("sfx").onclick=function(){setSnd(!snd);if(snd)sfx("click")};
+document.addEventListener("pointerdown",function(){if(MUS)startMusic()},{once:true});
+document.addEventListener("keydown",function(){if(MUS)startMusic()},{once:true});
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("nav button,.dots button,.item,.btn:not(#chk),[data-t]");if(b&&!b.disabled)sfx("click")});
+document.addEventListener("visibilitychange",function(){if(!AC)return;if(document.hidden)AC.suspend();else AC.resume()});
+render();
+</script>
+</body>
+</html>
