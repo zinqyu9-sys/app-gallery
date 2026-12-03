@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30515">(function(){try{var P="app:30515:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>책 추천기</title>
+<style>
+  :root {
+    --bg: #f7f4ee; --card: #ffffff; --text: #2b2620; --muted: #7a7064;
+    --accent: #c0582f; --accent-soft: #f6e3d8; --border: #e5ddd1; --good: #4f7a4a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1c1a17; --card: #26231f; --text: #efe9df; --muted: #a89e90;
+      --accent: #e07a4f; --accent-soft: #3a2a21; --border: #3a352f; --good: #8fbf7f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.8rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 4px 18px 18px; }
+  .section-title { font-weight: 700; margin: 18px 0 10px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .section-title small { font-weight: 400; color: var(--muted); font-size: .82rem; }
+  .link-btn { background: none; border: none; color: var(--accent); cursor: pointer; font-size: .88rem; padding: 0; white-space: nowrap; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    border: 1.5px solid var(--border); background: var(--bg); color: var(--text);
+    padding: 7px 13px; border-radius: 999px; cursor: pointer; font-size: .92rem;
+    transition: all .15s; user-select: none;
+  }
+  .chip:hover { border-color: var(--accent); }
+  .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+  @media (max-width: 560px) { .grid2 { grid-template-columns: 1fr; } }
+  .seg { display: flex; border: 1.5px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .seg button {
+    flex: 1; border: none; background: var(--bg); color: var(--text); padding: 8px 4px;
+    font-size: .86rem; cursor: pointer; border-right: 1px solid var(--border);
+  }
+  .seg button:last-child { border-right: none; }
+  .seg button.on { background: var(--accent); color: #fff; }
+  .toggle { display: flex; align-items: center; gap: 8px; margin-top: 16px; font-size: .92rem; cursor: pointer; }
+  .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 20px; }
+  select {
+    padding: 9px 10px; border-radius: 10px; border: 1.5px solid var(--border);
+    background: var(--bg); color: var(--text); font-size: .92rem;
+  }
+  .go { background: var(--accent); color: #fff; border: none; padding: 11px 20px; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; }
+  .ghost { background: none; border: 1.5px solid var(--accent); color: var(--accent); padding: 10px 16px; border-radius: 10px; font-size: .95rem; cursor: pointer; }
+  .tabs { display: flex; gap: 6px; margin: 28px 0 12px; border-bottom: 1px solid var(--border); }
+  .tab { background: none; border: none; padding: 8px 12px; font-size: .95rem; color: var(--muted); cursor: pointer; border-bottom: 2.5px solid transparent; margin-bottom: -1px; }
+  .tab.on { color: var(--text); font-weight: 700; border-color: var(--accent); }
+  .empty { color: var(--muted); text-align: center; padding: 30px 0; }
+  #list { display: grid; gap: 12px; }
+  .book {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px; display: flex; gap: 14px; animation: fade .3s ease both;
+  }
+  .book.fate { border: 2px solid var(--accent); }
+  .cover { flex: 0 0 52px; height: 72px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; }
+  .body { flex: 1; min-width: 0; }
+  .top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+  .book h3 { margin: 0; font-size: 1.05rem; }
+  .match { font-size: .78rem; color: var(--good); font-weight: 700; white-space: nowrap; }
+  .author { color: var(--muted); font-size: .9rem; }
+  .desc { margin: 6px 0 0; font-size: .93rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tag { background: var(--accent-soft); color: var(--accent); font-size: .74rem; padding: 2px 8px; border-radius: 999px; }
+  .tag.plain { background: var(--bg); color: var(--muted); }
+  .tag.hit { background: var(--good); color: #fff; }
+  .btns { display: flex; gap: 6px; margin-top: 10px; }
+  .mini { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 4px 10px; border-radius: 8px; font-size: .82rem; cursor: pointer; }
+  .mini.on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>📚 나만의 책 추천</h1>
+  <p class="sub">원하는 조건을 고르면 가장 잘 맞는 책부터 보여드려요. 조건은 전부 선택 사항이에요.</p>
+
+  <div class="panel">
+    <div class="section-title"><span>① 관심 분야 <small>안 고르면 전체에서 찾아요</small></span>
+      <button class="link-btn" id="toggleAll">전체 선택</button></div>
+    <div class="chips" id="catChips"></div>
+
+    <div class="section-title"><span>② 지금 어떤 책이 끌리세요? <small>여러 개 가능</small></span></div>
+    <div class="chips" id="moodChips"></div>
+
+    <div class="grid2">
+      <div><div class="section-title"><span>③ 난이도</span></div><div class="seg" data-key="level"></div></div>
+      <div><div class="section-title"><span>④ 분량</span></div><div class="seg" data-key="length"></div></div>
+      <div><div class="section-title"><span>⑤ 국내서 / 번역서</span></div><div class="seg" data-key="origin"></div></div>
+      <div><div class="section-title"><span>⑥ 시대</span></div><div class="seg" data-key="era"></div></div>
+    </div>
+
+    <label class="toggle"><input type="checkbox" id="hideRead"> 읽은 책은 빼고 추천</label>
+
+    <div class="actions">
+      <select id="count">
+        <option value="3">3권</option><option value="5" selected>5권</option>
+        <option value="8">8권</option><option value="10">10권</option>
+      </select>
+      <button class="go" id="go">추천받기</button>
+      <button class="ghost" id="fate">🎲 운명의 한 권</button>
+      <button class="link-btn" id="reset">조건 초기화</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" data-tab="rec">추천 결과</button>
+    <button class="tab" data-tab="fav">찜한 책 <span id="favN">0</span></button>
+    <button class="tab" data-tab="read">읽은 책 <span id="readN">0</span></button>
+  </div>
+  <div id="list"><p class="empty">조건을 고르고 '추천받기'를 눌러보세요.</p></div>
+</div>
+
+<script>
+// 책: [제목, 저자, 소개, 출신(K=국내서/F=번역서), 난이도 1~3, 분량 1~3, 성향, 시대(C=고전/M=현대)]
+// 성향: h=위로 f=재미 k=지식 r=성찰 m=동기부여 t=긴장감 e=감동
+const DATA = {
+  "소설": { icon: "📖", color: "#e9d6c8", books: [
+    ["채식주의자", "한강", "평범한 여성이 육식을 거부하면서 가족과 일상이 균열되는 과정을 그린 연작소설.", "K",2,2,"re","M"],
+    ["소년이 온다", "한강", "1980년 5월 광주를 살아낸 사람들의 고통과 존엄을 담은 소설.", "K",2,2,"er","M"],
+    ["아몬드", "손원평", "감정을 느끼기 어려운 소년이 다른 소년을 만나며 변해가는 성장 이야기.", "K",1,2,"eh","M"],
+    ["1984", "조지 오웰", "전체주의 감시 사회를 그린 디스토피아 소설의 고전.", "F",2,3,"rt","C"],
+    ["백년의 고독", "가브리엘 가르시아 마르케스", "한 가문의 백 년 역사를 마술적 사실주의로 펼쳐낸 걸작.", "F",3,3,"r","C"]
+  ]},
+  "자기계발": { icon: "🌱", color: "#d6e6cf", books: [
+    ["아주 작은 습관의 힘", "제임스 클리어", "작은 습관을 쌓아 큰 변화를 만드는 구체적인 방법.", "F",1,2,"mk","M"],
+    ["그릿", "앤절라 더크워스", "재능보다 열정과 끈기가 성취를 좌우한다는 연구 기반의 책.", "F",2,2,"mk","M"],
+    ["몰입", "황농문", "한 가지 문제에 깊이 빠져드는 사고법과 그 효과.", "K",2,2,"mk","M"],
+    ["성공하는 사람들의 7가지 습관", "스티븐 코비", "원칙 중심의 삶과 관계를 다루는 자기계발 고전.", "F",2,3,"mr","C"],
+    ["미라클 모닝", "할 엘로드", "아침 시간을 바꿔 하루와 삶을 바꾸자는 실천 가이드.", "F",1,1,"m","M"]
+  ]},
+  "경제·경영": { icon: "💰", color: "#efe2bf", books: [
+    ["돈의 심리학", "모건 하우절", "부는 지식보다 돈을 대하는 태도와 행동에서 나온다는 이야기.", "F",1,2,"kr","M"],
+    ["돈의 속성", "김승호", "돈을 인격체처럼 대하며 부를 쌓는 원칙들.", "K",1,2,"km","M"],
+    ["넛지", "리처드 탈러, 캐스 선스타인", "작은 설계로 사람들의 선택을 더 나은 방향으로 이끄는 법.", "F",2,3,"k","M"],
+    ["제로 투 원", "피터 틸", "경쟁이 아닌 독점적 혁신으로 새로운 가치를 만드는 창업 철학.", "F",2,1,"km","M"],
+    ["부의 추월차선", "엠제이 드마코", "느린 저축이 아닌 사업 시스템으로 부를 쌓자는 주장.", "F",1,3,"m","M"]
+  ]},
+  "역사": { icon: "🏛️", color: "#e3d5c3", books: [
+    ["사피엔스", "유발 하라리", "인지혁명부터 현대까지 인류 역사를 거시적으로 조망.", "F",2,3,"kr","M"],
+    ["총, 균, 쇠", "재레드 다이아몬드", "문명 간 격차가 지리와 환경에서 비롯됐다는 분석.", "F",3,3,"k","M"],
+    ["거꾸로 읽는 세계사", "유시민", "근현대 세계사의 주요 사건을 새로운 시각으로 읽기.", "K",2,2,"kr","M"],
+    ["역사의 쓸모", "최태성", "역사 속 인물들에게서 삶의 지혜를 찾는 교양서.", "K",1,1,"kh","M"],
+    ["박시백의 조선왕조실록", "박시백", "조선 500년 실록을 만화로 충실하게 옮긴 시리즈.", "K",1,3,"kf","M"]
+  ]},
+  "과학": { icon: "🔭", color: "#cddcea", books: [
+    ["코스모스", "칼 세이건", "우주와 인간의 자리를 아름답게 풀어낸 과학 교양의 고전.", "F",2,3,"ke","C"],
+    ["이기적 유전자", "리처드 도킨스", "유전자의 관점에서 생명과 진화를 설명한 책.", "F",3,3,"k","C"],
+    ["떨림과 울림", "김상욱", "물리학의 눈으로 세상과 인간을 바라보는 에세이.", "K",1,1,"kr","M"],
+    ["시간은 흐르지 않는다", "카를로 로벨리", "현대 물리학이 말하는 시간의 정체.", "F",3,1,"kr","M"],
+    ["물고기는 존재하지 않는다", "룰루 밀러", "한 분류학자의 삶을 따라가며 질서와 혼돈을 묻는 논픽션.", "F",1,2,"erf","M"]
+  ]},
+  "철학": { icon: "🤔", color: "#dcd5ea", books: [
+    ["정의란 무엇인가", "마이클 샌델", "구체적인 딜레마로 정의의 의미를 따져보는 철학 입문.", "F",2,2,"rk","M"],
+    ["소피의 세계", "요슈타인 가아더", "소설 형식으로 서양 철학사를 따라가는 입문서.", "F",1,3,"kf","M"],
+    ["명상록", "마르쿠스 아우렐리우스", "로마 황제가 스스로에게 남긴 스토아 철학의 기록.", "F",2,1,"rh","C"],
+    ["차라투스트라는 이렇게 말했다", "프리드리히 니체", "초인과 영원회귀를 다룬 니체 사상의 정수.", "F",3,2,"r","C"],
+    ["철학은 어떻게 삶의 무기가 되는가", "야마구치 슈", "철학 개념을 현실 문제 해결의 도구로 소개.", "F",1,2,"k","M"]
+  ]},
+  "심리학": { icon: "🧠", color: "#ecd3dd", books: [
+    ["죽음의 수용소에서", "빅터 프랭클", "극한 상황에서도 삶의 의미를 찾는 인간에 대한 기록.", "F",1,1,"reh","C"],
+    ["미움받을 용기", "기시미 이치로, 고가 후미타케", "아들러 심리학을 대화 형식으로 풀어낸 책.", "F",1,2,"hr","M"],
+    ["생각에 관한 생각", "대니얼 카너먼", "빠른 직관과 느린 사고, 두 시스템이 만드는 판단의 오류.", "F",3,3,"k","M"],
+    ["설득의 심리학", "로버트 치알디니", "사람이 '예'라고 말하게 되는 심리 원칙들.", "F",2,2,"k","M"],
+    ["프레임", "최인철", "생각의 틀을 바꾸면 삶이 달라진다는 심리학 교양서.", "K",1,1,"kr","M"]
+  ]},
+  "에세이": { icon: "☕", color: "#eddcca", books: [
+    ["여행의 이유", "김영하", "작가가 자신의 여행 경험을 통해 떠남의 의미를 묻는 산문.", "K",1,1,"rh","M"],
+    ["언어의 온도", "이기주", "일상의 말과 글에 담긴 온기를 기록한 에세이.", "K",1,1,"he","M"],
+    ["무소유", "법정", "비움과 단순한 삶의 가치를 전하는 수필집.", "K",1,1,"rh","C"],
+    ["보통의 존재", "이석원", "평범한 일상과 마음을 솔직하게 적은 산문집.", "K",1,2,"he","M"],
+    ["나는 나로 살기로 했다", "김수현", "타인의 기준이 아닌 나답게 사는 법에 대한 위로.", "K",1,1,"h","M"]
+  ]},
+  "인문·사회": { icon: "🌍", color: "#cfe5e3", books: [
+    ["팩트풀니스", "한스 로슬링", "데이터로 세상에 대한 오해를 바로잡는 책.", "F",1,2,"k","M"],
+    ["공정하다는 착각", "마이클 샌델", "능력주의가 만든 불평등과 오만을 비판.", "F",2,2,"rk","M"],
+    ["지리의 힘", "팀 마샬", "지도와 지형으로 국제 정세를 읽는 법.", "F",1,2,"kf","M"],
+    ["피로사회", "한병철", "성과를 강요하는 사회가 만든 피로와 우울에 대한 분석.", "F",3,1,"r","M"],
+    ["이상한 정상가족", "김희경", "한국 사회의 '정상가족' 신화를 돌아보는 책.", "K",1,2,"rk","M"]
+  ]},
+  "IT·기술": { icon: "💻", color: "#d3d9e6", books: [
+    ["클린 코드", "로버트 C. 마틴", "읽기 쉽고 유지보수하기 좋은 코드를 쓰는 원칙.", "F",2,3,"k","M"],
+    ["실용주의 프로그래머", "데이비드 토머스, 앤드류 헌트", "개발자로서의 태도와 실천법을 담은 고전.", "F",2,2,"km","M"],
+    ["CODE 코드", "찰스 펫졸드", "모스 부호부터 컴퓨터까지, 컴퓨터가 작동하는 원리를 쉽게 설명.", "F",2,3,"kf","M"],
+    ["해커와 화가", "폴 그레이엄", "프로그래밍, 창업, 창의성에 대한 에세이 모음.", "F",2,2,"rk","M"],
+    ["슈퍼인텔리전스", "닉 보스트롬", "인간을 넘어서는 인공지능이 가져올 위험과 대비.", "F",3,3,"kt","M"]
+  ]},
+  "예술·디자인": { icon: "🎨", color: "#efd1d6", books: [
+    ["서양미술사", "에른스트 곰브리치", "선사시대부터 현대까지 미술의 흐름을 담은 대표 교양서.", "F",2,3,"k","C"],
+    ["다른 방식으로 보기", "존 버거", "그림과 이미지를 보는 방식 자체를 되묻는 책.", "F",2,1,"r","C"],
+    ["디자인과 인간 심리", "도널드 노먼", "사용자 중심 디자인의 원리를 일상 사물로 설명.", "F",2,2,"k","M"],
+    ["방구석 미술관", "조원재", "유명 화가들의 삶과 작품을 재미있게 풀어낸 입문서.", "K",1,2,"fk","M"],
+    ["미술관에 간 화학자", "전창림", "명화 속에 숨은 화학 이야기.", "K",1,2,"kf","M"]
+  ]},
+  "추리·스릴러": { icon: "🔍", color: "#d9d9d9", books: [
+    ["그리고 아무도 없었다", "애거서 크리스티", "외딴 섬에 모인 열 명이 하나씩 사라지는 추리 고전.", "F",1,1,"tf","C"],
+    ["용의자 X의 헌신", "히가시노 게이고", "천재 수학자의 완벽한 알리바이와 헌신을 그린 미스터리.", "F",1,2,"te","M"],
+    ["7년의 밤", "정유정", "한 사건이 두 가족의 운명을 뒤바꾸는 긴장감 넘치는 소설.", "K",2,3,"t","M"],
+    ["살인자의 기억법", "김영하", "기억을 잃어가는 전직 연쇄살인범의 독백.", "K",1,1,"t","M"],
+    ["셜록 홈즈의 모험", "아서 코난 도일", "명탐정 셜록 홈즈의 대표 단편 모음.", "F",1,2,"ft","C"]
+  ]},
+  "SF·판타지": { icon: "🚀", color: "#d9d2ec", books: [
+    ["우리가 빛의 속도로 갈 수 없다면", "김초엽", "따뜻한 시선으로 그린 한국 SF 단편집.", "K",1,2,"eh","M"],
+    ["프로젝트 헤일메리", "앤디 위어", "기억을 잃은 채 우주선에서 깨어난 과학 교사의 지구 구하기.", "F",1,3,"fe","M"],
+    ["듄", "프랭크 허버트", "사막 행성을 둘러싼 권력과 생태를 다룬 SF 대서사시.", "F",3,3,"f","C"],
+    ["은하수를 여행하는 히치하이커를 위한 안내서", "더글러스 애덤스", "지구 멸망 후 펼쳐지는 기상천외한 우주 코미디.", "F",1,2,"f","C"],
+    ["해리 포터와 마법사의 돌", "J.K. 롤링", "마법 학교에 입학한 소년의 모험이 시작되는 이야기.", "F",1,2,"f","M"]
+  ]}
+};
+
+const MOODS = { h: "🫂 위로가 필요해", f: "😆 재미있게", k: "💡 지식 쌓기", r: "🌙 생각에 잠기고 싶어", m: "🔥 동기부여", t: "😱 긴장감", e: "🥹 감동" };
+const MOOD_SHORT = { h: "위로", f: "재미", k: "지식", r: "성찰", m: "동기부여", t: "긴장감", e: "감동" };
+const SEGS = {
+  level:  { opts: [["", "상관없음"], [1, "가볍게"], [2, "적당히"], [3, "깊이 있게"]], label: { 1: "쉬움", 2: "보통", 3: "깊이" } },
+  length: { opts: [["", "상관없음"], [1, "얇게"], [2, "보통"], [3, "두껍게"]], label: { 1: "얇은 편", 2: "보통 분량", 3: "두꺼운 편" } },
+  origin: { opts: [["", "상관없음"], ["K", "국내서"], ["F", "번역서"]], label: { K: "국내서", F: "번역서" } },
+  era:    { opts: [["", "상관없음"], ["C", "고전·스테디"], ["M", "현대"]], label: { C: "고전·스테디", M: "현대" } }
+};
+
+// 책 목록 평탄화
+const BOOKS = [];
+Object.entries(DATA).forEach(([cat, d]) => d.books.forEach(b => BOOKS.push({
+  id: b[0], title: b[0], author: b[1], desc: b[2], origin: b[3], level: b[4], length: b[5],
+  moods: b[6].split(""), era: b[7], cat, icon: d.icon, color: d.color
+})));
+
+// 저장소 (브라우저에 따라 막혀 있을 수 있어 try/catch)
+function load(k) { try { return new Set(JSON.parse(localStorage.getItem(k) || "[]")); } catch { return new Set(); } }
+function save(k, s) { try { localStorage.setItem(k, JSON.stringify([...s])); } catch {} }
+const fav = load("bookrec-fav"), read = load("bookrec-read");
+
+const state = { cats: new Set(), moods: new Set(), level: "", length: "", origin: "", era: "" };
+let lastResults = [], tab = "rec", fateId = null;
+
+// UI 구성
+const catChips = document.getElementById("catChips");
+Object.entries(DATA).forEach(([name, d]) => {
+  const c = document.createElement("button");
+  c.className = "chip"; c.textContent = `${d.icon} ${name}`; c.dataset.v = name;
+  c.onclick = () => { toggleSet(state.cats, name); c.classList.toggle("on"); syncAllBtn(); };
+  catChips.appendChild(c);
+});
+const moodChips = document.getElementById("moodChips");
+Object.entries(MOODS).forEach(([k, label]) => {
+  const c = document.createElement("button");
+  c.className = "chip"; c.textContent = label; c.dataset.v = k;
+  c.onclick = () => { toggleSet(state.moods, k); c.classList.toggle("on"); };
+  moodChips.appendChild(c);
+});
+document.querySelectorAll(".seg").forEach(seg => {
+  const key = seg.dataset.key;
+  SEGS[key].opts.forEach(([v, label]) => {
+    const b = document.createElement("button");
+    b.textContent = label; b.dataset.v = v;
+    if (v === "") b.classList.add("on");
+    b.onclick = () => {
+      seg.querySelectorAll("button").forEach(x => x.classList.remove("on"));
+      b.classList.add("on"); state[key] = v;
+    };
+    seg.appendChild(b);
+  });
+});
+
+function toggleSet(s, v) { s.has(v) ? s.delete(v) : s.add(v); }
+function syncAllBtn() {
+  document.getElementById("toggleAll").textContent =
+    state.cats.size === Object.keys(DATA).length ? "전체 해제" : "전체 선택";
+}
+document.getElementById("toggleAll").onclick = () => {
+  const all = state.cats.size < Object.keys(DATA).length;
+  catChips.querySelectorAll(".chip").forEach(c => {
+    c.classList.toggle("on", all);
+    all ? state.cats.add(c.dataset.v) : state.cats.delete(c.dataset.v);
+  });
+  syncAllBtn();
+};
+document.getElementById("reset").onclick = () => {
+  state.cats.clear(); state.moods.clear();
+  ["level", "length", "origin", "era"].forEach(k => state[k] = "");
+  document.querySelectorAll(".chip.on").forEach(c => c.classList.remove("on"));
+  document.querySelectorAll(".seg").forEach(seg =>
+    seg.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === "")));
+  syncAllBtn();
+};
+
+// 점수 계산: 조건이 정확히 맞으면 가산, 비슷하면 일부 가산
+function score(b) {
+  let s = 0, max = 0; const hits = [];
+  if (state.moods.size) {
+    max += state.moods.size * 3;
+    b.moods.forEach(m => { if (state.moods.has(m)) { s += 3; hits.push(MOOD_SHORT[m]); } });
+  }
+  for (const key of ["level", "length"]) {
+    if (state[key] !== "") {
+      max += 2; const d = Math.abs(b[key] - state[key]);
+      if (d === 0) { s += 2; hits.push(SEGS[key].label[b[key]]); } else if (d === 1) s += 1;
+    }
+  }
+  for (const key of ["origin", "era"]) {
+    if (state[key] !== "") {
+      max += 2; if (b[key] === state[key]) { s += 2; hits.push(SEGS[key].label[b[key]]); }
+    }
+  }
+  return { s, pct: max ? Math.round(s / max * 100) : null, hits };
+}
+
+function candidates() {
+  const hide = document.getElementById("hideRead").checked;
+  return BOOKS
+    .filter(b => !state.cats.size || state.cats.has(b.cat))
+    .filter(b => !(hide && read.has(b.id)))
+    .map(b => ({ b, ...score(b), r: Math.random() }));
+}
+
+function recommend() {
+  const n = +document.getElementById("count").value;
+  const pool = candidates();
+  // 점수 높은 순, 동점은 무작위. 같은 분야가 몰리지 않게 분야당 최대 3권까지 우선 배치
+  pool.sort((a, b) => b.s - a.s || a.r - b.r);
+  const picked = [], perCat = {}, rest = [];
+  for (const x of pool) {
+    if (picked.length >= n) break;
+    if ((perCat[x.b.cat] || 0) < 3) { picked.push(x); perCat[x.b.cat] = (perCat[x.b.cat] || 0) + 1; }
+    else rest.push(x);
+  }
+  while (picked.length < n && rest.length) picked.push(rest.shift());
+  lastResults = picked; fateId = null;
+  showTab("rec");
+}
+
+document.getElementById("go").onclick = () => {
+  recommend();
+  document.getElementById("go").textContent = "다시 추천받기";
+};
+document.getElementById("fate").onclick = () => {
+  const pool = candidates();
+  if (!pool.length) { lastResults = []; showTab("rec"); return; }
+  const top = Math.max(...pool.map(x => x.s));
+  const best = pool.filter(x => x.s >= top - 1);
+  const one = best[Math.floor(Math.random() * best.length)];
+  lastResults = [one]; fateId = one.b.id;
+  showTab("rec");
+};
+
+// 탭
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => showTab(t.dataset.tab));
+function showTab(name) {
+  tab = name;
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.tab === name));
+  render();
+  if (name === "rec" && lastResults.length) document.querySelector(".tabs").scrollIntoView({ behavior: "smooth" });
+}
+
+function render() {
+  document.getElementById("favN").textContent = fav.size;
+  document.getElementById("readN").textContent = read.size;
+  const list = document.getElementById("list");
+  let items;
+  if (tab === "rec") items = lastResults;
+  else {
+    const set = tab === "fav" ? fav : read;
+    items = BOOKS.filter(b => set.has(b.id)).map(b => ({ b, pct: null, hits: [] }));
+  }
+  if (!items.length) {
+    list.innerHTML = `<p class="empty">${
+      tab === "rec" ? (lastResults === null ? "" : "조건에 맞는 책이 없어요. 조건을 조금 풀어보세요.")
+      : tab === "fav" ? "♡를 눌러 마음에 드는 책을 모아보세요." : "읽은 책에 표시하면 여기에 모여요."}</p>`;
+    if (tab === "rec" && !document.getElementById("go").textContent.includes("다시"))
+      list.innerHTML = `<p class="empty">조건을 고르고 '추천받기'를 눌러보세요.</p>`;
+    return;
+  }
+  list.innerHTML = "";
+  items.forEach(({ b, pct, hits }, i) => {
+    const el = document.createElement("div");
+    el.className = "book" + (b.id === fateId && tab === "rec" ? " fate" : "");
+    el.style.animationDelay = `${i * 0.05}s`;
+    const hitTags = hits.map(h => `<span class="tag hit">✓ ${h}</span>`).join("");
+    const moodTags = b.moods.filter(m => !hits.includes(MOOD_SHORT[m])).map(m => `<span class="tag">${MOOD_SHORT[m]}</span>`).join("");
+    el.innerHTML = `
+      <div class="cover" style="background:${b.color}">${b.icon}</div>
+      <div class="body">
+        <div class="top">
+          <h3>${b.id === fateId && tab === "rec" ? "🎲 " : ""}${b.title}</h3>
+          ${pct !== null && tab === "rec" ? `<span class="match">${pct}% 일치</span>` : ""}
+        </div>
+        <div class="author">${b.author}</div>
+        <p class="desc">${b.desc}</p>
+        <div class="meta">
+          ${hitTags}${moodTags}
+          <span class="tag plain">${b.cat}</span>
+          <span class="tag plain">${SEGS.level.label[b.level]}</span>
+          <span class="tag plain">${SEGS.length.label[b.length]}</span>
+          <span class="tag plain">${SEGS.origin.label[b.origin]}</span>
+          <span class="tag plain">${SEGS.era.label[b.era]}</span>
+        </div>
+        <div class="btns">
+          <button class="mini ${fav.has(b.id) ? "on" : ""}" data-act="fav">${fav.has(b.id) ? "♥ 찜함" : "♡ 찜하기"}</button>
+          <button class="mini ${read.has(b.id) ? "on" : ""}" data-act="read">${read.has(b.id) ? "✓ 읽었어요" : "읽었어요"}</button>
+        </div>
+      </div>`;
+    el.querySelector('[data-act="fav"]').onclick = () => { toggleSet(fav, b.id); save("bookrec-fav", fav); render(); };
+    el.querySelector('[data-act="read"]').onclick = () => { toggleSet(read, b.id); save("bookrec-read", read); render(); };
+    list.appendChild(el);
+  });
+}
+render();
+</script>
+</body>
+</html>
