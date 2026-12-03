@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T02:00:54.379Z",
+  "updatedAt": "2026-12-03T02:02:26.250Z",
   "games": [
     {
       "id": "21214",
@@ -242,30 +242,15 @@
       "updatedAt": "2026-12-03T01:45:54.855Z"
     },
     {
-      "id": "30707",
-      "studentNo": "30707",
-      "name": "김민찬",
-      "title": "두근톡 · AI 친구",
-      "description": "너의 다정한 AI 친구",
-      "category": "계산·도구",
-      "file": "30707.html",
-      "driveId": "12mzlae7irmeeUQyJpZfuh7-A4g7BPeAI",
-      "sourceName": "30707김민찬 - 딤민찬.html",
-      "hash": "073037a80a1398c9",
-      "size": 8799,
-      "addedAt": "2026-12-02T04:45:55.530Z",
-      "updatedAt": "2026-12-02T04:45:55.530Z"
-    },
-    {
       "id": "30707-2",
       "studentNo": "30707",
-      "name": "민찬",
+      "name": "김민찬",
       "title": "두근톡 - 다정한 AI 친구",
       "description": "",
       "category": "계산·도구",
       "file": "30707-2.html",
       "driveId": "1Pfn3TtwntzkS3Olj3tksFHQYrkGhGVhV",
-      "sourceName": "30707민찬 - 딤민찬.html",
+      "sourceName": "30707김민찬 - 딤민찬.html",
       "hash": "53dcf0c105b22f14",
       "size": 6992,
       "addedAt": "2026-12-03T02:00:54.379Z",
@@ -315,6 +300,21 @@
       "size": 12967,
       "addedAt": "2026-12-02T04:53:23.621Z",
       "updatedAt": "2026-12-02T04:53:23.621Z"
+    },
+    {
+      "id": "30711",
+      "studentNo": "30711",
+      "name": "노다니엘",
+      "title": "오늘 뭐 먹지?",
+      "description": "버튼 한 번으로 아침·점심·저녁을 정해 드려요. 마음에 드는 메뉴는 고정하고 나머지만 다시 뽑아 보세요.",
+      "category": "생활 편의",
+      "file": "30711.html",
+      "driveId": "1OxDFcFRgLTI27ZIlPbq65Dc_zF8u2uVZ",
+      "sourceName": "30711 노다니엘 - 30711 ID.html",
+      "hash": "92b2f6f5ac224e35",
+      "size": 13956,
+      "addedAt": "2026-12-03T02:02:26.250Z",
+      "updatedAt": "2026-12-03T02:02:26.250Z"
     },
     {
       "id": "30712",

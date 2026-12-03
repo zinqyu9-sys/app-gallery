@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30711">(function(){try{var P="app:30711:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오늘 뭐 먹지?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#fff7e6; --surface:#ffffff; --ink:#2b2118; --muted:#7a6a5a;
+  --line:#ecd9b8; --pink:#ff5d73; --teal:#1fa38a; --sun:#ffb627;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#1d1812; --surface:#2a231a; --ink:#fbefd9; --muted:#b9a78c; --line:#4a3d2c;
+    --pink:#ff7a8c; --teal:#3ccfb1; --sun:#ffc84d; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1d1812; --surface:#2a231a; --ink:#fbefd9; --muted:#b9a78c; --line:#4a3d2c;
+  --pink:#ff7a8c; --teal:#3ccfb1; --sun:#ffc84d; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.6;min-height:100vh}
+main{max-width:720px;margin:0 auto;padding:28px 18px 48px}
+h1{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;font-size:clamp(2.2rem,8vw,3.4rem);margin:0 0 4px;letter-spacing:-.02em}
+.sub{margin:0 0 22px;color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:.92rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.btn:focus-visible,.lock:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.slots{display:grid;gap:14px}
+.slot{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:16px 18px}
+.slot .time{font-family:"Jua",sans-serif;font-size:1.15rem;width:3.2em}
+.slot .time small{display:block;font-family:"Noto Sans KR",sans-serif;color:var(--muted);font-size:.75rem}
+.slot .dish{font-family:"Jua","Noto Sans KR",sans-serif;font-size:clamp(1.6rem,6vw,2.3rem);line-height:1.2;min-height:1.2em;word-break:keep-all}
+.slot .tag{display:block;font-family:"Noto Sans KR",sans-serif;font-size:.8rem;color:var(--muted);margin-top:2px}
+.slot.rolling .dish{color:var(--pink)}
+.slot.locked{border-color:var(--teal)}
+.lock{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:14px;padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer;white-space:nowrap}
+.slot.locked .lock{background:var(--teal);border-color:var(--teal);color:#fff}
+.actions{display:flex;gap:10px;margin:22px 0 8px;flex-wrap:wrap}
+.btn{border:0;border-radius:18px;padding:14px 22px;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer}
+.btn.main{background:var(--pink);color:#fff;flex:1 1 220px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.btn.main:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.btn.ghost{background:var(--surface);color:var(--ink);border:2px solid var(--line)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.hist{margin-top:30px}
+.hist h2{font-family:"Jua",sans-serif;font-weight:400;font-size:1.3rem;margin:0 0 8px}
+.hist ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.hist li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.92rem;color:var(--muted)}
+.hist li b{color:var(--ink);font-weight:500}
+.empty{color:var(--muted);font-size:.92rem}
+@media (max-width:480px){.slot{grid-template-columns:1fr auto}.slot .time{grid-column:1/-1;width:auto}.slot .time small{display:inline;margin-left:6px}}
+@media (prefers-reduced-motion:reduce){.btn.main:active{transform:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>오늘 뭐 먹지?</h1>
+  <p class="sub">버튼 한 번으로 아침·점심·저녁을 정해 드려요. 마음에 드는 메뉴는 고정하고 나머지만 다시 뽑아 보세요.</p>
+
+  <div class="filters" id="filters" role="group" aria-label="음식 종류 필터"></div>
+
+  <div class="slots" id="slots"></div>
+
+  <div class="actions">
+    <button class="btn main" id="roll">메뉴 뽑기</button>
+    <button class="btn ghost" id="theme" aria-label="화면 모드 바꾸기">화면 모드</button>
+  </div>
+
+  <section class="hist" aria-live="polite">
+    <h2>최근 뽑은 메뉴</h2>
+    <ul id="hist"></ul>
+    <p class="empty" id="histEmpty">아직 뽑은 메뉴가 없어요.</p>
+  </section>
+</main>
+
+<script>
+const MENU = {
+  breakfast: [
+    ["토스트","양식"],["계란말이와 밥","한식"],["김치볶음밥","한식"],["시리얼과 우유","간편"],
+    ["죽","한식"],["샌드위치","양식"],["오트밀과 과일","간편"],["누룽지","한식"],
+    ["프렌치토스트","양식"],["주먹밥","간편"],["요거트와 그래놀라","간편"],["아보카도 토스트","양식"],
+    ["된장국과 밥","한식"],["베이글과 크림치즈","양식"],["바나나와 우유","간편"],
+    ["미역국과 밥","한식"],["계란찜","한식"],["스크램블에그","양식"],["핫케이크","양식"],["크루아상","양식"],
+    ["단호박죽","한식"],["전복죽","한식"],["떡국","한식"],["두부조림과 밥","한식"],["감자볶음과 밥","한식"],
+    ["그릭요거트","간편"],["삶은 계란과 고구마","간편"],["컵라면","간편"],["에그마요 주먹밥","간편"],["오믈렛","양식"],
+    ["콘스프와 빵","양식"],["땅콩버터 토스트","간편"],["유부초밥","일식"],["낫토밥","일식"],["미소국과 밥","일식"],
+    ["군만두","중식"],["또우장과 유탸오","중식"],["콩나물국밥","한식"],["북엇국","한식"],["와플","양식"],
+    ["에그샌드위치","양식"],["과일 샐러드","간편"],["어묵탕","한식"],["팬케이크","양식"],["고구마와 우유","간편"]
+  ],
+  lunch: [
+    ["김치찌개","한식"],["비빔밥","한식"],["돈까스","일식"],["칼국수","한식"],
+    ["짜장면","중식"],["짬뽕","중식"],["제육볶음","한식"],["초밥","일식"],
+    ["쌀국수","기타"],["햄버거","양식"],["냉면","한식"],["순두부찌개","한식"],
+    ["카레라이스","일식"],["떡볶이","분식"],["김밥","분식"],["파스타","양식"],
+    ["라멘","일식"],["된장찌개","한식"],["볶음밥","중식"],["샐러드","양식"],
+    ["잔치국수","한식"],["비빔국수","한식"],["콩국수","한식"],["설렁탕","한식"],["갈비탕","한식"],
+    ["육개장","한식"],["삼계탕","한식"],["곰탕","한식"],["국밥","한식"],["낙지볶음","한식"],
+    ["비빔냉면","한식"],["생선구이 정식","한식"],["쌈밥","한식"],["두루치기","한식"],["오징어볶음","한식"],
+    ["오므라이스","일식"],["규동","일식"],["가츠동","일식"],["소바","일식"],["덴푸라","일식"],
+    ["마파두부밥","중식"],["울면","중식"],["잡채밥","중식"],["깐풍기","중식"],["양꼬치","중식"],
+    ["팟타이","기타"],["분짜","기타"],["반미","기타"],["타코","기타"],["케밥","기타"],["나시고렝","기타"],["월남쌈","기타"],
+    ["라볶이","분식"],["쫄면","분식"],["순대","분식"],["치즈김밥","분식"],["라면","분식"],["핫도그","분식"],
+    ["치킨 샐러드","양식"],["클럽샌드위치","양식"],["피시앤칩스","양식"],["그라탱","양식"],
+    ["포케","간편"],["샐러드 볼","간편"],["편의점 도시락","간편"],["컵밥","간편"]
+  ],
+  dinner: [
+    ["삼겹살","한식"],["치킨","기타"],["피자","양식"],["족발","한식"],
+    ["된장찌개와 생선구이","한식"],["감자탕","한식"],["부대찌개","한식"],["스테이크","양식"],
+    ["마라탕","중식"],["탕수육","중식"],["샤브샤브","일식"],["닭갈비","한식"],
+    ["곱창","한식"],["회","일식"],["보쌈","한식"],["찜닭","한식"],
+    ["쭈꾸미볶음","한식"],["리조또","양식"],["우동","일식"],["불고기","한식"],
+    ["갈비찜","한식"],["대패삼겹살","한식"],["소고기구이","한식"],["닭볶음탕","한식"],["아구찜","한식"],
+    ["해물찜","한식"],["낙곱새","한식"],["곱창전골","한식"],["김치찜","한식"],["순대국","한식"],
+    ["수제비","한식"],["파전","한식"],["훈제오리","한식"],["장어구이","한식"],["조개구이","한식"],
+    ["꽃게탕","한식"],["매운탕","한식"],["동태탕","한식"],["청국장","한식"],["미나리삼겹살","한식"],
+    ["훠궈","중식"],["꿔바로우","중식"],["양장피","중식"],["마라샹궈","중식"],["멘보샤","중식"],
+    ["오마카세","일식"],["스키야키","일식"],["야키토리","일식"],["오코노미야키","일식"],["장어덮밥","일식"],["연어덮밥","일식"],
+    ["까르보나라","양식"],["토마토 파스타","양식"],["라자냐","양식"],["수제버거","양식"],["바비큐 립","양식"],["감바스","양식"],
+    ["후라이드치킨","기타"],["양념치킨","기타"],["똠얌꿍","기타"],["인도 커리","기타"],["퀘사디아","기타"],["파히타","기타"],
+    ["떡볶이와 튀김","분식"],["오뎅탕","분식"]
+  ]
+};
+const SLOTS = [
+  {key:"breakfast",label:"아침",time:"오전"},
+  {key:"lunch",label:"점심",time:"낮"},
+  {key:"dinner",label:"저녁",time:"밤"}
+];
+const CATS = ["전체","한식","중식","일식","양식","분식","간편","기타"];
+let cat = "전체";
+const state = {};   // key -> {dish, tag, locked}
+let rolling = false;
+const history = [];
+
+const $ = s => document.querySelector(s);
+const pool = key => MENU[key].filter(m => cat === "전체" || m[1] === cat);
+const pick = (key, avoid) => {
+  let p = pool(key);
+  if (!p.length) p = MENU[key];
+  if (avoid && p.length > 1) p = p.filter(m => m[0] !== avoid);
+  return p[Math.floor(Math.random() * p.length)];
+};
+
+function renderFilters(){
+  const box = $("#filters");
+  box.innerHTML = "";
+  CATS.forEach(c => {
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.textContent = c;
+    b.setAttribute("aria-pressed", c === cat);
+    b.onclick = () => { cat = c; renderFilters(); };
+    box.appendChild(b);
+  });
+}
+
+function renderSlots(){
+  const box = $("#slots");
+  box.innerHTML = "";
+  SLOTS.forEach(s => {
+    const st = state[s.key] || {dish:"?", tag:"", locked:false};
+    const el = document.createElement("div");
+    el.className = "slot" + (st.locked ? " locked" : "");
+    el.id = "slot-" + s.key;
+    el.innerHTML =
+      '<div class="time">' + s.label + '<small>' + s.time + '</small></div>' +
+      '<div class="dish"></div>' +
+      '<button class="lock" aria-pressed="' + st.locked + '">' + (st.locked ? "고정됨" : "고정") + '</button>';
+    const dish = el.querySelector(".dish");
+    dish.textContent = st.dish;
+    if (st.tag) { const t = document.createElement("span"); t.className = "tag"; t.textContent = st.tag; dish.appendChild(t); }
+    el.querySelector(".lock").onclick = () => {
+      if (!state[s.key]) return;
+      state[s.key].locked = !state[s.key].locked;
+      renderSlots();
+    };
+    box.appendChild(el);
+  });
+}
+
+function setDish(key, m){
+  state[key] = Object.assign(state[key] || {locked:false}, {dish:m[0], tag:m[1]});
+}
+
+function paintOne(key){
+  const el = $("#slot-" + key);
+  if (!el) return;
+  const dish = el.querySelector(".dish");
+  dish.textContent = state[key].dish;
+  const t = document.createElement("span");
+  t.className = "tag"; t.textContent = state[key].tag;
+  dish.appendChild(t);
+}
+
+function roll(){
+  if (rolling) return;
+  const targets = SLOTS.filter(s => !(state[s.key] && state[s.key].locked));
+  if (!targets.length) return;
+  rolling = true;
+  const btn = $("#roll");
+  btn.disabled = true;
+  btn.textContent = "뽑는 중…";
+  const finals = {};
+  targets.forEach(s => { finals[s.key] = pick(s.key, state[s.key] && state[s.key].dish); });
+
+  targets.forEach((s, i) => {
+    const el = $("#slot-" + s.key);
+    el.classList.add("rolling");
+    const dishEl = el.querySelector(".dish");
+    const stopAt = 900 + i * 450;
+    const start = performance.now();
+    const tick = () => {
+      const now = performance.now();
+      if (now - start >= stopAt) {
+        setDish(s.key, finals[s.key]);
+        el.classList.remove("rolling");
+        paintOne(s.key);
+        if (i === targets.length - 1) finish();
+        return;
+      }
+      const m = pick(s.key);
+      dishEl.textContent = m[0];
+      setTimeout(tick, 70 + (now - start) / stopAt * 120);
+    };
+    tick();
+  });
+}
+
+function finish(){
+  rolling = false;
+  const btn = $("#roll");
+  btn.disabled = false;
+  btn.textContent = "다시 뽑기";
+  history.unshift(SLOTS.map(s => s.label + " " + state[s.key].dish));
+  if (history.length > 5) history.pop();
+  renderHistory();
+}
+
+function renderHistory(){
+  const ul = $("#hist");
+  ul.innerHTML = "";
+  history.forEach(h => {
+    const li = document.createElement("li");
+    li.innerHTML = h.map(x => {
+      const [a, ...b] = x.split(" ");
+      return a + " <b></b>";
+    }).join(" / ");
+    const bs = li.querySelectorAll("b");
+    h.forEach((x, i) => { bs[i].textContent = x.split(" ").slice(1).join(" "); });
+    ul.appendChild(li);
+  });
+  $("#histEmpty").style.display = history.length ? "none" : "";
+}
+
+$("#roll").onclick = roll;
+$("#theme").onclick = () => {
+  const r = document.documentElement;
+  const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+  const cur = r.dataset.theme || (dark ? "dark" : "light");
+  r.dataset.theme = cur === "dark" ? "light" : "dark";
+};
+
+renderFilters();
+renderSlots();
+renderHistory();
+</script>
+</body>
+</html>
