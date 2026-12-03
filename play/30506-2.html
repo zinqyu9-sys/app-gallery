@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30506-2">(function(){try{var P="app:30506-2:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>크리스마스 자유 종이접기 물리 공방 - Freeform Origami Physics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      background: radial-gradient(circle at 50% 25%, #1e3a5f 0%, #0f172a 60%, #060913 100%);
+      color: #f8fafc;
+    }
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    #origami-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.76);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .festive-btn {
+      transition: all 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .festive-btn:active {
+      transform: scale(0.94);
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between">
+
+  <!-- 눈 내리는 겨울 밤 배경 캔버스 -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- 상단 헤더: 타이틀 & 색종이 색상 선택 & 실행 취소/초기화 -->
+  <header class="relative z-10 px-3 pt-3 sm:px-6 sm:pt-4 flex flex-wrap items-center justify-between gap-2">
+    <div class="glass-card rounded-2xl px-3.5 py-2 flex items-center gap-2.5">
+      <span class="text-2xl">🎄</span>
+      <div>
+        <h1 class="text-sm sm:text-base font-black tracking-tight text-amber-300">CHRISTMAS ORIGAMI STUDIO</h1>
+        <p class="text-[11px] text-slate-300">실제 기하학 반사 엔진 · 자유 공방 &amp; 단계별 도안 안내</p>
+      </div>
+    </div>
+
+    <!-- 모드 전환 스위처 (자유 창작 모드 vs 도안 안내 모드) -->
+    <div class="glass-card rounded-2xl p-1.5 flex items-center gap-1.5">
+      <button onclick="setAppMode('free')" id="mode-btn-free" class="festive-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-400 text-slate-950 shadow-md flex items-center gap-1.5">
+        <span>🎨</span><span>자유 창작 버전</span>
+      </button>
+      <button onclick="setAppMode('guided')" id="mode-btn-guided" class="festive-btn px-3 py-1.5 rounded-xl text-xs font-extrabold text-slate-200 hover:bg-white/10 flex items-center gap-1.5">
+        <span>📐</span><span>도안 안내 버전</span>
+      </button>
+    </div>
+
+    <!-- 크리스마스 색종이 테마 선택 -->
+    <div class="glass-card rounded-2xl p-1.5 flex items-center gap-1.5">
+      <span class="text-[11px] font-bold text-slate-300 px-1.5 hidden sm:inline">색종이:</span>
+      <button onclick="setPaperTheme('treeGreen')" id="theme-treeGreen" class="festive-btn px-2.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 shadow-md flex items-center gap-1">
+        <span>🌲</span><span>포레스트/골드</span>
+      </button>
+      <button onclick="setPaperTheme('santaRed')" id="theme-santaRed" class="festive-btn px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-200 hover:bg-white/10 flex items-center gap-1">
+        <span>🎅</span><span>산타레드/화이트</span>
+      </button>
+      <button onclick="setPaperTheme('iceBlue')" id="theme-iceBlue" class="festive-btn px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-200 hover:bg-white/10 flex items-center gap-1">
+        <span>❄️</span><span>스노우블루/실버</span>
+      </button>
+      <button onclick="setPaperTheme('rudolphGold')" id="theme-rudolphGold" class="festive-btn px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-200 hover:bg-white/10 flex items-center gap-1">
+        <span>🦌</span><span>루돌프브라운/크림</span>
+      </button>
+    </div>
+
+    <!-- 작업 제어 버튼 (실행 취소, 종이 형태, 사운드, 새 종이) -->
+    <div class="glass-card rounded-2xl p-1.5 flex items-center gap-1.5">
+      <button onclick="toggleBaseShape()" id="btn-shape" title="정사각형 / 마름모 회전" class="festive-btn px-2.5 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-amber-200 flex items-center gap-1">
+        <span>💠</span><span id="shape-label">마름모 배치</span>
+      </button>
+      <button onclick="undoFold()" id="btn-undo" title="방금 접은 단계 되돌리기 (Ctrl+Z)" class="festive-btn px-2.5 h-9 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-xs font-bold flex items-center gap-1">
+        <span>↩️</span><span>되돌리기</span>
+      </button>
+      <button id="btn-sound" onclick="toggleSound()" title="효과음 켜기/끄기" class="festive-btn w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-base">
+        🔊
+      </button>
+      <button onclick="resetPaper()" title="새 색종이 꺼내기" class="festive-btn px-3 h-9 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 text-xs font-bold flex items-center gap-1">
+        <span>📄</span><span>새 종이</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 중앙 자유 종이접기 캔버스 스테이지 -->
+  <main class="relative z-10 flex-1 w-full flex items-center justify-center overflow-hidden">
+    <!-- 상단 실시간 물리 상태 알림 배너 -->
+    <div class="absolute top-3 left-1/2 -translate-x-1/2 glass-card rounded-full px-4 py-1.5 flex items-center gap-3 max-w-[94vw] pointer-events-none">
+      <span id="fold-count-badge" class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black text-[11px] shrink-0">접기 0회 · 1겹</span>
+      <span id="status-msg" class="text-xs sm:text-sm font-bold text-white truncate">종이 모서리(또는 바깥)에서 안쪽으로 드래그하면 수직이등분선 기준으로 접힙니다!</span>
+    </div>
+
+    <!-- [도안 안내 모드 전용] 상단 도안 선택 & 단계 내비게이션 바 -->
+    <div id="guided-bar" class="hidden absolute top-14 left-1/2 -translate-x-1/2 glass-card rounded-2xl px-3 py-2 flex flex-wrap items-center justify-center gap-2 max-w-[95vw] z-20">
+      <div class="flex items-center gap-1 bg-slate-950/60 p-1 rounded-xl border border-white/10">
+        <button onclick="selectGuidedPattern('tree')" id="pat-btn-tree" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950">🎄 크리스마스 트리</button>
+        <button onclick="selectGuidedPattern('santa')" id="pat-btn-santa" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-200 hover:bg-white/10">🎅 산타 모자</button>
+        <button onclick="selectGuidedPattern('star')" id="pat-btn-star" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-200 hover:bg-white/10">⭐ 겨울 별</button>
+        <button onclick="selectGuidedPattern('heart')" id="pat-btn-heart" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-200 hover:bg-white/10">🎁 리본 하트</button>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <span id="guided-step-pill" class="px-2.5 py-1 rounded-lg bg-sky-500/25 border border-sky-400/40 text-sky-200 font-extrabold">1 / 5 단계</span>
+        <span id="guided-step-desc" class="font-bold text-amber-200">위 꼭짓점을 아래로 내려 반으로 접으세요</span>
+      </div>
+    </div>
+
+    <canvas id="origami-canvas"></canvas>
+
+    <!-- 작품 완성 & 크리스마스 장식 꾸미기 오버레이 -->
+    <div id="showcase-panel" class="hidden absolute bottom-24 left-1/2 -translate-x-1/2 glass-card rounded-3xl px-5 py-4 text-center border-2 border-amber-300/70 shadow-2xl max-w-lg w-[92%]">
+      <div class="text-xs font-extrabold tracking-widest text-amber-300 mb-1">✨ HOLIDAY ORIGAMI SHOWCASE ✨</div>
+      <h2 class="text-base sm:text-lg font-black text-white">나만의 크리스마스 종이접기 작품!</h2>
+      <p class="text-xs text-slate-300 mt-1 mb-3">클릭하여 스티커 장식을 얹거나 입체 회전으로 작품을 감상하세요.</p>
+      <div class="flex flex-wrap justify-center gap-1.5 mb-3">
+        <button onclick="selectSticker('🌟')" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-amber-400/25 border border-amber-300 text-base">🌟</button>
+        <button onclick="selectSticker('🎀')" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-base">🎀</button>
+        <button onclick="selectSticker('🔴')" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-base">🔴</button>
+        <button onclick="selectSticker('🔔')" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-base">🔔</button>
+        <button onclick="selectSticker('❄️')" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-base">❄️</button>
+        <button onclick="selectSticker('🦌')" class="sticker-btn px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-base">🦌</button>
+        <button onclick="clearStickers()" class="px-2.5 py-1.5 rounded-xl bg-rose-500/20 text-rose-200 text-xs font-bold">장식 지우기</button>
+      </div>
+      <div class="flex justify-center gap-2">
+        <button onclick="toggleTurntable()" id="btn-turntable" class="festive-btn px-4 py-2 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-xs">
+          🔄 입체 회전 감상
+        </button>
+        <button onclick="closeShowcase()" class="festive-btn px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs">
+          계속 접기
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- 하단 컨트롤 바: 뒤집기, 스마트 각도 스냅, 작품 완성하기 -->
+  <footer class="relative z-10 px-3 pb-3 sm:px-6 sm:pb-4 flex flex-wrap items-center justify-between gap-2">
+    <div class="glass-card rounded-2xl px-3.5 py-2 flex items-center gap-2 text-xs text-slate-300">
+      <span class="text-amber-300 font-bold">💡 원리:</span>
+      <span>드래그 시작점과 끝점의 <strong class="text-white">수직이등분선(접힘선)</strong>을 기준으로 종이가 실제 반사 대칭되어 접힙니다. 가벼운 클릭은 뒤집기!</span>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 ml-auto">
+      <button onclick="toggleAngleSnap()" id="btn-snap" class="festive-btn px-3 py-2 rounded-2xl bg-indigo-500/25 border border-indigo-400/50 text-indigo-200 font-bold text-xs flex items-center gap-1">
+        <span>📐</span><span>정밀 각도 스냅 ON (15°/45°/90°)</span>
+      </button>
+      <button onclick="flipPaper()" class="festive-btn px-3.5 py-2 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg flex items-center gap-1.5">
+        <span>🔁</span><span>뒤집기 (클릭)</span>
+      </button>
+      <button onclick="openShowcase()" class="festive-btn px-3.5 py-2 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg flex items-center gap-1.5">
+        <span>🎄</span><span>작품 장식 & 감상</span>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. 크리스마스 색종이 테마 & 상태 정의
+    // =========================================================================
+    const PAPER_THEMES = {
+      treeGreen: { front: '#15803d', back: '#fef3c7', pattern: 'holly' },
+      santaRed:  { front: '#dc2626', back: '#ffffff', pattern: 'snow' },
+      iceBlue:   { front: '#0284c7', back: '#e0f2fe', pattern: 'sparkle' },
+      rudolphGold: { front: '#92400e', back: '#fde68a', pattern: 'holly' }
+    };
+
+    let currentThemeKey = 'treeGreen';
+    let appMode = 'free';        // 'free' (자유 창작 버전) | 'guided' (도안 안내 버전)
+    let isDiamondBase = true;    // true: 마름모(대각선 기준), false: 정사각형(수평/수직 기준)
+    let angleSnapEnabled = true;
+    let soundEnabled = true;
+
+    // 도안 안내 모드 전용 데이터 (실제 다각형 분할/반사 물리 엔진과 연동되는 정밀 좌표 가이드)
+    const GUIDED_PATTERNS = {
+      tree: {
+        name: '크리스마스 트리',
+        theme: 'treeGreen',
+        diamond: true,
+        steps: [
+          { type: 'fold', from: { x: 0, y: -0.95 }, to: { x: 0, y: 0.95 }, label: '1단계: 위 꼭짓점을 아래 꼭짓점으로 내려 큰 삼각형을 접으세요' },
+          { type: 'fold', from: { x: -0.95, y: 0.45 }, to: { x: 0.15, y: 0.45 }, label: '2단계: 왼쪽 날개를 안쪽으로 비스듬히 접어 트리의 왼쪽 윤곽을 만드세요' },
+          { type: 'fold', from: { x: 0.95, y: 0.45 }, to: { x: -0.15, y: 0.45 }, label: '3단계: 오른쪽 날개도 대칭으로 안쪽으로 접으세요' },
+          { type: 'flip', label: '4단계: 종이를 클릭하거나 [뒤집기] 버튼을 눌러 앞면으로 뒤집으세요' },
+          { type: 'fold', from: { x: 0, y: 0.98 }, to: { x: 0, y: 0.42 }, label: '5단계: 아래쪽 끝부분을 위로 접어 올려 나무 기둥 받침을 완성하세요!' }
+        ]
+      },
+      santa: {
+        name: '산타 모자',
+        theme: 'santaRed',
+        diamond: true,
+        steps: [
+          { type: 'fold', from: { x: 0, y: 0.95 }, to: { x: 0, y: -0.95 }, label: '1단계: 아래 꼭짓점을 위로 올려 큰 삼각형을 접으세요' },
+          { type: 'fold', from: { x: 0, y: 0.05 }, to: { x: 0, y: -0.32 }, label: '2단계: 아랫변을 위로 접어 올려 하얀 산타 모자 털단을 만드세요' },
+          { type: 'fold', from: { x: -0.95, y: -0.35 }, to: { x: -0.25, y: -0.35 }, label: '3단계: 왼쪽 모서리를 안쪽으로 접어 모자 폭을 줄이세요' },
+          { type: 'fold', from: { x: 0.95, y: -0.35 }, to: { x: 0.25, y: -0.35 }, label: '4단계: 오른쪽 모서리도 대칭으로 안쪽으로 접으세요' },
+          { type: 'fold', from: { x: 0, y: -0.98 }, to: { x: 0.45, y: -0.62 }, label: '5단계: 뾰족한 모자 끝을 오른쪽으로 살짝 꺾어 방울을 연출하세요!' }
+        ]
+      },
+      star: {
+        name: '겨울 별 오너먼트',
+        theme: 'iceBlue',
+        diamond: false,
+        steps: [
+          { type: 'fold', from: { x: 0, y: -0.88 }, to: { x: 0, y: 0.88 }, label: '1단계: 윗변을 아랫변으로 내려 직사각형으로 반 접으세요' },
+          { type: 'fold', from: { x: -0.88, y: 0.44 }, to: { x: 0.88, y: 0.44 }, label: '2단계: 왼쪽 변을 오른쪽 변으로 접어 작은 정사각형을 만드세요' },
+          { type: 'fold', from: { x: 0.85, y: 0.85 }, to: { x: 0.15, y: 0.15 }, label: '3단계: 오른쪽 아래 모서리를 중심 방향으로 대각선 접기 하세요' },
+          { type: 'fold', from: { x: 0.05, y: 0.85 }, to: { x: 0.65, y: 0.25 }, label: '4단계: 왼쪽 아래 모서리를 비스듬히 올려 별의 날개를 만드세요' },
+          { type: 'flip', label: '5단계: 종이를 클릭해 뒤집으면 입체 겨울 별 오너먼트 완성!' }
+        ]
+      },
+      heart: {
+        name: '크리스마스 리본 하트',
+        theme: 'rudolphGold',
+        diamond: true,
+        steps: [
+          { type: 'fold', from: { x: 0, y: -0.98 }, to: { x: 0, y: 0.0 }, label: '1단계: 위 꼭짓점을 종이 정중앙으로 내려 접으세요' },
+          { type: 'fold', from: { x: 0, y: 0.98 }, to: { x: 0, y: -0.95 }, label: '2단계: 아래 꼭짓점을 맨 위 끝까지 길게 올려 접으세요' },
+          { type: 'fold', from: { x: -0.65, y: -0.25 }, to: { x: 0.05, y: -0.65 }, label: '3단계: 왼쪽 날개를 비스듬히 위로 올려 하트의 왼쪽 곡선을 만드세요' },
+          { type: 'fold', from: { x: 0.65, y: -0.25 }, to: { x: -0.05, y: -0.65 }, label: '4단계: 오른쪽 날개도 대칭으로 올려 하트의 오른쪽 곡선을 만드세요' },
+          { type: 'fold', from: { x: -0.45, y: -0.95 }, to: { x: -0.25, y: -0.68 }, label: '5단계: 위쪽 뾰족한 귀퉁이를 살짝 접어 둥근 하트를 완성하세요!' }
+        ]
+      }
+    };
+
+    let currentPatternKey = 'tree';
+    let guidedStepIndex = 0;
+    let guidePulseTime = 0;
+
+    // 다각형 면(Facet) 데이터 구조:
+    // 각 facet = { vertices: [{x, y}, ...], isFront: boolean, zOrder: number }
+    // 좌표계는 종이 중심 (0, 0), 반지름 R = 1 기준 정규화 좌표 사용
+    let facets = [];
+    let historyStack = [];      // 실행 취소(Undo)용 상태 스냅샷 스택
+    let creaseMarks = [];       // 종이에 남은 접힘선 자국 기록 [{p1, p2}, ...]
+
+    // 드래그 & 뒤집기 인터랙션 상태
+    let isDragging = false;
+    let dragStart = null;       // 정규화 좌표 {x, y}
+    let dragCurrent = null;     // 정규화 좌표 {x, y}
+    let pointerDownScreen = null;
+    let hasDraggedFar = false;
+
+    // 뒤집기 애니메이션
+    let isFlipping = false;
+    let flipProgress = 0;
+
+    // 완성 쇼케이스 & 스티커 장식
+    let isShowcaseOpen = false;
+    let isTurntableOn = false;
+    let turntableAngle = 0;
+    let selectedSticker = '🌟';
+    let placedStickers = [];    // [{x, y, emoji}, ...]
+
+    // 배경 눈송이 & 반짝이 파티클
+    let snowflakes = [];
+    let sparkles = [];
+
+    const canvas = document.getElementById('origami-canvas');
+    const ctx = canvas.getContext('2d');
+    const snowCanvas = document.getElementById('snow-canvas');
+    const snowCtx = snowCanvas.getContext('2d');
+    let audioCtx = null;
+
+    // =========================================================================
+    // 2. 초기화 및 종이 리셋
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      resizeCanvases();
+      initSnowflakes();
+      resetPaper();
+      setupPointerAndKeyEvents();
+      requestAnimationFrame(renderLoop);
+    });
+
+    window.addEventListener('resize', resizeCanvases);
+
+    function resizeCanvases() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      snowCanvas.width = window.innerWidth * dpr;
+      snowCanvas.height = window.innerHeight * dpr;
+      snowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function resetPaper() {
+      const s = 0.88;
+      let initialVerts;
+      if (isDiamondBase) {
+        initialVerts = [
+          { x: 0, y: -s * 1.15 },
+          { x: s * 1.15, y: 0 },
+          { x: 0, y: s * 1.15 },
+          { x: -s * 1.15, y: 0 }
+        ];
+      } else {
+        initialVerts = [
+          { x: -s, y: -s },
+          { x: s, y: -s },
+          { x: s, y: s },
+          { x: -s, y: s }
+        ];
+      }
+
+      facets = [{
+        vertices: initialVerts,
+        isFront: true,
+        zOrder: 0
+      }];
+      historyStack = [];
+      creaseMarks = [];
+      placedStickers = [];
+      isDragging = false;
+      dragStart = null;
+      dragCurrent = null;
+      isShowcaseOpen = false;
+      isTurntableOn = false;
+      turntableAngle = 0;
+      document.getElementById('showcase-panel').classList.add('hidden');
+      updateStatusBadge();
+      playPaperSound('flip');
+    }
+
+    function saveHistorySnapshot() {
+      historyStack.push({
+        facets: JSON.parse(JSON.stringify(facets)),
+        creaseMarks: JSON.parse(JSON.stringify(creaseMarks)),
+        placedStickers: JSON.parse(JSON.stringify(placedStickers))
+      });
+      if (historyStack.length > 30) historyStack.shift();
+    }
+
+    function undoFold() {
+      if (historyStack.length === 0) {
+        setStatusMessage('더 이상 되돌릴 단계가 없습니다.');
+        return;
+      }
+      const prev = historyStack.pop();
+      facets = prev.facets;
+      creaseMarks = prev.creaseMarks;
+      placedStickers = prev.placedStickers;
+      playPaperSound('flip');
+      updateStatusBadge();
+      setStatusMessage('직전 접기/뒤집기 동작을 되돌렸습니다.');
+    }
+
+    // =========================================================================
+    // 3. 실제 종이접기 기하학 엔진 (Sutherland-Hodgman 다각형 분할 + 선대칭 반사)
+    // =========================================================================
+
+    // 드래그 시작점(A)과 현재점(B)으로부터 접힘선(수직이등분선) 계산
+    // 법선 벡터 N = normalize(B - A) -> N이 가리키는 쪽(드래그 방향)이 고정되고,
+    // 반대쪽(-N 쪽, 즉 드래그 시작점 쪽 종이)이 접혀서 넘어감!
+    function computeFoldLine(A, B) {
+      let dx = B.x - A.x;
+      let dy = B.y - A.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 0.03) return null;
+
+      // 정밀 각도 스냅 활성화 시 접힘선 각도를 15도 배수로 보정 (45도 대각선, 90도 수직/수평 등 정밀 접기 지원)
+      if (angleSnapEnabled) {
+        let angle = Math.atan2(dy, dx);
+        const snapStep = Math.PI / 12; // 15도
+        angle = Math.round(angle / snapStep) * snapStep;
+        dx = Math.cos(angle) * dist;
+        dy = Math.sin(angle) * dist;
+      }
+
+      const len = Math.hypot(dx, dy);
+      const nx = dx / len;
+      const ny = dy / len;
+
+      // 접힘선 위의 기준점 M = A + (dx, dy) * 0.5
+      // (단, 실제 종이접기에서는 드래그한 거리만큼 접힘선이 따라 이동하도록 A와 B의 중점 사용)
+      const mx = A.x + dx * 0.5;
+      const my = A.y + dy * 0.5;
+
+      // 접힘선 방향 단위벡터 T = (-ny, nx)
+      const tx = -ny;
+      const ty = nx;
+
+      return {
+        point: { x: mx, y: my },
+        normal: { x: nx, y: ny }, // 고정되는 쪽(목표 방향)을 향하는 법선
+        tangent: { x: tx, y: ty },
+        dragDist: dist
+      };
+    }
+
+    // 점 P의 접힘선에 대한 부호 있는 거리 (양수: 고정 영역, 음수: 접혀 넘어가는 영역)
+    function signedDistanceToLine(P, foldLine) {
+      return (P.x - foldLine.point.x) * foldLine.normal.x +
+             (P.y - foldLine.point.y) * foldLine.normal.y;
+    }
+
+    // 점 P를 접힘선 기준으로 반사 대칭시킨 좌표 반환 (progress: 0~1 보간 지원)
+    function reflectPointAcrossFold(P, foldLine, progress = 1.0) {
+      const d = signedDistanceToLine(P, foldLine);
+      // 접히는 면(d < 0)만 반사 대칭 이동
+      const targetX = P.x - 2 * d * foldLine.normal.x;
+      const targetY = P.y - 2 * d * foldLine.normal.y;
+      const lift = Math.sin(progress * Math.PI) * 0.05; // 접히는 도중 살짝 들리는 2.5D 입체감
+      return {
+        x: P.x + (targetX - P.x) * progress,
+        y: P.y + (targetY - P.y) * progress - lift
+      };
+    }
+
+    // 하나의 볼록/오목 다각형(poly)을 접힘선(foldLine)으로 두 개의 다각형으로 분할
+    // 반환: { stationary: Vertex[], moving: Vertex[] }
+    function splitPolygonByFoldLine(vertices, foldLine) {
+      const stationary = [];
+      const moving = [];
+      const EPS = 1e-5;
+
+      for (let i = 0; i < vertices.length; i++) {
+        const curr = vertices[i];
+        const next = vertices[(i + 1) % vertices.length];
+        const dCurr = signedDistanceToLine(curr, foldLine);
+        const dNext = signedDistanceToLine(next, foldLine);
+
+        if (dCurr >= -EPS) stationary.push(curr);
+        if (dCurr <= EPS) moving.push(curr);
+
+        // 선분이 접힘선을 가로지르는 경우 교차점 계산 후 양쪽 다각형에 모두 추가
+        if ((dCurr > EPS && dNext < -EPS) || (dCurr < -EPS && dNext > EPS)) {
+          const t = dCurr / (dCurr - dNext);
+          const inter = {
+            x: curr.x + t * (next.x - curr.x),
+            y: curr.y + t * (next.y - curr.y)
+          };
+          stationary.push(inter);
+          moving.push(inter);
+        }
+      }
+
+      return {
+        stationary: stationary.length >= 3 ? stationary : null,
+        moving: moving.length >= 3 ? moving : null
+      };
+    }
+
+    // 실제 접기 확정(Commit Fold): 모든 레이어(facets)를 분할하고 접히는 면을 반사시켜 최상단 레이어로 올림
+    function commitFold(foldLine) {
+      if (!foldLine) return false;
+
+      let anyFolded = false;
+      let maxZ = facets.reduce((m, f) => Math.max(m, f.zOrder), 0);
+      const nextFacets = [];
+
+      // 레이어 순서를 유지하면서 분할
+      const sorted = [...facets].sort((a, b) => a.zOrder - b.zOrder);
+
+      sorted.forEach(facet => {
+        const { stationary, moving } = splitPolygonByFoldLine(facet.vertices, foldLine);
+
+        if (stationary) {
+          nextFacets.push({
+            vertices: stationary,
+            isFront: facet.isFront,
+            zOrder: facet.zOrder
+          });
+        }
+
+        if (moving) {
+          anyFolded = true;
+          // 접혀서 넘어간 면은 앞/뒷면이 반전(!facet.isFront)되고 꼭짓점이 선대칭 반사됨
+          const reflectedVerts = moving.map(v => reflectPointAcrossFold(v, foldLine, 1.0));
+          nextFacets.push({
+            vertices: reflectedVerts,
+            isFront: !facet.isFront,
+            zOrder: maxZ + 1 + (maxZ - facet.zOrder) // 위쪽 겹부터 순서대로 접혀 포개짐
+          });
+        }
+      });
+
+      if (!anyFolded) return false;
+
+      saveHistorySnapshot();
+      facets = nextFacets;
+
+      // 접힘선(Crease Indent) 자국 기록
+      creaseMarks.push({
+        p1: {
+          x: foldLine.point.x - foldLine.tangent.x * 1.4,
+          y: foldLine.point.y - foldLine.tangent.y * 1.4
+        },
+        p2: {
+          x: foldLine.point.x + foldLine.tangent.x * 1.4,
+          y: foldLine.point.y + foldLine.tangent.y * 1.4
+        }
+      });
+
+      playPaperSound('fold');
+      const rect = canvas.getBoundingClientRect();
+      spawnSparkles(rect.width / 2, rect.height / 2, 18);
+      updateStatusBadge();
+      return true;
+    }
+
+    // 종이 전체 뒤집기 (Flip): 모든 다각형의 X좌표 좌우 반전 + 앞/뒷면 반전 + 레이어 역순 정렬
+    function flipPaper() {
+      if (isFlipping) return;
+      saveHistorySnapshot();
+      isFlipping = true;
+      flipProgress = 0;
+      playPaperSound('flip');
+
+      const rect = canvas.getBoundingClientRect();
+      spawnSparkles(rect.width / 2, rect.height / 2, 14);
+
+      setTimeout(() => {
+        const maxZ = facets.reduce((m, f) => Math.max(m, f.zOrder), 0);
+        facets = facets.map(f => ({
+          vertices: f.vertices.map(v => ({ x: -v.x, y: v.y })),
+          isFront: !f.isFront,
+          zOrder: maxZ - f.zOrder
+        }));
+        creaseMarks = creaseMarks.map(c => ({
+          p1: { x: -c.p1.x, y: c.p1.y },
+          p2: { x: -c.p2.x, y: c.p2.y }
+        }));
+        placedStickers = placedStickers.map(s => ({ ...s, x: -s.x }));
+        updateStatusBadge();
+
+        // 도안 안내 모드에서 현재 단계가 'flip'이면 다음 단계로 진행
+        if (appMode === 'guided') {
+          const pat = GUIDED_PATTERNS[currentPatternKey];
+          const step = pat.steps[guidedStepIndex];
+          if (step && step.type === 'flip') {
+            advanceGuidedStep();
+          }
+        }
+      }, 140);
+
+      setTimeout(() => {
+        isFlipping = false;
+        flipProgress = 0;
+      }, 290);
+    }
+
+    // =========================================================================
+    // 4. UI 및 테마/옵션/모드 제어
+    // =========================================================================
+    function setAppMode(mode) {
+      appMode = mode;
+      const btnFree = document.getElementById('mode-btn-free');
+      const btnGuided = document.getElementById('mode-btn-guided');
+      const guidedBar = document.getElementById('guided-bar');
+
+      if (mode === 'free') {
+        btnFree.className = 'festive-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-400 text-slate-950 shadow-md flex items-center gap-1.5';
+        btnGuided.className = 'festive-btn px-3 py-1.5 rounded-xl text-xs font-extrabold text-slate-200 hover:bg-white/10 flex items-center gap-1.5';
+        guidedBar.classList.add('hidden');
+        setStatusMessage('자유 창작 버전: 정해진 도안 없이 어느 각도든 자유롭게 드래그하여 접어보세요!');
+        resetPaper();
+      } else {
+        btnGuided.className = 'festive-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-sky-400 text-slate-950 shadow-md flex items-center gap-1.5';
+        btnFree.className = 'festive-btn px-3 py-1.5 rounded-xl text-xs font-extrabold text-slate-200 hover:bg-white/10 flex items-center gap-1.5';
+        guidedBar.classList.remove('hidden');
+        selectGuidedPattern(currentPatternKey);
+      }
+    }
+
+    function selectGuidedPattern(key) {
+      currentPatternKey = key;
+      guidedStepIndex = 0;
+      const pat = GUIDED_PATTERNS[key];
+
+      Object.keys(GUIDED_PATTERNS).forEach(k => {
+        const b = document.getElementById(`pat-btn-${k}`);
+        if (!b) return;
+        b.className = k === key
+          ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950'
+          : 'px-2.5 py-1 rounded-lg text-xs font-bold text-slate-200 hover:bg-white/10';
+      });
+
+      isDiamondBase = pat.diamond;
+      document.getElementById('shape-label').textContent = isDiamondBase ? '마름모 배치' : '정사각 배치';
+      setPaperTheme(pat.theme);
+      resetPaper();
+      updateGuidedBanner();
+    }
+
+    function updateGuidedBanner() {
+      const pat = GUIDED_PATTERNS[currentPatternKey];
+      const total = pat.steps.length;
+      if (guidedStepIndex >= total) {
+        document.getElementById('guided-step-pill').textContent = '완성!';
+        document.getElementById('guided-step-desc').textContent = `🎉 ${pat.name} 완성! 하단 [작품 장식 & 감상]에서 오너먼트를 꾸며보세요.`;
+        setStatusMessage(`🎉 ${pat.name} 도안 안내 완료!`);
+        return;
+      }
+      const step = pat.steps[guidedStepIndex];
+      document.getElementById('guided-step-pill').textContent = `${guidedStepIndex + 1} / ${total} 단계`;
+      document.getElementById('guided-step-desc').textContent = step.label;
+      setStatusMessage(step.label);
+    }
+
+    function advanceGuidedStep() {
+      const pat = GUIDED_PATTERNS[currentPatternKey];
+      guidedStepIndex++;
+      updateGuidedBanner();
+      if (guidedStepIndex >= pat.steps.length) {
+        setTimeout(() => openShowcase(), 450);
+      }
+    }
+
+    function setPaperTheme(key) {
+      currentThemeKey = key;
+      Object.keys(PAPER_THEMES).forEach(k => {
+        const btn = document.getElementById(`theme-${k}`);
+        if (!btn) return;
+        btn.className = k === key
+          ? 'festive-btn px-2.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 shadow-md flex items-center gap-1'
+          : 'festive-btn px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-200 hover:bg-white/10 flex items-center gap-1';
+      });
+      playPaperSound('flip');
+    }
+
+    function toggleBaseShape() {
+      isDiamondBase = !isDiamondBase;
+      document.getElementById('shape-label').textContent = isDiamondBase ? '마름모 배치' : '정사각 배치';
+      resetPaper();
+    }
+
+    function toggleAngleSnap() {
+      angleSnapEnabled = !angleSnapEnabled;
+      const btn = document.getElementById('btn-snap');
+      btn.innerHTML = angleSnapEnabled
+        ? '<span>📐</span><span>정밀 각도 스냅 ON (15°/45°/90°)</span>'
+        : '<span>📐</span><span>자유 각도 모드 (스냅 OFF)</span>';
+      btn.className = angleSnapEnabled
+        ? 'festive-btn px-3 py-2 rounded-2xl bg-indigo-500/25 border border-indigo-400/50 text-indigo-200 font-bold text-xs flex items-center gap-1'
+        : 'festive-btn px-3 py-2 rounded-2xl bg-white/10 border border-white/20 text-slate-300 font-bold text-xs flex items-center gap-1';
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('btn-sound').textContent = soundEnabled ? '🔊' : '🔇';
+    }
+
+    function openShowcase() {
+      isShowcaseOpen = true;
+      document.getElementById('showcase-panel').classList.remove('hidden');
+      playChristmasJingle();
+      const rect = canvas.getBoundingClientRect();
+      spawnSparkles(rect.width / 2, rect.height / 2, 42);
+    }
+
+    function closeShowcase() {
+      isShowcaseOpen = false;
+      isTurntableOn = false;
+      turntableAngle = 0;
+      document.getElementById('showcase-panel').classList.add('hidden');
+    }
+
+    function toggleTurntable() {
+      isTurntableOn = !isTurntableOn;
+      const btn = document.getElementById('btn-turntable');
+      btn.textContent = isTurntableOn ? '⏸️ 회전 멈추기' : '🔄 입체 회전 감상';
+    }
+
+    function selectSticker(emoji) {
+      selectedSticker = emoji;
+      setStatusMessage(`작품 위 원하는 위치를 클릭하면 ${emoji} 장식이 부착됩니다!`);
+    }
+
+    function clearStickers() {
+      placedStickers = [];
+      playPaperSound('flip');
+    }
+
+    function updateStatusBadge() {
+      const foldCount = historyStack.length;
+      const layerCount = facets.length;
+      document.getElementById('fold-count-badge').textContent = `작업 ${foldCount}회 · ${layerCount}겹 레이어`;
+    }
+
+    function setStatusMessage(msg) {
+      document.getElementById('status-msg').textContent = msg;
+    }
+
+    // =========================================================================
+    // 5. 마우스 / 터치 자유 드래그 & 클릭 인터랙션
+    // =========================================================================
+    function getStageMetrics() {
+      const rect = canvas.getBoundingClientRect();
+      const cx = rect.width / 2;
+      const cy = rect.height / 2 + 6;
+      const radius = Math.min(rect.width, rect.height) * 0.33;
+      return { cx, cy, radius, width: rect.width, height: rect.height };
+    }
+
+    function screenToNorm(px, py) {
+      const { cx, cy, radius } = getStageMetrics();
+      return {
+        x: (px - cx) / radius,
+        y: (py - cy) / radius
+      };
+    }
+
+    function normToScreen(nx, ny) {
+      const { cx, cy, radius } = getStageMetrics();
+      return {
+        x: cx + nx * radius,
+        y: cy + ny * radius
+      };
+    }
+
+    function setupPointerAndKeyEvents() {
+      window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+          e.preventDefault();
+          undoFold();
+        }
+      });
+
+      canvas.addEventListener('pointerdown', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+        pointerDownScreen = { x: px, y: py };
+        hasDraggedFar = false;
+
+        // 쇼케이스 모드일 때는 클릭한 위치에 크리스마스 오너먼트 스티커 부착
+        if (isShowcaseOpen) {
+          const norm = screenToNorm(px, py);
+          if (Math.hypot(norm.x, norm.y) < 1.35) {
+            placedStickers.push({ x: norm.x, y: norm.y, emoji: selectedSticker });
+            playPaperSound('fold');
+            spawnSparkles(px, py, 12);
+          }
+          return;
+        }
+
+        const norm = screenToNorm(px, py);
+        // 작업 영역 내 어디서든 드래그 시작 가능 (종이 바깥 모서리에서 안쪽으로 훑어 접는 자연스러운 제스처 지원)
+        if (Math.hypot(norm.x, norm.y) <= 1.65) {
+          isDragging = true;
+          dragStart = norm;
+          dragCurrent = norm;
+          canvas.setPointerCapture(e.pointerId);
+        }
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!pointerDownScreen) return;
+        const rect = canvas.getBoundingClientRect();
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+
+        if (Math.hypot(px - pointerDownScreen.x, py - pointerDownScreen.y) > 10) {
+          hasDraggedFar = true;
+        }
+
+        if (isDragging) {
+          dragCurrent = screenToNorm(px, py);
+        }
+      });
+
+      canvas.addEventListener('pointerup', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+
+        if (!isShowcaseOpen) {
+          if (!hasDraggedFar && pointerDownScreen) {
+            const norm = screenToNorm(px, py);
+            if (Math.hypot(norm.x, norm.y) < 1.25) {
+              isDragging = false;
+              dragStart = null;
+              dragCurrent = null;
+              pointerDownScreen = null;
+              flipPaper();
+              return;
+            }
+          }
+
+          if (isDragging && dragStart && dragCurrent) {
+            // 도안 안내 모드일 때는 목표 가이드 화살표 근처로 드래그했는지 판정 후 정밀 가이드선으로 스냅
+            if (appMode === 'guided') {
+              const pat = GUIDED_PATTERNS[currentPatternKey];
+              const step = pat.steps[guidedStepIndex];
+              if (step && step.type === 'fold') {
+                const startErr = Math.hypot(dragStart.x - step.from.x, dragStart.y - step.from.y);
+                const endErr = Math.hypot(dragCurrent.x - step.to.x, dragCurrent.y - step.to.y);
+                if (startErr < 0.55 && endErr < 0.55) {
+                  const targetFold = computeFoldLine(step.from, step.to);
+                  if (targetFold && commitFold(targetFold)) {
+                    advanceGuidedStep();
+                  }
+                } else {
+                  setStatusMessage('💡 반짝이는 시작점에서 목표 점선 화살표 끝까지 드래그해보세요!');
+                }
+              } else if (step && step.type === 'flip') {
+                setStatusMessage('💡 이번 단계는 접기가 아니라 종이를 한 번 클릭해서 뒤집는 단계입니다!');
+              }
+            } else {
+              // 자유 창작 모드: 사용자가 드래그한 임의의 수직이등분선 그대로 물리 반사 접기
+              const foldLine = computeFoldLine(dragStart, dragCurrent);
+              if (foldLine && foldLine.dragDist >= 0.12) {
+                const ok = commitFold(foldLine);
+                if (ok) {
+                  setStatusMessage('정밀 반사 대칭 접기 완료! 다른 모서리도 자유롭게 접거나 클릭해 뒤집어보세요.');
+                }
+              }
+            }
+          }
+        }
+
+        isDragging = false;
+        dragStart = null;
+        dragCurrent = null;
+        pointerDownScreen = null;
+      });
+    }
+
+    // =========================================================================
+    // 6. 실시간 2.5D 다각형 레이어 & 접힘선 미리보기 렌더링 엔진
+    // =========================================================================
+    function renderLoop() {
+      renderSnow();
+      renderStage();
+      requestAnimationFrame(renderLoop);
+    }
+
+    function renderSnow() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      snowCtx.clearRect(0, 0, w, h);
+
+      snowflakes.forEach(s => {
+        s.y += s.vy;
+        s.x += s.vx + Math.sin(s.y * 0.015) * 0.25;
+        if (s.y > h + 10) { s.y = -10; s.x = Math.random() * w; }
+        if (s.x > w + 10) s.x = -10;
+        if (s.x < -10) s.x = w + 10;
+
+        snowCtx.beginPath();
+        snowCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        snowCtx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
+        snowCtx.fill();
+      });
+    }
+
+    function renderStage() {
+      const { cx, cy, radius, width, height } = getStageMetrics();
+      ctx.clearRect(0, 0, width, height);
+
+      // 작업대 스포트라이트
+      const spot = ctx.createRadialGradient(cx, cy, radius * 0.1, cx, cy, radius * 1.8);
+      spot.addColorStop(0, 'rgba(251, 191, 36, 0.13)');
+      spot.addColorStop(0.6, 'rgba(56, 189, 248, 0.04)');
+      spot.addColorStop(1, 'rgba(15, 23, 42, 0)');
+      ctx.fillStyle = spot;
+      ctx.fillRect(0, 0, width, height);
+
+      // 미세한 작업 그리드 가이드 원
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(0, 0, radius * 1.15, 0, Math.PI * 2);
+      ctx.moveTo(-radius * 1.25, 0);
+      ctx.lineTo(radius * 1.25, 0);
+      ctx.moveTo(0, -radius * 1.25);
+      ctx.lineTo(0, radius * 1.25);
+      ctx.stroke();
+
+      // 뒤집기 / 쇼케이스 회전 변환 적용
+      if (isFlipping) {
+        flipProgress = Math.min(1, flipProgress + 0.085);
+        const sx = Math.max(0.05, Math.abs(Math.cos(flipProgress * Math.PI)));
+        ctx.scale(sx, 1 + Math.sin(flipProgress * Math.PI) * 0.05);
+      } else if (isTurntableOn) {
+        turntableAngle += 0.025;
+        ctx.scale(1 - Math.abs(Math.cos(turntableAngle)) * 0.14, 1);
+        ctx.rotate(Math.sin(turntableAngle) * 0.07);
+      }
+
+      // 드래그 중일 때는 실시간 분할 및 반사 미리보기 렌더링, 평소에는 확정된 레이어 렌더링
+      const activeFold = (isDragging && dragStart && dragCurrent) ? computeFoldLine(dragStart, dragCurrent) : null;
+      renderPaperFacets(radius, activeFold);
+
+      // 배치된 크리스마스 스티커 렌더링
+      placedStickers.forEach(st => {
+        ctx.font = `${Math.round(radius * 0.24)}px sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(st.emoji, st.x * radius, st.y * radius);
+      });
+
+      ctx.restore();
+
+      // 드래그 중 접힘선 점선 및 벡터 화살표 오버레이
+      if (activeFold) {
+        renderFoldPreviewOverlay(cx, cy, radius, activeFold);
+      } else if (appMode === 'guided' && !isShowcaseOpen) {
+        renderGuidedTargetOverlay(cx, cy, radius);
+      }
+
+      renderSparkles();
+    }
+
+    // [도안 안내 버전 전용] 현재 단계의 목표 접힘선 및 드래그 화살표 가이드 렌더링
+    function renderGuidedTargetOverlay(cx, cy, R) {
+      const pat = GUIDED_PATTERNS[currentPatternKey];
+      const step = pat.steps[guidedStepIndex];
+      if (!step) return;
+
+      guidePulseTime += 0.06;
+      const pulse = 0.5 + 0.5 * Math.sin(guidePulseTime);
+
+      if (step.type === 'flip') {
+        ctx.save();
+        ctx.font = 'bold 14px "Noto Sans KR", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = `rgba(253, 224, 71, ${0.65 + pulse * 0.35})`;
+        ctx.fillText('🔁 종이 위를 클릭해서 뒤집으세요!', cx, cy - R * 1.18);
+        ctx.restore();
+        return;
+      }
+
+      const targetFold = computeFoldLine(step.from, step.to);
+      if (!targetFold) return;
+
+      const p1 = normToScreen(
+        targetFold.point.x - targetFold.tangent.x * 1.35,
+        targetFold.point.y - targetFold.tangent.y * 1.35
+      );
+      const p2 = normToScreen(
+        targetFold.point.x + targetFold.tangent.x * 1.35,
+        targetFold.point.y + targetFold.tangent.y * 1.35
+      );
+      const fromPt = normToScreen(step.from.x, step.from.y);
+      const toPt = normToScreen(step.to.x, step.to.y);
+
+      ctx.save();
+      // 목표 접힘선 점선
+      ctx.strokeStyle = 'rgba(253, 224, 71, 0.85)';
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash([8, 6]);
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.stroke();
+
+      // 드래그 방향 가이드 선
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.8)';
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(fromPt.x, fromPt.y);
+      ctx.lineTo(toPt.x, toPt.y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // 시작 손잡이 맥동 원
+      ctx.fillStyle = `rgba(251, 191, 36, ${0.25 + pulse * 0.35})`;
+      ctx.beginPath();
+      ctx.arc(fromPt.x, fromPt.y, 16 + pulse * 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath();
+      ctx.arc(fromPt.x, fromPt.y, 8, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 목표 지점 링
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(toPt.x, toPt.y, 11, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function renderPaperFacets(R, activeFold) {
+      const theme = PAPER_THEMES[currentThemeKey];
+      const sorted = [...facets].sort((a, b) => a.zOrder - b.zOrder);
+
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+      ctx.shadowBlur = 22;
+      ctx.shadowOffsetY = 12;
+
+      if (!activeFold || activeFold.dragDist < 0.04) {
+        sorted.forEach((f, idx) => {
+          drawFacetPolygon(f.vertices, f.isFront, theme, R, idx > 0);
+        });
+        drawCreaseIndentLines(R);
+        return;
+      }
+
+      // 드래그 실시간 미리보기: 고정 영역 먼저 그리고, 접혀 넘어가는 영역을 반사 대칭시켜 위에 그림
+      const previewProgress = Math.min(1, activeFold.dragDist / 0.35);
+      const stationaryList = [];
+      const movingList = [];
+
+      sorted.forEach(f => {
+        const { stationary, moving } = splitPolygonByFoldLine(f.vertices, activeFold);
+        if (stationary) stationaryList.push({ vertices: stationary, isFront: f.isFront, zOrder: f.zOrder });
+        if (moving) {
+          const reflected = moving.map(v => reflectPointAcrossFold(v, activeFold, previewProgress));
+          movingList.push({
+            vertices: reflected,
+            isFront: previewProgress > 0.5 ? !f.isFront : f.isFront,
+            zOrder: f.zOrder
+          });
+        }
+      });
+
+      stationaryList.forEach((f, idx) => drawFacetPolygon(f.vertices, f.isFront, theme, R, idx > 0));
+      drawCreaseIndentLines(R);
+      movingList.reverse().forEach(f => drawFacetPolygon(f.vertices, f.isFront, theme, R, true, true));
+    }
+
+    function drawFacetPolygon(verts, isFront, theme, R, hasLayerDepth = false, isActiveFlap = false) {
+      if (!verts || verts.length < 3) return;
+      ctx.beginPath();
+      ctx.moveTo(verts[0].x * R, verts[0].y * R);
+      for (let i = 1; i < verts.length; i++) {
+        ctx.lineTo(verts[i].x * R, verts[i].y * R);
+      }
+      ctx.closePath();
+
+      ctx.fillStyle = isFront ? theme.front : theme.back;
+      ctx.fill();
+
+      // 앞면 크리스마스 패턴 텍스처
+      if (isFront && theme.pattern) {
+        ctx.save();
+        ctx.clip();
+        drawFestivePattern(theme.pattern);
+        ctx.restore();
+      }
+
+      // 겹침 및 접힌 면 입체 음영 그라데이션
+      if (hasLayerDepth || isActiveFlap) {
+        ctx.save();
+        ctx.clip();
+        const grad = ctx.createLinearGradient(verts[0].x * R, verts[0].y * R, verts[verts.length - 1].x * R, verts[verts.length - 1].y * R);
+        grad.addColorStop(0, isActiveFlap ? 'rgba(0,0,0,0.22)' : 'rgba(0,0,0,0.12)');
+        grad.addColorStop(0.5, 'rgba(255,255,255,0.07)');
+        grad.addColorStop(1, 'rgba(0,0,0,0.14)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(-R * 1.6, -R * 1.6, R * 3.2, R * 3.2);
+        ctx.restore();
+      }
+
+      ctx.shadowColor = 'transparent';
+      ctx.lineWidth = isActiveFlap ? 2 : 1.4;
+      ctx.strokeStyle = isFront ? 'rgba(255,255,255,0.38)' : 'rgba(15,23,42,0.25)';
+      ctx.stroke();
+    }
+
+    function drawCreaseIndentLines(R) {
+      if (creaseMarks.length === 0) return;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(0, 0, 0, 0.22)';
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 4]);
+      creaseMarks.forEach(c => {
+        ctx.beginPath();
+        ctx.moveTo(c.p1.x * R, c.p1.y * R);
+        ctx.lineTo(c.p2.x * R, c.p2.y * R);
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    function drawFestivePattern(type) {
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
+      for (let x = -280; x <= 280; x += 34) {
+        for (let y = -280; y <= 280; y += 34) {
+          if (type === 'holly') {
+            ctx.beginPath();
+            ctx.arc(x, y, 2.8, 0, Math.PI * 2);
+            ctx.arc(x + 6, y + 3, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (type === 'snow') {
+            ctx.fillRect(x - 1, y - 5, 2, 10);
+            ctx.fillRect(x - 5, y - 1, 10, 2);
+          } else if (type === 'sparkle') {
+            ctx.beginPath();
+            ctx.moveTo(x, y - 5);
+            ctx.lineTo(x + 4, y);
+            ctx.lineTo(x, y + 5);
+            ctx.lineTo(x - 4, y);
+            ctx.closePath();
+            ctx.fill();
+          }
+        }
+      }
+    }
+
+    function renderFoldPreviewOverlay(cx, cy, R, foldLine) {
+      const p1 = normToScreen(
+        foldLine.point.x - foldLine.tangent.x * 1.45,
+        foldLine.point.y - foldLine.tangent.y * 1.45
+      );
+      const p2 = normToScreen(
+        foldLine.point.x + foldLine.tangent.x * 1.45,
+        foldLine.point.y + foldLine.tangent.y * 1.45
+      );
+      const sPt = normToScreen(dragStart.x, dragStart.y);
+      const cPt = normToScreen(dragCurrent.x, dragCurrent.y);
+
+      ctx.save();
+      // 1) 실시간 수직이등분 접힘선 (황금색 점선)
+      ctx.strokeStyle = '#fde047';
+      ctx.lineWidth = 2.6;
+      ctx.setLineDash([7, 5]);
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.stroke();
+
+      // 2) 드래그 벡터 가이드선
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.8)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([3, 4]);
+      ctx.beginPath();
+      ctx.moveTo(sPt.x, sPt.y);
+      ctx.lineTo(cPt.x, cPt.y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // 시작점 & 현재 손잡이 링
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.4)';
+      ctx.beginPath();
+      ctx.arc(sPt.x, sPt.y, 7, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath();
+      ctx.arc(cPt.x, cPt.y, 10, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+
+      // 현재 접힘선 각도 표시 배지
+      const deg = Math.round(((Math.atan2(foldLine.tangent.y, foldLine.tangent.x) * 180) / Math.PI + 360) % 180);
+      ctx.font = 'bold 12px "Inter", sans-serif';
+      ctx.fillStyle = '#fde047';
+      ctx.fillText(`접힘선 ${deg}°`, cPt.x + 14, cPt.y - 12);
+
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // 7. 파티클 & 종이 사운드 효과
+    // =========================================================================
+    function initSnowflakes() {
+      snowflakes = Array.from({ length: 70 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 2.6 + 1.2,
+        vy: Math.random() * 1.0 + 0.35,
+        vx: (Math.random() - 0.5) * 0.5,
+        alpha: Math.random() * 0.65 + 0.25
+      }));
+    }
+
+    function spawnSparkles(cx, cy, count = 18) {
+      const colors = ['#fde047', '#f43f5e', '#34d399', '#38bdf8', '#ffffff'];
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+        const speed = Math.random() * 4.5 + 1.8;
+        sparkles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.2,
+          life: 1.0,
+          size: Math.random() * 3.8 + 2.2,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+    }
+
+    function renderSparkles() {
+      for (let i = sparkles.length - 1; i >= 0; i--) {
+        const p = sparkles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.12;
+        p.life -= 0.026;
+        if (p.life <= 0) {
+          sparkles.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function playPaperSound(type = 'fold') {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const dur = type === 'flip' ? 0.13 : 0.2;
+        const bufSize = audioCtx.sampleRate * dur;
+        const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.35));
+        }
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(type === 'flip' ? 1450 : 2350, now);
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        src.start(now);
+      } catch (e) {}
+    }
+
+    function playChristmasJingle() {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const notes = [
+          { f: 659.25, t: 0.0, d: 0.15 },
+          { f: 659.25, t: 0.18, d: 0.15 },
+          { f: 659.25, t: 0.36, d: 0.3 },
+          { f: 783.99, t: 0.72, d: 0.16 },
+          { f: 523.25, t: 0.92, d: 0.2 },
+          { f: 587.33, t: 1.15, d: 0.16 },
+          { f: 659.25, t: 1.35, d: 0.42 }
+        ];
+        const base = audioCtx.currentTime;
+        notes.forEach(n => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(n.f, base + n.t);
+          gain.gain.setValueAtTime(0.1, base + n.t);
+          gain.gain.exponentialRampToValueAtTime(0.001, base + n.t + n.d);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(base + n.t);
+          osc.stop(base + n.t + n.d);
+        });
+      } catch (e) {}
+    }
+  </script>
+</body>
+</html>
