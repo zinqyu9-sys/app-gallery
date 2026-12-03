@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30523">(function(){try{var P="app:30523:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오늘의 브롤러 뽑기</title>
+<style>
+:root{--bg:#fff8e1;--surface:#fff;--text:#2a2118;--muted:#8a7a66;--line:#ecdcb5;--accent:#ffb300;--accent-text:#2a2118;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1610;--surface:#262016;--text:#f6ecd6;--muted:#a39279;--line:#3a3222;--accent:#ffc233;--accent-text:#1a1610}}
+:root[data-theme="dark"]{--bg:#1a1610;--surface:#262016;--text:#f6ecd6;--muted:#a39279;--line:#3a3222;--accent:#ffc233;--accent-text:#1a1610}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:20px 16px 40px;text-align:center}
+h1{font-size:24px;margin:6px 0}
+.sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:28px 16px;min-height:150px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+#name{font-size:38px;font-weight:900;letter-spacing:-1px;word-break:break-word}
+#name.spin{opacity:.6}
+#twist{margin-top:10px;color:var(--muted);font-size:15px}
+button{font:inherit;cursor:pointer}
+.go{margin-top:16px;width:100%;background:var(--accent);color:var(--accent-text);border:0;border-radius:16px;padding:16px;font-size:20px;font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.go:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.go:disabled{opacity:.6}
+h2{font-size:16px;text-align:left;margin:26px 0 8px}
+#hist{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px}
+.tools{display:flex;gap:8px;margin-bottom:8px}
+input[type=text]{flex:1;min-width:0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit}
+.sm{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:10px;padding:8px 12px;font-size:13px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;text-align:left}
+label{display:flex;gap:6px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 8px;font-size:13px}
+label.off{opacity:.45}
+.cnt{color:var(--muted);font-size:13px;text-align:left;margin-bottom:6px}
+</style>
+</head>
+<body>
+<main>
+<h1>🎲 오늘은 누구로 할까?</h1>
+<p class="sub">브롤러 고르기 귀찮을 때, 운명에 맡겨봐요</p>
+<div class="card"><div id="name">?</div><div id="twist">버튼을 눌러 뽑아보세요</div></div>
+<button class="go" id="go">브롤러 뽑기!</button>
+
+<h2>최근 뽑은 브롤러</h2>
+<div id="hist"><span class="sub" style="margin:0">아직 없어요</span></div>
+
+<h2>내 브롤러 목록</h2>
+<div class="cnt" id="cnt"></div>
+<div class="tools">
+<input type="text" id="add" placeholder="새 브롤러 이름 추가">
+<button class="sm" id="addBtn">추가</button>
+</div>
+<div class="tools">
+<button class="sm" id="all">전체 선택</button>
+<button class="sm" id="none">전체 해제</button>
+<input type="text" id="q" placeholder="검색">
+</div>
+<div id="grid"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const BASE=["쉘리","니타","콜트","불","브록","엘 프리모","발리","포코","로사","제시","다이너마이크","틱","8비트","리코","대릴","페니","칼","재키","거스","보","엠즈","스튜","파이퍼","팸","프랭크","비비","비","나니","에드가","그리프","그롬","보니","게일","콜레트","벨","애쉬","롤라","샘","맨디","메이지","행크","펄","라리와 로리","안젤로","베리","셰이드","모티스","타라","진","맥스","미스터 P","스프라우트","바이런","스퀵","루","러프스","버즈","팽","이브","재닛","오티스","버스터","그레이","R-T","윌로","더그","척","찰리","미코","멜로디","릴리","클랜시","모","스파이크","크로우","리온","샌디","앰버","메그","서지","체스터","코르델리우스"];
+const TWISTS=["3판 연속 승리에 도전!","킬 3개 이상 노려보기","가젯은 아껴서 한 번만!","오늘은 팀원 살리기 모드","끝까지 살아남기 도전","하이퍼차지 꼭 한 번 쓰기","수비 말고 과감하게 공격!","그냥 즐기면 됩니다 😄"];
+let list=[],off=new Set(),hist=[];
+try{const s=JSON.parse(localStorage.getItem("bs3")||"null");if(s){list=s.list||[];off=new Set(s.off||[]);hist=s.hist||[]}}catch(e){}
+const USER=["쉘리","니타","콜트","불","브록","엘 프리모","발리","포코","로사","제시","다이너마이크","리코","대릴","페니","칼","틱","8비트","재키","거스","보","파이퍼","팸","프랭크","비비","엠즈","비","게일","나니","콜레트","에드거","스튜","벨","그리프","애쉬","롤라","그롬","보니","샘","맨디","메이지","행크","펄","래리 & 로리","안젤로","베리","셰이드","미플","트렁크","볼트","모티스","타라","진","맥스","미스터 P","스프라우트","루","바이런","러프스","스퀴크","버즈","팽","이브","자넷","오티스","버스터","그레이","R-T","윌로우","더그","척","찰리","미코","멜로디","릴리","클랜시","모","주주","올리","핑크스","루미","재용","알리","미나","지기","지지","글로이","나지아","데미안","스타 노바","웬디","코스모","빈스","레이","루비","스파이크","크로우","레온","샌디","서지","앰버","메그","체스터","코델리우스","키트","드라코","켄지","피어스","노리","선더 프로그","카제","시리우스"];
+if(!list.length)list=USER.slice();
+function save(){try{localStorage.setItem("bs3",JSON.stringify({list,off:[...off],hist}))}catch(e){}}
+function renderHist(){const h=$('hist');h.textContent='';if(!hist.length){h.textContent='아직 없어요';return}
+hist.forEach(n=>{const t=document.createElement('span');t.className='tag';t.textContent=n;h.appendChild(t)})}
+function renderGrid(){const q=$('q').value.trim().toLowerCase();const g=$('grid');g.textContent='';
+list.filter(n=>n.toLowerCase().includes(q)).forEach(n=>{const l=document.createElement('label');const c=document.createElement('input');c.type='checkbox';c.checked=!off.has(n);
+l.className=c.checked?'':'off';
+c.onchange=()=>{c.checked?off.delete(n):off.add(n);l.className=c.checked?'':'off';save();count()};
+const s=document.createElement('span');s.textContent=n;l.append(c,s);g.appendChild(l)});count()}
+function count(){$('cnt').textContent='뽑기 대상: '+list.filter(n=>!off.has(n)).length+' / '+list.length+'명 (없는 브롤러는 체크 해제)'}
+$('q').oninput=renderGrid;
+$('all').onclick=()=>{off.clear();save();renderGrid()};
+$('none').onclick=()=>{off=new Set(list);save();renderGrid()};
+$('addBtn').onclick=()=>{const v=$('add').value.trim();if(v&&!list.includes(v)){list.push(v);save();$('add').value='';renderGrid()}};
+$('go').onclick=()=>{
+const pool=list.filter(n=>!off.has(n));
+if(!pool.length){$('twist').textContent='뽑을 브롤러가 없어요. 목록에서 선택해 주세요.';return}
+const b=$('go'),nm=$('name');b.disabled=true;nm.classList.add('spin');$('twist').textContent='두구두구...';
+let i=0;const total=18;
+const tick=()=>{nm.textContent=pool[Math.floor(Math.random()*pool.length)];i++;
+if(i<total){setTimeout(tick,50+i*10)}else{
+let pick=pool[Math.floor(Math.random()*pool.length)];
+nm.textContent=pick;nm.classList.remove('spin');
+$('twist').textContent='🎯 '+TWISTS[Math.floor(Math.random()*TWISTS.length)];
+hist.unshift(pick);hist=hist.slice(0,8);save();renderHist();b.disabled=false;b.textContent='다시 뽑기!'}};
+tick()};
+renderHist();renderGrid();
+</script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30503">(function(){try{var P="app:30503:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>찍으면 풀어주는 수학</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--text:#1d1d1b;--sub:#6b6b66;--accent:#3a5bd9;--accent-t:#fff;--line:#e3e3de;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#161618;--card:#212124;--text:#ececea;--sub:#9a9a95;--accent:#7b93f5;--accent-t:#10131f;--line:#33333a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.6}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.35rem;margin:8px 0 4px}
+p.sub{color:var(--sub);margin:0 0 16px;font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button,label.btn{font:inherit;border:0;border-radius:10px;padding:12px 14px;background:var(--accent);color:var(--accent-t);font-weight:600;cursor:pointer;flex:1;text-align:center;min-width:130px}
+.ghost{background:transparent!important;color:var(--text)!important;border:1px solid var(--line)!important}
+button:disabled{opacity:.5}
+input[type=file]{display:none}
+input[type=password],input[type=text]{width:100%;font:inherit;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:6px}
+textarea{width:100%;font:inherit;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical;min-height:56px;margin-bottom:12px}
+#preview{max-width:100%;max-height:340px;border-radius:10px;display:none;margin:0 auto 12px}
+#out{white-space:pre-wrap;overflow-wrap:anywhere}
+#status{color:var(--sub);font-size:.9rem}
+details summary{cursor:pointer;font-weight:600}
+small{color:var(--sub)}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tabs button{background:transparent;color:var(--text);border:1px solid var(--line);min-width:0;padding:10px 6px}
+.tabs button.on{background:var(--accent);color:var(--accent-t);border-color:var(--accent)}
+select{font:inherit;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%;margin-bottom:12px}
+.item{border-top:1px solid var(--line);padding:12px 0}
+.item:first-child{border-top:0;padding-top:0}
+.item img{max-width:140px;max-height:100px;border-radius:8px;display:block;margin:6px 0}
+.item .meta{color:var(--sub);font-size:.8rem}
+.item pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:6px 0}
+.mini{min-width:0!important;flex:0 0 auto!important;padding:7px 11px!important;font-size:.82rem}
+.done{opacity:.55}
+</style>
+</head>
+<body>
+<main>
+  <h1>📷 찍으면 풀어주는 수학</h1>
+  <p class="sub">학력평가·모의고사 문제를 사진으로 올리거나 글로 적으면 단계별로 풀어줘요.</p>
+
+  <details class="card" id="setup">
+    <summary>⚙️ API 키 설정 (처음 한 번)</summary>
+    <input id="key" type="password" placeholder="Anthropic API 키 (sk-ant-…)" autocomplete="off">
+    <input id="model" type="text" placeholder="모델 이름" value="claude-sonnet-5-5">
+    <small>키는 이 기기의 브라우저에만 저장되고, Anthropic 서버로만 전송돼요. 공용 기기에서는 사용 후 지워주세요.</small>
+    <div class="row" style="margin-top:10px"><button id="saveKey">저장</button><button id="clearKey" class="ghost">키 지우기</button></div>
+  </details>
+
+  <div class="tabs"><button id="t1" class="on">풀이</button><button id="t2">기록</button><button id="t3">오답노트</button></div>
+
+  <div id="v1">
+  <div class="card">
+    <div id="camBox" style="display:none;margin-bottom:12px">
+      <video id="vid" playsinline muted autoplay style="width:100%;max-height:60vh;border-radius:10px;background:#000"></video>
+      <div class="row" style="margin-top:8px"><button id="snap">● 찍기</button><button id="camClose" class="ghost">닫기</button></div>
+    </div>
+    <img id="preview" alt="선택한 문제 사진">
+    <div class="row" style="margin-bottom:12px">
+      <button id="camBtn">📸 촬영하기</button>
+      <label class="btn ghost" for="pick">🖼 앨범에서 선택</label>
+    </div>
+    <input id="cam" type="file" accept="image/*" capture="environment">
+    <input id="pick" type="file" accept="image/*">
+    <select id="subject">
+      <option>자동 인식</option><option>공통수학(고1)</option><option>수학Ⅰ</option><option>수학Ⅱ</option><option>확률과 통계</option><option>미적분</option><option>기하</option>
+    </select>
+    <textarea id="problem" style="min-height:110px" placeholder="문제를 글로 적어도 돼요 (사진 없이도 가능). 예: 함수 f(x)=x³−3x²+2의 극댓값을 구하시오. ① 1 ② 2 ③ 3 ④ 4 ⑤ 5"></textarea>
+    <textarea id="note" placeholder="추가 요청 (선택) 예: 더 쉬운 풀이로, 선택지 번호만 먼저, 3번 문제만"></textarea>
+    <div class="row"><button id="go" disabled>풀이하기</button></div>
+  </div>
+
+  <div class="card" id="resultCard" style="display:none">
+    <div id="status"></div>
+    <div id="out"></div>
+    <div class="row" id="after" style="display:none;margin-top:12px"><button id="addWrong" class="ghost">📕 오답노트에 저장</button></div>
+  </div>
+  </div>
+
+  <div id="v2" class="card" style="display:none"><div id="hist"></div>
+    <div class="row" style="margin-top:10px"><button id="clrHist" class="ghost">기록 모두 지우기</button></div></div>
+  <div id="v3" class="card" style="display:none"><div id="wrong"></div></div>
+</main>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var blob=null, ctl=null, stream=null;
+  var go=$('go'), out=$('out'), status=$('status');
+
+  function lsGet(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
+  function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
+
+  $('key').value=lsGet('mathKey');
+  if(lsGet('mathModel')) $('model').value=lsGet('mathModel');
+  if(!$('key').value) $('setup').open=true;
+  $('saveKey').onclick=function(){lsSet('mathKey',$('key').value.trim());lsSet('mathModel',$('model').value.trim());$('setup').open=false};
+  $('clearKey').onclick=function(){lsDel('mathKey');$('key').value=''};
+
+  function upd(){go.disabled=!(blob||$('problem').value.trim())}
+  $('problem').addEventListener('input',upd);
+
+  function shrink(file){
+    return new Promise(function(res,rej){
+      var img=new Image(), url=URL.createObjectURL(file);
+      img.onload=function(){
+        var s=Math.min(1,1800/Math.max(img.width,img.height));
+        var c=document.createElement('canvas');
+        c.width=Math.round(img.width*s); c.height=Math.round(img.height*s);
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        c.toBlob(function(b){URL.revokeObjectURL(url); b?res(b):rej(new Error('변환 실패'))},'image/jpeg',0.88);
+      };
+      img.onerror=function(){rej(new Error('이미지를 읽을 수 없어요'))};
+      img.src=url;
+    });
+  }
+  function setImage(b){
+    blob=b; var p=$('preview'); p.src=URL.createObjectURL(b); p.style.display='block'; upd();
+  }
+  function onFile(e){
+    var f=e.target.files&&e.target.files[0]; if(!f) return;
+    shrink(f).then(setImage).catch(function(err){alert(err.message)});
+  }
+  $('cam').addEventListener('change',onFile);
+  $('pick').addEventListener('change',onFile);
+
+  function stopCam(){
+    if(stream){stream.getTracks().forEach(function(t){t.stop()}); stream=null}
+    $('vid').srcObject=null; $('camBox').style.display='none';
+  }
+  $('camBtn').onclick=async function(){
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('cam').click();return}
+    try{
+      stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});
+      var v=$('vid'); v.srcObject=stream; $('camBox').style.display='block';
+      try{await v.play()}catch(e){}
+    }catch(err){
+      stopCam(); $('cam').click();
+    }
+  };
+  $('snap').onclick=function(){
+    var v=$('vid'); if(!v.videoWidth) return;
+    var c=document.createElement('canvas'); c.width=v.videoWidth; c.height=v.videoHeight;
+    c.getContext('2d').drawImage(v,0,0);
+    c.toBlob(function(b){
+      if(!b) return;
+      shrink(b).then(function(s){setImage(s);stopCam()}).catch(function(err){alert(err.message)});
+    },'image/jpeg',0.92);
+  };
+  $('camClose').onclick=stopCam;
+
+  var PROMPT=[
+    '너는 대한민국 고등학교 수학 선생님이야. 사용자가 보낸 이미지 또는 텍스트는 학력평가·모의고사·수능 형식의 수학 문제야.',
+    '규칙:',
+    '1) 문제를 먼저 한 줄로 정확히 옮겨 적어 읽은 내용을 확인시켜줘. 이미지에서 글씨가 흐려 확신이 없거나, 텍스트 문제에 조건이 빠진 부분은 그렇다고 밝혀.',
+    '2) 핵심 개념·공식을 짧게 짚고, 풀이를 단계별(1단계, 2단계…)로 써줘. 계산 과정은 생략하지 말고 한 줄씩.',
+    '3) 마지막에 "정답: ..."을 분명히 써줘. 객관식이면 선택지 번호와 값을 함께 써.',
+    '4) 검산(대입 확인 등)을 한 번 하고, 틀리기 쉬운 포인트를 한 줄로 알려줘.',
+    '5) LaTeX나 마크다운 기호($, \\, **, # 등)는 쓰지 말고 일반 텍스트와 유니코드 수학 기호(√, ², ∫, ≤, π, ∑ 등)만 써.',
+    '6) 문제가 여러 개면 사용자 요청이 없는 한 모두 순서대로 풀어줘.'
+  ].join('\n');
+
+  var last=null;
+  function load(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return []}}
+  function store(k,a){try{localStorage.setItem(k,JSON.stringify(a));return true}catch(e){alert('저장 공간이 부족해요. 오래된 기록을 지워주세요.');return false}}
+  function thumb(b){return new Promise(function(res){
+    var img=new Image(),u=URL.createObjectURL(b);
+    img.onload=function(){var s=Math.min(1,360/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',0.6))};
+    img.onerror=function(){res('')};img.src=u;
+  })}
+  function fmt(t){var d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()+' '+d.getHours()+':'+('0'+d.getMinutes()).slice(-2)}
+  function el(tag,txt,cls){var e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e}
+  function mini(label,fn){var b=el('button',label,'mini ghost');b.onclick=fn;return b}
+
+  function addWrong(it){
+    var w=load('mathWrong');
+    if(w.some(function(x){return x.t===it.t})){alert('이미 오답노트에 있어요.');return}
+    var memo=prompt('메모 (선택): 왜 틀렸는지, 다음엔 뭘 조심할지 적어두세요','');
+    if(memo===null) return;
+    var c=JSON.parse(JSON.stringify(it)); c.memo=memo; c.done=false;
+    w.unshift(c);
+    if(store('mathWrong',w.slice(0,100))) alert('오답노트에 저장했어요.');
+  }
+
+  function itemEl(it,key,i){
+    var d=el('div',null,'item'+(it.done?' done':''));
+    d.appendChild(el('div',fmt(it.t)+' · '+(it.subj||'자동 인식')+(it.done?' · 복습 완료':''),'meta'));
+    if(it.thumb){var im=el('img');im.src=it.thumb;im.alt='문제 사진';d.appendChild(im)}
+    d.appendChild(el('pre',it.ptxt||(it.thumb?'(사진 문제)':'')));
+    if(it.memo) d.appendChild(el('pre','📝 '+it.memo));
+    var dt=el('details'); dt.appendChild(el('summary','풀이 보기')); dt.appendChild(el('pre',it.ans)); d.appendChild(dt);
+    var r=el('div',null,'row'); r.style.marginTop='8px';
+    if(key==='mathHist') r.appendChild(mini('📕 오답노트로',function(){addWrong(it)}));
+    else{
+      r.appendChild(mini(it.done?'복습 되돌리기':'✓ 복습 완료',function(){var a=load(key);a[i].done=!a[i].done;store(key,a);draw()}));
+      r.appendChild(mini('메모 수정',function(){var m=prompt('메모',it.memo||'');if(m===null)return;var a=load(key);a[i].memo=m;store(key,a);draw()}));
+      if(it.ptxt) r.appendChild(mini('다시 풀기',function(){$('problem').value=it.ptxt;if(it.subj)$('subject').value=it.subj;upd();show(1)}));
+    }
+    r.appendChild(mini('삭제',function(){if(!confirm('삭제할까요?'))return;var a=load(key);a.splice(i,1);store(key,a);draw()}));
+    d.appendChild(r);
+    return d;
+  }
+  function drawBox(box,key,empty){
+    var e=$(box),a=load(key); e.textContent='';
+    if(!a.length){e.appendChild(el('small',empty));return}
+    a.forEach(function(it,i){e.appendChild(itemEl(it,key,i))});
+  }
+  function draw(){drawBox('hist','mathHist','아직 풀이 기록이 없어요.');drawBox('wrong','mathWrong','오답노트가 비어 있어요. 풀이 후 “오답노트에 저장”을 눌러보세요.')}
+  function show(n){
+    for(var i=1;i<=3;i++){$('v'+i).style.display=i===n?'block':'none';$('t'+i).className=i===n?'on':''}
+    if(n>1) draw();
+  }
+  $('t1').onclick=function(){show(1)};$('t2').onclick=function(){show(2)};$('t3').onclick=function(){show(3)};
+  $('clrHist').onclick=function(){if(confirm('풀이 기록을 모두 지울까요? (오답노트는 유지돼요)')){store('mathHist',[]);draw()}};
+  $('addWrong').onclick=function(){if(last) addWrong(last)};
+
+  function toB64(b){
+    return new Promise(function(res,rej){
+      var r=new FileReader();
+      r.onload=function(){res(String(r.result).split(',')[1])};
+      r.onerror=function(){rej(new Error('이미지 변환 실패'))};
+      r.readAsDataURL(b);
+    });
+  }
+
+  go.onclick=async function(){
+    var ptxt=$('problem').value.trim();
+    if(!blob&&!ptxt) return;
+    var key=$('key').value.trim()||lsGet('mathKey');
+    if(!key){$('setup').open=true;alert('먼저 API 키를 입력하고 저장해 주세요.');return}
+    $('resultCard').style.display='block';
+    out.textContent=''; status.textContent='문제를 읽고 푸는 중…';
+    go.disabled=true; last=null; $('after').style.display='none';
+    if(ctl) ctl.abort();
+    ctl=new AbortController();
+    try{
+      var content=[];
+      if(blob) content.push({type:'image',source:{type:'base64',media_type:'image/jpeg',data:await toB64(blob)}});
+      var note=$('note').value.trim(), subj=$('subject').value;
+      var th=blob?await thumb(blob):'';
+      content.push({type:'text',text:PROMPT+(subj!=='자동 인식'?'\n\n과목: '+subj+' (이 과목의 개념과 표기에 맞춰 풀어줘)':'')+(ptxt?'\n\n[문제 텍스트]\n'+ptxt:'')+(note?'\n\n사용자 추가 요청: '+note:'')});
+      var resp=await fetch('https://api.anthropic.com/v1/messages',{
+        method:'POST',signal:ctl.signal,
+        headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+        body:JSON.stringify({model:$('model').value.trim()||'claude-sonnet-5-5',max_tokens:4000,stream:true,messages:[{role:'user',content:content}]})
+      });
+      if(!resp.ok){
+        var t=await resp.text(), msg=t;
+        try{msg=JSON.parse(t).error.message}catch(e){}
+        throw new Error(resp.status+' '+msg);
+      }
+      var reader=resp.body.getReader(), dec=new TextDecoder(), buf='', acc='';
+      status.textContent='';
+      for(;;){
+        var r=await reader.read(); if(r.done) break;
+        buf+=dec.decode(r.value,{stream:true});
+        var lines=buf.split('\n'); buf=lines.pop();
+        for(var i=0;i<lines.length;i++){
+          var ln=lines[i].trim();
+          if(ln.indexOf('data:')!==0) continue;
+          try{
+            var ev=JSON.parse(ln.slice(5));
+            if(ev.type==='content_block_delta'&&ev.delta&&ev.delta.text){acc+=ev.delta.text;out.textContent=acc}
+          }catch(e){}
+        }
+      }
+      if(acc){last={t:Date.now(),subj:subj,ptxt:ptxt,note:note,thumb:th,ans:acc};var h=load('mathHist');h.unshift(last);store('mathHist',h.slice(0,40));$('after').style.display='flex'}
+    }catch(err){
+      if(err&&err.name==='AbortError') return;
+      status.textContent='오류가 났어요: '+((err&&err.message)||'알 수 없는 오류');
+    }finally{
+      upd();
+    }
+  };
+})();
+</script>
+</body>
+</html>

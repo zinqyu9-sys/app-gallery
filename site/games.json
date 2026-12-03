@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T05:29:08.421Z",
+  "updatedAt": "2026-12-03T05:30:51.237Z",
   "games": [
     {
       "id": "21214",
@@ -45,6 +45,21 @@
       "size": 22855,
       "addedAt": "2026-12-01T04:58:09.471Z",
       "updatedAt": "2026-12-01T04:58:09.471Z"
+    },
+    {
+      "id": "30503",
+      "studentNo": "30503",
+      "name": "김리원",
+      "title": "찍으면 풀어주는 수학",
+      "description": "학력평가·모의고사 문제를 사진으로 올리거나 글로 적으면 단계별로 풀어줘요.",
+      "category": "학습",
+      "file": "30503.html",
+      "driveId": "1_XLtk3lsZ77XpWFGqOqlzS0mglvMPgjy",
+      "sourceName": "30503김리원 - 30503 ID.html",
+      "hash": "b1f1ad7d34884021",
+      "size": 16407,
+      "addedAt": "2026-12-03T05:30:51.237Z",
+      "updatedAt": "2026-12-03T05:30:51.237Z"
     },
     {
       "id": "30508",
@@ -120,6 +135,21 @@
       "size": 11627,
       "addedAt": "2026-12-03T05:27:40.712Z",
       "updatedAt": "2026-12-03T05:27:40.712Z"
+    },
+    {
+      "id": "30523",
+      "studentNo": "30523",
+      "name": "이은율",
+      "title": "오늘의 브롤러 뽑기",
+      "description": "브롤러 고르기 귀찮을 때, 운명에 맡겨봐요",
+      "category": "생활 편의",
+      "file": "30523.html",
+      "driveId": "1X5V2ot-qXuH1wr57kXJ8Nizeiz76StdU",
+      "sourceName": "30523이은율 - 30523 ID.html",
+      "hash": "f0595bcf392b1298",
+      "size": 8097,
+      "addedAt": "2026-12-03T05:30:51.237Z",
+      "updatedAt": "2026-12-03T05:30:51.237Z"
     },
     {
       "id": "30525",
