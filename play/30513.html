@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30513">(function(){try{var P="app:30513:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오늘의 디저트</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7e9ef;--card:#fff8fb;--ink:#3b1f3f;--sub:#7d5f80;--accent:#d63a72;--accent-ink:#fff;--pistachio:#cfe3b4;--line:#e8cddb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1830;--card:#38223f;--ink:#fbe9f2;--sub:#c4a3c8;--accent:#ff7aa8;--accent-ink:#3b1f3f;--pistachio:#5b7a4a;--line:#52345a}}
+:root[data-theme="dark"]{--bg:#2a1830;--card:#38223f;--ink:#fbe9f2;--sub:#c4a3c8;--accent:#ff7aa8;--accent-ink:#3b1f3f;--pistachio:#5b7a4a;--line:#52345a}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Gowun Dodum','Apple SD Gothic Neo','Noto Sans KR',sans-serif;min-height:100vh;display:flex;justify-content:center}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{width:100%;max-width:460px;padding:28px 20px 40px;display:flex;flex-direction:column;gap:20px}
+h1,h2,.big{font-family:'Jua','Gowun Dodum',sans-serif;font-weight:400;margin:0}
+h1{font-size:30px;line-height:1.25}
+.sub{color:var(--sub);margin:6px 0 0;font-size:16px}
+.dots{display:flex;gap:6px}
+.dots i{height:6px;flex:1;border-radius:3px;background:var(--line)}
+.dots i.on{background:var(--accent)}
+h2{font-size:24px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:16px 10px;font:inherit;font-size:17px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .12s,border-color .12s,background .12s}
+.chip span.e{font-size:30px}
+.chip:active{transform:scale(.96)}
+.chip:hover{border-color:var(--accent)}
+.chip:focus-visible,.btn:focus-visible,.link:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{border:0;border-radius:16px;padding:15px 18px;font:inherit;font-family:'Jua',sans-serif;font-size:19px;cursor:pointer;background:var(--accent);color:var(--accent-ink);width:100%}
+.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.link{background:none;border:0;color:var(--sub);font:inherit;font-size:15px;cursor:pointer;text-decoration:underline;padding:8px;align-self:center}
+.result{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:30px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.plate{width:150px;height:150px;border-radius:50%;background:var(--pistachio);display:grid;place-items:center;font-size:76px}
+.plate.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.5) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.plate.pop{animation:none}}
+.big{font-size:32px}
+.desc{margin:0;font-size:17px;line-height:1.55;color:var(--sub)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+.tags span{background:var(--bg);border-radius:999px;padding:5px 12px;font-size:14px}
+.stack{display:flex;flex-direction:column;gap:10px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var TASTE={sweet:['달콤한','🍯'],tangy:['상큼한','🍋'],nutty:['고소한','🥜'],rich:['진한','🍫']};
+var TEMP={cold:['차가운','🧊'],warm:['따뜻한','🔥'],any:['상관없어','🎲']};
+var WHERE={store:['편의점','🏪'],cafe:['카페·가게','☕'],home:['집에서','🏠']};
+var D=[
+['티라미수','🍰',['rich','sweet'],'cold',['cafe','home'],'커피 향 가득한 마스카포네 크림이 입안에서 사르르 녹아요.'],
+['딸기 생크림 케이크','🍓',['sweet','tangy'],'cold',['cafe'],'폭신한 시트와 생크림, 새콤한 딸기의 정석 조합이에요.'],
+['레몬 타르트','🍋',['tangy'],'cold',['cafe'],'바삭한 크러스트 위에 상큼한 레몬 크림으로 입안을 개운하게 해줘요.'],
+['마카롱','🍬',['sweet'],'cold',['cafe'],'쫀득한 꼬끄 사이 크림이 가득, 한 입에 기분이 올라가요.'],
+['붕어빵','🐟',['sweet','nutty'],'warm',['cafe'],'바삭한 껍질에 달콤한 팥, 겨울엔 역시 이거예요.'],
+['호떡','🥞',['sweet','nutty'],'warm',['cafe'],'쫀득한 반죽 속에서 흑설탕 시럽과 견과류가 흘러나와요.'],
+['팥빙수','🍧',['sweet','nutty'],'cold',['cafe','home'],'고운 얼음에 팥과 떡, 콩가루를 얹어 먹는 든든한 클래식이에요.'],
+['망고 빙수','🥭',['tangy','sweet'],'cold',['cafe'],'망고의 달콤함과 상큼함이 같이 와서 더운 날 최고예요.'],
+['바닐라 아이스크림','🍦',['sweet'],'cold',['store','home'],'고민될 땐 가장 확실한 선택, 부드럽고 달콤해요.'],
+['초코 아이스크림','🍫',['rich'],'cold',['store'],'진한 초콜릿이 차갑게 녹아드는 단순하고 강한 행복이에요.'],
+['과일 요거트볼','🥣',['tangy'],'cold',['home','store'],'플레인 요거트에 제철 과일과 꿀을 올리면 가볍게 끝나요.'],
+['크로플','🧇',['sweet','nutty'],'warm',['cafe','home'],'크루아상 반죽을 와플기에 구워 겉은 바삭하고 속은 촉촉해요.'],
+['아이스크림 와플','🧇',['sweet'],'warm',['cafe'],'따뜻한 와플과 차가운 아이스크림의 온도 차이를 즐겨보세요.'],
+['브라우니','🍫',['rich'],'warm',['home','cafe','store'],'꾸덕하고 진한 초콜릿, 데워서 바닐라 아이스크림과 먹으면 완벽해요.'],
+['초코 퐁당 케이크','🌋',['rich','sweet'],'warm',['cafe'],'포크로 가르면 따뜻한 초콜릿이 흘러나오는 케이크예요.'],
+['인절미 토스트','🍞',['nutty','sweet'],'warm',['cafe','home'],'버터에 구운 빵 위에 고소한 콩가루와 쫀득한 떡을 올려요.'],
+['약과','🍪',['nutty','sweet'],'any',['store','home','cafe'],'꿀과 참기름 향이 은은한 전통 디저트, 차와도 잘 어울려요.'],
+['군고구마','🍠',['sweet','nutty'],'warm',['home','store'],'껍질째 푹 익어 꿀이 뚝뚝, 속이 따뜻해져요.'],
+['푸딩','🍮',['sweet'],'cold',['store','home'],'탱글한 식감과 카라멜 소스, 부담 없이 달콤해요.'],
+['치즈케이크','🧀',['rich','tangy'],'cold',['cafe','store'],'꾸덕한 치즈의 풍미에 살짝 새콤한 뒷맛이 남아요.'],
+['에그타르트','🥧',['sweet','nutty'],'warm',['cafe'],'겹겹이 바삭한 페이스트리에 따끈한 커스터드가 들어 있어요.'],
+['과일 젤리','🍇',['tangy','sweet'],'any',['store'],'새콤달콤한 맛을 쫀득하게 즐기는 가장 가벼운 간식이에요.'],
+['시나몬 롤','🌀',['sweet','rich'],'warm',['cafe'],'시나몬 향과 크림치즈 프로스팅이 진하게 퍼져요.'],
+['아포가토','☕',['rich','sweet'],'any',['cafe','home'],'아이스크림 위에 에스프레소를 부어 쌉싸름하고 달콤해요.'],
+['땅콩버터 쿠키','🥜',['nutty','rich'],'any',['store','home'],'고소한 땅콩버터가 가득, 우유와 같이 먹으면 최고예요.'],
+['샤인머스캣','🍇',['tangy','sweet'],'cold',['home','store'],'아삭하게 터지는 청포도의 당도로 만족스러운 마무리가 돼요.'],
+['요거트 아이스크림','🍨',['tangy'],'cold',['store'],'상큼하고 산뜻해서 느끼함 없이 시원하게 즐길 수 있어요.']
+];
+var Q=[
+{key:'taste',title:'어떤 맛이 당겨요?',opts:TASTE},
+{key:'temp',title:'차가운 게 좋아요, 따뜻한 게 좋아요?',opts:TEMP},
+{key:'where',title:'어디서 먹을 거예요?',opts:WHERE}
+];
+var app=document.getElementById('app');
+var step=0,ans={},queue=[],qi=0;
+
+function dots(n){var h='<div class="dots" aria-hidden="true">';for(var i=0;i<3;i++)h+='<i class="'+(i<=n?'on':'')+'"></i>';return h+'</div>';}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+function renderQ(){
+  var q=Q[step];
+  var h='<header><h1>오늘의 디저트</h1><p class="sub">세 가지만 고르면 딱 하나 골라드려요.</p></header>'+dots(step)+'<h2>'+q.title+'</h2><div class="chips">';
+  Object.keys(q.opts).forEach(function(k){h+='<button class="chip" data-k="'+k+'"><span class="e">'+q.opts[k][1]+'</span>'+q.opts[k][0]+'</button>';});
+  h+='</div>';
+  if(step>0)h+='<button class="link" id="back">이전으로</button>';
+  h+='<button class="btn alt" id="rand">🎲 아무거나 뽑아줘</button>';
+  app.innerHTML=h;
+  app.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){ans[q.key]=b.dataset.k;step++;if(step<3)renderQ();else showResult();};});
+  var bk=document.getElementById('back');if(bk)bk.onclick=function(){step--;renderQ();};
+  document.getElementById('rand').onclick=function(){ans={};queue=shuffle(D.slice());qi=0;renderR();};
+}
+
+function score(d){
+  var s=0;
+  if(ans.taste&&d[2].indexOf(ans.taste)>-1)s+=3;
+  if(ans.temp&&(ans.temp==='any'||d[3]==='any'||d[3]===ans.temp))s+=2;
+  if(ans.where&&d[4].indexOf(ans.where)>-1)s+=2;
+  return s+Math.random();
+}
+function showResult(){
+  queue=D.slice().sort(function(a,b){return score(b)-score(a);}).slice(0,6);
+  qi=0;renderR();
+}
+function renderR(){
+  var d=queue[qi%queue.length];
+  var tags=d[2].map(function(t){return '<span>'+TASTE[t][0]+'</span>';}).join('')+(d[3]==='any'?'':'<span>'+TEMP[d[3]][0]+'</span>');
+  var h='<div class="result" role="status" aria-live="polite"><div class="plate pop">'+d[1]+'</div><h1 class="big">'+d[0]+'</h1><p class="desc">'+d[5]+'</p><div class="tags">'+tags+'</div></div>'+
+  '<div class="stack"><button class="btn" id="again">다른 걸로 다시 뽑기</button><button class="btn alt" id="reset">처음부터 다시 고르기</button></div>';
+  app.innerHTML=h;
+  document.getElementById('again').onclick=function(){qi++;renderR();};
+  document.getElementById('reset').onclick=function(){step=0;ans={};renderQ();};
+}
+renderQ();
+</script>
+</body>
+</html>
