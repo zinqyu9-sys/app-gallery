@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30706-2">(function(){try{var P="app:30706-2:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>전구 퍼즐</title>
+<style>
+:root{box-sizing:border-box;--bg:#fff;--fg:#1a1a1a;--mut:#777;--card:#f2f3f5;--off:#c9ccd2;--ac:#2563eb;--ok:#16a34a;--bad:#dc2626;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111214;--fg:#f1f1f1;--mut:#999;--card:#1f2125;--off:#3a3d44;--ac:#60a5fa;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111214;--fg:#f1f1f1;--mut:#999;--card:#1f2125;--off:#3a3d44;--ac:#60a5fa;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+#app{max-width:520px;margin:0 auto;padding:12px 12px 24px}
+h1{font-size:20px;margin:4px 0 10px}
+.chips{display:flex;gap:6px;margin:8px 0}
+.chips button{flex:1;padding:9px 0;font-size:14px}
+button{font:inherit;border:0;border-radius:9px;background:var(--card);color:var(--fg);padding:11px 14px;font-weight:600;cursor:pointer}
+button.on{background:var(--ac);color:#fff}
+button.pri{background:var(--ac);color:#fff}
+.stats{display:flex;gap:8px;margin:8px 0}
+.stats div{flex:1;background:var(--card);border-radius:10px;padding:8px;text-align:center;font-size:12px;color:var(--mut)}
+.stats b{display:block;font-size:20px;color:var(--fg)}
+#grid{display:grid;grid-template-columns:repeat(20,1fr);gap:2px;margin:10px 0;touch-action:manipulation}
+.c{aspect-ratio:1;border-radius:50%;background:var(--off);padding:0;border:0}
+.c.on{background:radial-gradient(circle at 35% 35%,#fff7c2,#ffd43b 60%,#f59f00);box-shadow:0 0 5px #ffd43baa}
+.c.df{outline:2px solid var(--bad);outline-offset:-2px}
+#msg{min-height:44px;text-align:center;font-size:15px;margin:6px 0}
+.act{display:flex;gap:8px}.act button{flex:1}
+p.s{font-size:12px;color:var(--mut);line-height:1.5;margin:8px 0}
+input{font:inherit;width:100%;padding:10px;border-radius:9px;border:1px solid var(--card);background:var(--card);color:var(--fg)}
+.rk{display:grid;grid-template-columns:34px 1fr auto 44px;gap:6px;padding:9px 8px;border-bottom:1px solid var(--card);font-size:14px}
+.rk.me{background:var(--card);border-radius:8px;font-weight:700}
+.rk span:nth-child(3){font-weight:700}.rk span:last-child{color:var(--mut);text-align:right}
+.hide{display:none}
+.minis{display:flex;gap:10px;margin:8px 0}.minis figure{flex:1;margin:0;text-align:center;font-size:12px;color:var(--mut)}.minis canvas{width:100%;display:block;background:var(--card);border-radius:8px;margin-bottom:4px}
+</style>
+</head>
+<body>
+<div id="app">
+<h1>💡 전구 퍼즐</h1>
+<div class="chips" id="tabs"><button data-t="lobby" class="on">게임</button><button data-t="rank">랭킹</button></div>
+<div id="lobby">
+  <p class="s" style="font-size:14px">난이도를 고르고 시작 버튼을 눌러 입장하세요.</p>
+  <div class="chips" id="dif"></div>
+  <div class="stats" id="dinfo"></div>
+  <input id="nm" maxlength="12" placeholder="랭킹에 표시할 닉네임">
+  <button id="start" class="pri" style="width:100%;margin-top:12px;padding:15px;font-size:17px">시작</button>
+  <div style="background:var(--card);border-radius:12px;padding:12px 16px;margin-top:16px"><b>게임 규칙</b><ol style="margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.7;color:var(--mut)"><li>전구를 누르면 그 전구와 위, 아래, 왼쪽, 오른쪽 전구의 켜짐과 꺼짐이 모두 뒤바뀝니다.</li><li>처음 판에서 정해진 횟수만큼만 눌러 목표 판과 똑같이 만들어야 해요.</li><li>횟수를 모두 쓴 뒤 판이 같으면 성공, 다르면 실패예요. 실패하면 같은 문제를 다시 시도할 수 있어요.</li><li>같은 전구를 두 번 누르면 원래대로 돌아가니 횟수가 낭비돼요.</li><li>성공할 때마다 점수가 쌓이고, 난이도별 랭킹에 반영됩니다.</li></ol></div>
+</div>
+<div id="g" class="hide">
+  <div class="act" style="margin-bottom:8px"><button id="back">← 나가기</button></div>
+  <div class="stats"><div><b id="left">0</b>남은 횟수</div><div><b id="sc">0</b>내 점수</div><div><b id="sv">0</b>성공</div></div>
+  <div class="minis"><figure><canvas id="c0"></canvas>처음 판</figure><figure><canvas id="c1"></canvas>목표 판</figure></div>
+  <div id="grid"></div>
+  <div id="msg"></div>
+  <div class="act"><button id="retry">다시 시도</button><button id="next" class="pri">새 문제</button></div>
+</div>
+<div id="r" class="hide">
+  <div class="chips" id="rdif"></div>
+  <div id="rank"></div>
+  <p class="s">난이도별로 따로 집계돼요. 점수는 성공할 때마다 쌓입니다. 초급 10점, 중급 50점, 고급 300점.</p>
+</div>
+</div>
+<script>
+const N=20,DIF={easy:{n:"초급",k:3,pts:10,reg:20,hint:true},mid:{n:"중급",k:8,pts:50,reg:10,hint:true},hard:{n:"고급",k:18,pts:300,reg:7,hint:false}};
+const $=s=>document.querySelector(s),rnd=n=>Math.random()*n|0,keys=Object.keys(DIF);
+let diff="easy",rd="easy",view="play",P,db=null,uid=null,scores={easy:0,mid:0,hard:0},solved={easy:0,mid:0,hard:0},name="";
+try{name=localStorage.getItem("nm")||""}catch(e){}
+$("#nm").value=name;
+$("#nm").oninput=e=>{name=e.target.value.slice(0,12);try{localStorage.setItem("nm",name)}catch(x){}};
+
+const grid=$("#grid");
+grid.innerHTML=Array.from({length:N*N},(_,i)=>`<button class="c" data-i="${i}" aria-label="전구"></button>`).join("");
+const cells=[...grid.children];
+
+function apply(b,i){ // 눌린 전구와 상하좌우 전구를 모두 반전
+  const x=i%N,y=i/N|0;b[i]^=1;
+  if(x>0)b[i-1]^=1;if(x<N-1)b[i+1]^=1;if(y>0)b[i-N]^=1;if(y<N-1)b[i+N]^=1;
+}
+function gen(d){
+  const {k,reg}=DIF[d];let init,target;
+  do{
+    init=Uint8Array.from({length:N*N},()=>Math.random()<.5?1:0);
+    const x0=rnd(N-reg+1),y0=rnd(N-reg+1),set=[];
+    while(set.length<k){
+      const x=x0+rnd(reg),y=y0+rnd(reg),id=y*N+x;
+      if(set.includes(id))continue;
+      if(d==="easy"&&set.some(s=>Math.abs(s%N-x)+Math.abs((s/N|0)-y)<4))continue;
+      set.push(id);
+    }
+    target=init.slice();set.forEach(c=>apply(target,c));
+  }while(target.every((v,j)=>v===init[j]));
+  return {init,target,cur:init.slice(),k,used:0,st:"play"};
+}
+function mini(id,b){const c=$(id),x=c.getContext("2d"),s=10,off=getComputedStyle(document.documentElement).getPropertyValue("--off");c.width=c.height=N*s;b.forEach((v,i)=>{x.fillStyle=v?"#ffd43b":off;x.beginPath();x.arc((i%N+.5)*s,((i/N|0)+.5)*s,s*.42,0,7);x.fill()})}
+function info(){const d=DIF[diff];$("#dinfo").innerHTML=`<div><b>${d.k}번</b>조작 횟수</div><div><b>${d.pts}점</b>성공 보상</div><div><b>${scores[diff]}점</b>내 점수</div>`}
+function newPuzzle(){P=gen(diff);mini("#c0",P.init);mini("#c1",P.target);paint()}
+function paint(){
+  cells.forEach((c,i)=>{c.className="c"+(P.cur[i]?" on":"")});
+  $("#left").textContent=P.k-P.used;$("#sc").textContent=scores[diff];$("#sv").textContent=solved[diff];
+  const m=$("#msg");
+  m.style.color=P.st==="won"?"var(--ok)":P.st==="lost"?"var(--bad)":"var(--mut)";
+  m.textContent=P.st==="won"?`성공! +${DIF[diff].pts}점`:P.st==="lost"?"실패! 판이 달라요. 다시 시도해 보세요.":`${DIF[diff].n}: ${P.k}번 눌러서 목표 판을 만드세요`;
+}
+grid.onclick=e=>{
+  const c=e.target.closest(".c");if(!c||P.st!=="play")return;
+  apply(P.cur,+c.dataset.i);P.used++;
+  if(P.used===P.k){
+    if(P.cur.every((v,j)=>v===P.target[j])){P.st="won";award()}else P.st="lost";
+  }
+  paint();
+};
+$("#retry").onclick=()=>{P.cur=P.init.slice();P.used=0;P.st="play";paint()};
+$("#next").onclick=newPuzzle;
+
+function award(){
+  const d=diff,pts=DIF[d].pts;
+  scores[d]+=pts;solved[d]++;
+  if(!db||!uid)return;
+  const ref=db.doc(`rank_${d}/${uid}`);
+  ref.get().then(s=>{
+    const o=s.exists?s.data():{score:0,solved:0};
+    const sc=(+o.score||0)+pts,sv=(+o.solved||0)+1;
+    scores[d]=sc;solved[d]=sv;
+    return ref.set({name:name||"익명",score:sc,solved:sv,ts:Date.now()});
+  }).then(()=>paint()).catch(()=>{});
+}
+
+function chips(el,cur,fn){
+  el.innerHTML=keys.map(k=>`<button data-k="${k}" class="${k===cur?"on":""}">${DIF[k].n}</button>`).join("");
+  el.onclick=e=>{const k=e.target.dataset.k;if(k){fn(k);chips(el,k,fn)}};
+}
+chips($("#dif"),diff,k=>{diff=k;info()});
+chips($("#rdif"),rd,k=>{rd=k;loadRank()});
+function show(t){["lobby","g","r"].forEach(id=>$("#"+id).classList.toggle("hide",id!==t));$("#tabs").classList.toggle("hide",t==="g")}
+$("#tabs").onclick=e=>{
+  const t=e.target.dataset.t;if(!t)return;
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b===e.target));
+  show(t==="rank"?"r":"lobby");info();
+  if(t==="rank")loadRank();
+};
+$("#start").onclick=()=>{newPuzzle();show("g")};
+$("#back").onclick=()=>{show("lobby");info()};
+async function loadRank(){
+  const box=$("#rank");box.textContent="불러오는 중...";
+  if(!db){box.textContent="클라우드에 연결할 수 없어요. 로그인한 상태로 열어 주세요.";return}
+  try{
+    const s=await db.collection("rank_"+rd).orderBy("score","desc").limit(30).get();
+    box.textContent="";
+    if(s.empty){box.textContent="아직 기록이 없어요. 첫 번째가 되어 보세요!";return}
+    s.docs.forEach((d,k)=>{
+      const x=d.data(),row=document.createElement("div");row.className="rk"+(d.id===uid?" me":"");
+      [k+1,String(x.name||"익명").slice(0,12),(+x.score||0)+"점",(+x.solved||0)+"승"].forEach(t=>{const sp=document.createElement("span");sp.textContent=t;row.appendChild(sp)});
+      box.appendChild(row);
+    });
+  }catch(e){box.textContent="랭킹을 불러오지 못했어요."}
+}
+(async()=>{
+  try{
+    if(!window.claude)return;
+    const [d,u]=await Promise.all([claude.use("db"),claude.use("user")]);
+    db=d;uid=u?await u.id():null;
+    if(db&&uid)for(const k of keys){
+      const s=await db.doc(`rank_${k}/${uid}`).get();
+      if(s.exists){scores[k]=+s.data().score||0;solved[k]=+s.data().solved||0}
+    }
+    info();if(P)paint();
+  }catch(e){}
+})();
+info();
+</script>
+</body>
+</html>

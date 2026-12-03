@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T02:02:26.250Z",
+  "updatedAt": "2026-12-03T02:04:06.629Z",
   "games": [
     {
       "id": "21214",
@@ -242,6 +242,21 @@
       "updatedAt": "2026-12-03T01:45:54.855Z"
     },
     {
+      "id": "30706-2",
+      "studentNo": "30706",
+      "name": "김륜환",
+      "title": "전구 퍼즐",
+      "description": "난이도를 고르고 시작 버튼을 눌러 입장하세요.",
+      "category": "계산·도구",
+      "file": "30706-2.html",
+      "driveId": "1n2Xrh5eidfp-6k5ORHJbpmlFsSAcI17B",
+      "sourceName": "30706김륜환 - 30706 ID.html",
+      "hash": "528838adfd7b5c09",
+      "size": 10124,
+      "addedAt": "2026-12-03T02:04:06.629Z",
+      "updatedAt": "2026-12-03T02:04:06.629Z"
+    },
+    {
       "id": "30707-2",
       "studentNo": "30707",
       "name": "김민찬",
@@ -450,6 +465,21 @@
       "size": 9348,
       "addedAt": "2026-12-02T04:45:10.882Z",
       "updatedAt": "2026-12-02T04:45:10.882Z"
+    },
+    {
+      "id": "30724",
+      "studentNo": "30724",
+      "name": "이윤호",
+      "title": "진로 찾기",
+      "description": "관심사를 입력하면 어울리는 직업과 관련 학과, 해당 학과가 있는 대학교 예시를 추천해요.",
+      "category": "생활 편의",
+      "file": "30724.html",
+      "driveId": "1iTSdEisLq4WemkTXP7FCjgetQ1AI1C15",
+      "sourceName": "30724이윤호 - 30724 ID.html",
+      "hash": "7bbddaaca1ec6caa",
+      "size": 7779,
+      "addedAt": "2026-12-03T02:04:06.629Z",
+      "updatedAt": "2026-12-03T02:04:06.629Z"
     },
     {
       "id": "30725",
