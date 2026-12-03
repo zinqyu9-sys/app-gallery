@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T01:59:31.969Z",
+  "updatedAt": "2026-12-03T02:00:54.379Z",
   "games": [
     {
       "id": "21214",
@@ -255,6 +255,21 @@
       "size": 8799,
       "addedAt": "2026-12-02T04:45:55.530Z",
       "updatedAt": "2026-12-02T04:45:55.530Z"
+    },
+    {
+      "id": "30707-2",
+      "studentNo": "30707",
+      "name": "민찬",
+      "title": "두근톡 - 다정한 AI 친구",
+      "description": "",
+      "category": "계산·도구",
+      "file": "30707-2.html",
+      "driveId": "1Pfn3TtwntzkS3Olj3tksFHQYrkGhGVhV",
+      "sourceName": "30707민찬 - 딤민찬.html",
+      "hash": "53dcf0c105b22f14",
+      "size": 6992,
+      "addedAt": "2026-12-03T02:00:54.379Z",
+      "updatedAt": "2026-12-03T02:00:54.379Z"
     },
     {
       "id": "30708",

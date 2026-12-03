@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head><script data-gallery-storage="30707-2">(function(){try{var P="app:30707-2:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff0f6">
+<title>두근톡 - 다정한 AI 친구</title>
+<style>
+:root{--pink:#ff6fa8;--deep:#d94f8a;--bg:#fff7fa;--ink:#493744;--muted:#987f8e}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fff5fa,#f7f1ff);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:var(--ink);min-height:100vh;display:grid;place-items:center;padding:16px}
+.app{width:min(100%,470px);height:min(850px,calc(100vh - 32px));min-height:600px;background:#fff;border:1px solid #f6dce8;border-radius:28px;box-shadow:0 18px 60px #d98bad30;display:flex;flex-direction:column;overflow:hidden}
+header{padding:18px 20px;background:linear-gradient(120deg,#ffe1ed,#f0e6ff);display:flex;align-items:center;gap:12px}
+.avatar{width:48px;height:48px;border-radius:18px;background:#fff;display:grid;place-items:center;font-size:27px;box-shadow:0 4px 12px #b75a8620}
+h1{font-size:18px;margin:0} .sub{font-size:12px;color:#856b7b;margin-top:3px}.online{margin-left:auto;font-size:11px;color:#a04e78;background:#fff9;padding:7px 10px;border-radius:99px}
+.intro{padding:14px 18px 8px;font-size:12px;color:var(--muted);line-height:1.6}
+#chat{flex:1;overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:12px;background:radial-gradient(ellipse at top,#fffafd,#fff 60%)}
+.msg{max-width:84%;padding:12px 14px;border-radius:18px;font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.bot{align-self:flex-start;background:#fff0f6;border:1px solid #ffe0ec;border-bottom-left-radius:5px}
+.user{align-self:flex-end;background:#8d75c9;color:#fff;border-bottom-right-radius:5px}
+.time{font-size:10px;color:#ad9aa5;margin-top:5px}
+.quick{display:flex;gap:7px;overflow:auto;padding:8px 14px;scrollbar-width:none}
+.quick button{white-space:nowrap;border:1px solid #f3cddd;background:#fff7fb;color:#a34d78;border-radius:99px;padding:8px 11px;font-size:12px}
+.composer{padding:12px;display:flex;gap:8px;border-top:1px solid #f5e5ec;background:#fff}
+input{min-width:0;flex:1;border:1px solid #f0dce6;border-radius:16px;padding:13px;font-size:14px;outline:none}
+input:focus{border-color:var(--pink)}button{cursor:pointer;font:inherit}
+.send,.mic{border:0;border-radius:15px;padding:0 15px;background:var(--pink);color:white;font-weight:700}
+.mic{background:#eee8fa;color:#765eaa;padding:0 12px}
+footer{font-size:10px;color:#aa98a3;text-align:center;padding:0 12px 10px}
+@media(max-height:680px){.app{height:calc(100vh - 16px);min-height:0} .intro{padding:8px 16px}}
+</style></head>
+<body><main class="app">
+<header><div class="avatar">🎀</div><div><h1>두근톡</h1><div class="sub">다정하고 애교 있는 AI 친구 · 오늘도 이야기해요</div></div><div class="online">● 대화 가능</div></header>
+<div class="intro">오늘 있었던 일, 사소한 고민도 편하게 말해줘요. 귀엽고 다정한 말투로 들어줄게요 💗</div>
+<section id="chat" aria-live="polite"></section>
+<div class="quick">
+<button onclick="quick('오늘 있었던 일 들어줘')">오늘 있었던 일</button>
+<button onclick="quick('기분이 조금 우울해')">마음이 우울해</button>
+<button onclick="quick('칭찬해 줘!')">칭찬해 줘!</button>
+<button onclick="quick('재밌는 얘기 해줘')">재밌는 얘기</button>
+</div>
+<div class="composer"><button class="mic" title="음성으로 입력" onclick="voiceInput()">🎙️</button><input id="input" placeholder="하고 싶은 이야기를 적어봐요..." autocomplete="off"><button class="send" onclick="send()">전송</button></div>
+<footer>대화는 이 기기의 브라우저에 저장돼요. 실제 생성형 AI 연결은 별도 API 설정이 필요해요.</footer>
+</main>
+<script>
+const chat=document.getElementById('chat'), input=document.getElementById('input');
+const now=()=>new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
+function add(text,who,save=true){const wrap=document.createElement('div');wrap.className='msg '+who;wrap.textContent=text;const t=document.createElement('div');t.className='time';t.textContent=now();wrap.appendChild(t);chat.appendChild(wrap);chat.scrollTop=chat.scrollHeight;if(save){let a=JSON.parse(localStorage.getItem('dugeunTalk')||'[]');a.push({text,who});localStorage.setItem('dugeunTalk',JSON.stringify(a.slice(-100)));}}
+const starters=['헉, 그런 일이 있었구나아… 얘기해줘서 고마워 💗 어떤 부분이 제일 마음에 남았어?','으응으응, 천천히 말해도 돼! 내가 잘 들어볼게. 그때 어떤 기분이 들었어?','아이고오, 오늘 마음이 복잡했겠다 🥺 네 기분이 충분히 그럴 수 있어. 조금 더 들려줄래?','오오, 그랬구나! 그 순간에 네가 어떻게 생각했는지도 궁금해.','말해줘서 고마워! 네 이야기를 가볍게 넘기지 않을게. 지금은 공감이 필요해, 아니면 같이 해결 방법을 찾아볼까?'];
+function reply(s){let x=s.toLowerCase(),r;
+if(/우울|슬퍼|힘들|속상|짜증|외로|불안|걱정/.test(x))r='에구구… 마음이 많이 무거웠겠다 🥺 그런 기분이 드는 것도 자연스러워. 억지로 괜찮은 척 안 해도 돼. 무슨 일이 있었는지 네 속도대로 이야기해 줄래?';
+else if(/칭찬/.test(x))r='오늘도 여기까지 온 것만으로 충분히 수고했어어! ✨ 작은 일이라도 해낸 건 소중한 거야. 스스로에게도 다정하게 말해주기, 약속!';
+else if(/재밌|웃긴/.test(x))r='좋아아! 🐣 병아리가 길을 건너면서 한 말은? “꼬끼오… 아차, 나 닭 아니지!” 헤헤, 조금 썰렁했나아?';
+else if(/고마워/.test(x))r='에헤헤, 도움이 됐다니 기뻐! 💗 언제든 편하게 이야기해 줘. 오늘은 또 어떤 일이 있었어?';
+else if(/안녕|하이|ㅎㅇ/.test(x))r='안녀어엉! 오늘도 와줘서 반가워 🌷 오늘 하루는 어땠어? 좋은 일도, 별일 아닌 일도 다 들려줘!';
+else r=starters[Math.floor(Math.random()*starters.length)];
+add(r,'bot');
+}
+function send(){let s=input.value.trim();if(!s)return;add(s,'user');input.value='';setTimeout(()=>reply(s),450);}
+function quick(s){input.value=s;send();}
+input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+function voiceInput(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add('앗, 이 브라우저에서는 음성 입력을 지원하지 않아 🥺 키보드로 이야기해 줘!','bot');return;}const rec=new SR();rec.lang='ko-KR';rec.onresult=e=>{input.value=e.results[0][0].transcript;send()};rec.start();}
+const old=JSON.parse(localStorage.getItem('dugeunTalk')||'[]');if(old.length){old.forEach(m=>add(m.text,m.who,false));}else add('안녀어엉! 🎀 나는 두근톡이야. 오늘 하루 어땠어? 사소한 이야기부터 차근차근 들려줘어 💗','bot',true);
+</script></body></html>
