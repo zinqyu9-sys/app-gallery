@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head><script data-gallery-storage="30506">(function(){try{var P="app:30506:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>목적지 경로 시뮬레이터 - VIBE NAVI</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Leaflet.js (실제 지도 라이브러리) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Inter', sans-serif;
+      background-color: #090d16;
+      color: #f8fafc;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* 지도 컨테이너 */
+    #map {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      background: #0b1120;
+    }
+    /* Leaflet 컨트롤 다크 테마 커스텀 */
+    .leaflet-control-attribution {
+      background: rgba(15, 23, 42, 0.75) !important;
+      color: #64748b !important;
+      font-size: 10px !important;
+    }
+    .leaflet-control-attribution a {
+      color: #38bdf8 !important;
+    }
+    .leaflet-control-zoom {
+      border: 1px solid rgba(56, 189, 248, 0.25) !important;
+      border-radius: 12px !important;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5) !important;
+    }
+    .leaflet-control-zoom a {
+      background-color: rgba(15, 23, 42, 0.88) !important;
+      color: #e2e8f0 !important;
+      border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+    }
+    .leaflet-control-zoom a:hover {
+      background-color: rgba(30, 41, 59, 0.95) !important;
+      color: #38bdf8 !important;
+    }
+
+    /* 글래스모피즘 패널 */
+    .glass-panel {
+      background: rgba(13, 19, 33, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    /* 스크롤바 커스텀 */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.4);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(56, 189, 248, 0.35);
+      border-radius: 9999px;
+    }
+
+    /* 플레이어 마커 스타일 */
+    .player-marker-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.08s linear;
+    }
+    .player-pulse {
+      position: absolute;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.45) 0%, rgba(56, 189, 248, 0) 70%);
+      animation: pulseRing 1.8s infinite ease-out;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.7); opacity: 0.9; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+
+    /* 목적지 비콘 애니메이션 */
+    .dest-beacon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(244, 63, 94, 0.25);
+      border: 2px solid #f43f5e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(244, 63, 94, 0.75);
+      animation: destPulse 1.4s infinite alternate;
+    }
+    @keyframes destPulse {
+      0% { transform: scale(0.92); box-shadow: 0 0 12px rgba(244, 63, 94, 0.6); }
+      100% { transform: scale(1.12); box-shadow: 0 0 24px rgba(244, 63, 94, 0.95); }
+    }
+
+    /* 콘솔 D-Pad 버튼 입체 효과 */
+    .console-btn {
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 4px 0 #020617, 0 6px 12px rgba(0,0,0,0.45);
+      transition: all 0.07s ease;
+    }
+    .console-btn:active, .console-btn.pressed {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #020617, 0 2px 6px rgba(0,0,0,0.4);
+      border-color: #38bdf8;
+      background: linear-gradient(145deg, #0284c7, #0369a1);
+      color: #ffffff;
+    }
+
+    /* 선택 가능한 입력창 */
+    input {
+      user-select: text;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 실제 인터랙티브 지도 -->
+  <div id="map"></div>
+
+  <!-- 상단 HUD 바 (텔레메트리 & 모드 전환) -->
+  <header class="fixed top-3 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+    <!-- 브랜드 타이틀 & 현재 상태 -->
+    <div class="glass-panel rounded-2xl px-4 py-2.5 flex items-center gap-3 pointer-events-auto">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center text-lg shadow-lg shadow-sky-500/30">
+        🧭
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white">VIBE NAVI SIM</h1>
+          <span class="text-[10px] font-mono-code px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30">REAL MAP</span>
+        </div>
+        <p id="status-banner" class="text-xs text-slate-300 truncate max-w-[200px] sm:max-w-[320px]">
+          지도를 클릭하거나 프리셋으로 출발지/목적지를 설정하세요
+        </p>
+      </div>
+    </div>
+
+    <!-- 모드 스위처 (최소 경로 안내 vs 콘솔 직접 주행) -->
+    <div class="glass-panel rounded-2xl p-1.5 flex items-center gap-1 pointer-events-auto">
+      <button id="btn-mode-auto" onclick="setGameMode('auto')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-sky-500 text-slate-950 shadow-md shadow-sky-500/30">
+        <span>🤖</span>
+        <span>최소 경로 자동안내</span>
+      </button>
+      <button id="btn-mode-manual" onclick="setGameMode('manual')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-800/70">
+        <span>🎮</span>
+        <span>콘솔 직접 주행</span>
+      </button>
+    </div>
+
+    <!-- 우측 실시간 주행 텔레메트리 & 유틸리티 -->
+    <div class="glass-panel rounded-2xl px-3.5 py-2 flex items-center gap-3 sm:gap-4 pointer-events-auto">
+      <div class="text-center">
+        <div class="text-[10px] text-slate-400 uppercase font-semibold">속도</div>
+        <div class="font-mono-code text-sm sm:text-base font-bold text-sky-400"><span id="hud-speed">0</span> <span class="text-[10px] font-normal text-slate-400">km/h</span></div>
+      </div>
+      <div class="h-6 w-px bg-slate-700/70"></div>
+      <div class="text-center">
+        <div class="text-[10px] text-slate-400 uppercase font-semibold">남은 거리</div>
+        <div class="font-mono-code text-sm sm:text-base font-bold text-emerald-400"><span id="hud-dist">0.00</span> <span class="text-[10px] font-normal text-slate-400">km</span></div>
+      </div>
+      <!-- 콘솔 직접 주행 시 실시간 경로 정확도 및 이탈 거리 미니 HUD -->
+      <div id="hud-live-accuracy-wrap" class="hidden items-center gap-3 sm:gap-4">
+        <div class="h-6 w-px bg-slate-700/70"></div>
+        <div class="text-center">
+          <div class="text-[10px] text-slate-400 uppercase font-semibold">실시간 정확도</div>
+          <div class="font-mono-code text-sm sm:text-base font-bold text-cyan-300"><span id="hud-live-acc">100</span><span class="text-[10px] font-normal text-slate-400">%</span></div>
+        </div>
+        <div class="h-6 w-px bg-slate-700/70 hidden md:block"></div>
+        <div class="text-center hidden md:block">
+          <div class="text-[10px] text-slate-400 uppercase font-semibold">경로 이탈</div>
+          <div class="font-mono-code text-sm sm:text-base font-bold text-amber-300"><span id="hud-live-dev">0</span><span class="text-[10px] font-normal text-slate-400">m</span></div>
+        </div>
+      </div>
+      <div class="h-6 w-px bg-slate-700/70 hidden sm:block"></div>
+      <div class="text-center hidden sm:block">
+        <div class="text-[10px] text-slate-400 uppercase font-semibold">경과 시간</div>
+        <div id="hud-time" class="font-mono-code text-sm sm:text-base font-bold text-amber-300">00:00</div>
+      </div>
+      <div class="h-6 w-px bg-slate-700/70"></div>
+      <!-- 카메라 추적 & 사운드 토글 -->
+      <div class="flex items-center gap-1.5">
+        <button id="btn-cam-follow" onclick="toggleCameraFollow()" title="카메라 시점 고정 토글" class="w-8 h-8 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 flex items-center justify-center text-sm hover:bg-sky-500/30 transition">
+          🎯
+        </button>
+        <button id="btn-sound" onclick="toggleSound()" title="효과음 켜기/끄기" class="w-8 h-8 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-300 flex items-center justify-center text-sm hover:bg-slate-700 transition">
+          🔊
+        </button>
+        <button id="btn-toggle-sidebar" onclick="toggleSidebar()" title="설정 패널 접기/펼치기" class="lg:hidden w-8 h-8 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-200 flex items-center justify-center text-sm">
+          ⚙️
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 좌측 설정 패널 (출발/목적지 & 캐릭터 선택) -->
+  <aside id="left-sidebar" class="fixed top-20 left-3 bottom-3 w-[320px] max-w-[calc(100vw-24px)] z-20 glass-panel rounded-2xl p-3.5 flex flex-col gap-3 overflow-y-auto transition-transform duration-300">
+    
+    <!-- 1. 경로 및 위치 설정 -->
+    <div class="bg-slate-900/70 rounded-xl p-3 border border-slate-800">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-bold text-sky-300 flex items-center gap-1.5">📍 출발지 / 목적지 설정</span>
+        <span class="text-[10px] text-slate-400">지도 클릭 지정 가능</span>
+      </div>
+
+      <!-- 지도 클릭 핀 모드 선택 -->
+      <div class="grid grid-cols-2 gap-1.5 mb-2.5">
+        <button id="btn-pick-start" onclick="setMapPickTarget('start')" class="py-1.5 px-2 rounded-lg text-xs font-semibold border border-emerald-500/60 bg-emerald-500/20 text-emerald-300 flex items-center justify-center gap-1 transition">
+          <span>🟢</span> 출발지 찍기
+        </button>
+        <button id="btn-pick-end" onclick="setMapPickTarget('end')" class="py-1.5 px-2 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-800/70 text-slate-300 hover:border-rose-500/50 flex items-center justify-center gap-1 transition">
+          <span>🏁</span> 목적지 찍기
+        </button>
+      </div>
+
+      <!-- 장소 검색창 -->
+      <div class="flex gap-1.5 mb-2.5">
+        <input id="search-input" type="text" placeholder="장소 검색 (예: 강남역, 대전역)" onkeydown="if(event.key==='Enter') searchLocation()" class="flex-1 bg-slate-950/90 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
+        <button onclick="searchLocation()" class="px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-xs font-bold text-white transition">
+          검색
+        </button>
+      </div>
+
+      <!-- 현재 좌표 요약 -->
+      <div class="space-y-1 text-[11px] bg-slate-950/60 p-2 rounded-lg border border-slate-800/80 mb-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-emerald-400 font-semibold">출발:</span>
+          <span id="label-start" class="text-slate-300 truncate max-w-[200px]">서울시청 광장</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-rose-400 font-semibold">도착:</span>
+          <span id="label-end" class="text-slate-300 truncate max-w-[200px]">N서울타워</span>
+        </div>
+      </div>
+
+      <!-- 추천 코스 프리셋 -->
+      <div>
+        <div class="text-[10px] text-slate-400 mb-1.5 font-semibold">⚡ 인기 실전 코스 프리셋</div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button onclick="applyPreset('seoul')" class="text-left px-2 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/70 text-[11px] transition">
+            <div class="font-bold text-slate-200">🏙️ 서울 도심</div>
+            <div class="text-[10px] text-slate-400 truncate">시청 → 남산타워</div>
+          </button>
+          <button onclick="applyPreset('gangnam')" class="text-left px-2 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/70 text-[11px] transition">
+            <div class="font-bold text-slate-200">🌃 강남 테헤란</div>
+            <div class="text-[10px] text-slate-400 truncate">강남역 → 롯데월드</div>
+          </button>
+          <button onclick="applyPreset('daejeon')" class="text-left px-2 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/70 text-[11px] transition">
+            <div class="font-bold text-slate-200">🔬 대전 과학벨트</div>
+            <div class="text-[10px] text-slate-400 truncate">대전역 → KAIST</div>
+          </button>
+          <button onclick="applyPreset('busan')" class="text-left px-2 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/70 text-[11px] transition">
+            <div class="font-bold text-slate-200">🌊 부산 해안도로</div>
+            <div class="text-[10px] text-slate-400 truncate">해운대 → 광안리</div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 다양한 캐릭터 / 이동수단 선택 -->
+    <div class="bg-slate-900/70 rounded-xl p-3 border border-slate-800 flex-1 flex flex-col min-h-[210px]">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-bold text-amber-300 flex items-center gap-1.5">🎭 캐릭터 & 이동수단 선택</span>
+        <span id="selected-char-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold">스포츠카</span>
+      </div>
+
+      <div id="character-grid" class="grid grid-cols-2 gap-1.5 overflow-y-auto pr-0.5">
+        <!-- JS로 캐릭터 카드 렌더링 -->
+      </div>
+    </div>
+
+    <!-- 3. 시뮬레이션 시작 / 리셋 액션 버튼 -->
+    <div class="flex gap-2">
+      <button id="btn-start-sim" onclick="startSimulation()" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-1.5">
+        <span>🚀</span> <span id="btn-start-text">경로 주행 시작</span>
+      </button>
+      <button id="btn-analyze-now" onclick="finishManualAndAnalyze()" class="hidden py-2.5 px-3 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-300 font-bold text-xs transition" title="현재까지 주행한 경로 정확도 즉시 분석">
+        📊 분석
+      </button>
+      <button onclick="resetSimulation()" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs transition" title="위치 초기화">
+        🔄 리셋
+      </button>
+    </div>
+  </aside>
+
+  <!-- 우측/하단 인터랙티브 주행 콘솔 & 내비게이션 안내 패널 -->
+  <section id="console-dock" class="fixed bottom-3 right-3 left-3 lg:left-[344px] z-20 pointer-events-none flex flex-col md:flex-row items-end justify-end gap-3">
+    
+    <!-- [모드 1 전용] 최소 경로 턴바이턴 내비게이션 카드 -->
+    <div id="auto-nav-panel" class="glass-panel rounded-2xl p-3.5 w-full md:w-[380px] pointer-events-auto">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-ping"></span>
+          <span class="text-xs font-bold text-sky-300">최소 경로 실시간 내비게이션</span>
+        </div>
+        <!-- 배속 조절 -->
+        <div class="flex items-center gap-1 bg-slate-900/90 p-1 rounded-lg border border-slate-700/80">
+          <button onclick="setSimSpeed(1)" id="spd-1" class="px-2 py-0.5 rounded text-[11px] font-mono-code font-bold bg-sky-500 text-slate-950">1x</button>
+          <button onclick="setSimSpeed(2)" id="spd-2" class="px-2 py-0.5 rounded text-[11px] font-mono-code font-bold text-slate-400 hover:text-white">2x</button>
+          <button onclick="setSimSpeed(5)" id="spd-5" class="px-2 py-0.5 rounded text-[11px] font-mono-code font-bold text-slate-400 hover:text-white">5x</button>
+        </div>
+      </div>
+
+      <!-- 다음 턴 안내 박스 -->
+      <div class="bg-slate-950/80 border border-sky-500/30 rounded-xl p-2.5 mb-2 flex items-center gap-3">
+        <div id="nav-turn-icon" class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-xl shrink-0">
+          ⬆️
+        </div>
+        <div class="min-w-0 flex-1">
+          <div id="nav-step-title" class="text-xs sm:text-sm font-bold text-white truncate">최적 경로 탐색 완료</div>
+          <div id="nav-step-sub" class="text-[11px] text-slate-400 truncate">총 거리 및 예상 소요시간 계산됨</div>
+        </div>
+      </div>
+
+      <!-- 전체 경로 진행률 바 -->
+      <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden mb-1">
+        <div id="auto-progress-bar" class="bg-gradient-to-r from-sky-400 to-emerald-400 h-full w-0 transition-all duration-150"></div>
+      </div>
+      <div class="flex justify-between text-[10px] font-mono-code text-slate-400">
+        <span>진행률: <strong id="auto-progress-text" class="text-sky-300">0%</strong></span>
+        <span>최적 경로 거리: <strong id="optimal-dist-text" class="text-slate-200">0.00 km</strong></span>
+      </div>
+    </div>
+
+    <!-- [모드 2 전용] 콘솔 직접 주행 컨트롤러 & 커맨드 터미널 -->
+    <div id="manual-console-panel" class="hidden glass-panel rounded-2xl p-3.5 w-full md:w-[560px] pointer-events-auto border-amber-400/30">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2">
+          <span class="text-sm">🕹️</span>
+          <span class="text-xs font-extrabold text-amber-300 tracking-wide">VIBE DRIVE CONSOLE</span>
+          <span class="text-[10px] font-mono-code px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 hidden sm:inline">WASD / 방향키 / SPACE(부스트)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleGuideLine()" id="btn-guide-toggle" class="text-[10px] px-2 py-1 rounded-lg bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 font-semibold hover:bg-indigo-500/30 transition">
+            🧭 가이드선 ON
+          </button>
+          <span id="console-heading" class="font-mono-code text-[11px] text-emerald-400 font-bold">HDG 000°</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+        <!-- 좌측: 터미널 커맨드 콘솔 (명령어로도 경로 직접 이동 가능!) -->
+        <div class="sm:col-span-7 bg-slate-950/90 border border-slate-800 rounded-xl p-2.5 flex flex-col justify-between h-[142px]">
+          <div id="terminal-log" class="font-mono-code text-[11px] text-emerald-400 space-y-1 overflow-y-auto pr-1 flex-1">
+            <div class="text-slate-400">[SYSTEM] 콘솔 주행 모듈 활성화됨.</div>
+            <div class="text-sky-300">[TIP] 아래 명령어 입력 또는 우측 패드로 주행하세요!</div>
+            <div class="text-slate-500">예: go 200, left 45, right 30, boost, align</div>
+          </div>
+          <div class="mt-1.5 flex items-center gap-1.5 border-t border-slate-800 pt-1.5">
+            <span class="font-mono-code text-xs text-amber-400 font-bold">&gt;_</span>
+            <input id="console-cmd-input" type="text" placeholder="명령 입력 (go, left, right, heading, boost, align)" onkeydown="if(event.key==='Enter') executeConsoleCommand()" class="flex-1 bg-transparent font-mono-code text-xs text-white placeholder-slate-600 focus:outline-none" />
+            <button onclick="executeConsoleCommand()" class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 text-amber-300 font-mono-code text-[10px] font-bold hover:bg-amber-500/30">
+              실행
+            </button>
+          </div>
+        </div>
+
+        <!-- 우측: 아케이드 D-Pad & 부스트 버튼 -->
+        <div class="sm:col-span-5 flex flex-col items-center justify-center gap-1.5">
+          <button id="pad-up"
+            onmousedown="setControlState('up', true)" onmouseup="setControlState('up', false)" onmouseleave="setControlState('up', false)"
+            ontouchstart="event.preventDefault(); setControlState('up', true)" ontouchend="setControlState('up', false)"
+            class="console-btn w-14 h-10 rounded-xl flex items-center justify-center text-base font-bold text-sky-300">
+            ▲
+          </button>
+          <div class="flex items-center gap-1.5">
+            <button id="pad-left"
+              onmousedown="setControlState('left', true)" onmouseup="setControlState('left', false)" onmouseleave="setControlState('left', false)"
+              ontouchstart="event.preventDefault(); setControlState('left', true)" ontouchend="setControlState('left', false)"
+              class="console-btn w-12 h-10 rounded-xl flex items-center justify-center text-base font-bold text-slate-200">
+              ◀
+            </button>
+            <button id="pad-down"
+              onmousedown="setControlState('down', true)" onmouseup="setControlState('down', false)" onmouseleave="setControlState('down', false)"
+              ontouchstart="event.preventDefault(); setControlState('down', true)" ontouchend="setControlState('down', false)"
+              class="console-btn w-12 h-10 rounded-xl flex items-center justify-center text-base font-bold text-slate-200">
+              ▼
+            </button>
+            <button id="pad-right"
+              onmousedown="setControlState('right', true)" onmouseup="setControlState('right', false)" onmouseleave="setControlState('right', false)"
+              ontouchstart="event.preventDefault(); setControlState('right', true)" ontouchend="setControlState('right', false)"
+              class="console-btn w-12 h-10 rounded-xl flex items-center justify-center text-base font-bold text-slate-200">
+              ▶
+            </button>
+          </div>
+          <button onclick="triggerBoost()" class="w-full py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-xs shadow-md active:translate-y-0.5 transition">
+            🔥 TURBO BOOST (SPACE)
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 목적지 도착 및 경로 정확도 분석 리포트 모달 -->
+  <div id="arrival-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="glass-panel rounded-3xl max-w-xl w-full p-5 sm:p-6 border-2 border-cyan-400/50 text-center shadow-2xl transform transition-all my-auto">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2.5 text-left">
+          <div id="modal-badge-icon" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400 to-indigo-600 flex items-center justify-center text-2xl shadow-lg shadow-cyan-500/30">
+            🏆
+          </div>
+          <div>
+            <h2 id="modal-title" class="text-lg sm:text-xl font-extrabold text-white">경로 주행 정확도 분석 리포트</h2>
+            <p id="modal-subtitle" class="text-[11px] text-slate-300">OSRM 최소 경로 대비 플레이어 실제 이동 궤적 정밀 분석</p>
+          </div>
+        </div>
+        <!-- 종합 등급 뱃지 -->
+        <div class="px-3.5 py-1.5 rounded-2xl bg-slate-900/95 border border-cyan-400/50 text-center">
+          <div class="text-[9px] font-bold text-slate-400 uppercase">종합 등급</div>
+          <div id="res-grade-badge" class="font-mono-code text-2xl font-extrabold text-cyan-300 leading-tight">S</div>
+        </div>
+      </div>
+
+      <!-- 종합 경로 정확도 메인 스코어 카드 -->
+      <div id="accuracy-hero-card" class="bg-gradient-to-r from-slate-900/95 via-cyan-950/40 to-slate-900/95 rounded-2xl p-4 border border-cyan-500/30 mb-3.5">
+        <div class="flex items-end justify-between mb-1.5">
+          <span class="text-xs font-bold text-cyan-200">종합 경로 정확도 (Total Route Accuracy)</span>
+          <div class="font-mono-code text-2xl sm:text-3xl font-extrabold text-cyan-300">
+            <span id="res-total-acc">96.4</span><span class="text-sm font-normal text-cyan-400">%</span>
+          </div>
+        </div>
+        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden mb-3">
+          <div id="res-acc-bar" class="h-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-indigo-400 rounded-full transition-all duration-500" style="width: 96%;"></div>
+        </div>
+
+        <!-- 3대 세부 평가 지표 (경로 일치율 50% / 거리 효율성 35% / 구간 커버리지 15%) -->
+        <div id="accuracy-breakdown-grid" class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-slate-950/75 rounded-xl p-2 border border-slate-800">
+            <div class="text-[10px] text-slate-400">경로 일치율 <span class="text-cyan-400">(50%)</span></div>
+            <div id="res-adherence" class="font-mono-code text-sm font-bold text-emerald-300 mt-0.5">98.0%</div>
+          </div>
+          <div class="bg-slate-950/75 rounded-xl p-2 border border-slate-800">
+            <div class="text-[10px] text-slate-400">거리 효율성 <span class="text-cyan-400">(35%)</span></div>
+            <div id="res-efficiency" class="font-mono-code text-sm font-bold text-sky-300 mt-0.5">95.2%</div>
+          </div>
+          <div class="bg-slate-950/75 rounded-xl p-2 border border-slate-800">
+            <div class="text-[10px] text-slate-400">구간 커버리지 <span class="text-cyan-400">(15%)</span></div>
+            <div id="res-coverage" class="font-mono-code text-sm font-bold text-amber-300 mt-0.5">94.0%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 상세 주행 비교 수치 그리드 -->
+      <div class="grid grid-cols-2 gap-2 text-left mb-3.5">
+        <div class="bg-slate-900/90 rounded-xl p-2.5 border border-slate-800">
+          <div class="text-[10px] text-slate-400">최소 경로 vs 실제 이동 거리</div>
+          <div id="res-dist" class="font-mono-code text-xs font-bold text-white mt-0.5">3.42 km / 3.45 km</div>
+          <div id="res-dist-diff" class="font-mono-code text-[10px] text-emerald-400 mt-0.5">차이 +30m (+0.9%)</div>
+        </div>
+        <div class="bg-slate-900/90 rounded-xl p-2.5 border border-slate-800">
+          <div class="text-[10px] text-slate-400">경로 이탈 오차 (평균 / 최대)</div>
+          <div id="res-deviation" class="font-mono-code text-xs font-bold text-amber-300 mt-0.5">평균 8.4m / 최대 24.1m</div>
+          <div id="res-time-spd" class="font-mono-code text-[10px] text-slate-300 mt-0.5">소요 00:42 · 평균 68km/h</div>
+        </div>
+      </div>
+
+      <!-- 구간별 경로 이탈 거리 분석 미니 차트 (Canvas) -->
+      <div id="deviation-chart-box" class="bg-slate-950/90 rounded-2xl p-3 border border-slate-800 mb-4 text-left">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-[11px] font-bold text-slate-300">📈 주행 구간별 기준 경로 이탈 거리 (m)</span>
+          <div class="flex items-center gap-2 text-[9px] font-mono-code">
+            <span class="text-emerald-400">● 정밀(&lt;20m)</span>
+            <span class="text-amber-400">● 주의(&lt;55m)</span>
+            <span class="text-rose-400">● 이탈(55m+)</span>
+          </div>
+        </div>
+        <canvas id="deviation-chart" class="w-full h-24 rounded-lg bg-slate-900/70"></canvas>
+      </div>
+
+      <div class="flex gap-2.5">
+        <button onclick="closeArrivalModal(true)" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-500 hover:from-cyan-400 hover:to-indigo-400 text-slate-950 font-extrabold text-sm shadow-lg transition">
+          🔄 다시 주행하기
+        </button>
+        <button onclick="closeArrivalModal(false)" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs sm:text-sm transition">
+          🗺️ 지도에서 경로 비교하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 메시지 박스 (alert 대신 사용) -->
+  <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
+    <div id="toast-msg" class="bg-slate-900/95 border border-sky-400/50 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl">
+      알림 메시지
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 캐릭터 데이터 정의 (다양한 주행 스탯 및 개성)
+    // =========================================================================
+    const CHARACTERS = [
+      {
+        id: 'sports',
+        name: '스포츠카',
+        emoji: '🏎️',
+        tag: '초고속 주행',
+        maxSpeed: 180,     // km/h
+        accel: 65,         // 가속력
+        turnRate: 115,     // 회전 민첩성 (deg/s)
+        boostMult: 1.45,
+        desc: '압도적인 최고 속도와 폭발적인 부스트'
+      },
+      {
+        id: 'runner',
+        name: '전력질주 러너',
+        emoji: '🏃‍♂️',
+        tag: '초정밀 코너링',
+        maxSpeed: 42,
+        accel: 90,
+        turnRate: 210,
+        boostMult: 1.5,
+        desc: '제자리 방향 전환 가능, 좁은 골목 최적화'
+      },
+      {
+        id: 'scooter',
+        name: '배달 스쿠터',
+        emoji: '🛵',
+        tag: '도심 기동성',
+        maxSpeed: 95,
+        accel: 80,
+        turnRate: 165,
+        boostMult: 1.35,
+        desc: '빠른 출발과 경쾌한 핸들링의 도심 강자'
+      },
+      {
+        id: 'cyclist',
+        name: '로드 사이클',
+        emoji: '🚴',
+        tag: '균형 밸런스',
+        maxSpeed: 65,
+        accel: 75,
+        turnRate: 180,
+        boostMult: 1.4,
+        desc: '가볍고 민첩하며 안정적인 중거리 주행'
+      },
+      {
+        id: 'bus',
+        name: '광역 시내버스',
+        emoji: '🚌',
+        tag: '묵직한 크루징',
+        maxSpeed: 105,
+        accel: 38,
+        turnRate: 85,
+        boostMult: 1.25,
+        desc: '묵직한 관성과 안정적인 직진 주행감'
+      },
+      {
+        id: 'drone',
+        name: '호버 드론',
+        emoji: '🛸',
+        tag: '미래형 부유',
+        maxSpeed: 150,
+        accel: 95,
+        turnRate: 195,
+        boostMult: 1.6,
+        desc: '관성 제어가 뛰어나고 직선 돌파에 특화'
+      }
+    ];
+
+    // 추천 실전 코스 프리셋 (대한민국 주요 명소)
+    const PRESETS = {
+      seoul: {
+        start: { lat: 37.5663, lng: 126.9779, name: '서울시청 광장' },
+        end:   { lat: 37.5512, lng: 126.9882, name: 'N서울타워 (남산)' }
+      },
+      gangnam: {
+        start: { lat: 37.4979, lng: 127.0276, name: '강남역 사거리' },
+        end:   { lat: 37.5125, lng: 127.1025, name: '잠실 롯데월드타워' }
+      },
+      daejeon: {
+        start: { lat: 36.3325, lng: 127.4342, name: '대전역 광장' },
+        end:   { lat: 36.3721, lng: 127.3604, name: 'KAIST 본원' }
+      },
+      busan: {
+        start: { lat: 35.1587, lng: 129.1604, name: '해운대 해수욕장' },
+        end:   { lat: 35.1532, lng: 129.1186, name: '광안리 해수욕장' }
+      }
+    };
+
+    // =========================================================================
+    // 2. 전역 시뮬레이션 상태 변수
+    // =========================================================================
+    let map;
+    let startMarker, endMarker, playerMarker;
+    let optimalRouteLine = null;
+    let drivenTrailLine = null;
+    let guideDashedLine = null;
+    let heatmapLayers = []; // 정확도 분석 후 지도 위에 표시되는 구간별 히트맵 선분들
+
+    let state = {
+      mode: 'auto',             // 'auto' (최소 경로 자동안내) | 'manual' (콘솔 직접 주행)
+      pickTarget: 'start',      // 'start' | 'end'
+      selectedCharId: 'sports',
+      isRunning: false,
+      cameraFollow: true,
+      soundEnabled: true,
+      simSpeedMult: 1,          // 1x, 2x, 5x (자동 주행 배속)
+      showGuideLine: true,
+
+      // 위치 및 경로 데이터
+      startPos: { ...PRESETS.seoul.start },
+      endPos: { ...PRESETS.seoul.end },
+      routeCoords: [],          // OSRM 최소 경로 좌표 배열 [[lat, lng], ...]
+      routeSteps: [],           // OSRM 턴바이턴 안내 단계
+      optimalDistanceKm: 0,
+
+      // 플레이어 물리 상태
+      playerPos: { lat: PRESETS.seoul.start.lat, lng: PRESETS.seoul.start.lng },
+      heading: 0,               // 도(degree), 0 = 북쪽, 90 = 동쪽
+      currentSpeedKmh: 0,
+      boostTimer: 0,
+      autoRouteIndex: 0,
+      autoSegmentProgress: 0,
+      drivenDistanceKm: 0,
+      elapsedSeconds: 0,
+      trailCoords: [],          // 플레이어가 실제 이동한 좌표 배열 [[lat, lng], ...]
+      trailDeviationsM: [],     // 각 기록 좌표별 최소 경로 이탈 거리(m)
+
+      // 콘솔 키 입력 및 명령 큐
+      keys: { up: false, down: false, left: false, right: false },
+      scriptedMoveMeters: 0,    // 콘솔 명령어로 이동 중인 잔여 거리(m)
+      scriptedTurnDeg: 0        // 콘솔 명령어로 회전 중인 잔여 각도(deg)
+    };
+
+    let lastFrameTime = performance.now();
+    let audioCtx = null;
+
+    // =========================================================================
+    // 3. Web Audio API 신디사이저 사운드 효과 (외부 파일 없이 효과음 생성)
+    // =========================================================================
+    function playTone(freq, type = 'sine', duration = 0.12, vol = 0.08) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) { /* 오디오 차단 무시 */ }
+    }
+
+    function playFanfare() {
+      if (!state.soundEnabled) return;
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+        setTimeout(() => playTone(f, 'triangle', 0.28, 0.12), idx * 110);
+      });
+    }
+
+    // =========================================================================
+    // 4. 초기화 및 지도 세팅 (Leaflet + CartoDB Dark Matter)
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initMap();
+      renderCharacterCards();
+      setupKeyboardListeners();
+      fetchOptimalRoute(); // 초기 서울시청 -> 남산타워 경로 로드
+      requestAnimationFrame(gameLoop);
+    });
+
+    function initMap() {
+      map = L.map('map', {
+        zoomControl: false,
+        attributionControl: true
+      }).setView([state.startPos.lat, state.startPos.lng], 14);
+
+      L.control.zoom({ position: 'topright' }).addTo(map);
+
+      // 세련된 다크 네비게이션 스타일 타일 (CartoDB Dark Matter)
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; OpenStreetMap &copy; CARTO',
+        subdomains: 'abcd',
+        maxZoom: 19
+      }).addTo(map);
+
+      // 출발지 마커
+      startMarker = L.marker([state.startPos.lat, state.startPos.lng], {
+        icon: L.divIcon({
+          className: '',
+          html: `<div class="w-7 h-7 rounded-full bg-emerald-500 border-2 border-white shadow-lg flex items-center justify-center text-xs font-bold text-slate-950">출발</div>`,
+          iconSize: [28, 28],
+          iconAnchor: [14, 14]
+        })
+      }).addTo(map);
+
+      // 목적지 마커 (비콘 효과)
+      endMarker = L.marker([state.endPos.lat, state.endPos.lng], {
+        icon: L.divIcon({
+          className: '',
+          html: `<div class="dest-beacon"><span class="text-base">🏁</span></div>`,
+          iconSize: [36, 36],
+          iconAnchor: [18, 18]
+        })
+      }).addTo(map);
+
+      // 플레이어 캐릭터 마커
+      playerMarker = L.marker([state.playerPos.lat, state.playerPos.lng], {
+        zIndexOffset: 1000,
+        icon: createPlayerDivIcon()
+      }).addTo(map);
+
+      // 주행 궤적 폴리라인 (실시간 시안/형광색 트레일)
+      drivenTrailLine = L.polyline([], {
+        color: '#22d3ee',
+        weight: 5,
+        opacity: 0.92
+      }).addTo(map);
+
+      // 직접 주행용 목적지 방향 가이드 점선
+      guideDashedLine = L.polyline([], {
+        color: '#fbbf24',
+        weight: 2,
+        dashArray: '6, 8',
+        opacity: 0.65
+      }).addTo(map);
+
+      // 지도 클릭으로 출발지/목적지 설정
+      map.on('click', (e) => {
+        const { lat, lng } = e.latlng;
+        if (state.pickTarget === 'start') {
+          state.startPos = { lat, lng, name: `사용자 지정 (${lat.toFixed(4)}, ${lng.toFixed(4)})` };
+          document.getElementById('label-start').textContent = state.startPos.name;
+          startMarker.setLatLng([lat, lng]);
+          setMapPickTarget('end'); // 다음 클릭은 자동으로 목적지가 되도록 편의성 제공
+          showToast('🟢 출발지가 설정되었습니다. 이제 지도에서 목적지를 클릭하세요!');
+        } else {
+          state.endPos = { lat, lng, name: `목적지 (${lat.toFixed(4)}, ${lng.toFixed(4)})` };
+          document.getElementById('label-end').textContent = state.endPos.name;
+          endMarker.setLatLng([lat, lng]);
+          setMapPickTarget('start');
+          showToast('🏁 목적지가 설정되었습니다!');
+        }
+        playTone(580, 'sine', 0.1);
+        resetSimulation();
+        fetchOptimalRoute();
+      });
+    }
+
+    function createPlayerDivIcon() {
+      const char = getSelectedChar();
+      return L.divIcon({
+        className: '',
+        html: `
+          <div class="player-marker-wrap" style="width:44px;height:44px;">
+            <div class="player-pulse"></div>
+            <div id="player-avatar-rot" style="transform: rotate(${state.heading}deg);" class="relative w-10 h-10 rounded-full bg-slate-900/95 border-2 border-sky-400 shadow-xl flex items-center justify-center text-xl">
+              <span>${char.emoji}</span>
+              <div class="absolute -top-2 w-0 h-0 border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent border-b-[7px] border-b-sky-400"></div>
+            </div>
+          </div>
+        `,
+        iconSize: [44, 44],
+        iconAnchor: [22, 22]
+      });
+    }
+
+    function updatePlayerMarkerVisual() {
+      if (!playerMarker) return;
+      playerMarker.setLatLng([state.playerPos.lat, state.playerPos.lng]);
+      const rotEl = document.getElementById('player-avatar-rot');
+      if (rotEl) {
+        rotEl.style.transform = `rotate(${state.heading}deg)`;
+      }
+    }
+
+    // =========================================================================
+    // 5. OSRM 실제 도로 최소 경로 탐색 & 지오코딩 검색
+    // =========================================================================
+    async function fetchOptimalRoute() {
+      const banner = document.getElementById('status-banner');
+      banner.textContent = '🛰️ 위성 지도에서 최소 도로 경로를 탐색 중...';
+
+      const url = `https://router.project-osrm.org/route/v1/driving/${state.startPos.lng},${state.startPos.lat};${state.endPos.lng},${state.endPos.lat}?overview=full&geometries=geojson&steps=true`;
+
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+
+        if (data.code === 'Ok' && data.routes && data.routes.length > 0) {
+          const route = data.routes[0];
+          state.routeCoords = route.geometry.coordinates.map(c => [c[1], c[0]]);
+          state.optimalDistanceKm = route.distance / 1000;
+          state.routeSteps = (route.legs[0] && route.legs[0].steps) ? route.legs[0].steps : [];
+
+          drawOptimalRoute();
+          banner.textContent = `경로 탐색 완료 (${state.optimalDistanceKm.toFixed(2)} km)`;
+          document.getElementById('optimal-dist-text').textContent = `${state.optimalDistanceKm.toFixed(2)} km`;
+          document.getElementById('hud-dist').textContent = state.optimalDistanceKm.toFixed(2);
+          document.getElementById('nav-step-title').textContent = '최소 경로 안내 준비 완료';
+          document.getElementById('nav-step-sub').textContent = `총 거리 ${state.optimalDistanceKm.toFixed(2)}km · 주행 시작 버튼을 누르세요`;
+        } else {
+          throw new Error('경로 데이터 없음');
+        }
+      } catch (err) {
+        // API 오프라인 또는 해상 등 도로 연결 불가 시 직선 경로 폴백 생성
+        state.routeCoords = interpolateStraightLine(state.startPos, state.endPos, 40);
+        state.optimalDistanceKm = calcHaversineKm(state.startPos.lat, state.startPos.lng, state.endPos.lat, state.endPos.lng);
+        state.routeSteps = [];
+        drawOptimalRoute();
+        banner.textContent = `직선 보간 경로 생성됨 (${state.optimalDistanceKm.toFixed(2)} km)`;
+        document.getElementById('optimal-dist-text').textContent = `${state.optimalDistanceKm.toFixed(2)} km`;
+        document.getElementById('hud-dist').textContent = state.optimalDistanceKm.toFixed(2);
+      }
+
+      // 초기 헤딩을 첫 경로 방향으로 정렬
+      if (state.routeCoords.length >= 2) {
+        state.heading = calcBearing(
+          state.routeCoords[0][0], state.routeCoords[0][1],
+          state.routeCoords[1][0], state.routeCoords[1][1]
+        );
+        updatePlayerMarkerVisual();
+      }
+      updateGuideLine();
+    }
+
+    function drawOptimalRoute() {
+      if (optimalRouteLine) map.removeLayer(optimalRouteLine);
+      const isManual = state.mode === 'manual';
+      optimalRouteLine = L.polyline(state.routeCoords, {
+        color: isManual ? '#c084fc' : '#38bdf8',
+        weight: isManual ? 5 : 6,
+        dashArray: isManual ? '10, 8' : null,
+        opacity: isManual ? 0.65 : 0.85
+      }).addTo(map);
+
+      if (state.routeCoords.length > 1) {
+        map.fitBounds(optimalRouteLine.getBounds(), { padding: [70, 70] });
+      }
+    }
+
+    async function searchLocation() {
+      const query = document.getElementById('search-input').value.trim();
+      if (!query) return;
+
+      showToast(`🔍 "${query}" 위치 검색 중...`);
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&limit=1`);
+        const results = await res.json();
+        if (results && results.length > 0) {
+          const place = results[0];
+          const lat = parseFloat(place.lat);
+          const lng = parseFloat(place.lon);
+          const shortName = place.display_name.split(',')[0];
+
+          if (state.pickTarget === 'start') {
+            state.startPos = { lat, lng, name: shortName };
+            document.getElementById('label-start').textContent = shortName;
+            startMarker.setLatLng([lat, lng]);
+            setMapPickTarget('end');
+            showToast(`🟢 출발지가 "${shortName}"(으)로 설정되었습니다.`);
+          } else {
+            state.endPos = { lat, lng, name: shortName };
+            document.getElementById('label-end').textContent = shortName;
+            endMarker.setLatLng([lat, lng]);
+            setMapPickTarget('start');
+            showToast(`🏁 목적지가 "${shortName}"(으)로 설정되었습니다.`);
+          }
+          map.setView([lat, lng], 14);
+          resetSimulation();
+          fetchOptimalRoute();
+        } else {
+          showToast('⚠️ 장소를 찾을 수 없습니다. 다른 검색어를 입력해보세요.');
+        }
+      } catch (e) {
+        showToast('⚠️ 검색 네트워크 오류가 발생했습니다.');
+      }
+    }
+
+    // =========================================================================
+    // 6. UI 상호작용 및 캐릭터/모드 제어
+    // =========================================================================
+    function renderCharacterCards() {
+      const grid = document.getElementById('character-grid');
+      grid.innerHTML = CHARACTERS.map(c => {
+        const isSel = c.id === state.selectedCharId;
+        return `
+          <button onclick="selectCharacter('${c.id}')" class="text-left p-2 rounded-xl border transition flex flex-col justify-between ${
+            isSel
+              ? 'bg-amber-500/20 border-amber-400 shadow-md shadow-amber-500/10'
+              : 'bg-slate-950/60 border-slate-800 hover:border-slate-600'
+          }">
+            <div class="flex items-center justify-between w-full mb-1">
+              <span class="text-xl">${c.emoji}</span>
+              <span class="text-[9px] font-mono-code px-1.5 py-0.5 rounded bg-slate-800 text-sky-300">${c.maxSpeed}km/h</span>
+            </div>
+            <div class="font-bold text-xs text-white">${c.name}</div>
+            <div class="text-[10px] text-slate-400 truncate w-full">${c.tag}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCharacter(id) {
+      state.selectedCharId = id;
+      const char = getSelectedChar();
+      document.getElementById('selected-char-badge').textContent = char.name;
+      renderCharacterCards();
+      playerMarker.setIcon(createPlayerDivIcon());
+      playTone(660, 'triangle', 0.1);
+      logTerminal(`[CHAR] ${char.emoji} ${char.name} 선택됨 (최고속도 ${char.maxSpeed}km/h, 회전력 ${char.turnRate}°/s)`);
+    }
+
+    function getSelectedChar() {
+      return CHARACTERS.find(c => c.id === state.selectedCharId) || CHARACTERS[0];
+    }
+
+    function setGameMode(mode) {
+      state.mode = mode;
+      const btnAuto = document.getElementById('btn-mode-auto');
+      const btnManual = document.getElementById('btn-mode-manual');
+      const autoPanel = document.getElementById('auto-nav-panel');
+      const manualPanel = document.getElementById('manual-console-panel');
+      const startText = document.getElementById('btn-start-text');
+      const liveAccWrap = document.getElementById('hud-live-accuracy-wrap');
+      const analyzeNowBtn = document.getElementById('btn-analyze-now');
+
+      if (mode === 'auto') {
+        btnAuto.className = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-sky-500 text-slate-950 shadow-md shadow-sky-500/30';
+        btnManual.className = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-800/70';
+        autoPanel.classList.remove('hidden');
+        manualPanel.classList.add('hidden');
+        liveAccWrap.classList.add('hidden');
+        liveAccWrap.classList.remove('flex');
+        analyzeNowBtn.classList.add('hidden');
+        startText.textContent = '최소 경로 자동주행';
+        if (optimalRouteLine) {
+          optimalRouteLine.setStyle({ color: '#38bdf8', weight: 6, dashArray: null, opacity: 0.85 });
+        }
+      } else {
+        btnManual.className = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-amber-400 text-slate-950 shadow-md shadow-amber-400/30';
+        btnAuto.className = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-800/70';
+        autoPanel.classList.add('hidden');
+        manualPanel.classList.remove('hidden');
+        liveAccWrap.classList.remove('hidden');
+        liveAccWrap.classList.add('flex');
+        analyzeNowBtn.classList.remove('hidden');
+        startText.textContent = '콘솔 직접주행 시작';
+        if (optimalRouteLine) {
+          optimalRouteLine.setStyle({ color: '#c084fc', weight: 5, dashArray: '10, 8', opacity: 0.65 });
+        }
+      }
+
+      playTone(520, 'sine', 0.1);
+      resetSimulation();
+    }
+
+    function setMapPickTarget(target) {
+      state.pickTarget = target;
+      const bStart = document.getElementById('btn-pick-start');
+      const bEnd = document.getElementById('btn-pick-end');
+      if (target === 'start') {
+        bStart.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold border border-emerald-500/70 bg-emerald-500/20 text-emerald-300 flex items-center justify-center gap-1 transition';
+        bEnd.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-800/70 text-slate-300 flex items-center justify-center gap-1 transition';
+      } else {
+        bEnd.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold border border-rose-500/70 bg-rose-500/20 text-rose-300 flex items-center justify-center gap-1 transition';
+        bStart.className = 'py-1.5 px-2 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-800/70 text-slate-300 flex items-center justify-center gap-1 transition';
+      }
+    }
+
+    function applyPreset(key) {
+      const preset = PRESETS[key];
+      if (!preset) return;
+      state.startPos = { ...preset.start };
+      state.endPos = { ...preset.end };
+      document.getElementById('label-start').textContent = preset.start.name;
+      document.getElementById('label-end').textContent = preset.end.name;
+      startMarker.setLatLng([preset.start.lat, preset.start.lng]);
+      endMarker.setLatLng([preset.end.lat, preset.end.lng]);
+      playTone(600, 'sine', 0.1);
+      resetSimulation();
+      fetchOptimalRoute();
+    }
+
+    function setSimSpeed(mult) {
+      state.simSpeedMult = mult;
+      [1, 2, 5].forEach(m => {
+        const btn = document.getElementById(`spd-${m}`);
+        if (m === mult) {
+          btn.className = 'px-2 py-0.5 rounded text-[11px] font-mono-code font-bold bg-sky-500 text-slate-950';
+        } else {
+          btn.className = 'px-2 py-0.5 rounded text-[11px] font-mono-code font-bold text-slate-400 hover:text-white';
+        }
+      });
+    }
+
+    function toggleCameraFollow() {
+      state.cameraFollow = !state.cameraFollow;
+      const btn = document.getElementById('btn-cam-follow');
+      btn.className = state.cameraFollow
+        ? 'w-8 h-8 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 flex items-center justify-center text-sm transition'
+        : 'w-8 h-8 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-500 flex items-center justify-center text-sm transition';
+      showToast(state.cameraFollow ? '🎯 카메라 자동 추적 ON' : '🗺️ 자유 시점 모드');
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('btn-sound').textContent = state.soundEnabled ? '🔊' : '🔇';
+    }
+
+    function toggleGuideLine() {
+      state.showGuideLine = !state.showGuideLine;
+      const btn = document.getElementById('btn-guide-toggle');
+      btn.textContent = state.showGuideLine ? '🧭 가이드선 ON' : '🧭 가이드선 OFF';
+      updateGuideLine();
+    }
+
+    function toggleSidebar() {
+      const sb = document.getElementById('left-sidebar');
+      sb.classList.toggle('-translate-x-[120%]');
+    }
+
+    // =========================================================================
+    // 7. 시뮬레이션 제어 및 콘솔 커맨드 실행기
+    // =========================================================================
+    function startSimulation() {
+      if (state.routeCoords.length < 2) {
+        fetchOptimalRoute();
+      }
+      state.isRunning = true;
+      playTone(740, 'triangle', 0.15);
+
+      if (state.mode === 'auto') {
+        document.getElementById('status-banner').textContent = '🤖 최소 경로를 따라 자동 주행 중...';
+      } else {
+        document.getElementById('status-banner').textContent = '🎮 콘솔 직접 주행 중! 방향키 또는 명령어로 이동하세요';
+        // 목적지 방향으로 초기 각도 힌트
+        const bearing = calcBearing(state.playerPos.lat, state.playerPos.lng, state.endPos.lat, state.endPos.lng);
+        logTerminal(`[START] 주행 시작! 목적지 방위각은 ${Math.round(bearing)}° 입니다.`);
+      }
+    }
+
+    function resetSimulation() {
+      state.isRunning = false;
+      state.playerPos = { lat: state.startPos.lat, lng: state.startPos.lng };
+      state.currentSpeedKmh = 0;
+      state.boostTimer = 0;
+      state.autoRouteIndex = 0;
+      state.autoSegmentProgress = 0;
+      state.drivenDistanceKm = 0;
+      state.elapsedSeconds = 0;
+      state.scriptedMoveMeters = 0;
+      state.scriptedTurnDeg = 0;
+      state.trailCoords = [[state.startPos.lat, state.startPos.lng]];
+      state.trailDeviationsM = [0];
+
+      // 기존 히트맵 레이어 제거
+      clearHeatmapLayers();
+
+      if (state.routeCoords.length >= 2) {
+        state.heading = calcBearing(
+          state.routeCoords[0][0], state.routeCoords[0][1],
+          state.routeCoords[1][0], state.routeCoords[1][1]
+        );
+      }
+
+      drivenTrailLine.setLatLngs(state.trailCoords);
+      drivenTrailLine.setStyle({ opacity: 0.92 });
+      updatePlayerMarkerVisual();
+      updateGuideLine();
+      updateHUD();
+
+      document.getElementById('hud-live-acc').textContent = '100';
+      document.getElementById('hud-live-dev').textContent = '0';
+      document.getElementById('auto-progress-bar').style.width = '0%';
+      document.getElementById('auto-progress-text').textContent = '0%';
+    }
+
+    function clearHeatmapLayers() {
+      heatmapLayers.forEach(layer => map.removeLayer(layer));
+      heatmapLayers = [];
+    }
+
+    function finishManualAndAnalyze() {
+      if (state.trailCoords.length < 2) {
+        showToast('⚠️ 먼저 콘솔로 차량을 이동시킨 후 정확도를 분석해주세요!');
+        return;
+      }
+      completeSimulation(true);
+    }
+
+    // 콘솔 터미널 명령어 파싱 및 실행
+    function executeConsoleCommand() {
+      const input = document.getElementById('console-cmd-input');
+      const raw = input.value.trim();
+      if (!raw) return;
+      input.value = '';
+
+      logTerminal(`> ${raw}`, 'text-amber-300');
+      const parts = raw.toLowerCase().split(/\s+/);
+      const cmd = parts[0];
+      const val = parseFloat(parts[1]);
+
+      if (!state.isRunning && cmd !== 'help') {
+        state.isRunning = true;
+      }
+
+      switch (cmd) {
+        case 'help':
+        case '도움말':
+          logTerminal('명령어: go [거리m], left [각도], right [각도], heading [방위각], boost, align, stop, report', 'text-sky-300');
+          break;
+        case 'go':
+        case 'move':
+        case '전진':
+          const dist = !isNaN(val) ? Math.min(val, 3000) : 150;
+          state.scriptedMoveMeters += dist;
+          logTerminal(`[CMD] 전방으로 ${dist}m 이동 명령 실행`);
+          playTone(620, 'sine', 0.1);
+          break;
+        case 'left':
+        case '좌회전':
+          const lDeg = !isNaN(val) ? val : 45;
+          state.heading = (state.heading - lDeg + 360) % 360;
+          updatePlayerMarkerVisual();
+          logTerminal(`[CMD] 좌측으로 ${lDeg}° 회전 (현재 방위각 ${Math.round(state.heading)}°)`);
+          playTone(480, 'sine', 0.08);
+          break;
+        case 'right':
+        case '우회전':
+          const rDeg = !isNaN(val) ? val : 45;
+          state.heading = (state.heading + rDeg) % 360;
+          updatePlayerMarkerVisual();
+          logTerminal(`[CMD] 우측으로 ${rDeg}° 회전 (현재 방위각 ${Math.round(state.heading)}°)`);
+          playTone(540, 'sine', 0.08);
+          break;
+        case 'heading':
+        case 'hdg':
+        case '방위각':
+          if (!isNaN(val)) {
+            state.heading = ((val % 360) + 360) % 360;
+            updatePlayerMarkerVisual();
+            logTerminal(`[CMD] 절대 방위각 ${Math.round(state.heading)}° 설정 완료`);
+            playTone(560, 'sine', 0.08);
+          } else {
+            logTerminal('[ERR] 예: heading 90 (0~360 사이 숫자 입력)', 'text-rose-400');
+          }
+          break;
+        case 'boost':
+        case '부스트':
+          triggerBoost();
+          logTerminal('[CMD] 🔥 터보 부스트 점화!');
+          break;
+        case 'align':
+        case '조준':
+          state.heading = calcBearing(state.playerPos.lat, state.playerPos.lng, state.endPos.lat, state.endPos.lng);
+          updatePlayerMarkerVisual();
+          logTerminal(`[CMD] 🧭 목적지 방위각(${Math.round(state.heading)}°)으로 기수 정렬 완료!`);
+          playTone(800, 'triangle', 0.12);
+          break;
+        case 'report':
+        case '분석':
+          finishManualAndAnalyze();
+          break;
+        case 'stop':
+        case '정지':
+          state.currentSpeedKmh = 0;
+          state.scriptedMoveMeters = 0;
+          logTerminal('[CMD] 🛑 긴급 정지 완료');
+          break;
+        default:
+          logTerminal(`[ERR] 알 수 없는 명령어: "${cmd}" (help 입력 시 도움말)`, 'text-rose-400');
+      }
+    }
+
+    function logTerminal(msg, colorClass = 'text-emerald-400') {
+      const box = document.getElementById('terminal-log');
+      const line = document.createElement('div');
+      line.className = colorClass;
+      line.textContent = msg;
+      box.appendChild(line);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function triggerBoost() {
+      if (!state.isRunning) state.isRunning = true;
+      state.boostTimer = 2.0; // 2초간 부스트
+      playTone(880, 'sawtooth', 0.25, 0.09);
+    }
+
+    // 키보드 및 터치 패드 바인딩
+    function setControlState(key, isPressed) {
+      state.keys[key] = isPressed;
+      const el = document.getElementById(`pad-${key}`);
+      if (el) {
+        if (isPressed) el.classList.add('pressed');
+        else el.classList.remove('pressed');
+      }
+      if (isPressed && !state.isRunning && state.mode === 'manual') {
+        state.isRunning = true;
+      }
+    }
+
+    function setupKeyboardListeners() {
+      window.addEventListener('keydown', (e) => {
+        if (document.activeElement.tagName === 'INPUT') return;
+        const k = e.key.toLowerCase();
+        if (k === 'w' || e.key === 'ArrowUp') setControlState('up', true);
+        if (k === 's' || e.key === 'ArrowDown') setControlState('down', true);
+        if (k === 'a' || e.key === 'ArrowLeft') setControlState('left', true);
+        if (k === 'd' || e.key === 'ArrowRight') setControlState('right', true);
+        if (e.code === 'Space') {
+          e.preventDefault();
+          triggerBoost();
+        }
+      });
+
+      window.addEventListener('keyup', (e) => {
+        const k = e.key.toLowerCase();
+        if (k === 'w' || e.key === 'ArrowUp') setControlState('up', false);
+        if (k === 's' || e.key === 'ArrowDown') setControlState('down', false);
+        if (k === 'a' || e.key === 'ArrowLeft') setControlState('left', false);
+        if (k === 'd' || e.key === 'ArrowRight') setControlState('right', false);
+      });
+    }
+
+    // =========================================================================
+    // 8. 메인 게임 루프 (물리 연산 & 자동 주행 보간)
+    // =========================================================================
+    function gameLoop(now) {
+      const dt = Math.min((now - lastFrameTime) / 1000, 0.1);
+      lastFrameTime = now;
+
+      if (state.isRunning) {
+        state.elapsedSeconds += dt;
+
+        if (state.mode === 'auto') {
+          updateAutoPilot(dt);
+        } else {
+          updateManualDriving(dt);
+        }
+
+        // 주행 궤적 및 기준 경로와의 실시간 이탈 거리(m) 기록
+        const lastPt = state.trailCoords[state.trailCoords.length - 1];
+        if (!lastPt || calcHaversineKm(lastPt[0], lastPt[1], state.playerPos.lat, state.playerPos.lng) > 0.004) {
+          state.trailCoords.push([state.playerPos.lat, state.playerPos.lng]);
+          const devMeters = calcMinDistToPolylineMeters(state.playerPos.lat, state.playerPos.lng, state.routeCoords);
+          state.trailDeviationsM.push(devMeters);
+          drivenTrailLine.setLatLngs(state.trailCoords);
+        }
+
+        updatePlayerMarkerVisual();
+        updateGuideLine();
+        updateHUD();
+        if (state.mode === 'manual') {
+          updateLiveAccuracyHUD();
+        }
+
+        if (state.cameraFollow) {
+          map.panTo([state.playerPos.lat, state.playerPos.lng], { animate: false });
+        }
+      }
+
+      requestAnimationFrame(gameLoop);
+    }
+
+    // [모드 1] 최소 경로 자동 주행 물리 보간
+    function updateAutoPilot(dt) {
+      if (state.routeCoords.length < 2) return;
+
+      const char = getSelectedChar();
+      const targetSpeed = char.maxSpeed * state.simSpeedMult;
+      state.currentSpeedKmh += (targetSpeed - state.currentSpeedKmh) * Math.min(1, dt * 4);
+
+      const moveDistKm = (state.currentSpeedKmh / 3600) * dt * 1.5; // 시뮬레이션 체감 배율 적용
+      let remainingMove = moveDistKm;
+
+      while (remainingMove > 0 && state.autoRouteIndex < state.routeCoords.length - 1) {
+        const p1 = state.routeCoords[state.autoRouteIndex];
+        const p2 = state.routeCoords[state.autoRouteIndex + 1];
+        const segLenKm = calcHaversineKm(p1[0], p1[1], p2[0], p2[1]);
+
+        if (segLenKm < 0.00001) {
+          state.autoRouteIndex++;
+          state.autoSegmentProgress = 0;
+          continue;
+        }
+
+        const segRemKm = segLenKm * (1 - state.autoSegmentProgress);
+        if (remainingMove >= segRemKm) {
+          remainingMove -= segRemKm;
+          state.drivenDistanceKm += segRemKm;
+          state.autoRouteIndex++;
+          state.autoSegmentProgress = 0;
+          state.playerPos = { lat: p2[0], lng: p2[1] };
+        } else {
+          state.autoSegmentProgress += remainingMove / segLenKm;
+          state.drivenDistanceKm += remainingMove;
+          remainingMove = 0;
+          state.playerPos = {
+            lat: p1[0] + (p2[0] - p1[0]) * state.autoSegmentProgress,
+            lng: p1[1] + (p2[1] - p1[1]) * state.autoSegmentProgress
+          };
+        }
+
+        state.heading = calcBearing(p1[0], p1[1], p2[0], p2[1]);
+      }
+
+      // 진행률 및 턴바이턴 안내 갱신
+      const progressPct = Math.min(100, (state.autoRouteIndex / Math.max(1, state.routeCoords.length - 1)) * 100);
+      document.getElementById('auto-progress-bar').style.width = `${progressPct}%`;
+      document.getElementById('auto-progress-text').textContent = `${Math.round(progressPct)}%`;
+      updateTurnByTurnUI(progressPct);
+
+      // 도착 판정
+      const distToEndKm = calcHaversineKm(state.playerPos.lat, state.playerPos.lng, state.endPos.lat, state.endPos.lng);
+      if (state.autoRouteIndex >= state.routeCoords.length - 1 || distToEndKm < 0.025) {
+        state.playerPos = { lat: state.endPos.lat, lng: state.endPos.lng };
+        completeSimulation(false);
+      }
+    }
+
+    function updateTurnByTurnUI(progressPct) {
+      if (!state.routeSteps || state.routeSteps.length === 0) return;
+      const stepIdx = Math.min(
+        state.routeSteps.length - 1,
+        Math.floor((progressPct / 100) * state.routeSteps.length)
+      );
+      const step = state.routeSteps[stepIdx];
+      const maneuver = step.maneuver || {};
+      const modifier = maneuver.modifier || '';
+
+      let icon = '⬆️';
+      if (modifier.includes('left')) icon = '⬅️';
+      else if (modifier.includes('right')) icon = '➡️';
+      else if (maneuver.type === 'arrive') icon = '🏁';
+
+      document.getElementById('nav-turn-icon').textContent = icon;
+      document.getElementById('nav-step-title').textContent = step.name ? `${step.name} 방면 주행` : '최적 경로 직진 주행';
+      document.getElementById('nav-step-sub').textContent = `구간 거리 ${Math.round(step.distance || 0)}m · 방위각 ${Math.round(state.heading)}°`;
+    }
+
+    // [모드 2] 콘솔 직접 주행 물리 연산 (D-Pad / 키보드 / 터미널 명령어)
+    function updateManualDriving(dt) {
+      const char = getSelectedChar();
+
+      if (state.boostTimer > 0) {
+        state.boostTimer = Math.max(0, state.boostTimer - dt);
+      }
+
+      const boostMult = state.boostTimer > 0 ? char.boostMult : 1.0;
+      const maxSpd = char.maxSpeed * boostMult;
+
+      // 회전 제어
+      if (state.keys.left) {
+        state.heading = (state.heading - char.turnRate * dt + 360) % 360;
+      }
+      if (state.keys.right) {
+        state.heading = (state.heading + char.turnRate * dt) % 360;
+      }
+
+      // 가속 및 감속 제어
+      if (state.keys.up || state.boostTimer > 0 || state.scriptedMoveMeters > 0) {
+        state.currentSpeedKmh = Math.min(maxSpd, state.currentSpeedKmh + char.accel * boostMult * dt);
+      } else if (state.keys.down) {
+        state.currentSpeedKmh = Math.max(-maxSpd * 0.4, state.currentSpeedKmh - char.accel * 1.4 * dt);
+      } else {
+        // 자연 마찰 감속
+        if (Math.abs(state.currentSpeedKmh) < 1) {
+          state.currentSpeedKmh = 0;
+        } else {
+          state.currentSpeedKmh -= Math.sign(state.currentSpeedKmh) * char.accel * 0.65 * dt;
+        }
+      }
+
+      // 실제 이동 거리 계산
+      let stepDistKm = (state.currentSpeedKmh / 3600) * dt * 1.5;
+
+      // 터미널 명령어(`go [m]`) 잔여 거리 처리
+      if (state.scriptedMoveMeters > 0) {
+        const scriptedStepKm = Math.min(state.scriptedMoveMeters / 1000, Math.abs(stepDistKm));
+        state.scriptedMoveMeters = Math.max(0, state.scriptedMoveMeters - scriptedStepKm * 1000);
+        if (state.scriptedMoveMeters === 0 && !state.keys.up) {
+          state.currentSpeedKmh = 0;
+        }
+      }
+
+      if (Math.abs(stepDistKm) > 0.000001) {
+        const moveDir = stepDistKm >= 0 ? state.heading : (state.heading + 180) % 360;
+        const nextPos = destinationPoint(state.playerPos.lat, state.playerPos.lng, moveDir, Math.abs(stepDistKm));
+        state.playerPos = nextPos;
+        state.drivenDistanceKm += Math.abs(stepDistKm);
+      }
+
+      // 목적지 반경 35m 이내 진입 시 도착 처리
+      const distToEndKm = calcHaversineKm(state.playerPos.lat, state.playerPos.lng, state.endPos.lat, state.endPos.lng);
+      if (distToEndKm <= 0.035) {
+        state.playerPos = { lat: state.endPos.lat, lng: state.endPos.lng };
+        completeSimulation(false);
+      }
+    }
+
+    function completeSimulation(isManualEarlyFinish = false) {
+      state.isRunning = false;
+      state.currentSpeedKmh = 0;
+      playFanfare();
+
+      const char = getSelectedChar();
+      const analysis = analyzeRouteAccuracy();
+
+      document.getElementById('modal-title').textContent = isManualEarlyFinish
+        ? '중간 경로 주행 정확도 분석 리포트'
+        : '목적지 도착! 경로 정확도 분석 리포트';
+      document.getElementById('modal-subtitle').textContent = `${char.emoji} ${char.name} · ${state.mode === 'auto' ? '최소 경로 자동안내' : '콘솔 직접 주행'} 결과`;
+
+      // 종합 등급 및 정확도 점수 바인딩
+      const gradeEl = document.getElementById('res-grade-badge');
+      gradeEl.textContent = analysis.grade;
+      gradeEl.className = `font-mono-code text-2xl font-extrabold leading-tight ${analysis.gradeColor}`;
+
+      document.getElementById('res-total-acc').textContent = analysis.totalAccuracy.toFixed(1);
+      document.getElementById('res-acc-bar').style.width = `${Math.min(100, Math.max(0, analysis.totalAccuracy))}%`;
+
+      document.getElementById('res-adherence').textContent = `${analysis.adherenceScore.toFixed(1)}%`;
+      document.getElementById('res-efficiency').textContent = `${analysis.efficiencyScore.toFixed(1)}%`;
+      document.getElementById('res-coverage').textContent = `${analysis.coverageScore.toFixed(1)}%`;
+
+      // 거리 및 이탈 오차 수치 바인딩
+      document.getElementById('res-dist').textContent = `${state.optimalDistanceKm.toFixed(2)} km / ${state.drivenDistanceKm.toFixed(2)} km`;
+      const diffMeters = Math.round((state.drivenDistanceKm - state.optimalDistanceKm) * 1000);
+      const diffPct = state.optimalDistanceKm > 0 ? ((diffMeters / (state.optimalDistanceKm * 1000)) * 100).toFixed(1) : '0.0';
+      const diffSign = diffMeters >= 0 ? '+' : '';
+      document.getElementById('res-dist-diff').textContent = `기준 대비 ${diffSign}${diffMeters}m (${diffSign}${diffPct}%)`;
+
+      const avgSpeed = state.elapsedSeconds > 0 ? Math.round((state.drivenDistanceKm / (state.elapsedSeconds / 3600)) / 1.5) : 0;
+      document.getElementById('res-deviation').textContent = `평균 ${analysis.avgDevMeters.toFixed(1)}m / 최대 ${analysis.maxDevMeters.toFixed(1)}m`;
+      document.getElementById('res-time-spd').textContent = `소요 ${formatTime(state.elapsedSeconds)} · 평균 ${avgSpeed}km/h`;
+
+      // 지도 위 정확도 히트맵 폴리라인 렌더링 (초록: 정확 / 노랑: 주의 / 빨강: 이탈)
+      renderAccuracyHeatmapOnMap();
+
+      document.getElementById('arrival-modal').classList.remove('hidden');
+      document.getElementById('status-banner').textContent = `🏆 주행 완료! 종합 경로 정확도 ${analysis.totalAccuracy.toFixed(1)}% (${analysis.grade}등급)`;
+
+      // 모달이 표시된 직후 구간별 이탈 거리 차트 그리기
+      requestAnimationFrame(() => drawDeviationChart(analysis.deviations));
+    }
+
+    function closeArrivalModal(restart) {
+      document.getElementById('arrival-modal').classList.add('hidden');
+      if (restart) {
+        resetSimulation();
+        startSimulation();
+      } else {
+        // 지도에서 기준 경로와 내 주행 히트맵을 한눈에 볼 수 있도록 줌 조정
+        if (state.trailCoords.length > 1 && optimalRouteLine) {
+          const group = L.featureGroup([optimalRouteLine, ...heatmapLayers]);
+          map.fitBounds(group.getBounds(), { padding: [60, 60] });
+        }
+        showToast('🗺️ 지도에서 보라색 점선(기준 최소경로)과 컬러 히트맵(내 주행경로)을 비교해보세요!');
+      }
+    }
+
+    // =========================================================================
+    // 9. 경로 정확도 정밀 분석 엔진 (일치율 50% + 거리효율 35% + 커버리지 15%)
+    // =========================================================================
+    function analyzeRouteAccuracy() {
+      if (state.mode === 'auto') {
+        return {
+          totalAccuracy: 100.0,
+          adherenceScore: 100.0,
+          efficiencyScore: 100.0,
+          coverageScore: 100.0,
+          avgDevMeters: 0.0,
+          maxDevMeters: 0.0,
+          deviations: state.trailDeviationsM.length ? state.trailDeviationsM : [0, 0],
+          grade: 'S+',
+          gradeColor: 'text-emerald-300'
+        };
+      }
+
+      const deviations = state.trailDeviationsM.length > 0
+        ? state.trailDeviationsM
+        : state.trailCoords.map(pt => calcMinDistToPolylineMeters(pt[0], pt[1], state.routeCoords));
+
+      // 1) 경로 일치율 (Route Adherence, 50% 비중)
+      // 허용 오차: 15m 이내 100점, 115m 이상 0점 선형 감점
+      let adherenceSum = 0;
+      let maxDev = 0;
+      let devSum = 0;
+      deviations.forEach(d => {
+        devSum += d;
+        if (d > maxDev) maxDev = d;
+        const ptScore = d <= 15 ? 100 : Math.max(0, 100 - ((d - 15) / 100) * 100);
+        adherenceSum += ptScore;
+      });
+      const adherenceScore = deviations.length > 0 ? adherenceSum / deviations.length : 0;
+      const avgDevMeters = deviations.length > 0 ? devSum / deviations.length : 0;
+
+      // 2) 거리 효율성 (Distance Efficiency, 35% 비중)
+      // 목적지까지 남은 잔여 거리를 보정하여 중간 분석 시에도 공정하게 계산
+      const remKm = calcHaversineKm(state.playerPos.lat, state.playerPos.lng, state.endPos.lat, state.endPos.lng);
+      const effectiveOptimalKm = Math.max(0.05, state.optimalDistanceKm - remKm);
+      const actualKm = Math.max(0.01, state.drivenDistanceKm);
+      let efficiencyRatio = effectiveOptimalKm / actualKm;
+      // 직선 가로지르기(지름길 편법) 방지를 위해 기준보다 너무 짧으면 감점
+      if (efficiencyRatio > 1.05) {
+        efficiencyRatio = Math.max(0, 1 - (efficiencyRatio - 1.05));
+      } else {
+        efficiencyRatio = Math.min(1, efficiencyRatio);
+      }
+      const efficiencyScore = efficiencyRatio * 100;
+
+      // 3) 경로 커버리지 (Waypoint Coverage, 15% 비중)
+      // 최소 경로를 최대 25개 체크포인트로 샘플링하여 플레이어 궤적이 반경 35m 이내로 통과했는지 검사
+      let coverageScore = 100;
+      if (state.routeCoords.length >= 2 && state.trailCoords.length >= 2) {
+        const sampleCount = Math.min(25, state.routeCoords.length);
+        let hitCount = 0;
+        for (let i = 0; i < sampleCount; i++) {
+          const idx = Math.floor((i / Math.max(1, sampleCount - 1)) * (state.routeCoords.length - 1));
+          const wp = state.routeCoords[idx];
+          const minDistToPlayer = calcMinDistToPolylineMeters(wp[0], wp[1], state.trailCoords);
+          if (minDistToPlayer <= 35) hitCount++;
+        }
+        coverageScore = (hitCount / sampleCount) * 100;
+      }
+
+      const totalAccuracy = Math.min(100, Math.max(0,
+        adherenceScore * 0.50 +
+        efficiencyScore * 0.35 +
+        coverageScore * 0.15
+      ));
+
+      let grade = 'D';
+      let gradeColor = 'text-rose-400';
+      if (totalAccuracy >= 95) { grade = 'S+'; gradeColor = 'text-emerald-300'; }
+      else if (totalAccuracy >= 88) { grade = 'S'; gradeColor = 'text-cyan-300'; }
+      else if (totalAccuracy >= 78) { grade = 'A'; gradeColor = 'text-sky-300'; }
+      else if (totalAccuracy >= 65) { grade = 'B'; gradeColor = 'text-amber-300'; }
+      else if (totalAccuracy >= 50) { grade = 'C'; gradeColor = 'text-orange-400'; }
+
+      return {
+        totalAccuracy,
+        adherenceScore,
+        efficiencyScore,
+        coverageScore,
+        avgDevMeters,
+        maxDevMeters: maxDev,
+        deviations,
+        grade,
+        gradeColor
+      };
+    }
+
+    // 실시간 상단 미니 정확도 HUD 업데이트
+    function updateLiveAccuracyHUD() {
+      if (state.trailDeviationsM.length === 0) return;
+      const latestDev = state.trailDeviationsM[state.trailDeviationsM.length - 1];
+      let sum = 0;
+      for (let i = 0; i < state.trailDeviationsM.length; i++) {
+        const d = state.trailDeviationsM[i];
+        sum += d <= 15 ? 100 : Math.max(0, 100 - ((d - 15) / 100) * 100);
+      }
+      const liveAcc = Math.round(sum / state.trailDeviationsM.length);
+
+      const accEl = document.getElementById('hud-live-acc');
+      const devEl = document.getElementById('hud-live-dev');
+      accEl.textContent = liveAcc;
+      devEl.textContent = Math.round(latestDev);
+
+      accEl.className = liveAcc >= 85
+        ? 'font-mono-code text-sm sm:text-base font-bold text-emerald-400'
+        : liveAcc >= 65
+          ? 'font-mono-code text-sm sm:text-base font-bold text-amber-300'
+          : 'font-mono-code text-sm sm:text-base font-bold text-rose-400';
+    }
+
+    // 지도 위에 오차 크기별 컬러 히트맵 세그먼트 렌더링
+    function renderAccuracyHeatmapOnMap() {
+      clearHeatmapLayers();
+      if (state.trailCoords.length < 2) return;
+
+      // 기존 단색 트레일은 반투명하게 낮추고 컬러 히트맵을 위에 그림
+      drivenTrailLine.setStyle({ opacity: 0.15 });
+
+      for (let i = 0; i < state.trailCoords.length - 1; i++) {
+        const p1 = state.trailCoords[i];
+        const p2 = state.trailCoords[i + 1];
+        const dev = state.trailDeviationsM[i] ?? 0;
+
+        let segColor = '#10b981'; // 정밀 구간 (초록)
+        if (dev >= 55) segColor = '#f43f5e';      // 크게 이탈한 구간 (빨강)
+        else if (dev >= 20) segColor = '#f59e0b'; // 약간 벗어난 구간 (주황/노랑)
+
+        const segLine = L.polyline([p1, p2], {
+          color: segColor,
+          weight: 6,
+          opacity: 0.95
+        }).addTo(map);
+        heatmapLayers.push(segLine);
+      }
+    }
+
+    // 모달 내부 Canvas에 구간별 이탈 거리 그래프 그리기
+    function drawDeviationChart(deviations) {
+      const canvas = document.getElementById('deviation-chart');
+      if (!canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      const w = rect.width;
+      const h = rect.height;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // 배경 기준선 (20m 정밀 허용 한계선)
+      const maxVal = Math.max(80, ...deviations);
+      const padT = 10, padB = 14, padL = 8, padR = 8;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      const limitY = padT + plotH * (1 - Math.min(1, 20 / maxVal));
+      ctx.strokeStyle = 'rgba(52, 211, 153, 0.35)';
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(padL, limitY);
+      ctx.lineTo(w - padR, limitY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      if (deviations.length < 2) return;
+
+      // 구간별 이탈 거리 곡선 및 그라데이션 채우기
+      const stepX = plotW / (deviations.length - 1);
+      ctx.beginPath();
+      deviations.forEach((val, idx) => {
+        const x = padL + idx * stepX;
+        const y = padT + plotH * (1 - Math.min(1, val / maxVal));
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // 영역 채우기
+      ctx.lineTo(padL + (deviations.length - 1) * stepX, padT + plotH);
+      ctx.lineTo(padL, padT + plotH);
+      ctx.closePath();
+      const grad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+      grad.addColorStop(0, 'rgba(56, 189, 248, 0.35)');
+      grad.addColorStop(1, 'rgba(56, 189, 248, 0.02)');
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // 샘플 포인트 컬러 도트 표시
+      const dotStep = Math.max(1, Math.floor(deviations.length / 28));
+      for (let i = 0; i < deviations.length; i += dotStep) {
+        const val = deviations[i];
+        const x = padL + i * stepX;
+        const y = padT + plotH * (1 - Math.min(1, val / maxVal));
+        ctx.fillStyle = val >= 55 ? '#f43f5e' : val >= 20 ? '#f59e0b' : '#10b981';
+        ctx.beginPath();
+        ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // 한 점(lat, lng)에서 폴리라인([[lat, lng], ...])까지의 최단 수직 거리(미터) 계산
+    function calcMinDistToPolylineMeters(lat, lng, polyline) {
+      if (!polyline || polyline.length === 0) return 0;
+      if (polyline.length === 1) {
+        return calcHaversineKm(lat, lng, polyline[0][0], polyline[0][1]) * 1000;
+      }
+
+      let minMeters = Infinity;
+      const cosLat = Math.cos(lat * Math.PI / 180);
+
+      for (let i = 0; i < polyline.length - 1; i++) {
+        const aLat = polyline[i][0], aLng = polyline[i][1];
+        const bLat = polyline[i + 1][0], bLng = polyline[i + 1][1];
+
+        // 국소 평면 투영(Equirectangular approximation)으로 선분 최단 투영점 산출
+        const ax = aLng * cosLat, ay = aLat;
+        const bx = bLng * cosLat, by = bLat;
+        const px = lng * cosLat, py = lat;
+
+        const abx = bx - ax, aby = by - ay;
+        const abLenSq = abx * abx + aby * aby;
+        let t = 0;
+        if (abLenSq > 0) {
+          t = ((px - ax) * abx + (py - ay) * aby) / abLenSq;
+          t = Math.max(0, Math.min(1, t));
+        }
+
+        const projLat = aLat + t * (bLat - aLat);
+        const projLng = aLng + t * (bLng - aLng);
+        const distM = calcHaversineKm(lat, lng, projLat, projLng) * 1000;
+        if (distM < minMeters) minMeters = distM;
+      }
+      return minMeters === Infinity ? 0 : minMeters;
+    }
+
+    // =========================================================================
+    // 10. HUD 업데이트 & 지리 수학 유틸리티 함수
+    // =========================================================================
+    function updateHUD() {
+      document.getElementById('hud-speed').textContent = Math.abs(Math.round(state.currentSpeedKmh));
+      const remKm = calcHaversineKm(state.playerPos.lat, state.playerPos.lng, state.endPos.lat, state.endPos.lng);
+      document.getElementById('hud-dist').textContent = remKm.toFixed(2);
+      document.getElementById('hud-time').textContent = formatTime(state.elapsedSeconds);
+      document.getElementById('console-heading').textContent = `HDG ${String(Math.round(state.heading)).padStart(3, '0')}°`;
+    }
+
+    function updateGuideLine() {
+      if (!guideDashedLine) return;
+      if (state.mode === 'manual' && state.showGuideLine) {
+        guideDashedLine.setLatLngs([
+          [state.playerPos.lat, state.playerPos.lng],
+          [state.endPos.lat, state.endPos.lng]
+        ]);
+      } else {
+        guideDashedLine.setLatLngs([]);
+      }
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    // 두 위경도 좌표 간 거리 (km)
+    function calcHaversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    // 두 좌표 간 방위각 (0~360도)
+    function calcBearing(lat1, lon1, lat2, lon2) {
+      const φ1 = lat1 * Math.PI / 180;
+      const φ2 = lat2 * Math.PI / 180;
+      const Δλ = (lon2 - lon1) * Math.PI / 180;
+      const y = Math.sin(Δλ) * Math.cos(φ2);
+      const x = Math.cos(φ1) * Math.sin(φ2) - Math.sin(φ1) * Math.cos(φ2) * Math.cos(Δλ);
+      return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+    }
+
+    // 현재 위치에서 특정 방위각과 거리(km)만큼 이동한 새 위경도 계산
+    function destinationPoint(lat, lng, bearingDeg, distKm) {
+      const R = 6371;
+      const δ = distKm / R;
+      const θ = bearingDeg * Math.PI / 180;
+      const φ1 = lat * Math.PI / 180;
+      const λ1 = lng * Math.PI / 180;
+
+      const φ2 = Math.asin(Math.sin(φ1) * Math.cos(δ) + Math.cos(φ1) * Math.sin(δ) * Math.cos(θ));
+      const λ2 = λ1 + Math.atan2(Math.sin(θ) * Math.sin(δ) * Math.cos(φ1), Math.cos(δ) - Math.sin(φ1) * Math.sin(φ2));
+
+      return {
+        lat: φ2 * 180 / Math.PI,
+        lng: λ2 * 180 / Math.PI
+      };
+    }
+
+    function interpolateStraightLine(p1, p2, steps) {
+      const arr = [];
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        arr.push([p1.lat + (p2.lat - p1.lat) * t, p1.lng + (p2.lng - p1.lng) * t]);
+      }
+      return arr;
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-msg').textContent = msg;
+      box.classList.remove('opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => box.classList.add('opacity-0'), 2800);
+    }
+  </script>
+</body>
+</html>
