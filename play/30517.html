@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30517">(function(){try{var P="app:30517:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12월 급식 토너먼트</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e6ebee;--tray:#c9d2d8;--well:#f4f7f8;--ink:#1d2b3a;--sub:#5b6b79;--red:#d6402f;--yolk:#f2b632;--line:#aab6be;
+--head:"Jua","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141b22;--tray:#26313b;--well:#1d2730;--ink:#eef3f6;--sub:#9aabb8;--line:#3a4753;--red:#ff6a57}}
+:root[data-theme="dark"]{--bg:#141b22;--tray:#26313b;--well:#1d2730;--ink:#eef3f6;--sub:#9aabb8;--line:#3a4753;--red:#ff6a57}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);min-height:100vh}
+main{max-width:720px;margin:0 auto;padding:20px 16px 32px}
+h1,h2{font-family:var(--head);font-weight:400;margin:0}
+h1{font-size:34px;line-height:1.2}
+.lead{color:var(--sub);margin:8px 0 24px;line-height:1.6}
+.sizes{display:grid;gap:12px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--yolk);outline-offset:2px}
+.size{background:var(--tray);border:2px solid var(--line);border-radius:14px;padding:18px 20px;text-align:left;font-family:var(--head);font-size:24px;display:flex;justify-content:space-between;align-items:center}
+.size small{font-family:var(--body);font-size:14px;color:var(--sub)}
+.size:active{transform:scale(.98)}
+.hud{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.hud h2{font-size:28px}
+.hud span{color:var(--sub);font-size:15px}
+.bar{height:8px;background:var(--tray);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .25s}
+.tray{position:relative;background:var(--tray);border-radius:20px;padding:12px;display:grid;gap:12px;border:2px solid var(--line)}
+@media (min-width:600px){.tray{grid-template-columns:1fr 1fr}}
+.pick{background:var(--well);border:2px solid var(--line);border-radius:12px;padding:22px 14px;text-align:center;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:transform .12s,border-color .12s}
+.pick:hover,.pick:active{border-color:var(--red);transform:translateY(-2px)}
+.pick .e{font-size:64px;line-height:1}
+.pick .n{font-family:var(--head);font-size:24px;line-height:1.25}
+.pick .d{font-size:13px;color:var(--sub)}
+.vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--yolk);color:#1d2b3a;font-family:var(--head);font-size:20px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--tray);pointer-events:none}
+.win{text-align:center}
+.win .e{font-size:96px;line-height:1.1}
+.win h2{font-size:40px;margin:6px 0}
+.win p{color:var(--sub);margin:0 0 20px}
+.rank{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px;text-align:left}
+.rank li{background:var(--tray);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between}
+.cta{background:var(--red);color:#fff;border:0;border-radius:12px;padding:14px 22px;font-family:var(--head);font-size:20px;width:100%}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+<section id="start">
+  <h1>12월 급식 토너먼트</h1>
+  <p class="lead">이번 달 급식 메뉴 중 진짜 최고를 가려봐요. 두 메뉴 중 더 먹고 싶은 쪽을 눌러서 끝까지 올라가면 우승!</p>
+  <div class="sizes">
+    <button class="size" data-n="4">4강 <small>3번 대결</small></button>
+    <button class="size" data-n="8">8강 <small>7번 대결</small></button>
+    <button class="size" data-n="16">16강 <small>15번 대결</small></button>
+    <button class="size" data-n="32">32강 <small>31번 대결</small></button>
+    <button class="size" data-n="64">64강 <small>63번 대결 · 반찬과 후식까지 전부</small></button>
+  </div>
+</section>
+
+<section id="game" class="hidden">
+  <div class="hud"><h2 id="round"></h2><span id="count"></span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="tray">
+    <button class="pick" id="a"></button>
+    <button class="pick" id="b"></button>
+    <div class="vs" aria-hidden="true">VS</div>
+  </div>
+</section>
+
+<section id="end" class="hidden win">
+  <div class="e" id="we"></div>
+  <h2 id="wn"></h2>
+  <p id="wd"></p>
+  <ol class="rank" id="rank"></ol>
+  <button class="cta" id="again">다시 하기</button>
+</section>
+</main>
+
+<script>
+const POOL=[
+{n:"단호박 돼지갈비찜",e:"🍖",d:"12월 3일"},
+{n:"일품 떡볶이",e:"🌶️",d:"12월 4일"},
+{n:"유자 오리불고기",e:"🦆",d:"12월 7일"},
+{n:"사천식 자장닭갈비덮밥",e:"🍛",d:"12월 9일"},
+{n:"왕교자 만두찜",e:"🥟",d:"12월 9일"},
+{n:"치즈불닭 (눈꽃치즈)",e:"🧀",d:"12월 10일"},
+{n:"잔치국수",e:"🍜",d:"12월 11일"},
+{n:"웰링턴 함박스테이크",e:"🥩",d:"12월 14일"},
+{n:"소고기 콩나물밥",e:"🍚",d:"12월 16일"},
+{n:"신포동 치킨까스",e:"🍗",d:"12월 16일"},
+{n:"데리야끼 닭봉구이",e:"🍗",d:"12월 17일"},
+{n:"스팸 꼬마김밥",e:"🍙",d:"12월 18일"},
+{n:"베트남 쌀국수",e:"🍲",d:"12월 18일"},
+{n:"불고기 메밀전병",e:"🌯",d:"12월 18일"},
+{n:"돼지고추장불고기",e:"🔥",d:"12월 21일"},
+{n:"설렁탕 소면",e:"🥣",d:"12월 22일"},
+{n:"토마토 스파게티",e:"🍝",d:"12월 23일"},
+{n:"멕시칸 통살새우타코",e:"🌮",d:"12월 24일"},
+{n:"단호박 카레라이스",e:"🍛",d:"12월 24일"},
+{n:"수원왕갈비맛 바싹불고기",e:"🥓",d:"12월 30일"},
+{n:"게우미역 떡국",e:"🍲",d:"12월 1일"},
+{n:"프리타타",e:"🍳",d:"12월 1일"},
+{n:"묵은지 닭볶음",e:"🍗",d:"12월 1일"},
+{n:"딸기잼 베리설기",e:"🍓",d:"12월 1일"},
+{n:"한우 곤드레밥",e:"🍚",d:"12월 2일"},
+{n:"고기 오징어순대",e:"🦑",d:"12월 2일"},
+{n:"명란맛 도시락김",e:"🍙",d:"12월 2일"},
+{n:"제주 감귤쥬스",e:"🍊",d:"12월 2일"},
+{n:"북어무국",e:"🥣",d:"12월 3일"},
+{n:"찹쌀콩 멸치강정",e:"🐟",d:"12월 3일"},
+{n:"새싹순 보리쌀찐빵",e:"🍞",d:"12월 3일"},
+{n:"김밥볶음밥",e:"🍚",d:"12월 4일"},
+{n:"쫀득감자",e:"🥔",d:"12월 4일"},
+{n:"도토리묵채국",e:"🥣",d:"12월 7일"},
+{n:"피칸파이",e:"🥧",d:"12월 7일"},
+{n:"청국장찌개",e:"🍲",d:"12월 8일"},
+{n:"수육 + 부추무침",e:"🐷",d:"12월 8일"},
+{n:"양배추찜 견과류쌈장",e:"🥬",d:"12월 8일"},
+{n:"식물성 유산균요구르트",e:"🥛",d:"12월 8일"},
+{n:"블루베리 단호박샐러드",e:"🫐",d:"12월 10일"},
+{n:"감귤 칼슘젤리",e:"🍊",d:"12월 10일"},
+{n:"후리카케 미니주먹밥",e:"🍙",d:"12월 11일"},
+{n:"오징어야채 햇바",e:"🦑",d:"12월 11일"},
+{n:"오미자주스",e:"🧃",d:"12월 11일"},
+{n:"새우살 숙주볶음",e:"🦐",d:"12월 14일"},
+{n:"콩비지찌개",e:"🍲",d:"12월 15일"},
+{n:"간장 오리불고기",e:"🦆",d:"12월 15일"},
+{n:"햄감자채볶음",e:"🥔",d:"12월 15일"},
+{n:"배도라지음료",e:"🥤",d:"12월 15일"},
+{n:"부산물떡 어묵국",e:"🍢",d:"12월 17일"},
+{n:"찹쌀초코크림떡",e:"🍫",d:"12월 21일"},
+{n:"수수부꾸미",e:"🥞",d:"12월 22일"},
+{n:"브로컬리스프",e:"🥦",d:"12월 23일"},
+{n:"브루스케타 마늘바게트",e:"🥖",d:"12월 23일"},
+{n:"행운의 모나카",e:"🍨",d:"12월 23일"},
+{n:"해피성탄 바움쿠헨",e:"🎄",d:"12월 24일"},
+{n:"꽃분모자 찜닭",e:"🍗",d:"12월 28일"},
+{n:"수육국밥",e:"🍲",d:"12월 29일"},
+{n:"연근 흑임자샐러드",e:"🥗",d:"12월 29일"},
+{n:"오색나물 비빔밥",e:"🥗",d:"12월 30일"},
+{n:"썬업 오렌지주스",e:"🍊",d:"12월 30일"},
+{n:"녹두밥",e:"🍚",d:"12월 31일"},
+{n:"영양닭곰탕",e:"🍲",d:"12월 31일"},
+{n:"채소비빔만두",e:"🥟",d:"12월 31일"}
+];
+const $=id=>document.getElementById(id);
+let cur=[],next=[],i=0,total=0,done=0,out=[];
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const show=id=>["start","game","end"].forEach(s=>$(s).classList.toggle("hidden",s!==id));
+const roundName=n=>n===2?"결승":n+"강";
+
+function start(n){
+  cur=shuffle(POOL).slice(0,n);next=[];i=0;total=n-1;done=0;out=[];
+  show("game");draw();
+}
+function card(el,m){el.innerHTML='<span class="e">'+m.e+'</span><span class="n">'+m.n+'</span><span class="d">'+m.d+' 급식</span>';el.setAttribute("aria-label",m.n+" 선택")}
+function draw(){
+  $("round").textContent=roundName(cur.length);
+  $("count").textContent=(i/2+1)+" / "+(cur.length/2);
+  $("prog").style.width=(done/total*100)+"%";
+  card($("a"),cur[i]);card($("b"),cur[i+1]);
+}
+function choose(k){
+  const w=cur[i+k],l=cur[i+1-k];
+  next.push(w);out.push({m:l,r:roundName(cur.length)});done++;i+=2;
+  if(i>=cur.length){
+    if(next.length===1){finish(next[0]);return}
+    cur=next;next=[];i=0;
+  }
+  draw();
+}
+function finish(w){
+  $("prog").style.width="100%";
+  $("we").textContent=w.e;$("wn").textContent=w.n;$("wd").textContent=w.d+" 급식이 우승했어요!";
+  const last=out.slice(-1)[0];
+  const top=[{m:w,r:"우승"},{m:last.m,r:"준우승"}];
+  const semi=out.filter(o=>o.r==="4강").map(o=>({m:o.m,r:"4강"}));
+  $("rank").innerHTML=top.concat(semi).map(o=>'<li><span>'+o.m.e+' '+o.m.n+'</span><b>'+o.r+'</b></li>').join("");
+  show("end");
+}
+document.querySelectorAll(".size").forEach(b=>b.onclick=()=>start(+b.dataset.n));
+$("a").onclick=()=>choose(0);
+$("b").onclick=()=>choose(1);
+$("again").onclick=()=>show("start");
+</script>
+</body>
+</html>
