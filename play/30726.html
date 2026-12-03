@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30726">(function(){try{var P="app:30726:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harmony Master PRO | 화성학 & 작곡 연습실</title>
+<style>
+:root{--bg:#0b1020;--panel:#131b31;--panel2:#1a2540;--line:#2a3859;--text:#edf2ff;--muted:#a7b4d0;--accent:#8b9cff;--mint:#63e6be;--gold:#ffd166;--pink:#ff8fab;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#1a2850 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,"Noto Sans KR",system-ui,sans-serif;line-height:1.55}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:10px 14px;background:var(--accent);color:#10152a;font-weight:750}button.secondary{background:#263454;color:var(--text);border:1px solid var(--line)}button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}button:hover{filter:brightness(1.08);transform:translateY(-1px)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+header{max-width:1200px;margin:auto;padding:26px 22px 12px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;gap:12px;align-items:center}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#91a4ff,#63e6be);display:grid;place-items:center;color:#10152a;font-size:24px;font-weight:900}.brand h1{font-size:20px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+main{max-width:1200px;margin:auto;padding:12px 22px 60px}.hero{background:linear-gradient(120deg,#293966,#172743 60%,#183c49);border:1px solid #3b4c77;border-radius:24px;padding:26px;display:grid;grid-template-columns:1.5fr 1fr;gap:20px;box-shadow:var(--shadow)}.hero h2{font-size:clamp(24px,4vw,38px);line-height:1.2;margin:8px 0}.hero p{color:#d0d9f1;max-width:680px}.eyebrow{color:var(--mint);font-size:12px;font-weight:800;letter-spacing:.12em}.hero-stat{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;align-content:center}.stat{background:#0c1635a8;border:1px solid #ffffff20;border-radius:16px;padding:15px}.stat b{font-size:25px;display:block}.stat span{font-size:12px;color:#c3cce2}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab{background:#18233d;color:var(--muted);border:1px solid var(--line)}.tab.active{background:var(--accent);color:#10152a;border-color:transparent}
+.layout{display:grid;grid-template-columns:290px 1fr;gap:18px;align-items:start}.sidebar,.content,.card{background:var(--panel);border:1px solid var(--line);border-radius:18px}.sidebar{padding:15px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}.side-title{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px}.side-title h3{font-size:14px;margin:0}.progress{height:7px;background:#273452;border-radius:20px;overflow:hidden;margin:10px 0 15px}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--mint));width:0%}.lesson-list{display:grid;gap:6px}.lesson{display:flex;gap:10px;align-items:center;text-align:left;width:100%;background:transparent;border:1px solid transparent;color:var(--muted);padding:9px;border-radius:11px;font-size:13px}.lesson:hover,.lesson.selected{background:#202d4b;border-color:#3a4c74;color:var(--text);transform:none}.lesson .num{width:25px;height:25px;flex:0 0 25px;border-radius:8px;background:#2b395b;display:grid;place-items:center;font-size:11px}.lesson.done .num{background:#164b46;color:var(--mint)}
+.content{padding:22px;min-height:560px}.content-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}.content h2{margin:0 0 5px;font-size:25px}.muted{color:var(--muted)}.pill{display:inline-flex;padding:4px 9px;border-radius:20px;background:#253454;color:#cbd5f5;font-size:11px;font-weight:700}.lesson-body{margin:18px 0}.lesson-body h3{font-size:16px;margin:18px 0 7px}.lesson-body p,.lesson-body li{color:#c6d0e7}.formula{background:#0c1428;border:1px solid #2a395c;padding:13px 16px;border-radius:13px;font-size:18px;font-weight:800;letter-spacing:.03em;color:var(--mint);margin:12px 0}.callout{border-left:3px solid var(--gold);padding:10px 13px;background:#29263a;border-radius:0 10px 10px 0;color:#e7dfc7;margin:12px 0}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mini{background:var(--panel2);border:1px solid var(--line);padding:14px;border-radius:14px}.mini h4{margin:0 0 5px}.mini p{margin:0;color:var(--muted);font-size:13px}
+.quiz{background:#111a30;border:1px solid var(--line);padding:16px;border-radius:14px;margin-top:20px}.quiz-options{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.quiz-options button{background:#263454;color:var(--text);border:1px solid #405174}.feedback{margin-top:10px;padding:11px;border-radius:10px;display:none}.feedback.good{display:block;background:#123b36;color:#a9f4dc}.feedback.bad{display:block;background:#482a3a;color:#ffd0dc}
+.workspace{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#0c1428;color:var(--text)}.chord-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.slot{background:#101a30;border:1px solid var(--line);border-radius:12px;padding:10px}.slot label{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.slot select{width:100%;background:#202d4b;color:var(--text);border:1px solid #435477;border-radius:8px;padding:8px}
+.result{background:#101a30;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}.result h3{margin:0 0 8px}.score{font-size:28px;font-weight:900;color:var(--mint)}.taglist{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0}.tag{padding:5px 9px;border-radius:20px;background:#263454;color:#dce5ff;font-size:12px}.suggestion{padding:11px;border-radius:11px;background:#1d2b48;margin:8px 0}.suggestion b{color:var(--mint)}.keyboard{display:flex;overflow-x:auto;padding:12px 3px 18px;gap:2px}.key{height:112px;min-width:42px;background:#f7f8fc;color:#151a28;border-radius:0 0 7px 7px;position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;border:1px solid #aab1c0}.key.black{height:72px;min-width:28px;background:#171d2d;color:#fff;margin:0 -15px;z-index:2;border:1px solid #05080f;border-radius:0 0 5px 5px}.key.active{background:#8b9cff;color:#10152a}.key.black.active{background:#63e6be}
+.footer{color:var(--muted);font-size:12px;text-align:center;margin-top:26px}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.layout{grid-template-columns:1fr}.sidebar{position:static;max-height:none}.lesson-list{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace{grid-template-columns:1fr}}
+@media(max-width:520px){header{align-items:flex-start;flex-direction:column}.content{padding:16px}.lesson-list{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.chord-slots{grid-template-columns:repeat(2,1fr)}.hero{padding:20px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">♪</div><div><h1>Harmony Master PRO</h1><p>화성학 학습 · 코드 분석 · 작곡 실습</p></div></div><div class="top-actions"><button class="secondary" id="resetProgress">진도 초기화</button><button id="goStudio">작곡 연습실 열기 ↗</button></div></header>
+<main>
+<section class="hero"><div><div class="eyebrow">LEARN · CREATE · IMPROVE</div><h2>이론을 배우고,<br>나만의 음악을 만들어 봐.</h2><p>기초 음정부터 다이어토닉, 세븐스·디미니시·어그먼티드·확장 화음까지. 직접 만든 코드 진행을 분석하고 장르별 편곡 아이디어도 얻을 수 있어.</p><button id="heroStart">첫 수업 시작하기</button></div><div class="hero-stat"><div class="stat"><b id="doneCount">0 / 15</b><span>완료한 학습 단계</span></div><div class="stat"><b>15</b><span>단계별 커리큘럼</span></div><div class="stat"><b>∞</b><span>코드 진행 실험</span></div><div class="stat"><b>5+</b><span>추천 음악 장르</span></div></div></section>
+<nav class="tabs"><button class="tab active" data-tab="learn">📚 학습 과정</button><button class="tab" data-tab="studio">🎹 코드 작곡·분석</button><button class="tab" data-tab="keyboard">🎼 건반 도구</button></nav>
+<section id="learnView" class="layout"><aside class="sidebar"><div class="side-title"><h3>학습 로드맵</h3><span class="pill">초급 → 응용</span></div><div class="progress"><span id="progressBar"></span></div><div class="muted" style="font-size:11px;margin-bottom:10px" id="progressText">학습을 시작해 보세요.</div><div class="lesson-list" id="lessonList"></div></aside><article class="content" id="lessonContent"></article></section>
+<section id="studioView" style="display:none"><div class="content"><div class="content-head"><div><span class="pill">COMPOSITION LAB</span><h2>나만의 코드 진행 분석실</h2><p class="muted">조성을 선택하고 각 마디의 코드를 정해 보세요. 코드의 기능, 연결감, 분위기, 어울리는 장르와 수정 아이디어를 제안해요.</p></div></div><div class="workspace"><div><div class="field"><label for="keySelect">곡의 조성</label><select id="keySelect"><option>C</option><option>G</option><option>D</option><option>A</option><option>E</option><option>F</option><option>Bb</option><option>Am</option><option>Em</option><option>Dm</option></select></div><div class="field"><label>코드 진행 (최대 8마디)</label><div class="chord-slots" id="chordSlots"></div></div><div class="field"><label for="moodSelect">원하는 분위기</label><select id="moodSelect"><option value="auto">분위기 자동 분석</option><option value="bright">밝고 경쾌하게</option><option value="emotional">감성적이고 서정적으로</option><option value="dramatic">웅장하고 극적으로</option><option value="jazzy">재즈처럼 세련되게</option><option value="mysterious">신비롭고 긴장감 있게</option></select></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="analyzeBtn">코드 진행 분석하기</button><button class="secondary" id="randomBtn">예시 진행 넣기</button></div></div><div><div class="mini"><h4>분석에서 확인하는 것</h4><p>① 조성에 속하는 코드인지 ② 코드 연결과 해결감 ③ 반복·긴장감 ④ 분위기와 장르 적합성 ⑤ 더 자연스러운 대안</p></div><div class="mini" style="margin-top:12px"><h4>코드 표기 빠른 안내</h4><p>m = 마이너 · dim = 디미니시 · aug(+) = 어그먼티드 · 7 = 도미넌트 세븐스 · maj7 = 메이저 세븐스 · m7 = 마이너 세븐스 · 9/11/13 = 확장 코드</p></div><div id="analysisResult" class="result"><h3>분석 결과가 여기에 표시돼요</h3><p class="muted">코드를 선택한 뒤 ‘코드 진행 분석하기’를 눌러 주세요.</p></div></div></div></div></section>
+<section id="keyboardView" style="display:none"><div class="content"><span class="pill">INTERACTIVE KEYBOARD</span><h2>피아노 건반 도구</h2><p class="muted">건반을 눌러 음 이름을 확인해 보세요. 여러 음을 선택해 코드 구성음을 시각적으로 익힐 수 있어요.</p><div class="keyboard" id="keyboard"></div><div class="result"><h3>선택한 음</h3><div id="selectedNotes" class="taglist"><span class="muted">아직 선택한 음이 없어요.</span></div><button class="secondary" id="clearKeys">선택 초기화</button></div></div></section>
+<div class="footer">Harmony Master PRO · 학습과 창작을 위한 개인 연습 도구 · 코드 분석은 이론적 참고이며 음악적 정답을 단정하지 않습니다.</div>
+</main>
+<script>
+const lessons=[
+["음이름과 건반","음악의 기본 재료인 음이름과 건반의 구조를 익혀요.","C D E F G A B가 기본 음이름이야. 피아노에서는 흰건반이 기본 음이름에 해당하고, 검은건반은 보통 올림표(♯)나 내림표(♭)로 표현해.","한 옥타브는 같은 이름의 음으로 돌아오기까지의 거리야. C에서 다음 C까지가 한 옥타브지.","C–D–E–F–G–A–B–C","음이름은 A부터 시작하는 표기법도 있지만, 조성과 화성학을 배울 때는 C를 기준으로 이해하면 편리해."],
+["반음과 온음","음 사이의 가장 작은 기본 거리인 반음과 온음을 배워요.","서양 평균율에서 반음은 피아노의 바로 옆 건반 한 칸이야. 온음은 반음 두 칸의 거리야.","E–F, B–C는 중간 검은건반이 없어서 반음 관계야. C–D, F–G는 온음 관계야.","C → C♯ = 반음 / C → D = 온음","기타에서는 한 프렛이 반음, 두 프렛이 온음이야."],
+["음정","두 음 사이의 거리와 장·단·완전 음정을 익혀요.","음정은 두 음 사이의 거리야. 도수는 음이름을 세어 정하고, 장·단·완전·증·감으로 성질을 구분해.","C–E는 장3도, C–Eb는 단3도, C–G는 완전5도야.","C–E = 장3도 / C–G = 완전5도","화음의 성격을 결정하는 핵심 재료가 3도와 5도야."],
+["장음계와 단음계","장조와 단조의 음계 구조를 배워요.","장음계는 온–온–반–온–온–온–반 패턴이야. 자연단음계는 온–반–온–온–반–온–온 패턴이야.","C장조는 C D E F G A B, A자연단조는 A B C D E F G야.","C major: C D E F G A B","장조·단조는 단순히 밝고 어둡다는 느낌만이 아니라 음계와 화성 기능의 체계야."],
+["조표와 조성","곡의 중심음과 조표를 이해해요.","조성은 곡이 어느 음을 중심으로 조직되는지 알려줘. 조표는 곡 전체에 적용되는 올림표·내림표를 표시해.","C장조와 A단조는 조표가 없어. G장조는 F♯ 하나를 사용해.","C장조: 조표 없음 / G장조: F♯","조표가 같아도 으뜸음이 다르면 장조와 단조가 달라질 수 있어."],
+["3화음과 다이어토닉 코드","한 음씩 쌓아 만드는 기본 3화음을 배워요.","3화음은 보통 근음·3음·5음으로 구성돼. 장3화음은 장3도+단3도, 단3화음은 단3도+장3도야.","C장조의 다이어토닉 3화음은 C, Dm, Em, F, G, Am, Bdim이야.","I – ii – iii – IV – V – vi – vii°","로마숫자는 조성 안에서 코드의 위치와 기능을 나타내."],
+["코드 전위와 보이싱","같은 코드도 음의 배치에 따라 다르게 들려요.","전위는 코드의 가장 낮은 음을 바꾸는 방법이야. 보이싱은 코드 음을 어떤 순서와 간격으로 배치할지 정하는 방식이야.","C/E는 C 코드의 1전위, C/G는 2전위야. 베이스 움직임을 부드럽게 만들 때 유용해.","C = C–E–G / C/E = E–G–C","모든 음을 가까이 배치하는 밀집 보이싱과 넓게 펼치는 개방 보이싱을 비교해 봐."],
+["코드 기능과 기본 진행","토닉·서브도미넌트·도미넌트의 역할을 배워요.","토닉(T)은 안정, 서브도미넌트(S)는 이동, 도미넌트(D)는 긴장과 해결을 만드는 경향이 있어.","C장조에서 C는 T, F는 S, G는 D의 대표적인 코드야.","I – IV – V – I","기능은 절대 규칙이 아니라 음악적 흐름을 이해하는 유용한 지도야."],
+["세븐스 코드","3화음에 7음을 더해 더 풍부한 화음을 만들어요.","세븐스 코드는 3화음 위에 7도를 쌓은 4음 화음이야. maj7, m7, 7, m7♭5 등이 대표적이야.","Cmaj7 = C E G B / Dm7 = D F A C / G7 = G B D F","Dm7 – G7 – Cmaj7","G7의 B와 F는 C와 E로 해결되려는 경향이 있어 강한 종지감을 만든다."],
+["dim과 aug","불안정하거나 독특한 색채를 주는 특수 3화음을 배워요.","dim(감화음)은 근음·단3도·감5도, aug(증화음)는 근음·장3도·증5도로 구성돼.","Cdim = C–Eb–Gb / Caug = C–E–G♯","Bdim – C / C – Caug – F","dim은 긴장과 연결, aug는 몽환적이거나 떠 있는 듯한 색채를 줄 수 있어."],
+["9th 코드","세븐스 코드에 9도를 더하는 확장 화음을 배워요.","9th는 기본적으로 1·3·5·♭7·9 구성의 도미넌트 9 코드(C9)를 말해. maj9, m9처럼 종류에 따라 7음과 3음이 달라져.","C9 = C–E–G–Bb–D / Cmaj9 = C–E–G–B–D / Cm9 = C–Eb–G–Bb–D","Dm9 – G13 – Cmaj9","실제 연주에서는 5음을 생략하거나 9음을 위쪽에 배치하기도 해."],
+["11th 코드","11도까지 확장해 풍부한 화성을 만드는 법을 배워요.","11th는 9th에 11도를 더한 확장 화음이야. 도미넌트 11은 3음과 11음이 반음 충돌을 만들 수 있어, 실제로는 3음을 생략하거나 sus4 형태로 다루기도 해.","C11의 이론적 구성: C–E–G–Bb–D–F / C9sus4: C–F–G–Bb–D","G9sus4 – G7 – Cmaj7","11th는 코드 기호만 보고 모든 음을 동시에 누르기보다 보이싱과 편곡 맥락을 함께 생각해."],
+["13th 코드","가장 넓은 대표 확장 화음인 13th를 배워요.","13th는 1·3·5·♭7에 9·11·13을 포함하는 개념이야. 실제 보이싱에서는 음을 골라 생략해 연주하는 경우가 많아.","C13 이론적 구성: C–E–G–Bb–D–F–A","Dm9 – G13 – Cmaj9","13th의 풍성한 색채는 재즈·펑크·R&B 등에서 자주 활용돼."],
+["조화로운 코드 진행 만들기","조성과 기능을 활용해 자연스러운 흐름을 만들어요.","먼저 조성을 정하고, 그 조성에 속하는 코드를 선택해. 그다음 안정–이동–긴장–해결의 흐름을 생각해 진행을 구성해 봐.","C–G–Am–F / C–Am–F–G / Dm7–G7–Cmaj7","I – V – vi – IV / ii – V – I","규칙을 그대로 따라 하는 것보다 원하는 멜로디와 분위기에 맞게 선택하는 게 중요해."],
+["장르·편곡·나만의 작곡","같은 코드도 리듬·악기·보이싱에 따라 장르가 달라져요.","팝은 반복적인 진행, 발라드는 서정적인 멜로디와 부드러운 보이싱, 재즈는 확장 화음과 ii–V–I, 록은 파워 코드와 리듬이 특징이 될 수 있어.","팝: C–G–Am–F / 재즈: Dm7–G7–Cmaj7 / 록: E5–A5–B5","코드 + 리듬 + 멜로디 + 악기 편성 = 편곡의 인상","코드만으로 장르가 확정되지는 않아. 리듬, 템포, 악기, 멜로디도 함께 들어야 해."]
+];
+const questions=[
+["피아노에서 C 다음에 오는 기본 음이름은?",["D","E","F","G"],0,"기본 음이름 순서는 C–D–E–F–G–A–B야."],
+["C에서 C♯까지의 거리는?",["온음","반음","장3도","완전5도"],1,"C와 C♯은 바로 이웃한 반음 관계야."],
+["C와 E 사이의 음정은?",["단3도","장3도","완전4도","완전5도"],1,"C–D–E는 3도이고, 반음 수가 4개인 장3도야."],
+["장음계의 음정 패턴으로 알맞은 것은?",["온-반-온-온-반-온-온","온-온-반-온-온-온-반","반-온-온-반-온-온-온","온-온-온-반-온-온-반"],1,"장음계는 온–온–반–온–온–온–반 패턴이야."],
+["G장조의 조표에 포함되는 올림표는?",["F♯","C♯","G♯","D♯"],0,"G장조는 F♯ 하나를 조표로 사용해."],
+["C장조의 다이어토닉 3화음 중 5도 위에 쌓은 코드는?",["F","G","Am","Bdim"],1,"C장조에서 5도 위의 코드는 G장조 3화음이며 V 코드야."],
+["C/E는 어떤 코드 전위인가?",["기본 위치","1전위","2전위","3전위"],1,"C/E는 C 코드의 3음 E가 베이스에 있으므로 1전위야."],
+["C장조에서 G 코드의 대표적인 화성 기능은?",["토닉(T)","서브도미넌트(S)","도미넌트(D)","으뜸화음 대리"],2,"G는 C장조의 V 코드로 도미넌트 기능을 대표해."],
+["Cmaj7의 구성음으로 알맞은 것은?",["C–E–G–Bb","C–Eb–G–B","C–E–G–B","C–E–Gb–B"],2,"Cmaj7은 근음 C, 장3도 E, 완전5도 G, 장7도 B로 구성돼."],
+["Cdim의 구성음으로 알맞은 것은?",["C–E–G","C–Eb–Gb","C–E–G♯","C–Eb–G"],1,"디미니시 3화음은 근음·단3도·감5도로 구성돼."],
+["도미넌트 C9의 대표적인 구성음은?",["C–E–G–Bb–D","C–E–G–B–D","C–Eb–G–Bb–D","C–F–G–Bb–D"],0,"도미넌트 9 코드는 1·3·5·♭7·9로 구성돼."],
+["C11에서 11도에 해당하는 음은?",["D","E","F","A"],2,"C를 기준으로 11도는 F야. 실제 보이싱에서는 3음과의 충돌을 고려하기도 해."],
+["C13에서 13도에 해당하는 음은?",["G","A","B","D"],1,"C를 기준으로 13도는 A야. 실제 연주에서는 일부 확장음을 생략하기도 해."],
+["C장조에서 ii–V–I 진행에 해당하는 코드는?",["Dm–G–C","C–F–G","Am–F–C","Em–Am–Dm"],0,"C장조의 ii–V–I는 Dm–G–C야. 세븐스를 붙이면 Dm7–G7–Cmaj7이 돼."],
+["코드만으로 곡의 장르를 확정할 수 없는 이유는?",["코드는 장르와 무관하기 때문","장르는 조표만으로 결정되기 때문","리듬·멜로디·악기 편성·보이싱도 장르 인상에 영향을 주기 때문","장르는 음정과 관계없기 때문"],2,"같은 코드 진행도 리듬, 템포, 멜로디, 악기 편성, 보이싱에 따라 다르게 들릴 수 있어."]
+];
+let completed=new Set();try{const saved=JSON.parse(localStorage.getItem("hm_done")||"[]");if(Array.isArray(saved))completed=new Set(saved.filter(n=>Number.isInteger(n)&&n>=0&&n<15));}catch(e){}let current=0,quizIndex=0;
+const $=s=>document.querySelector(s);
+function save(){try{localStorage.setItem("hm_done",JSON.stringify([...completed]));}catch(e){}updateProgress()}
+function updateProgress(){$("#doneCount").textContent=`${completed.size} / 15`;$(`#progressBar`).style.width=(completed.size/15*100)+"%";$("#progressText").textContent=`${Math.round(completed.size/15*100)}% 완료 · ${completed.size}개 단계 학습 완료`}
+function renderList(){const list=$("#lessonList");list.innerHTML="";lessons.forEach((l,i)=>{let b=document.createElement("button");b.className="lesson"+(i===current?" selected":"")+(completed.has(i)?" done":"");b.innerHTML=`<span class="num">${completed.has(i)?"✓":i+1}</span><span>${l[0]}</span>`;b.onclick=()=>showLesson(i);list.appendChild(b)})}
+function showLesson(i){current=i;renderList();const l=lessons[i];$("#lessonContent").innerHTML=`<div class="content-head"><div><span class="pill">STEP ${String(i+1).padStart(2,"0")} / 15</span><h2>${l[0]}</h2><div class="muted">${l[1]}</div></div><span class="pill">${completed.has(i)?"학습 완료":"학습 중"}</span></div><div class="lesson-body"><h3>핵심 개념</h3><p>${l[2]}</p><h3>예시와 적용</h3><p>${l[3]}</p><div class="formula">${l[4]}</div><div class="callout">💡 ${l[5]}</div><div class="grid2"><div class="mini"><h4>이번 단계의 목표</h4><p>개념을 이해하고 예시를 직접 말하거나 건반에서 확인해 보세요.</p></div><div class="mini"><h4>작곡에 활용하기</h4><p>배운 내용을 작곡 연습실에서 실제 코드 진행에 적용해 보세요.</p></div></div></div><div class="quiz"><b>🧠 단계별 확인 문제</b><p class="muted" style="font-size:12px">방금 배운 내용을 확인하는 문제예요. 정답을 고르면 해설이 표시돼요.</p><p id="qText"></p><div class="quiz-options" id="qOptions"></div><div class="feedback" id="qFeedback"></div></div><div style="display:flex;justify-content:space-between;gap:8px;margin-top:18px"><button class="secondary" id="prevLesson" ${i===0?"disabled":""}>← 이전</button><button id="completeLesson">${completed.has(i)?"완료 취소":"학습 완료 표시"}</button><button class="secondary" id="nextLesson" ${i===14?"disabled":""}>다음 →</button></div>`;
+const q=questions[i%questions.length];$("#qText").textContent=q[0];q[1].forEach((op,j)=>{let b=document.createElement("button");b.textContent=op;b.onclick=()=>{let f=$("#qFeedback");f.className="feedback "+(j===q[2]?"good":"bad");f.textContent=(j===q[2]?"정답이에요! ":"아쉬워요. ")+q[3]};$("#qOptions").appendChild(b)});$("#completeLesson").onclick=()=>{completed.has(i)?completed.delete(i):completed.add(i);save();showLesson(i)};$("#prevLesson").onclick=()=>showLesson(i-1);$("#nextLesson").onclick=()=>showLesson(i+1)}
+
+const ROOTS=["C","C#","Db","D","D#","Eb","E","F","F#","Gb","G","G#","Ab","A","A#","Bb","B"];
+const QUALITIES=["","m","dim","aug","7","maj7","m7","ø7","9","maj9","m9","11","9sus4","13","m7b5","sus4","add9","5"];
+const chordNames=[...new Set(ROOTS.flatMap(root=>QUALITIES.map(q=>root+q)))];
+const NOTE_PC={"C":0,"B#":0,"C#":1,"Db":1,"D":2,"D#":3,"Eb":3,"E":4,"Fb":4,"E#":5,"F":5,"F#":6,"Gb":6,"G":7,"G#":8,"Ab":8,"A":9,"A#":10,"Bb":10,"B":11,"Cb":11};
+const KEY_INFO={
+ "C":["C","major"],"G":["G","major"],"D":["D","major"],"A":["A","major"],"E":["E","major"],"F":["F","major"],"Bb":["Bb","major"],
+ "Am":["A","minor"],"Em":["E","minor"],"Dm":["D","minor"]
+};
+function makeSlots(){
+ const wrap=$("#chordSlots");wrap.innerHTML="";
+ for(let i=0;i<8;i++){
+  let d=document.createElement("div");d.className="slot";
+  d.innerHTML=`<label>${i+1}마디</label><select aria-label="${i+1}마디 코드"><option value="">사용 안 함</option>${chordNames.map(c=>`<option value="${c}">${c}</option>`).join("")}</select>`;
+  wrap.appendChild(d);
+ }
+ applyKeyDefaults();
+}
+function getChords(){return [...$("#chordSlots").querySelectorAll("select")].map(x=>x.value.trim()).filter(Boolean)}
+function applyKeyDefaults(){
+ const key=$("#keySelect").value, tonic=(KEY_INFO[key]||KEY_INFO.C)[0];
+ const defaults=KEY_INFO[key][1]==="minor"?[tonic+"m",toneAt(tonic,3)+"dim",toneAt(tonic,5),toneAt(tonic,7)+"m"]: [tonic,toneAt(tonic,7),toneAt(tonic,9)+"m",toneAt(tonic,5)+"m"];
+ $("#chordSlots").querySelectorAll("select").forEach((sel,i)=>sel.value=defaults[i%defaults.length]);
+}
+function toneAt(root,semitones){
+ const names=["C","C#","D","Eb","E","F","F#","G","Ab","A","Bb","B"];
+ return names[(NOTE_PC[root]+semitones)%12];
+}
+function parseChord(chord){
+ const m=chord.match(/^([A-G](?:#|b)?)(.*)$/);if(!m)return null;
+ return {root:m[1],suffix:m[2],pc:NOTE_PC[m[1]]};
+}
+function chordQuality(s){
+ if(/dim|ø|m7b5/.test(s))return "dim";
+ if(/aug|\+/.test(s))return "aug";
+ if(/^m(?!aj)/.test(s))return "minor";
+ return "major";
+}
+function analyze(){
+ const chords=getChords(),key=$("#keySelect").value,info=KEY_INFO[key]||KEY_INFO.C;
+ if(!chords.length){$("#analysisResult").innerHTML="<h3>분석할 코드가 없어요</h3><p class='muted'>마디에서 코드를 하나 이상 선택해 주세요.</p>";return;}
+ const tonic=NOTE_PC[info[0]],minor=info[1]==="minor";
+ const scale=minor?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11];
+ const qualities=minor?["minor","dim","major","minor","minor","major","major"]:["major","minor","minor","major","major","minor","dim"];
+ const active=chords, parsed=active.map(parseChord);
+ const inside=parsed.filter(p=>p&&scale.some((v,i)=>(tonic+v)%12===p.pc&&qualities[i]===chordQuality(p.suffix)));
+ const ratio=inside.length/active.length, text=active.join(" → ");
+ const hasExtended=active.some(c=>/(maj7|m7|ø7|m7b5|9|11|13)/.test(c));
+ const hasSpecial=active.some(c=>/(dim|aug|ø|m7b5)/.test(c));
+ const hasPower=active.some(c=>/5$/.test(c));
+ let score=Math.round(55+ratio*25+(hasExtended?8:0)+(hasSpecial?3:0)+(active.length>=4?8:0));
+ score=Math.max(0,Math.min(98,score));
+ let genres=[];
+ if(hasExtended){genres.push(["재즈 / 퓨전","7th·9th·11th·13th 등의 확장 화음과 잘 어울려요."],["R&B / 네오소울","확장 화음과 부드러운 보이싱, 리듬을 더해 보세요."]);}
+ if(active.length>=3)genres.push(["팝 / 발라드","반복 가능한 진행에 멜로디를 붙여 발전시키기 좋아요."]);
+ if(hasPower)genres.push(["록","파워 코드와 강한 기타 리듬을 활용해 보세요."]);
+ if(hasSpecial)genres.push(["시네마틱 / 실험적 팝","dim·aug의 긴장감과 색채를 살려 보세요."]);
+ if(!genres.length)genres.push(["팝 / 어쿠스틱","리듬과 멜로디에 따라 다양한 대중음악으로 발전할 수 있어요."]);
+ let advice=[];
+ if(ratio<.75)advice.push(`선택한 코드 중 일부가 ${key} 조성의 기본 다이어토닉 3화음과 달라요. 의도적인 차용화음일 수 있어요. 조성감을 강하게 하려면 ${info[0]} 코드나 해당 조성의 다이어토닉 코드를 시험해 보세요.`);
+ if(active.length>1&&active[0]===active[active.length-1])advice.push("첫 코드와 마지막 코드가 같아 반복 구조를 만들기 좋아요. 마지막 마디에서 첫 마디로 넘어가는 베이스 움직임을 확인해 보세요.");
+ if(active.length>=2&&active.every(c=>c===active[0]))advice.push("같은 코드가 반복돼 단조롭게 느껴질 수 있어요. 중간 마디에 다른 기능의 코드를 넣어 변화를 줘 보세요.");
+ if(hasSpecial)advice.push("dim·aug는 긴장감이 강하므로 다음 코드로 어떻게 해결되는지 확인해 보세요.");
+ if(hasExtended)advice.push("확장 코드에서는 모든 음을 한꺼번에 연주하지 않아도 돼요. 멜로디와 충돌하는 음을 확인하고 5음이나 일부 확장음을 생략해 보세요.");
+ if(!advice.length)advice.push("베이스 라인을 부드럽게 연결하고 멜로디의 강박 음과 코드톤이 잘 맞는지 확인해 보세요.");
+ const mood=$("#moodSelect").value;
+ const moodAdvice={bright:"밝은 분위기에는 메이저 코드와 경쾌한 리듬, 비교적 빠른 템포를 시도해 보세요.",emotional:"감성적인 분위기에는 maj7·m7·add9 보이싱과 느린 아르페지오를 시도해 보세요.",dramatic:"웅장함에는 큰 베이스 움직임과 강한 도미넌트 해결을 활용해 보세요.",jazzy:"재즈 느낌을 강화하려면 ii–V–I, 세컨더리 도미넌트, 9·13 보이싱을 실험해 보세요.",mysterious:"신비로운 분위기에는 dim·aug, 페달 포인트, 반음계적 이동을 적절히 섞어 보세요."};
+ if(moodAdvice[mood])advice.push(moodAdvice[mood]);
+ const alternatives=minor?`${info[0]}m → ${toneAt(info[0],5)}m → ${toneAt(info[0],10)} → ${info[0]}m`:`${info[0]} → ${toneAt(info[0],7)} → ${toneAt(info[0],9)}m → ${toneAt(info[0],5)}`;
+ $("#analysisResult").innerHTML=`<h3>분석 결과</h3><div class="score">${score}<small style="font-size:13px;color:var(--muted)"> / 100 · 참고 점수</small></div><p><b>${text}</b></p><div class="taglist"><span class="tag">${key} 조 기준</span><span class="tag">기본 다이어토닉 코드 ${inside.length}/${active.length}</span><span class="tag">${hasExtended?"확장 화음 포함":"기본 화음 중심"}</span></div><h4>🎧 어울릴 수 있는 장르</h4>${genres.map(g=>`<div class="suggestion"><b>${g[0]}</b><br>${g[1]}</div>`).join("")}<h4>🛠️ 수정·발전 조언</h4>${advice.map(a=>`<div class="suggestion">${a}</div>`).join("")}<h4>✨ 대안 진행 아이디어</h4><div class="suggestion"><b>${alternatives}</b><br>예시일 뿐 정답은 아니야. 멜로디와 원하는 감정에 맞게 선택해 봐.</div><p class="muted" style="font-size:11px">주의: 조성 적합도는 기본 3화음 기준의 간단한 분석이야. 세븐스·확장 화음, 차용화음, 멜로디·리듬·보이싱에 따라 실제 어울림은 달라져.</p>`;
+}
+function initKeyboard(){let k=$("#keyboard");let names=["C","C♯/D♭","D","D♯/E♭","E","F","F♯/G♭","G","G♯/A♭","A","A♯/B♭","B"];let selected=new Set();for(let oct=3;oct<=5;oct++){names.forEach((n,i)=>{let b=document.createElement("button");b.className="key"+([1,3,6,8,10].includes(i)?" black":"");b.textContent=n;b.title=n+" "+oct;b.onclick=()=>{let id=n+oct;selected.has(id)?selected.delete(id):selected.add(id);b.classList.toggle("active",selected.has(id));$("#selectedNotes").innerHTML=[...selected].map(x=>`<span class="tag">${x}</span>`).join("")||'<span class="muted">아직 선택한 음이 없어요.</span>'};k.appendChild(b)})}$("#clearKeys").onclick=()=>{selected.clear();k.querySelectorAll(".key").forEach(x=>x.classList.remove("active"));$("#selectedNotes").innerHTML='<span class="muted">아직 선택한 음이 없어요.</span>'}}
+function setTab(tab){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));$("#learnView").style.display=tab==="learn"?"grid":"none";$("#studioView").style.display=tab==="studio"?"block":"none";$("#keyboardView").style.display=tab==="keyboard"?"block":"none"}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));$("#goStudio").onclick=()=>setTab("studio");$("#heroStart").onclick=()=>{setTab("learn");showLesson(0)};$("#analyzeBtn").onclick=analyze;$("#randomBtn").onclick=()=>{let ex=["C","G","Am","F","C","G","Am","F"];$("#chordSlots").querySelectorAll("select").forEach((s,i)=>s.value=ex[i])};$("#resetProgress").onclick=()=>{if(confirm("학습 완료 기록을 모두 초기화할까요?")){completed.clear();save();showLesson(current)}};$("#keySelect").onchange=applyKeyDefaults;
+makeSlots();initKeyboard();updateProgress();renderList();showLesson(0);
+</script>
+</body></html>
