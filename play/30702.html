@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30702">(function(){try{var P="app:30702:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>런로그 - 나의 러닝 기록</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#172033;--muted:#778197;--line:#e7ebf2;--blue:#4169f5;--navy:#18284b;--green:#20a66a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+header{background:var(--navy);color:white;padding:23px max(20px,calc((100% - 1080px)/2));display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:21px;font-weight:900;letter-spacing:-.5px}.logo span{color:#8ea7ff}.tag{font-size:12px;color:#c7d2ee}
+main{max-width:1080px;margin:25px auto;padding:0 18px 50px}.welcome{display:flex;justify-content:space-between;align-items:end;margin-bottom:20px}.welcome h1{font-size:25px;margin:0 0 5px}.welcome p{margin:0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:0 4px 14px #26334d08}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.ico{font-size:20px}.stat{font-size:27px;font-weight:850;margin:13px 0 2px;letter-spacing:-1px}.unit{font-size:12px;color:var(--muted)}
+.columns{display:grid;grid-template-columns:1.05fr .95fr;gap:15px;margin-top:16px}.panel-title{font-size:16px;font-weight:800;margin:0 0 16px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}label{display:block;font-size:12px;font-weight:700;color:#536078;margin:0 0 6px}input{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px 10px;font:inherit;font-size:14px;margin-bottom:13px;outline:none}input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #4169f51a}.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:800;cursor:pointer;font:inherit}.primary{background:var(--blue);color:white;width:100%}.secondary{background:#edf1ff;color:#3655d9}.danger{background:#fff0f0;color:#cb4545;padding:7px 10px;font-size:12px}.subtle{color:var(--muted);font-size:12px;line-height:1.55;margin:9px 0 0}
+.timerbox{background:linear-gradient(135deg,#17284d,#314b84);border-radius:12px;color:#fff;padding:16px;margin-bottom:14px}.timerlabel{font-size:12px;color:#c8d5f3}.clock{font-size:34px;font-weight:850;letter-spacing:1px;margin:4px 0 12px;font-variant-numeric:tabular-nums}.timer-actions{display:flex;gap:8px}.timer-actions button{flex:1;background:#ffffff1c;color:#fff;border:1px solid #ffffff30;padding:9px}.timer-actions button:disabled{opacity:.4;cursor:not-allowed}
+.chart{height:155px;display:flex;align-items:end;gap:9px;padding:12px 2px 0;border-bottom:1px solid var(--line)}.barcol{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px;min-width:0}.bar{width:min(28px,75%);background:linear-gradient(180deg,#7891ff,#4169f5);border-radius:7px 7px 2px 2px;min-height:3px}.barval{font-size:10px;color:var(--muted)}.day{font-size:10px;color:var(--muted)}
+.records{margin-top:16px}.record{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.record:last-child{border:0}.rdate{font-size:13px;font-weight:800}.rmeta{font-size:11px;color:var(--muted);margin-top:4px}.rstat{text-align:right;font-size:13px;font-weight:800}.empty{text-align:center;color:var(--muted);padding:28px 8px;font-size:13px}.settings{display:flex;gap:12px;align-items:center;margin-top:14px}.settings input{max-width:100px;margin:0}.settings label{margin:0}.foot{font-size:11px;color:var(--muted);text-align:center;margin-top:25px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}.welcome{align-items:start;gap:10px;flex-direction:column}header{padding:18px}.stat{font-size:24px}}
+@media(max-width:390px){.formgrid{grid-template-columns:1fr}.record{gap:8px}}
+</style></head>
+<body>
+<header><div class="logo">🏃 런<span>로그</span></div><div class="tag">나의 러닝 기록 · RUN YOUR DAY</div></header>
+<main>
+<div class="welcome"><div><h1>오늘도 잘 달렸어요!</h1><p id="todayline">나의 러닝 기록을 한눈에 확인해 보세요.</p></div><button class="btn secondary" id="csv">기록 CSV 내보내기 ↓</button></div>
+<section class="grid">
+<div class="card"><div class="stat-top"><span>누적 거리</span><span class="ico">👟</span></div><div class="stat" id="totalKm">0.0</div><div class="unit">km · 전체 기록</div></div>
+<div class="card"><div class="stat-top"><span>누적 칼로리</span><span class="ico">🔥</span></div><div class="stat" id="totalCal">0</div><div class="unit">kcal · 추정치</div></div>
+<div class="card"><div class="stat-top"><span>누적 러닝 시간</span><span class="ico">⏱️</span></div><div class="stat" id="totalTime">0</div><div class="unit">분 · 전체 기록</div></div>
+<div class="card"><div class="stat-top"><span>러닝 횟수</span><span class="ico">🏅</span></div><div class="stat" id="totalRuns">0</div><div class="unit">회 · 전체 기록</div></div>
+</section>
+<section class="columns">
+<div class="card">
+<h2 class="panel-title">✍️ 러닝 기록 추가</h2>
+<div class="timerbox"><div class="timerlabel">간편 스톱워치 · 운동 시간 측정</div><div class="clock" id="clock">00:00:00</div><div class="timer-actions"><button id="start">▶ 시작</button><button id="pause" disabled>Ⅱ 일시정지</button><button id="resetTimer">↺ 초기화</button></div></div>
+<form id="runForm">
+<div class="formgrid">
+<div><label for="date">운동 날짜</label><input id="date" type="date" required></div>
+<div><label for="distance">거리 (km)</label><input id="distance" type="number" min=".01" step=".01" placeholder="예: 5.2" required></div>
+<div><label for="minutes">시간 (분)</label><input id="minutes" type="number" min="1" step="1" placeholder="예: 32" required></div>
+<div><label for="weight">체중 (kg)</label><input id="weight" type="number" min="20" max="300" step=".1" value="65" required></div>
+</div>
+<button class="btn primary" type="submit">＋ 러닝 기록 저장</button>
+<p class="subtle">칼로리는 체중 × 거리 기준의 간편 추정값입니다. 실제 소모량과 차이가 있을 수 있어요.</p>
+</form>
+<div class="settings"><label for="weightDefault">기본 체중</label><input id="weightDefault" type="number" min="20" max="300" step=".1" value="65"><span class="subtle">다음 기록 입력 시 기본값으로 사용</span></div>
+</div>
+<div class="card">
+<h2 class="panel-title">📈 최근 7일 러닝 거리</h2><div class="chart" id="chart"></div><p class="subtle">날짜별 총 러닝 거리 (km)</p>
+<div style="border-top:1px solid var(--line);margin-top:17px;padding-top:16px"><h2 class="panel-title" style="margin-bottom:8px">이번 주 요약</h2><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;color:var(--muted)">이번 주 누적 거리</span><b style="font-size:23px" id="weekKm">0.0 km</b></div><div style="height:8px;background:#edf0f6;border-radius:9px;margin-top:12px;overflow:hidden"><div id="weekBar" style="height:100%;width:0;background:var(--blue);border-radius:9px"></div></div><p class="subtle">주간 목표 20km 기준</p></div>
+</div>
+</section>
+<section class="card records"><div style="display:flex;justify-content:space-between;align-items:center"><h2 class="panel-title" style="margin:0">📋 러닝 기록 목록</h2><span class="subtle" id="recordCount"></span></div><div id="records"></div></section>
+<p class="foot">기록은 현재 브라우저에 저장됩니다. 브라우저 데이터 삭제 또는 다른 기기에서는 기록이 보이지 않을 수 있습니다.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const today=new Date();const localDate=d=>{const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)};
+$('date').value=localDate(today);$('todayline').textContent=today.toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'long'})+' · 나의 러닝 기록을 한눈에 확인해 보세요.';
+let runs=[];try{runs=JSON.parse(localStorage.getItem('runlog_records')||'[]')}catch(e){runs=[]}
+function save(){localStorage.setItem('runlog_records',JSON.stringify(runs));render()}
+const fmt=n=>Number(n).toLocaleString('ko-KR',{maximumFractionDigits:1});
+function duration(m){let h=Math.floor(m/60),mm=Math.floor(m%60);return h?`${h}시간 ${mm}분`:`${mm}분`}
+function render(){
+const km=runs.reduce((s,r)=>s+r.km,0),cal=runs.reduce((s,r)=>s+r.cal,0),mins=runs.reduce((s,r)=>s+r.mins,0);
+$('totalKm').textContent=fmt(km);$('totalCal').textContent=fmt(cal);$('totalTime').textContent=fmt(mins);$('totalRuns').textContent=runs.length;
+const days=Array.from({length:7},(_,i)=>{let d=new Date();d.setDate(d.getDate()-(6-i));let key=localDate(d);return {key,label:['일','월','화','수','목','금','토'][d.getDay()],km:runs.filter(r=>r.date===key).reduce((s,r)=>s+r.km,0)}});
+let max=Math.max(5,...days.map(d=>d.km));$('chart').innerHTML=days.map(d=>`<div class="barcol"><span class="barval">${d.km?fmt(d.km):''}</span><div class="bar" style="height:${Math.max(2,d.km/max*100)}%"></div><span class="day">${d.label}</span></div>`).join('');
+let week=days.reduce((s,d)=>s+d.km,0);$('weekKm').textContent=fmt(week)+' km';$('weekBar').style.width=Math.min(100,week/20*100)+'%';
+$('recordCount').textContent=`총 ${runs.length}회`;
+const sorted=[...runs].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+$('records').innerHTML=sorted.length?sorted.map(r=>`<div class="record"><div><div class="rdate">${r.date}</div><div class="rmeta">${duration(r.mins)} · 페이스 ${pace(r.mins,r.km)} /km</div></div><div class="rstat">${fmt(r.km)} km<br><span style="font-size:11px;color:#e16b36">${fmt(r.cal)} kcal</span></div><button class="btn danger" data-del="${r.id}">삭제</button></div>`).join(''):'<div class="empty">아직 저장된 러닝 기록이 없어요.<br>첫 러닝을 기록해 보세요! 👟</div>';
+document.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{if(confirm('이 러닝 기록을 삭제할까요?')){runs=runs.filter(r=>r.id!==Number(b.dataset.del));save()}}));
+}
+function pace(mins,km){if(!km)return '-';let sec=Math.round(mins*60/km);return `${Math.floor(sec/60)}'${String(sec%60).padStart(2,'0')}"`}
+$('runForm').addEventListener('submit',e=>{e.preventDefault();let km=Number($('distance').value),mins=Number($('minutes').value),weight=Number($('weight').value);if(!(km>0&&mins>0&&weight>=20&&weight<=300)){alert('거리, 시간, 체중을 올바르게 입력해 주세요.');return}runs.push({id:Date.now(),date:$('date').value,km,mins,weight,cal:Math.round(weight*km)});$('distance').value='';$('minutes').value='';$('weight').value=$('weightDefault').value;save()});
+$('weightDefault').addEventListener('change',()=>{$('weight').value=$('weightDefault').value});
+$('csv').addEventListener('click',()=>{if(!runs.length){alert('내보낼 기록이 없습니다.');return}let rows=[['날짜','거리(km)','시간(분)','페이스(분/km)','체중(kg)','추정 칼로리(kcal)'],...runs.map(r=>[r.date,r.km,r.mins,pace(r.mins,r.km),r.weight,r.cal])];let csv='\uFEFF'+rows.map(row=>row.join(',')).join('\n');let url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));let a=document.createElement('a');a.href=url;a.download='running-records.csv';a.click();URL.revokeObjectURL(url)});
+let elapsed=0,started=0,tick=null;
+function showClock(){let sec=Math.floor(elapsed/1000);$('clock').textContent=[Math.floor(sec/3600),Math.floor(sec%3600/60),sec%60].map(x=>String(x).padStart(2,'0')).join(':')}
+$('start').onclick=()=>{if(tick)return;started=Date.now();tick=setInterval(()=>{elapsed+=Date.now()-started;started=Date.now();showClock()},250);$('start').disabled=true;$('pause').disabled=false};
+$('pause').onclick=()=>{if(tick){clearInterval(tick);tick=null;$('start').disabled=false;$('pause').disabled=true}};
+$('resetTimer').onclick=()=>{if(tick)clearInterval(tick);tick=null;elapsed=0;showClock();$('start').disabled=false;$('pause').disabled=true};
+render();
+</script></body></html>
