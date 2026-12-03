@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>생활 프로그램 시작하기</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧰</text></svg>">
+<style>
+  /* 교실 화면(프로젝터)에 띄우는 시작 페이지: 크게, 대비 높게 */
+  :root {
+    --bg: #f6f4ee; --paper: #fff; --ink: #1c2230; --muted: #5d6576; --line: #e4e0d6;
+    --brand: #127a5a; --brand-2: #0e6249; --form: #3f5fd9; --form-2: #2f4cc0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
+    font-family: "Pretendard", system-ui, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: clamp(20px, 3vw, 40px) 20px 32px; }
+  header { text-align: center; margin-bottom: clamp(18px, 3vw, 32px); }
+  header .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--brand); color: #fff; font-weight: 800; font-size: clamp(.9rem, 1.4vw, 1.1rem); }
+  header h1 { margin: 12px 0 6px; font-size: clamp(1.8rem, 4.4vw, 3.2rem); line-height: 1.15; letter-spacing: -.02em; }
+  header p { margin: 0; color: var(--muted); font-size: clamp(1rem, 1.8vw, 1.3rem); }
+
+  .both { display: flex; justify-content: center; margin: 0 0 clamp(18px, 3vw, 30px); }
+  .both button {
+    display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
+    border: 0; border-radius: 18px; padding: 16px 28px; min-height: 60px;
+    background: var(--ink); color: #fff; font: inherit; font-weight: 800; font-size: clamp(1.05rem, 2vw, 1.4rem);
+    box-shadow: 0 10px 24px rgba(28, 34, 48, .18);
+  }
+  .both button:hover { background: #2c3448; }
+  .both small { display: block; text-align: center; color: var(--muted); margin-top: 8px; font-size: .9rem; }
+
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 28px); }
+  .card {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 26px;
+    padding: clamp(20px, 3vw, 36px); box-shadow: 0 6px 22px rgba(28, 34, 48, .07);
+  }
+  .step { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 1.3rem; }
+  .card h2 { margin: 12px 0 4px; font-size: clamp(1.4rem, 3vw, 2.1rem); letter-spacing: -.01em; }
+  .card .what { margin: 0 0 16px; color: var(--muted); font-size: clamp(.98rem, 1.6vw, 1.15rem); }
+  .qr { width: min(260px, 60vw); aspect-ratio: 1; border-radius: 18px; background: #fff; border: 1px solid var(--line); padding: 12px; display: grid; place-items: center; }
+  .qr svg { width: 100%; height: 100%; display: block; }
+  .qr .scan { color: var(--muted); font-size: .9rem; }
+  .qr-cap { margin: 8px 0 16px; color: var(--muted); font-size: .92rem; }
+  .go {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; max-width: 360px; min-height: 64px; border-radius: 18px; text-decoration: none;
+    color: #fff; font-weight: 800; font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+  }
+  .card.form .step, .card.form .go { background: var(--form); }
+  .card.form .go:hover { background: var(--form-2); }
+  .card.gallery .step, .card.gallery .go { background: var(--brand); }
+  .card.gallery .go:hover { background: var(--brand-2); }
+  .rules { margin: 18px 0 0; padding: 0; list-style: none; text-align: left; width: 100%; max-width: 380px; }
+  .rules li { padding: 6px 0 6px 28px; position: relative; font-size: clamp(.95rem, 1.5vw, 1.08rem); }
+  .rules li::before { content: "✔"; position: absolute; left: 0; color: var(--form); font-weight: 800; }
+  .rules code { background: #eef1fb; color: var(--form-2); padding: 1px 6px; border-radius: 6px; font-family: inherit; font-weight: 800; }
+  .card.gallery .rules li::before { color: var(--brand); }
+
+  footer { text-align: center; color: var(--muted); margin-top: 26px; font-size: .95rem; }
+  footer b { color: var(--ink); }
+  :focus-visible { outline: 3px solid #f2a900; outline-offset: 3px; }
+
+  @media (min-width: 761px) and (max-height: 860px) {
+    .qr { width: 190px; }
+    .card .what { margin-bottom: 10px; }
+    .qr-cap { margin: 6px 0 10px; }
+  }
+  @media (max-width: 760px) {
+    .cards { grid-template-columns: 1fr; }
+    .qr { width: min(220px, 64vw); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge" id="school">대전삼천중학교 3학년</span>
+    <h1>🧰 생활 프로그램 갤러리</h1>
+    <p>내 프로그램을 제출하고, 친구들이 만든 프로그램을 써 보세요</p>
+  </header>
+
+  <div class="both">
+    <div>
+      <button type="button" id="both">🚀 제출함 + 갤러리 한 번에 열기</button>
+      <small>제출함은 새 탭으로, 갤러리는 이 탭에서 열려요</small>
+    </div>
+  </div>
+
+  <div class="cards">
+    <section class="card form">
+      <span class="step">1</span>
+      <h2>📤 프로그램 제출하기</h2>
+      <p class="what">구글 설문으로 내 HTML 파일을 올려요</p>
+      <div class="qr" id="qrForm" aria-label="제출함 QR코드"><span class="scan">QR코드 불러오는 중…</span></div>
+      <p class="qr-cap">휴대폰 카메라로 찍으면 바로 열려요</p>
+      <a class="go" id="goForm" target="_blank" rel="noopener">제출함 열기 ↗</a>
+      <ul class="rules">
+        <li>파일 이름은 <code>학번이름.html</code><br>예) <code>21214홍길동.html</code></li>
+        <li><b>학교 계정</b>으로 로그인해서 제출</li>
+        <li>고친 버전은 그냥 다시 내면 돼요</li>
+      </ul>
+    </section>
+
+    <section class="card gallery">
+      <span class="step">2</span>
+      <h2>🖼️ 갤러리 구경하기</h2>
+      <p class="what">친구들 프로그램을 실행하고 ♥를 눌러요</p>
+      <div class="qr" id="qrGallery" aria-label="갤러리 QR코드"><span class="scan">QR코드 불러오는 중…</span></div>
+      <p class="qr-cap">휴대폰 카메라로 찍으면 바로 열려요</p>
+      <a class="go" id="goGallery">갤러리 열기 →</a>
+      <ul class="rules">
+        <li>제출하고 <b>1~2분 뒤</b> 내 카드가 나타나요</li>
+        <li>좋아요는 <b>학교 계정</b>으로, 프로그램마다 1번</li>
+        <li>맨 위에 내 이름이 있으면 다시 제출하기</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>갤러리 주소: <b id="galleryText"></b></footer>
+</div>
+
+<script src="./config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+  // ★ 주소는 여기서만 바꾸면 됩니다
+  const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdRFUiQ8_uNDbkab_pub-87GjLhVW01Z0arEzZ-SLWD7tmzdw/viewform";
+  const GALLERY_URL = location.origin + "/";
+
+  const CFG = window.APP_CONFIG || {};
+  if (CFG.schoolName) {
+    document.getElementById("school").textContent = CFG.schoolName;
+    document.title = `${CFG.schoolName} 생활 프로그램 시작하기`;
+  }
+  document.getElementById("goForm").href = FORM_URL;
+  document.getElementById("goGallery").href = GALLERY_URL;
+  document.getElementById("galleryText").textContent = GALLERY_URL.replace(/^https?:\/\//, "").replace(/\/$/, "");
+
+  // 한 번에 열기: 제출함은 새 탭, 갤러리는 지금 탭 (팝업 차단에 걸리지 않는 방법)
+  document.getElementById("both").addEventListener("click", () => {
+    window.open(FORM_URL, "_blank", "noopener");
+    location.href = GALLERY_URL;
+  });
+
+  function drawQR(boxId, url) {
+    const box = document.getElementById(boxId);
+    try {
+      const qr = qrcode(0, "M");
+      qr.addData(url);
+      qr.make();
+      box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+    } catch (e) {
+      box.style.display = "none";
+      box.nextElementSibling.style.display = "none";
+    }
+  }
+  drawQR("qrForm", FORM_URL);
+  drawQR("qrGallery", GALLERY_URL);
+}
+</script>
+</body>
+</html>
