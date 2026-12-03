@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30528">(function(){try{var P="app:30528:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오늘 저녁 뭐 먹지?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+<style>
+:root{--bg:#F0F1F9;--surface:#fff;--line:#D5D8EC;--text:#1E2140;--sub:#5E6390;--accent:#F2A32B;--accent-ink:#1E2140;--chip-on:#1E2140;--chip-on-ink:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#181A33;--surface:#23264A;--line:#383C6E;--text:#F3F1FF;--sub:#9DA2D6;--accent:#FFB84D;--accent-ink:#1E2140;--chip-on:#F3F1FF;--chip-on-ink:#181A33}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#181A33;--surface:#23264A;--line:#383C6E;--text:#F3F1FF;--sub:#9DA2D6;--accent:#FFB84D;--accent-ink:#1E2140;--chip-on:#F3F1FF;--chip-on-ink:#181A33}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;line-height:1.5}
+main{max-width:520px;margin:0 auto;padding:28px 20px 40px}
+h1{font-family:"Black Han Sans","Apple SD Gothic Neo",sans-serif;font-weight:400;font-size:34px;line-height:1.2;margin:0 0 6px}
+.lead{color:var(--sub);margin:0 0 24px}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font-weight:700;font-size:15px;margin-bottom:8px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:15px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink);border-color:var(--chip-on)}
+.chip:focus-visible,.go:focus-visible,.again:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.count{color:var(--sub);font-size:14px;margin:4px 0 14px}
+.go{width:100%;font:inherit;font-size:18px;font-weight:700;padding:16px;border:0;border-radius:14px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.go:active{transform:scale(.98)}
+.plate{margin-top:22px;background:var(--surface);border:1.5px solid var(--line);border-radius:28px;padding:30px 22px;text-align:center;min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.plate .emoji{font-size:64px;line-height:1}
+.plate .name{font-family:"Black Han Sans","Apple SD Gothic Neo",sans-serif;font-size:38px;line-height:1.25;margin:12px 0 6px;word-break:keep-all}
+.plate .desc{color:var(--sub);margin:0 0 12px;max-width:34ch}
+.tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.tag{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--bg);color:var(--sub)}
+.plate.rolling .name{opacity:.55}
+.again{margin-top:16px;font:inherit;font-size:15px;background:none;border:0;color:var(--sub);text-decoration:underline;cursor:pointer}
+.empty{color:var(--sub)}
+select{font:inherit;font-size:15px;padding:9px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);width:100%}
+select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.map{display:inline-block;margin-top:16px;padding:12px 18px;border-radius:12px;background:#03C75A;color:#fff;font-weight:700;text-decoration:none}
+.map:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.plate.pop{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.95)}to{transform:scale(1)}}}
+</style>
+</head>
+<body>
+<main>
+  <h1>오늘 저녁 뭐 먹지?</h1>
+  <p class="lead">조건을 고르면 그 안에서 하나만 골라드려요. 안 골라도 괜찮아요.</p>
+
+  <fieldset><legend>어떤 음식이 끌려요?</legend><div class="chips" data-group="kind"></div></fieldset>
+  <fieldset><legend>어떤 느낌이 좋아요?</legend><div class="chips" data-group="vibe"></div></fieldset>
+  <fieldset><legend>어떻게 먹을까요?</legend><div class="chips" data-group="mode"></div></fieldset>
+
+  <fieldset><legend>대전 어디서 먹을까요?</legend>
+    <select id="area" aria-label="대전 지역 선택">
+      <option value="">대전 전체</option>
+      <option>둔산동</option>
+      <option>은행동</option>
+      <option>대전역</option>
+      <option>봉명동</option>
+      <option>궁동</option>
+      <option>도안동</option>
+      <option>노은동</option>
+      <option>관평동</option>
+    </select>
+  </fieldset>
+
+  <p class="count" id="count" aria-live="polite"></p>
+  <button class="go" id="go" type="button">저녁 메뉴 추천받기</button>
+
+  <section class="plate" id="plate" aria-live="polite" hidden></section>
+  <div style="text-align:center"><button class="again" id="again" type="button" hidden>이건 별로예요, 다른 메뉴 보기</button></div>
+</main>
+<script>
+var OPTIONS={
+  kind:["한식","중식","일식","양식","분식·치킨","아시안"],
+  vibe:["든든한","가벼운","매콤한","국물 있는","술 한잔"],
+  mode:["집에서","배달·외식"]
+};
+var H="집에서",O="배달·외식";
+// [이름, 이모지, 종류, 느낌[], 방식[], 설명]
+var MENU=[
+["김치찌개","🍲","한식",["든든한","매콤한","국물 있는"],[H,O],"묵은지 넣고 푹 끓인 밥도둑"],
+["된장찌개","🥘","한식",["든든한","국물 있는"],[H,O],"두부와 호박이 가득한 구수한 한 그릇"],
+["제육볶음","🍖","한식",["든든한","매콤한"],[H,O],"불맛 나는 매콤달콤 돼지고기"],
+["비빔밥","🍚","한식",["가벼운"],[H,O],"나물 듬뿍, 고추장은 취향껏"],
+["삼겹살","🥓","한식",["든든한","술 한잔"],[O],"쌈 싸서 한입, 마무리는 된장찌개"],
+["순두부찌개","🍲","한식",["매콤한","국물 있는"],[H,O],"계란 톡 깨 넣은 얼큰한 국물"],
+["닭갈비","🍗","한식",["매콤한","든든한","술 한잔"],[O],"볶음밥까지 먹어야 완성"],
+["쌈밥","🥬","한식",["가벼운","든든한"],[H],"쌈채소에 쌈장 올려 싸 먹기"],
+["부대찌개","🍲","한식",["든든한","매콤한","국물 있는","술 한잔"],[H,O],"햄과 라면사리가 들어간 푸짐한 전골"],
+["냉면","🍜","한식",["가벼운"],[O],"시원한 육수로 깔끔하게"],
+["순대국밥","🥣","한식",["든든한","국물 있는"],[O],"뜨끈한 국물에 밥 말아 한 끼"],
+["짜장면","🍝","중식",["든든한"],[O],"춘장 향 가득, 단무지는 필수"],
+["짬뽕","🍜","중식",["매콤한","국물 있는","든든한"],[O],"해물 넣고 칼칼하게 끓인 국물"],
+["마파두부덮밥","🍛","중식",["매콤한","든든한"],[H,O],"얼얼하고 매콤한 두부 덮밥"],
+["볶음밥","🍳","중식",["든든한"],[H,O],"냉장고 재료로 후딱 볶는 한 접시"],
+["탕수육","🍤","중식",["든든한","술 한잔"],[O],"바삭한 튀김에 새콤달콤 소스"],
+["마라탕","🌶️","중식",["매콤한","국물 있는","든든한"],[O],"좋아하는 재료만 골라 담은 얼얼한 국물"],
+["초밥","🍣","일식",["가벼운"],[O],"신선한 생선으로 깔끔하게"],
+["돈카츠","🍱","일식",["든든한"],[O],"겉은 바삭, 속은 촉촉"],
+["우동","🍜","일식",["국물 있는","가벼운"],[H,O],"따뜻한 국물에 쫄깃한 면발"],
+["라멘","🍜","일식",["국물 있는","든든한"],[O],"진한 육수 한 그릇"],
+["규동","🍚","일식",["든든한"],[H,O],"달큰한 소고기를 올린 덮밥"],
+["연어덮밥","🐟","일식",["가벼운"],[H,O],"신선한 연어에 간장 한 숟갈"],
+["토마토 파스타","🍝","양식",["가벼운","든든한"],[H,O],"새콤한 토마토소스에 마늘 향"],
+["크림 파스타","🍝","양식",["든든한"],[H,O],"꾸덕한 소스에 베이컨과 버섯"],
+["스테이크","🥩","양식",["든든한","술 한잔"],[H,O],"오늘은 기분 좋게 고기 굽기"],
+["피자","🍕","양식",["든든한","술 한잔"],[O],"치즈 쭉 늘어나는 한 판"],
+["샐러드와 닭가슴살","🥗","양식",["가벼운"],[H],"속 편하고 부담 없는 한 끼"],
+["샌드위치","🥪","양식",["가벼운"],[H,O],"빠르게 만들어 가볍게 먹기"],
+["감바스","🦐","양식",["가벼운","술 한잔"],[H],"올리브오일에 새우와 마늘, 바게트 찍어서"],
+["햄버거","🍔","양식",["든든한"],[O],"패티 두툼하게 한 손에 쏙"],
+["떡볶이","🌶️","분식·치킨",["매콤한"],[H,O],"쫀득한 떡에 매콤달콤 양념"],
+["라면과 김밥","🍜","분식·치킨",["매콤한","국물 있는"],[H],"계란 풀고 파 송송, 가장 빠른 저녁"],
+["치킨","🍗","분식·치킨",["든든한","술 한잔"],[O],"반반으로 시킬까요, 양념으로 갈까요"],
+["쌀국수","🍜","아시안",["국물 있는","가벼운"],[O],"향긋한 고수와 맑은 육수"],
+["팟타이","🍤","아시안",["가벼운"],[O],"새콤달콤하게 볶은 태국식 볶음면"],
+["카레","🍛","아시안",["든든한"],[H,O],"큼직한 채소 넣고 밥에 듬뿍"]
+];
+
+var sel={kind:[],vibe:[],mode:[]};
+var recent=[];
+var $=function(id){return document.getElementById(id)};
+
+Object.keys(OPTIONS).forEach(function(g){
+  var box=document.querySelector('[data-group="'+g+'"]');
+  OPTIONS[g].forEach(function(label){
+    var b=document.createElement("button");
+    b.type="button";b.className="chip";b.textContent=label;b.setAttribute("aria-pressed","false");
+    b.onclick=function(){
+      var i=sel[g].indexOf(label);
+      if(i>-1)sel[g].splice(i,1);else sel[g].push(label);
+      b.setAttribute("aria-pressed",i===-1);
+      updateCount();
+    };
+    box.appendChild(b);
+  });
+});
+
+function pool(){
+  return MENU.filter(function(m){
+    var okKind=!sel.kind.length||sel.kind.indexOf(m[2])>-1;
+    var okVibe=!sel.vibe.length||m[3].some(function(v){return sel.vibe.indexOf(v)>-1});
+    var okMode=!sel.mode.length||m[4].some(function(v){return sel.mode.indexOf(v)>-1});
+    return okKind&&okVibe&&okMode;
+  });
+}
+function updateCount(){
+  var n=pool().length;
+  $("count").textContent=n?("조건에 맞는 메뉴 "+n+"개"):"조건에 맞는 메뉴가 없어요. 조건을 하나 풀어보세요.";
+}
+function rand(a){return a[Math.floor(Math.random()*a.length)]}
+
+function show(m,rolling){
+  var p=$("plate");p.hidden=false;
+  p.className="plate"+(rolling?" rolling":" pop");
+  p.innerHTML="";
+  var e=document.createElement("div");e.className="emoji";e.textContent=m[1];
+  var n=document.createElement("div");n.className="name";n.textContent=m[0];
+  p.appendChild(e);p.appendChild(n);
+  if(!rolling){
+    var d=document.createElement("p");d.className="desc";d.textContent=m[5];
+    var t=document.createElement("div");t.className="tags";
+    [m[2]].concat(m[3]).forEach(function(x){var s=document.createElement("span");s.className="tag";s.textContent=x;t.appendChild(s)});
+    p.appendChild(d);p.appendChild(t);
+    var a=document.createElement("a");a.className="map";a.target="_blank";a.rel="noopener noreferrer";
+    var area=$("area").value;
+    a.href="https://map.naver.com/p/search/"+encodeURIComponent("대전 "+(area?area+" ":"")+m[0]);
+    a.textContent="네이버 지도에서 대전 "+(area?area+" ":"")+m[0]+" 식당 보기";
+    p.appendChild(a);
+  }
+}
+
+var timer=null;
+function recommend(){
+  var list=pool();
+  if(!list.length){
+    var p=$("plate");p.hidden=false;p.className="plate";
+    p.innerHTML='<p class="empty">조건에 맞는 메뉴가 없어요.<br>고른 조건을 하나 풀어보세요.</p>';
+    $("again").hidden=true;return;
+  }
+  var fresh=list.filter(function(m){return recent.indexOf(m[0])===-1});
+  var pick=rand(fresh.length?fresh:list);
+  recent.push(pick[0]);
+  if(recent.length>Math.min(6,list.length-1))recent.shift();
+  clearInterval(timer);
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce||list.length===1){show(pick,false);$("again").hidden=false;return;}
+  var ticks=0;
+  timer=setInterval(function(){
+    ticks++;
+    if(ticks>9){clearInterval(timer);show(pick,false);$("again").hidden=false;return;}
+    show(rand(list),true);
+  },80);
+}
+$("go").onclick=recommend;
+$("again").onclick=recommend;
+updateCount();
+</script>
+</body>
+</html>
