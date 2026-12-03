@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30703">(function(){try{var P="app:30703:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>인터랙티브 개념 실험실 - 30703 김남욱</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --accent-green: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --accent-purple: #8b5cf6;
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans KR', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1.1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 1px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: white;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Nav Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      background: var(--surface-alt);
+      padding: 0.35rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 0.55rem 1.1rem;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 1240px;
+      width: 100%;
+      margin: 1.75rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .lab-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .lab-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .lab-header {
+      margin-bottom: 1.25rem;
+    }
+
+    .lab-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .lab-header h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .lab-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 0.2rem;
+    }
+
+    /* Grid Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Canvas Wrapper */
+    .canvas-box {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Controls */
+    .control-group {
+      margin-bottom: 1.15rem;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .val-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.12rem 0.55rem;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .btn {
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-alt);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-accent {
+      background: var(--accent-green);
+      color: #ffffff;
+      border-color: var(--accent-green);
+    }
+
+    .btn-accent:hover {
+      filter: brightness(0.95);
+    }
+
+    .btn.active-preset {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Info Metrics Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .metric-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+    }
+
+    .metric-box .m-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .metric-box .m-val {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      margin-top: 0.15rem;
+    }
+
+    .formula-banner {
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    /* Mission Card */
+    .mission-card {
+      margin-top: 1.5rem;
+      background: linear-gradient(to right, #f8fafc, #eff6ff);
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.4rem;
+    }
+
+    .mission-card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .mission-card p {
+      font-size: 0.93rem;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+    }
+
+    .hint-box {
+      display: none;
+      margin-top: 0.75rem;
+      padding: 0.85rem 1rem;
+      background: #ffffff;
+      border: 1px dashed #93c5fd;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .hint-box.show {
+      display: block;
+    }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.75rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      margin-top: 2.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">🔬</div>
+        <div>
+          <h1>인터랙티브 개념 실험실</h1>
+          <span>Interactive Concept Lab · 30703 김남욱</span>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="math" role="tab">📐 수학: 이차함수</button>
+        <button class="tab-btn" data-tab="physics" role="tab">🚀 물리: 포물선 운동</button>
+        <button class="tab-btn" data-tab="info" role="tab">💻 정보: 정렬 알고리즘</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 1. 수학 실험실 ==================== -->
+    <section id="tab-math" class="lab-section active">
+      <div class="lab-header">
+        <span class="lab-badge">수학 개념 탐구 · Quadratic Function</span>
+        <h2>이차함수 그래프와 판별식 탐색기</h2>
+        <p>계수 <strong>a, b, c</strong>를 조절하며 포물선의 볼록성, 꼭짓점의 이동, 판별식(D)과 x축 교점 개수의 관계를 직접 관찰해 보세요.</p>
+      </div>
+
+      <div class="workspace">
+        <div class="card">
+          <div class="card-title">
+            <span>좌표평면 시각화</span>
+            <span style="font-size:0.8rem; color:var(--text-muted);">격자 1칸 = 1단위</span>
+          </div>
+          <div class="canvas-box">
+            <canvas id="mathCanvas" width="640" height="440"></canvas>
+          </div>
+          <div class="legend">
+            <div class="legend-item"><span class="dot" style="background:#2563eb;"></span>이차함수 곡선</div>
+            <div class="legend-item"><span class="dot" style="background:#f43f5e;"></span>꼭짓점 (Vertex)</div>
+            <div class="legend-item"><span class="dot" style="background:#10b981;"></span>실근 (x절편)</div>
+            <div class="legend-item"><span class="dot" style="background:#8b5cf6;"></span>대칭축 (Axis)</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">계수 조작 패널</div>
+          <div class="formula-banner" id="mathFormula">y = 1.0x² + 0.0x - 4.0</div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>이차항 계수 (a) — 그래프의 폭과 방향</span>
+              <span class="val-pill" id="valA">1.0</span>
+            </div>
+            <input type="range" id="sliderA" min="-3" max="3" step="0.2" value="1" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>일차항 계수 (b) — 축의 좌우 위치</span>
+              <span class="val-pill" id="valB">0.0</span>
+            </div>
+            <input type="range" id="sliderB" min="-6" max="6" step="0.5" value="0" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>상수항 (c) — y절편 (상하 평행이동)</span>
+              <span class="val-pill" id="valC">-4.0</span>
+            </div>
+            <input type="range" id="sliderC" min="-8" max="8" step="0.5" value="-4" />
+          </div>
+
+          <div class="btn-row">
+            <button class="btn" id="btnMathReset">초기화</button>
+            <button class="btn" id="btnMathPreset1">중근 조건 (D = 0)</button>
+            <button class="btn" id="btnMathPreset2">위로 볼록 (a &lt; 0)</button>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <div class="m-label">꼭짓점 좌표 (p, q)</div>
+              <div class="m-val" id="mathVertex">(0.00, -4.00)</div>
+            </div>
+            <div class="metric-box">
+              <div class="m-label">대칭축의 방정식</div>
+              <div class="m-val" id="mathAxis">x = 0.00</div>
+            </div>
+            <div class="metric-box">
+              <div class="m-label">판별식 D = b² - 4ac</div>
+              <div class="m-val" id="mathDisc">16.00 (D &gt; 0)</div>
+            </div>
+            <div class="metric-box">
+              <div class="m-label">실근 (x축 교점)</div>
+              <div class="m-val" id="mathRoots">x = -2.00, 2.00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mission-card">
+        <h3>🎯 탐구 미션</h3>
+        <p><strong>질문:</strong> 계수 <code>a = 1</code>, <code>b = -4</code>일 때, 그래프가 x축과 딱 한 점에서 접하려면(중근을 가지려면) 상수항 <code>c</code>는 얼마여야 할까요? 슬라이더로 직접 맞춰보고 확인해 보세요!</p>
+        <button class="btn btn-primary" onclick="toggleHint('hintMath')">정답 및 원리 확인하기</button>
+        <div id="hintMath" class="hint-box">
+          <strong>정답: c = 4</strong><br>
+          판별식 <code>D = b² - 4ac = (-4)² - 4(1)(c) = 16 - 4c = 0</code>이므로 <code>c = 4</code>일 때 꼭짓점이 <code>(2, 0)</code>에 위치하며 x축과 한 점에서 접하게 됩니다.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 물리 실험실 ==================== -->
+    <section id="tab-physics" class="lab-section">
+      <div class="lab-header">
+        <span class="lab-badge">물리 개념 탐구 · Projectile Motion</span>
+        <h2>포물선 운동과 속도 벡터 시뮬레이터</h2>
+        <p>발사 각도(θ), 초기 속력(v₀), 행성별 중력 가속도(g)를 설정해 물체의 궤적과 수평·수직 속도 성분의 변화를 관찰해 보세요.</p>
+      </div>
+
+      <div class="workspace">
+        <div class="card">
+          <div class="card-title">
+            <span>운동 궤적 및 벡터 시각화</span>
+            <span id="physTimeDisplay" style="font-size:0.85rem; font-weight:700; color:var(--primary);">경과 시간 t = 0.00 s</span>
+          </div>
+          <div class="canvas-box">
+            <canvas id="physCanvas" width="640" height="420"></canvas>
+          </div>
+          <div class="legend">
+            <div class="legend-item"><span class="dot" style="background:#2563eb;"></span>합성 속도 벡터 (v)</div>
+            <div class="legend-item"><span class="dot" style="background:#10b981;"></span>수평 속도 (vₓ, 등속)</div>
+            <div class="legend-item"><span class="dot" style="background:#f43f5e;"></span>수직 속도 (vᵧ, 등가속도)</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">실험 변수 설정</div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>발사 각도 (θ)</span>
+              <span class="val-pill" id="valAngle">45°</span>
+            </div>
+            <input type="range" id="sliderAngle" min="10" max="85" step="1" value="45" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>초기 속력 (v₀)</span>
+              <span class="val-pill" id="valSpeed">28 m/s</span>
+            </div>
+            <input type="range" id="sliderSpeed" min="10" max="45" step="1" value="28" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>중력 가속도 (g) — 천체 환경 선택</span>
+              <span class="val-pill" id="valGravity">9.8 m/s² (지구)</span>
+            </div>
+            <div class="btn-row" style="margin-top:0.35rem;">
+              <button class="btn active-preset gravity-btn" data-g="9.8" data-name="지구">🌍 지구 (9.8)</button>
+              <button class="btn gravity-btn" data-g="1.62" data-name="달">🌕 달 (1.62)</button>
+              <button class="btn gravity-btn" data-g="3.72" data-name="화성">🔴 화성 (3.72)</button>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btnLaunch">🚀 발사하기</button>
+            <button class="btn" id="btnPhysPause">일시정지 / 재개</button>
+            <button class="btn" id="btnPhysClear">궤적 지우기</button>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <div class="m-label">최고 도달 높이 (H)</div>
+              <div class="m-val" id="physMaxH">20.00 m</div>
+            </div>
+            <div class="metric-box">
+              <div class="m-label">수평 도달 거리 (R)</div>
+              <div class="m-val" id="physRange">80.00 m</div>
+            </div>
+            <div class="metric-box">
+              <div class="m-label">총 체공 시간 (T)</div>
+              <div class="m-val" id="physFlightTime">4.04 s</div>
+            </div>
+            <div class="metric-box">
+              <div class="m-label">현재 위치 (x, y)</div>
+              <div class="m-val" id="physPos">(0.0, 0.0) m</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mission-card">
+        <h3>🎯 탐구 미션</h3>
+        <p><strong>질문:</strong> 공기 저항이 없을 때, 같은 초기 속력(예: 28 m/s)으로 <strong>30°</strong>로 발사한 경우와 <strong>60°</strong>로 발사한 경우의 <strong>수평 도달 거리(R)</strong>를 비교해 보세요. 어떤 결과가 나타나나요?</p>
+        <button class="btn btn-primary" onclick="toggleHint('hintPhys')">정답 및 원리 확인하기</button>
+        <div id="hintPhys" class="hint-box">
+          <strong>정답: 두 각도의 수평 도달 거리가 서로 같습니다!</strong><br>
+          수평 도달 거리 공식 <code>R = (v₀² · sin(2θ)) / g</code>에서 <code>sin(60°) = sin(120°)</code>이므로, 합이 90°가 되는 두 각도(여각 관계: 30°와 60°, 20°와 70° 등)는 동일한 수평 거리에 떨어지며, <strong>45°</strong>일 때 최대 거리가 됩니다.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 정보 실험실 ==================== -->
+    <section id="tab-info" class="lab-section">
+      <div class="lab-header">
+        <span class="lab-badge">정보 개념 탐구 · Sorting Algorithms</span>
+        <h2>정렬 알고리즘 동작 원리 시각화</h2>
+        <p>버블 정렬, 선택 정렬, 삽입 정렬이 데이터를 비교하고 자리를 바꾸는 과정을 단계별로 실행하며 시간 복잡도와 연산 횟수를 비교해 보세요.</p>
+      </div>
+
+      <div class="workspace">
+        <div class="card">
+          <div class="card-title">
+            <span>데이터 배열 막대 시각화</span>
+            <span id="sortStatusText" style="font-size:0.85rem; font-weight:700; color:var(--primary);">대기 중</span>
+          </div>
+          <div class="canvas-box">
+            <canvas id="sortCanvas" width="640" height="380"></canvas>
+          </div>
+          <div class="legend">
+            <div class="legend-item"><span class="dot" style="background:#3b82f6;"></span>정렬 전 원소</div>
+            <div class="legend-item"><span class="dot" style="background:#f59e0b;"></span>현재 비교 중</div>
+            <div class="legend-item"><span class="dot" style="background:#f43f5e;"></span>위치 교환 (Swap)</div>
+            <div class="legend-item"><span class="dot" style="background:#10b981;"></span>정렬 완료</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">알고리즘 제어 패널</div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>정렬 알고리즘 선택</span>
+              <span class="val-pill" id="algoComplexity">시간복잡도: O(n²)</span>
+            </div>
+            <div class="btn-row" style="margin-top:0.35rem;">
+              <button class="btn active-preset algo-btn" data-algo="bubble">버블 정렬 (Bubble)</button>
+              <button class="btn algo-btn" data-algo="selection">선택 정렬 (Selection)</button>
+              <button class="btn algo-btn" data-algo="insertion">삽입 정렬 (Insertion)</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>데이터 개수 (n)</span>
+              <span class="val-pill" id="valArraySize">16개</span>
+            </div>
+            <input type="range" id="sliderArraySize" min="6" max="30" step="1" value="16" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>실행 속도</span>
+              <span class="val-pill" id="valSortSpeed">보통</span>
+            </div>
+            <input type="range" id="sliderSortSpeed" min="1" max="5" step="1" value="3" />
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btnSortStart">▶ 자동 정렬 시작</button>
+            <button class="btn" id="btnSortStep">⏭ 한 단계씩 실행</button>
+            <button class="btn" id="btnSortShuffle">🔀 새 배열 생성</button>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <div class="m-label">총 비교 횟수 (Comparisons)</div>
+              <div class="m-val" id="sortCompCount">0 회</div>
+            </div>
+            <div class="metric-box">
+              <div class="m-label">총 교환/이동 횟수 (Swaps)</div>
+              <div class="m-val" id="sortSwapCount">0 회</div>
+            </div>
+          </div>
+
+          <div id="algoDescBox" style="margin-top:1rem; padding:0.85rem; background:var(--surface-alt); border-radius:10px; font-size:0.88rem; color:var(--text-muted);">
+            <strong>버블 정렬(Bubble Sort):</strong> 인접한 두 원소를 차례대로 비교하여 크기가 순서대로 되어 있지 않으면 서로 교환합니다. 가장 큰 값이 거품처럼 맨 뒤로 이동합니다.
+          </div>
+        </div>
+      </div>
+
+      <div class="mission-card">
+        <h3>🎯 탐구 미션</h3>
+        <p><strong>질문:</strong> 데이터 개수를 <strong>20개</strong>로 설정한 뒤, <strong>버블 정렬</strong>과 <strong>선택 정렬</strong>의 '총 교환 횟수'를 비교해 보세요. 왜 선택 정렬의 교환 횟수가 훨씬 적을까요?</p>
+        <button class="btn btn-primary" onclick="toggleHint('hintInfo')">정답 및 원리 확인하기</button>
+        <div id="hintInfo" class="hint-box">
+          <strong>원리 설명:</strong><br>
+          버블 정렬은 비교할 때마다 조건이 맞으면 즉시 인접 원소를 교환하므로 최대 <code>n(n-1)/2</code>번 교환이 일어납니다. 반면 <strong>선택 정렬</strong>은 한 회전(Pass) 동안 최솟값의 위치만 기억해 두었다가 회전이 끝날 때 <strong>딱 1번만 교환</strong>하므로 교환 횟수가 최대 <code>n - 1</code>번으로 매우 적습니다.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    인터랙티브 개념 실험실 (Interactive Concept Lab) · 제작: 30703 김남욱 · 학습용 에듀테크 웹 시뮬레이터
+  </footer>
+
+  <script>
+    // ==================== 공통 탭 전환 및 힌트 토글 ====================
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const labSections = document.querySelectorAll('.lab-section');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        labSections.forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.tab;
+        document.getElementById('tab-' + target).classList.add('active');
+
+        if (target === 'math') drawMath();
+        if (target === 'physics') drawPhysics();
+        if (target === 'info') drawSort();
+      });
+    });
+
+    function toggleHint(id) {
+      const el = document.getElementById(id);
+      el.classList.toggle('show');
+    }
+
+    // ==================== 1. 수학 실험실 로직 ====================
+    const mathCanvas = document.getElementById('mathCanvas');
+    const mCtx = mathCanvas.getContext('2d');
+    const sliderA = document.getElementById('sliderA');
+    const sliderB = document.getElementById('sliderB');
+    const sliderC = document.getElementById('sliderC');
+
+    function updateMath() {
+      let a = parseFloat(sliderA.value);
+      if (Math.abs(a) < 0.05) a = 0.2; // 이차함수 유지
+      const b = parseFloat(sliderB.value);
+      const c = parseFloat(sliderC.value);
+
+      document.getElementById('valA').textContent = a.toFixed(1);
+      document.getElementById('valB').textContent = b.toFixed(1);
+      document.getElementById('valC').textContent = c.toFixed(1);
+
+      const signB = b >= 0 ? `+ ${b.toFixed(1)}` : `- ${Math.abs(b).toFixed(1)}`;
+      const signC = c >= 0 ? `+ ${c.toFixed(1)}` : `- ${Math.abs(c).toFixed(1)}`;
+      document.getElementById('mathFormula').textContent = `y = ${a.toFixed(1)}x² ${signB}x ${signC}`;
+
+      const p = -b / (2 * a);
+      const q = a * p * p + b * p + c;
+      const D = b * b - 4 * a * c;
+
+      document.getElementById('mathVertex').textContent = `(${p.toFixed(2)}, ${q.toFixed(2)})`;
+      document.getElementById('mathAxis').textContent = `x = ${p.toFixed(2)}`;
+
+      let dStatus = D > 0.001 ? 'D > 0 (서로 다른 두 실근)' : (Math.abs(D) <= 0.001 ? 'D = 0 (중근)' : 'D < 0 (실근 없음)');
+      document.getElementById('mathDisc').textContent = `${D.toFixed(2)} · ${dStatus.split(' ')[0]}`;
+
+      if (D > 0.001) {
+        const r1 = (-b - Math.sqrt(D)) / (2 * a);
+        const r2 = (-b + Math.sqrt(D)) / (2 * a);
+        const minR = Math.min(r1, r2);
+        const maxR = Math.max(r1, r2);
+        document.getElementById('mathRoots').textContent = `x = ${minR.toFixed(2)}, ${maxR.toFixed(2)}`;
+      } else if (Math.abs(D) <= 0.001) {
+        document.getElementById('mathRoots').textContent = `x = ${p.toFixed(2)} (중근)`;
+      } else {
+        document.getElementById('mathRoots').textContent = `없음 (허근 2개)`;
+      }
+
+      drawMath(a, b, c, p, q, D);
+    }
+
+    function drawMath(
+      a = parseFloat(sliderA.value) || 1,
+      b = parseFloat(sliderB.value) || 0,
+      c = parseFloat(sliderC.value) || -4
+    ) {
+      if (Math.abs(a) < 0.05) a = 0.2;
+      const p = -b / (2 * a);
+      const q = a * p * p + b * p + c;
+      const D = b * b - 4 * a * c;
+
+      const W = mathCanvas.width;
+      const H = mathCanvas.height;
+      const cx = W / 2;
+      const cy = H / 2;
+      const scale = 32; // 1 unit = 32px
+
+      mCtx.clearRect(0, 0, W, H);
+
+      // Grid lines
+      mCtx.strokeStyle = '#f1f5f9';
+      mCtx.lineWidth = 1;
+      for (let x = cx % scale; x < W; x += scale) {
+        mCtx.beginPath(); mCtx.moveTo(x, 0); mCtx.lineTo(x, H); mCtx.stroke();
+      }
+      for (let y = cy % scale; y < H; y += scale) {
+        mCtx.beginPath(); mCtx.moveTo(0, y); mCtx.lineTo(W, y); mCtx.stroke();
+      }
+
+      // Axes
+      mCtx.strokeStyle = '#94a3b8';
+      mCtx.lineWidth = 1.5;
+      mCtx.beginPath(); mCtx.moveTo(0, cy); mCtx.lineTo(W, cy); mCtx.stroke();
+      mCtx.beginPath(); mCtx.moveTo(cx, 0); mCtx.lineTo(cx, H); mCtx.stroke();
+
+      // Axis ticks & labels
+      mCtx.fillStyle = '#64748b';
+      mCtx.font = '11px sans-serif';
+      for (let i = -9; i <= 9; i++) {
+        if (i === 0) continue;
+        mCtx.fillText(i, cx + i * scale - 4, cy + 14);
+        if (i >= -6 && i <= 6) {
+          mCtx.fillText(i, cx + 6, cy - i * scale + 4);
+        }
+      }
+      mCtx.fillText('O', cx - 12, cy + 14);
+
+      // Symmetry axis (dashed purple)
+      const axisPx = cx + p * scale;
+      mCtx.save();
+      mCtx.strokeStyle = '#8b5cf6';
+      mCtx.setLineDash([5, 5]);
+      mCtx.lineWidth = 1.5;
+      mCtx.beginPath();
+      mCtx.moveTo(axisPx, 0);
+      mCtx.lineTo(axisPx, H);
+      mCtx.stroke();
+      mCtx.restore();
+
+      // Parabola curve
+      mCtx.strokeStyle = '#2563eb';
+      mCtx.lineWidth = 3;
+      mCtx.beginPath();
+      let first = true;
+      for (let px = 0; px <= W; px += 2) {
+        const x = (px - cx) / scale;
+        const y = a * x * x + b * x + c;
+        const py = cy - y * scale;
+        if (py >= -200 && py <= H + 200) {
+          if (first) { mCtx.moveTo(px, py); first = false; }
+          else { mCtx.lineTo(px, py); }
+        }
+      }
+      mCtx.stroke();
+
+      // Roots (x-intercepts)
+      if (D >= -0.001) {
+        const roots = D > 0.001
+          ? [(-b - Math.sqrt(D)) / (2 * a), (-b + Math.sqrt(D)) / (2 * a)]
+          : [p];
+        roots.forEach(r => {
+          const rx = cx + r * scale;
+          mCtx.fillStyle = '#10b981';
+          mCtx.beginPath();
+          mCtx.arc(rx, cy, 6, 0, Math.PI * 2);
+          mCtx.fill();
+          mCtx.strokeStyle = '#ffffff';
+          mCtx.lineWidth = 1.5;
+          mCtx.stroke();
+        });
+      }
+
+      // Vertex point
+      const vx = cx + p * scale;
+      const vy = cy - q * scale;
+      if (vy >= -20 && vy <= H + 20) {
+        mCtx.fillStyle = '#f43f5e';
+        mCtx.beginPath();
+        mCtx.arc(vx, vy, 6.5, 0, Math.PI * 2);
+        mCtx.fill();
+        mCtx.strokeStyle = '#ffffff';
+        mCtx.lineWidth = 1.5;
+        mCtx.stroke();
+
+        mCtx.fillStyle = '#be123c';
+        mCtx.font = 'bold 12px sans-serif';
+        mCtx.fillText(`꼭짓점(${p.toFixed(1)}, ${q.toFixed(1)})`, vx + 10, vy - 8);
+      }
+    }
+
+    [sliderA, sliderB, sliderC].forEach(s => s.addEventListener('input', updateMath));
+    document.getElementById('btnMathReset').addEventListener('click', () => {
+      sliderA.value = 1; sliderB.value = 0; sliderC.value = -4; updateMath();
+    });
+    document.getElementById('btnMathPreset1').addEventListener('click', () => {
+      sliderA.value = 1; sliderB.value = -4; sliderC.value = 4; updateMath();
+    });
+    document.getElementById('btnMathPreset2').addEventListener('click', () => {
+      sliderA.value = -1; sliderB.value = 2; sliderC.value = 3; updateMath();
+    });
+
+    // ==================== 2. 물리 실험실 로직 ====================
+    const physCanvas = document.getElementById('physCanvas');
+    const pCtx = physCanvas.getContext('2d');
+    const sliderAngle = document.getElementById('sliderAngle');
+    const sliderSpeed = document.getElementById('sliderSpeed');
+    let gravity = 9.8;
+    let planetName = '지구';
+
+    let physAnimId = null;
+    let physPaused = false;
+    let simTime = 0;
+    let currentTrail = [];
+    let pastTrails = [];
+
+    function getPhysParams() {
+      const deg = parseFloat(sliderAngle.value);
+      const rad = (deg * Math.PI) / 180;
+      const v0 = parseFloat(sliderSpeed.value);
+      const vx = v0 * Math.cos(rad);
+      const vy0 = v0 * Math.sin(rad);
+      const totalT = (2 * vy0) / gravity;
+      const maxH = (vy0 * vy0) / (2 * gravity);
+      const range = vx * totalT;
+      return { deg, rad, v0, vx, vy0, totalT, maxH, range };
+    }
+
+    function updatePhysMetrics() {
+      const p = getPhysParams();
+      document.getElementById('valAngle').textContent = `${p.deg}°`;
+      document.getElementById('valSpeed').textContent = `${p.v0} m/s`;
+      document.getElementById('valGravity').textContent = `${gravity} m/s² (${planetName})`;
+      document.getElementById('physMaxH').textContent = `${p.maxH.toFixed(2)} m`;
+      document.getElementById('physRange').textContent = `${p.range.toFixed(2)} m`;
+      document.getElementById('physFlightTime').textContent = `${p.totalT.toFixed(2)} s`;
+    }
+
+    function drawArrow(ctx, fromX, fromY, toX, toY, color) {
+      const headlen = 8;
+      const dx = toX - fromX;
+      const dy = toY - fromY;
+      const len = Math.hypot(dx, dy);
+      if (len < 3) return;
+      const angle = Math.atan2(dy, dx);
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(fromX, fromY);
+      ctx.lineTo(toX, toY);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(toX, toY);
+      ctx.lineTo(toX - headlen * Math.cos(angle - Math.PI / 6), toY - headlen * Math.sin(angle - Math.PI / 6));
+      ctx.lineTo(toX - headlen * Math.cos(angle + Math.PI / 6), toY - headlen * Math.sin(angle + Math.PI / 6));
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawPhysics() {
+      const W = physCanvas.width;
+      const H = physCanvas.height;
+      const groundY = H - 42;
+      const originX = 48;
+      const scale = 4.2; // 1 meter = 4.2px
+
+      pCtx.clearRect(0, 0, W, H);
+
+      // Sky & Ground
+      pCtx.fillStyle = '#f8fafc';
+      pCtx.fillRect(0, 0, W, groundY);
+      pCtx.fillStyle = '#e2e8f0';
+      pCtx.fillRect(0, groundY, W, H - groundY);
+      pCtx.strokeStyle = '#94a3b8';
+      pCtx.lineWidth = 2;
+      pCtx.beginPath(); pCtx.moveTo(0, groundY); pCtx.lineTo(W, groundY); pCtx.stroke();
+
+      // Distance markers every 20m
+      pCtx.fillStyle = '#64748b';
+      pCtx.font = '11px sans-serif';
+      for (let m = 0; m <= 130; m += 20) {
+        const gx = originX + m * scale;
+        if (gx > W - 15) break;
+        pCtx.beginPath();
+        pCtx.moveTo(gx, groundY);
+        pCtx.lineTo(gx, groundY + 6);
+        pCtx.stroke();
+        pCtx.fillText(`${m}m`, gx - 10, groundY + 20);
+      }
+
+      // Past trails
+      pastTrails.forEach(tr => {
+        pCtx.save();
+        pCtx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+        pCtx.setLineDash([4, 4]);
+        pCtx.lineWidth = 2;
+        pCtx.beginPath();
+        tr.forEach((pt, idx) => {
+          const px = originX + pt.x * scale;
+          const py = groundY - pt.y * scale;
+          if (idx === 0) pCtx.moveTo(px, py);
+          else pCtx.lineTo(px, py);
+        });
+        pCtx.stroke();
+        pCtx.restore();
+      });
+
+      // Current trail
+      if (currentTrail.length > 1) {
+        pCtx.strokeStyle = '#2563eb';
+        pCtx.lineWidth = 2.5;
+        pCtx.beginPath();
+        currentTrail.forEach((pt, idx) => {
+          const px = originX + pt.x * scale;
+          const py = groundY - pt.y * scale;
+          if (idx === 0) pCtx.moveTo(px, py);
+          else pCtx.lineTo(px, py);
+        });
+        pCtx.stroke();
+      }
+
+      const p = getPhysParams();
+      const x = p.vx * simTime;
+      const y = Math.max(0, p.vy0 * simTime - 0.5 * gravity * simTime * simTime);
+      const vy = p.vy0 - gravity * simTime;
+
+      const ballX = originX + x * scale;
+      const ballY = groundY - y * scale;
+
+      // Launcher barrel preview when simTime === 0
+      if (simTime === 0) {
+        const barrelLen = 34;
+        pCtx.save();
+        pCtx.strokeStyle = '#334155';
+        pCtx.lineWidth = 8;
+        pCtx.lineCap = 'round';
+        pCtx.beginPath();
+        pCtx.moveTo(originX, groundY);
+        pCtx.lineTo(originX + barrelLen * Math.cos(p.rad), groundY - barrelLen * Math.sin(p.rad));
+        pCtx.stroke();
+        pCtx.restore();
+      }
+
+      // Ball
+      pCtx.fillStyle = '#1e293b';
+      pCtx.beginPath();
+      pCtx.arc(ballX, ballY, 7, 0, Math.PI * 2);
+      pCtx.fill();
+
+      // Velocity Vectors (scaled for visibility)
+      const vScale = 1.6;
+      drawArrow(pCtx, ballX, ballY, ballX + p.vx * vScale, ballY, '#10b981'); // vx
+      drawArrow(pCtx, ballX, ballY, ballX, ballY - vy * vScale, '#f43f5e'); // vy
+      drawArrow(pCtx, ballX, ballY, ballX + p.vx * vScale, ballY - vy * vScale, '#2563eb'); // v total
+
+      document.getElementById('physTimeDisplay').textContent = `경과 시간 t = ${simTime.toFixed(2)} s`;
+      document.getElementById('physPos').textContent = `(${x.toFixed(1)}, ${y.toFixed(1)}) m`;
+    }
+
+    function launchProjectile() {
+      if (physAnimId) cancelAnimationFrame(physAnimId);
+      if (currentTrail.length > 2) {
+        pastTrails.push([...currentTrail]);
+        if (pastTrails.length > 4) pastTrails.shift();
+      }
+      simTime = 0;
+      currentTrail = [{ x: 0, y: 0 }];
+      physPaused = false;
+
+      let lastTimestamp = null;
+      function step(timestamp) {
+        if (!lastTimestamp) lastTimestamp = timestamp;
+        const dt = (timestamp - lastTimestamp) / 1000;
+        lastTimestamp = timestamp;
+
+        if (!physPaused) {
+          const p = getPhysParams();
+          simTime += dt * 1.35; // 약간 빠르게 시각적 몰입감 제공
+          if (simTime >= p.totalT) {
+            simTime = p.totalT;
+            currentTrail.push({ x: p.range, y: 0 });
+            drawPhysics();
+            physAnimId = null;
+            return;
+          }
+          const x = p.vx * simTime;
+          const y = p.vy0 * simTime - 0.5 * gravity * simTime * simTime;
+          currentTrail.push({ x, y });
+          drawPhysics();
+        }
+        physAnimId = requestAnimationFrame(step);
+      }
+      physAnimId = requestAnimationFrame(step);
+    }
+
+    sliderAngle.addEventListener('input', () => {
+      if (!physAnimId) { simTime = 0; currentTrail = []; }
+      updatePhysMetrics();
+      drawPhysics();
+    });
+    sliderSpeed.addEventListener('input', () => {
+      if (!physAnimId) { simTime = 0; currentTrail = []; }
+      updatePhysMetrics();
+      drawPhysics();
+    });
+
+    document.querySelectorAll('.gravity-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.gravity-btn').forEach(b => b.classList.remove('active-preset'));
+        btn.classList.add('active-preset');
+        gravity = parseFloat(btn.dataset.g);
+        planetName = btn.dataset.name;
+        if (!physAnimId) { simTime = 0; currentTrail = []; }
+        updatePhysMetrics();
+        drawPhysics();
+      });
+    });
+
+    document.getElementById('btnLaunch').addEventListener('click', launchProjectile);
+    document.getElementById('btnPhysPause').addEventListener('click', () => {
+      physPaused = !physPaused;
+    });
+    document.getElementById('btnPhysClear').addEventListener('click', () => {
+      if (physAnimId) cancelAnimationFrame(physAnimId);
+      physAnimId = null;
+      simTime = 0;
+      currentTrail = [];
+      pastTrails = [];
+      drawPhysics();
+    });
+
+    // ==================== 3. 정보 실험실 (정렬 시각화) 로직 ====================
+    const sortCanvas = document.getElementById('sortCanvas');
+    const sCtx = sortCanvas.getContext('2d');
+    const sliderArraySize = document.getElementById('sliderArraySize');
+    const sliderSortSpeed = document.getElementById('sliderSortSpeed');
+
+    let sortArray = [];
+    let currentAlgo = 'bubble';
+    let sortSteps = [];
+    let stepIndex = 0;
+    let sortTimer = null;
+    let compCount = 0;
+    let swapCount = 0;
+
+    const algoDescriptions = {
+      bubble: '<strong>버블 정렬(Bubble Sort):</strong> 인접한 두 원소를 차례대로 비교하여 크기가 순서대로 되어 있지 않으면 서로 교환합니다. 가장 큰 값이 거품처럼 맨 뒤로 이동합니다.',
+      selection: '<strong>선택 정렬(Selection Sort):</strong> 정렬되지 않은 구간에서 가장 작은 원소를 찾아 맨 앞의 원소와 교환합니다. 교환 횟수가 적은 것이 특징입니다.',
+      insertion: '<strong>삽입 정렬(Insertion Sort):</strong> 앞에서부터 차례대로 이미 정렬된 배열 부분과 비교하여, 자신의 올바른 위치를 찾아 삽입하는 방식입니다.'
+    };
+
+    function generateArray() {
+      stopSortTimer();
+      const size = parseInt(sliderArraySize.value);
+      document.getElementById('valArraySize').textContent = `${size}개`;
+      sortArray = [];
+      for (let i = 0; i < size; i++) {
+        sortArray.push(Math.floor(Math.random() * 85) + 12);
+      }
+      compCount = 0;
+      swapCount = 0;
+      stepIndex = 0;
+      buildSortSteps();
+      updateSortCounters();
+      document.getElementById('sortStatusText').textContent = '준비 완료';
+      drawSort();
+    }
+
+    function buildSortSteps() {
+      const arr = [...sortArray];
+      const n = arr.length;
+      sortSteps = [];
+      let sortedSet = new Set();
+
+      if (currentAlgo === 'bubble') {
+        for (let i = 0; i < n - 1; i++) {
+          for (let j = 0; j < n - 1 - i; j++) {
+            sortSteps.push({ arr: [...arr], compare: [j, j + 1], swap: [], sorted: new Set(sortedSet), type: 'comp' });
+            if (arr[j] > arr[j + 1]) {
+              [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+              sortSteps.push({ arr: [...arr], compare: [], swap: [j, j + 1], sorted: new Set(sortedSet), type: 'swap' });
+            }
+          }
+          sortedSet.add(n - 1 - i);
+        }
+        sortedSet.add(0);
+      } else if (currentAlgo === 'selection') {
+        for (let i = 0; i < n - 1; i++) {
+          let minIdx = i;
+          for (let j = i + 1; j < n; j++) {
+            sortSteps.push({ arr: [...arr], compare: [minIdx, j], swap: [], sorted: new Set(sortedSet), type: 'comp' });
+            if (arr[j] < arr[minIdx]) {
+              minIdx = j;
+            }
+          }
+          if (minIdx !== i) {
+            [arr[i], arr[minIdx]] = [arr[minIdx], arr[i]];
+            sortSteps.push({ arr: [...arr], compare: [], swap: [i, minIdx], sorted: new Set(sortedSet), type: 'swap' });
+          }
+          sortedSet.add(i);
+        }
+        sortedSet.add(n - 1);
+      } else if (currentAlgo === 'insertion') {
+        sortedSet.add(0);
+        for (let i = 1; i < n; i++) {
+          let j = i;
+          while (j > 0) {
+            sortSteps.push({ arr: [...arr], compare: [j - 1, j], swap: [], sorted: new Set(sortedSet), type: 'comp' });
+            if (arr[j - 1] > arr[j]) {
+              [arr[j - 1], arr[j]] = [arr[j], arr[j - 1]];
+              sortSteps.push({ arr: [...arr], compare: [], swap: [j - 1, j], sorted: new Set(sortedSet), type: 'swap' });
+              j--;
+            } else {
+              break;
+            }
+          }
+          for (let k = 0; k <= i; k++) sortedSet.add(k);
+        }
+      }
+      sortSteps.push({ arr: [...arr], compare: [], swap: [], sorted: new Set(Array.from({ length: n }, (_, k) => k)), type: 'done' });
+    }
+
+    function drawSort(state = null) {
+      const W = sortCanvas.width;
+      const H = sortCanvas.height;
+      sCtx.clearRect(0, 0, W, H);
+
+      const arr = state ? state.arr : sortArray;
+      const compare = state ? state.compare : [];
+      const swap = state ? state.swap : [];
+      const sorted = state ? state.sorted : new Set();
+
+      const n = arr.length;
+      const padX = 28;
+      const padBottom = 34;
+      const usableW = W - padX * 2;
+      const gap = 6;
+      const barW = Math.max(8, (usableW - gap * (n - 1)) / n);
+      const maxVal = 100;
+
+      arr.forEach((val, idx) => {
+        const barH = ((H - 65) * val) / maxVal;
+        const x = padX + idx * (barW + gap);
+        const y = H - padBottom - barH;
+
+        let color = '#3b82f6'; // default blue
+        if (sorted.has(idx)) color = '#10b981'; // green
+        if (compare.includes(idx)) color = '#f59e0b'; // amber
+        if (swap.includes(idx)) color = '#f43f5e'; // rose
+
+        sCtx.fillStyle = color;
+        sCtx.beginPath();
+        sCtx.roundRect(x, y, barW, barH, [5, 5, 0, 0]);
+        sCtx.fill();
+
+        if (n <= 22) {
+          sCtx.fillStyle = '#334155';
+          sCtx.font = 'bold 11px monospace';
+          sCtx.textAlign = 'center';
+          sCtx.fillText(val, x + barW / 2, y - 6);
+        }
+      });
+      sCtx.textAlign = 'start';
+    }
+
+    function updateSortCounters() {
+      document.getElementById('sortCompCount').textContent = `${compCount} 회`;
+      document.getElementById('sortSwapCount').textContent = `${swapCount} 회`;
+    }
+
+    function executeOneStep() {
+      if (stepIndex >= sortSteps.length) {
+        stopSortTimer();
+        document.getElementById('sortStatusText').textContent = '정렬 완료!';
+        return false;
+      }
+      const st = sortSteps[stepIndex];
+      if (st.type === 'comp') compCount++;
+      if (st.type === 'swap') swapCount++;
+      updateSortCounters();
+      drawSort(st);
+      stepIndex++;
+
+      if (st.type === 'done') {
+        stopSortTimer();
+        document.getElementById('sortStatusText').textContent = '정렬 완료!';
+        return false;
+      } else {
+        document.getElementById('sortStatusText').textContent = `진행 중 (${stepIndex}/${sortSteps.length})`;
+        return true;
+      }
+    }
+
+    function stopSortTimer() {
+      if (sortTimer) {
+        clearInterval(sortTimer);
+        sortTimer = null;
+      }
+    }
+
+    function getSortDelay() {
+      const sp = parseInt(sliderSortSpeed.value);
+      const map = { 1: 420, 2: 220, 3: 110, 4: 45, 5: 16 };
+      const labels = { 1: '매우 느림', 2: '느림', 3: '보통', 4: '빠름', 5: '매우 빠름' };
+      document.getElementById('valSortSpeed').textContent = labels[sp];
+      return map[sp];
+    }
+
+    document.querySelectorAll('.algo-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.algo-btn').forEach(b => b.classList.remove('active-preset'));
+        btn.classList.add('active-preset');
+        currentAlgo = btn.dataset.algo;
+        document.getElementById('algoDescBox').innerHTML = algoDescriptions[currentAlgo];
+        generateArray();
+      });
+    });
+
+    sliderArraySize.addEventListener('input', generateArray);
+    sliderSortSpeed.addEventListener('input', () => {
+      const delay = getSortDelay();
+      if (sortTimer) {
+        stopSortTimer();
+        sortTimer = setInterval(executeOneStep, delay);
+      }
+    });
+
+    document.getElementById('btnSortStart').addEventListener('click', () => {
+      if (stepIndex >= sortSteps.length) {
+        stepIndex = 0; compCount = 0; swapCount = 0; updateSortCounters();
+      }
+      stopSortTimer();
+      sortTimer = setInterval(executeOneStep, getSortDelay());
+    });
+
+    document.getElementById('btnSortStep').addEventListener('click', () => {
+      stopSortTimer();
+      executeOneStep();
+    });
+
+    document.getElementById('btnSortShuffle').addEventListener('click', generateArray);
+
+    // 초기 렌더링 실행
+    updateMath();
+    updatePhysMetrics();
+    drawPhysics();
+    getSortDelay();
+    generateArray();
+  </script>
+</body>
+</html>
