@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30704">(function(){try{var P="app:30704:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오늘의 한마디</title>
+<style>
+:root{--bg:#faf6ef;--card:#fff;--ink:#2b2a33;--sub:#7a7685;--acc:#c0562f;--acc2:#f3e3d6;--line:#e8dfd2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1b22;--card:#2a2731;--ink:#f1ede6;--sub:#a19cae;--acc:#f0895f;--acc2:#3a2f2b;--line:#3a3642;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1b22;--card:#2a2731;--ink:#f1ede6;--sub:#a19cae;--acc:#f0895f;--acc2:#3a2f2b;--line:#3a3642;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif KR","Apple SD Gothic Neo","Malgun Gothic",serif;min-height:100vh}
+#app{max-width:480px;margin:0 auto;padding:24px 18px 40px}
+h1{font-size:24px;margin:8px 0 4px;text-align:center}
+.sub{color:var(--sub);text-align:center;font-size:14px;margin:0 0 22px}
+.menu{display:grid;gap:12px}
+.menu button{display:flex;align-items:center;gap:14px;text-align:left;width:100%;padding:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;font:inherit;font-size:17px;cursor:pointer}
+.menu button:active{transform:scale(.98)}
+.menu .ic{font-size:28px}.menu small{display:block;color:var(--sub);font-size:13px;margin-top:2px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.back{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}
+.top h2{margin:0;font-size:19px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 20px;text-align:center;line-height:1.7}
+.big{font-size:20px;margin:0 0 12px}.by{color:var(--sub);font-size:14px}
+.btn{margin-top:18px;width:100%;padding:15px;border:0;border-radius:14px;background:var(--acc);color:#fff;font:inherit;font-size:16px;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.tag{display:inline-block;background:var(--acc2);color:var(--acc);padding:4px 12px;border-radius:999px;font-size:13px;margin-bottom:12px}
+.cookie{font-size:92px;cursor:pointer;background:none;border:0;padding:0;transition:transform .2s}
+.cookie.crack{animation:shake .5s}
+@keyframes shake{25%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}75%{transform:rotate(-8deg)}}
+.paper{background:#fff8dc;color:#4a3b17;border:1px dashed #d8b45c;border-radius:10px;padding:16px;margin-top:10px}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tabs button{flex:1;padding:10px 4px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;font-size:14px;cursor:pointer}
+.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;line-height:1.6}
+.item .d{color:var(--sub);font-size:12px;margin-bottom:4px}
+.empty{text-align:center;color:var(--sub);padding:40px 0}
+.cnt{color:var(--sub);font-size:13px;text-align:center;margin-top:10px}
+textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;resize:none;outline:none}
+textarea:focus{border-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 16px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.prob{font-size:34px;font-weight:800;color:#c0392b}
+.bar{height:10px;background:#eadfb8;border-radius:99px;overflow:hidden;margin:8px 0 14px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff9f1c,#ef476f);border-radius:99px}
+.lucky{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-top:12px;padding-top:10px;border-top:1px dashed #d8b45c}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const QUOTES=[
+["천 리 길도 한 걸음부터 시작된다.","노자"],["너 자신을 알라.","소크라테스"],["시작이 반이다.","아리스토텔레스"],
+["가장 큰 영광은 한 번도 실패하지 않음이 아니라, 실패할 때마다 다시 일어서는 데 있다.","공자"],
+["배우고 때때로 익히면 또한 기쁘지 아니한가.","공자"],["삶이 있는 한 희망은 있다.","키케로"],
+["오늘 할 수 있는 일을 내일로 미루지 마라.","벤저민 프랭클린"],["가장 어두운 밤도 끝나고 해는 떠오른다.","빅토르 위고"],
+["할 수 있다고 믿든 할 수 없다고 믿든, 당신이 믿는 대로 될 것이다.","헨리 포드"],
+["위대한 일을 하는 유일한 방법은 그 일을 사랑하는 것이다.","스티브 잡스"],["인내는 쓰다. 그러나 그 열매는 달다.","루소"],
+["세상에서 변하지 않는 유일한 것은 변화다.","헤라클레이토스"],["행동은 모든 성공의 기본 열쇠다.","파블로 피카소"],
+["한 번도 실수해 본 적 없는 사람은 새로운 것을 시도해 본 적이 없는 사람이다.","알베르트 아인슈타인"],
+["지혜는 경험의 딸이다.","레오나르도 다 빈치"],["용기란 두려움이 없는 것이 아니라, 두려움을 이겨내는 것이다.","넬슨 만델라"],
+["우리가 두려워해야 할 유일한 것은 두려움 그 자체다.","프랭클린 루스벨트"],["사랑받고 싶다면 사랑하라.","세네카"],
+["미래는 당신이 오늘 무엇을 하는가에 달려 있다.","마하트마 간디"],["눈물 젖은 빵을 먹어 보지 않은 사람은 인생의 참맛을 모른다.","괴테"],
+["꿈을 계속 간직하고 있으면 반드시 실현할 때가 온다.","괴테"],["천재는 1%의 영감과 99%의 노력으로 이루어진다.","토머스 에디슨"],
+["나는 생각한다, 고로 존재한다.","르네 데카르트"],["아는 것을 안다고 하고 모르는 것을 모른다고 하는 것, 이것이 아는 것이다.","공자"],
+["작은 기회로부터 종종 위대한 업적이 시작된다.","데모스테네스"],["행복은 습관이다. 그것을 몸에 지니라.","엘버트 허버드"],
+["낭비한 시간에 대한 후회는 더 큰 시간 낭비다.","메이슨 쿨리"],["승리는 가장 끈기 있는 사람에게 돌아간다.","나폴레옹"]
+];
+const ADVICE=[
+["씨앗","지금 보이는 게 없어도 땅속에서는 뿌리가 자라고 있어요. 결과가 없다고 조급해하지 말고 물 주는 일을 멈추지 마세요."],
+["파도","파도는 밀려갔다 다시 밀려와요. 오늘 물러났다고 끝이 아니에요. 다음 파도를 타면 됩니다."],
+["등산","정상만 보면 숨이 차지만, 발밑의 한 걸음만 보면 가벼워져요. 오늘은 한 걸음만 생각해 보세요."],
+["강물","강물은 바위를 만나면 부수지 않고 돌아서 흘러요. 막힌 길 앞에서는 힘 대신 방향을 바꿔 보세요."],
+["나무의 뿌리","큰 나무일수록 보이지 않는 곳에 깊은 뿌리가 있어요. 남들이 모르는 준비의 시간도 소중해요."],
+["퍼즐","한 조각만 보면 무슨 그림인지 알 수 없어요. 지금 이해되지 않는 일도 나중에 전체 그림 속에서 맞아떨어질 거예요."],
+["요리","불을 세게 한다고 음식이 빨리 익지는 않아요. 충분히 뜸을 들이는 시간이 맛을 만들어요."],
+["등대","폭풍우 속에서도 등대는 제자리를 지켜요. 흔들리는 날에는 나만의 기준 하나를 붙잡으세요."],
+["계절","겨울이 길어 보여도 봄은 반드시 와요. 지금은 쉬며 힘을 모으는 계절일 수 있어요."],
+["벽돌 쌓기","대성당도 벽돌 하나에서 시작했어요. 오늘 쌓은 한 장이 내일의 벽이 됩니다."],
+["연","연은 맞바람이 불 때 가장 높이 올라요. 지금의 저항이 당신을 띄우는 힘일 수도 있어요."],
+["시계태엽","쉬지 않고 돌기만 하면 태엽은 풀려요. 가끔은 멈춰서 다시 감아 주는 시간이 필요해요."]
+];
+const COOKIES=[
+"뜻밖의 곳에서 반가운 소식이 찾아옵니다.","오늘 건넨 작은 친절이 큰 행운으로 돌아옵니다.","망설이던 일, 이번 주에 시작해 보세요.",
+"당신의 웃음이 누군가의 하루를 바꿉니다.","곧 오랜 친구에게서 연락이 옵니다.","지금 하는 고민은 곧 가벼워집니다.",
+"새로운 만남이 좋은 인연이 됩니다.","오늘은 평소 가지 않던 길에 행운이 숨어 있어요.","노력의 결실이 생각보다 가까이 와 있습니다.",
+"맛있는 음식이 오늘의 행운을 불러옵니다.","잠깐의 휴식이 좋은 아이디어를 가져다줍니다.","당신은 생각보다 훨씬 잘하고 있어요.",
+"기다리던 대답이 좋은 방향으로 옵니다.","작은 용기 하나가 큰 문을 엽니다.","오늘 밤은 편안한 잠이 보장됩니다."
+];
+const KEY="dailyAppV1";
+let S={quotes:[],advice:[],fortunes:[],lastAdvice:-1};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const today=()=>{const d=new Date();return d.getFullYear()+"."+String(d.getMonth()+1).padStart(2,"0")+"."+String(d.getDate()).padStart(2,"0")};
+const $=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const hdr=t=>`<div class="top"><button class="back" data-go="menu">← 메뉴</button><h2>${t}</h2></div>`;
+let tab="quotes",cur=null,cookieState=null;
+
+function menu(){
+$.innerHTML=`<h1>오늘의 한마디</h1><p class="sub">하나를 눌러 시작하세요</p>
+<div class="menu">
+<button data-go="quote"><span class="ic">📜</span><span>하루의 명언<small>한 번 본 명언은 다시 나오지 않아요</small></span></button>
+<button data-go="advice"><span class="ic">🌱</span><span>조언<small>고민을 적으면 맞춤 조언을 드려요</small></span></button>
+<button data-go="cookie"><span class="ic">🥠</span><span>포춘쿠키<small>쿠키를 눌러 깨 보세요</small></span></button>
+<button data-go="records"><span class="ic">📒</span><span>기록<small>지금까지 받은 메시지 모아보기</small></span></button>
+</div>`;}
+
+function quote(){
+const seen=new Set(S.quotes.map(q=>q.text).concat(S.seenQ||[]));
+const left=QUOTES.filter(q=>!seen.has(q[0])).length;
+$.innerHTML=hdr("하루의 명언")+`<div class="card">`+(cur&&cur.type==="quote"
+?`<span class="tag">${cur.date}</span><p class="big">“${esc(cur.text)}”</p><div class="by">— ${esc(cur.by)}</div>`
+:`<p class="big">📜</p><div class="by">버튼을 눌러 새로운 명언을 받아보세요</div>`)+
+`<button class="btn" data-act="newQuote" ${left?"":"disabled"}>${left?"새 명언 받기":"모든 명언을 만났어요"}</button>
+<div class="cnt">남은 새 명언 ${left}개 · 만난 명언 ${seen.size}개</div></div>`;}
+
+function newQuote(){
+const seen=new Set(S.quotes.map(q=>q.text).concat(S.seenQ||[]));
+const pool=QUOTES.filter(q=>!seen.has(q[0]));
+if(!pool.length)return;
+const q=pool[Math.floor(Math.random()*pool.length)];
+const item={text:q[0],by:q[1],date:today()};
+S.quotes.unshift(item);save();cur=Object.assign({type:"quote"},item);quote();}
+
+function advice(){
+$.innerHTML=hdr("비유를 통한 조언")+`<div class="card">`+(cur&&cur.type==="advice"
+?`<span class="tag">${esc(cur.title)}</span><p class="big">${esc(cur.text)}</p>`
+:`<p class="big">🌱</p><div class="by">버튼을 눌러 오늘의 비유를 받아보세요</div>`)+
+`<button class="btn" data-act="newAdvice">비유 조언 받기</button><div class="cnt">같은 비유는 연속으로 나오지 않아요</div></div>`;}
+
+function newAdvice(){
+let i;do{i=Math.floor(Math.random()*ADVICE.length)}while(i===S.lastAdvice&&ADVICE.length>1);
+S.lastAdvice=i;const item={title:ADVICE[i][0],text:ADVICE[i][1],date:today()};
+S.advice.unshift(item);save();cur=Object.assign({type:"advice"},item);advice();}
+
+var cTopic="";
+const TOPICS=["연애","일·진로","공부","돈","건강"];
+const LC=["코랄 핑크","미드나잇 블루","샴페인 골드","에메랄드 그린","라벤더 퍼플","웜 화이트"];
+function cookie(){
+const chips=TOPICS.map(t=>`<button class="chip ${cTopic===t?"on":""}" data-topic="${t}">${t}</button>`).join("");
+$.innerHTML=hdr("포춘쿠키")+`<div class="card">`+(cookieState
+?`<div style="font-size:64px">🥠</div><div class="paper"><div>${esc(cookieState.topic||"오늘의 시도")} 성공 확률</div><div class="prob">${cookieState.prob}%</div><div class="bar"><i style="width:${cookieState.prob}%"></i></div><p>${esc(cookieState.text)}</p><div class="lucky"><span>행운의 색: ${cookieState.color}</span><span>행운의 숫자: ${cookieState.num}</span></div></div><button class="btn" data-act="again">새 쿠키 받기</button>`
+:`<div class="by">고민 주제를 골라 보세요 (선택)</div><div class="chips">${chips}</div><button class="cookie" id="ck" data-act="crack" aria-label="쿠키 깨기">🥠</button><div class="by">쿠키를 눌러 깨 보세요</div>`)+`</div>`;}
+
+function crack(){
+const el=document.getElementById("ck");if(el)el.classList.add("crack");
+setTimeout(()=>{const R=n=>Math.floor(Math.random()*n);
+const f={text:COOKIES[R(COOKIES.length)],prob:40+R(59),topic:cTopic,color:LC[R(LC.length)],num:1+R(99),date:today()};
+cookieState=f;S.fortunes.unshift(f);save();cookie();},450);}
+
+function records(){
+const list=tab==="quotes"?S.quotes:tab==="advice"?S.advice:S.fortunes;
+const body=list.length?list.map(r=>`<div class="item"><div class="d">${r.date}${r.title?" · "+esc(r.title):""}</div>${r.worry?`<div class="by">고민: ${esc(r.worry)}</div>`:""}${tab==="quotes"?`“${esc(r.text)}”<div class="by">— ${esc(r.by)}</div>`:esc(r.text)+(r.prob?`<div class="by">${esc(r.topic||"오늘의 시도")} 성공 확률 ${r.prob}% · 행운의 색 ${r.color} · 숫자 ${r.num}</div>`:"")}</div>`).join(""):`<div class="empty">아직 기록이 없어요</div>`;
+const t=(k,n)=>`<button class="${tab===k?"on":""}" data-tab="${k}">${n}</button>`;
+$.innerHTML=hdr("기록")+`<div class="tabs">${t("quotes","명언 "+S.quotes.length)}${t("advice","조언 "+S.advice.length)}${t("fortunes","쿠키 "+S.fortunes.length)}</div>`+body+resetUI();}
+
+var adviceInput="",adviceLoading=false,adviceErr="";
+function advice(){
+const body=adviceLoading?`<div class="by">당신의 이야기를 비유로 풀어 쓰는 중…</div>`:(cur&&cur.type==="advice"?`<span class="tag">${esc(cur.title)}</span><p class="big">${esc(cur.text)}</p>`:"");
+$.innerHTML=hdr("조언")+`<div class="card"><div class="by" style="margin-bottom:10px">요즘 고민이나 상황을 적어 주세요</div><textarea id="wr" rows="4" maxlength="300" placeholder="예: 이직을 할지 말지 고민돼요">${esc(adviceInput)}</textarea><button class="btn" data-act="newAdvice" ${adviceLoading?"disabled":""}>조언 받기</button>${adviceErr?`<div class="by" style="margin-top:10px">${esc(adviceErr)}</div>`:""}<div style="margin-top:18px">${body}</div><div class="cnt">같은 비유는 연속으로 나오지 않아요</div></div>`;}
+async function newAdvice(){
+const w=adviceInput.trim();
+if(!w){adviceErr="먼저 고민을 적어 주세요.";advice();return;}
+adviceErr="";adviceLoading=true;advice();
+let item=null;
+try{const sample=typeof claude==="undefined"?null:await Promise.race([claude.use("sample"),new Promise(r=>setTimeout(()=>r(null),20000))]);
+if(sample){const v=await Promise.race([new Promise(r=>setTimeout(()=>r(null),25000)),sample.json(`다음은 사용자가 적은 고민입니다: """${w}"""\n이 고민에 맞는 따뜻하고 구체적인 조언을 하나의 비유(자연, 사물, 일상 등)를 들어 한국어로 3~4문장으로 써 주세요. 직전에 쓴 비유는 "${S.lastTitle||"없음"}"이므로 절대 다시 쓰지 마세요. 의학, 법률, 투자에 대한 확정적 지시는 하지 마세요. 오직 JSON만 출력: {"title":"비유 이름(짧게)","text":"조언 본문"}`,{cache:false})]);
+if(v&&v.title&&v.text&&String(v.title)!==S.lastTitle)item={title:String(v.title),text:String(v.text)};}
+}catch(e){}
+if(!item){let i;do{i=Math.floor(Math.random()*ADVICE.length)}while(ADVICE[i][0]===S.lastTitle);
+item={title:ADVICE[i][0],text:"“"+w.slice(0,40)+"” 고민이시군요. "+ADVICE[i][1]};}
+S.lastTitle=item.title;item.worry=w;item.date=today();
+S.advice.unshift(item);save();cur=Object.assign({type:"advice"},item);adviceLoading=false;advice();}
+$.addEventListener("input",e=>{if(e.target.id==="wr")adviceInput=e.target.value});
+var resetAsk=false;
+function resetUI(){
+if(!(S.quotes.length+S.advice.length+S.fortunes.length))return"";
+return resetAsk?`<div class="item" style="text-align:center">모든 기록을 지울까요?<div class="by">이미 본 명언은 앞으로도 다시 나오지 않아요</div><div style="display:flex;gap:8px;margin-top:12px"><button class="back" style="flex:1" data-act="cancelReset">취소</button><button class="btn" style="flex:1;margin:0" data-act="doReset">지우기</button></div></div>`:`<button class="back" style="width:100%;margin-top:6px" data-act="askReset">기록 초기화</button>`;}
+function doReset(){S.seenQ=(S.seenQ||[]).concat(S.quotes.map(q=>q.text));S.quotes=[];S.advice=[];S.fortunes=[];resetAsk=false;save();cur=null;records();}
+const views={menu,quote,advice,cookie,records};
+$.addEventListener("click",e=>{
+const t=e.target.closest("[data-go],[data-act],[data-tab],[data-topic]");if(!t)return;
+if(t.dataset.go){cur=null;cookieState=null;views[t.dataset.go]();}
+else if(t.dataset.topic){cTopic=cTopic===t.dataset.topic?"":t.dataset.topic;cookie();}
+else if(t.dataset.tab){tab=t.dataset.tab;records();}
+else{const a=t.dataset.act;
+if(a==="askReset"){resetAsk=true;records();}else if(a==="cancelReset"){resetAsk=false;records();}else if(a==="doReset"){doReset();}else if(a==="newQuote")newQuote();else if(a==="newAdvice")newAdvice();
+else if(a==="crack")crack();else if(a==="again"){cookieState=null;cookie();}}
+});
+menu();
+</script>
+</body>
+</html>
