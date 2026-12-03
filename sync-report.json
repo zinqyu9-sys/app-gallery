@@ -1,24 +1,9 @@
 {
-  "updatedAt": "2026-12-03T01:59:31.969Z",
+  "updatedAt": "2026-12-03T05:18:32.340Z",
   "skipped": [
     {
-      "sourceName": "book_log - 30722 ID.html",
-      "driveId": "1N_wFuVFzGF8rJp0U47esXOmkGtjdoaoj",
-      "reason": "파일명에서 학번을 찾지 못함"
-    },
-    {
-      "sourceName": "DDay_Calculator - 30727 ID.html",
-      "driveId": "1Xdm7iByYlHHbPNGnF6m4-KcGc6WIa5uT",
-      "reason": "파일명에서 학번을 찾지 못함"
-    },
-    {
-      "sourceName": "job_guide (3) - 30709 ID.html",
-      "driveId": "1nexnwsa-SBAqnzdgI_z3Fu9LLaduFTb9",
-      "reason": "파일명에서 학번을 찾지 못함"
-    },
-    {
-      "sourceName": "오늘 뭐 먹지_ - 30711 ID.html",
-      "driveId": "1emUsOLAuG2T6m3VkJgB72eIwmpnafqAP",
+      "sourceName": "naesin-calculator-2 - 마동석.html",
+      "driveId": "1gvFiz14vpMc1luABsZZZ1wO0hMkd9UsM",
       "reason": "파일명에서 학번을 찾지 못함"
     }
   ]
