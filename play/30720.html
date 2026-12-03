@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30720">(function(){try{var P="app:30720:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오늘 뭐 먹지? 음식 추천 룰렛</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #ff6b35;
+      --primary-hover: #e85a26;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 48px;
+    }
+
+    header {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .title-wrap h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .title-wrap p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .btn-outline {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+    }
+
+    .main-grid {
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .wheel-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .wheel-container {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 1 / 1;
+      margin: 12px 0 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .pointer {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 16px solid transparent;
+      border-right: 16px solid transparent;
+      border-top: 28px solid #ef4444;
+      z-index: 10;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.25));
+      transition: transform 0.08s ease;
+    }
+
+    .pointer.tick {
+      transform: translateX(-50%) rotate(-12deg);
+    }
+
+    canvas#wheelCanvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      box-shadow: 0 0 0 8px #ffffff, 0 0 0 11px var(--border), 0 12px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .center-cap {
+      position: absolute;
+      width: 48px;
+      height: 48px;
+      background: #ffffff;
+      border: 4px solid #1e293b;
+      border-radius: 50%;
+      z-index: 5;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .btn-spin {
+      width: 100%;
+      max-width: 280px;
+      padding: 15px 24px;
+      font-size: 1.15rem;
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 6px 16px rgba(255, 107, 53, 0.35);
+    }
+
+    .btn-spin:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-spin:disabled {
+      background: #cbd5e1;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .result-banner {
+      margin-top: 20px;
+      width: 100%;
+      min-height: 76px;
+      background: #fff7ed;
+      border: 2px dashed #fdba74;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .result-label {
+      font-size: 0.8rem;
+      color: #c2410c;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .result-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #9a3412;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .preset-btn {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      background: #f1f5f9;
+      color: #475569;
+      border-radius: 999px;
+    }
+
+    .preset-btn.active {
+      background: #1e293b;
+      color: #ffffff;
+    }
+
+    .add-form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .add-form input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .add-form input:focus {
+      border-color: var(--primary);
+    }
+
+    .btn-add {
+      padding: 10px 16px;
+      background: #1e293b;
+      color: #ffffff;
+      font-size: 0.9rem;
+    }
+
+    .btn-add:hover {
+      background: #334155;
+    }
+
+    .menu-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      max-height: 210px;
+      overflow-y: auto;
+      padding: 4px 2px;
+      margin-bottom: 18px;
+    }
+
+    .menu-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px 6px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .color-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .remove-btn {
+      background: transparent;
+      color: #94a3b8;
+      font-size: 1rem;
+      line-height: 1;
+      padding: 0 2px;
+    }
+
+    .remove-btn:hover {
+      color: #ef4444;
+    }
+
+    .history-box {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .history-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .history-item {
+      font-size: 0.8rem;
+      background: #f1f5f9;
+      color: #475569;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .empty-msg {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title-wrap">
+      <h1>🍽️ 오늘 뭐 먹지? 룰렛</h1>
+      <p>메뉴를 고르기 어려울 때 돌려보세요. 수정한 메뉴는 브라우저에 자동 저장됩니다.</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn-outline" id="soundToggleBtn" title="효과음 켜기/끄기">🔊 소리 켜짐</button>
+      <button class="btn-outline" id="resetBtn" title="초기 메뉴로 되돌리기">↺ 초기화</button>
+    </div>
+  </header>
+
+  <main class="main-grid">
+    <!-- 왼쪽: 룰렛 영역 -->
+    <section class="card wheel-section">
+      <div class="wheel-container">
+        <div class="pointer" id="pointer"></div>
+        <canvas id="wheelCanvas" width="500" height="500"></canvas>
+        <div class="center-cap">🍴</div>
+      </div>
+
+      <button class="btn-spin" id="spinBtn">룰렛 돌리기!</button>
+
+      <div class="result-banner">
+        <div class="result-label" id="resultLabel">오늘의 추천 메뉴</div>
+        <div class="result-value" id="resultValue">버튼을 눌러 돌려보세요!</div>
+      </div>
+    </section>
+
+    <!-- 오른쪽: 메뉴 설정 및 기록 -->
+    <section class="card">
+      <div class="section-title">
+        <span>카테고리 프리셋</span>
+      </div>
+      <div class="presets" id="presetContainer"></div>
+
+      <div class="section-title">
+        <span>후보 메뉴 (<span id="menuCount">0</span>개)</span>
+        <button class="btn-outline" id="clearAllBtn" style="padding: 4px 10px; font-size: 0.78rem;">전체 비우기</button>
+      </div>
+
+      <form class="add-form" id="addForm">
+        <input type="text" id="menuInput" placeholder="예: 김치찌개, 돈까스, 마라탕..." maxlength="16" autocomplete="off" />
+        <button type="submit" class="btn-add">추가</button>
+      </form>
+
+      <div class="menu-tags" id="menuTags"></div>
+
+      <div class="history-box">
+        <div class="section-title" style="margin-bottom: 8px; font-size: 0.9rem;">
+          <span>최근 당첨 기록</span>
+          <button id="clearHistoryBtn" style="background:none; color:#94a3b8; font-size:0.78rem;">기록 삭제</button>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const PRESETS = {
+      "전체 인기": ["김치찌개", "제육볶음", "돈까스", "짜장면", "초밥", "국밥", "치킨", "파스타", "햄버거", "마라탕"],
+      "한식": ["김치찌개", "된장찌개", "제육볶음", "비빔밥", "순대국밥", "삼겹살", "칼국수", "불고기"],
+      "중식": ["짜장면", "짬뽕", "탕수육", "마라탕", "볶음밥", "마파두부", "양꼬치", "꿔바로우"],
+      "일식": ["초밥", "돈까스", "라멘", "우동", "규동", "카레라이스", "사케동", "메밀소바"],
+      "양식": ["파스타", "피자", "햄버거", "스테이크", "리조또", "샌드위치", "샐러드", "오믈렛"],
+      "분식/야식": ["떡볶이", "김밥", "라면", "치킨", "족발/보쌈", "순대", "튀김", "쫄면"]
+    };
+
+    const PALETTE = [
+      "#FF6B6B", "#FF9F43", "#FECA57", "#1DD1A1", "#48DBFB",
+      "#54A0FF", "#5F27CD", "#FF9FF3", "#00D2D3", "#FF7F50",
+      "#7BED9F", "#70A1FF"
+    ];
+
+    const STORAGE_KEY = "what_to_eat_roulette_v1";
+
+    let state = {
+      activePreset: "전체 인기",
+      items: [...PRESETS["전체 인기"]],
+      history: [],
+      soundOn: true
+    };
+
+    // 상태 불러오기
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && Array.isArray(saved.items)) {
+        state = { ...state, ...saved };
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    const canvas = document.getElementById("wheelCanvas");
+    const ctx = canvas.getContext("2d");
+    const spinBtn = document.getElementById("spinBtn");
+    const resultLabel = document.getElementById("resultLabel");
+    const resultValue = document.getElementById("resultValue");
+    const pointer = document.getElementById("pointer");
+    const presetContainer = document.getElementById("presetContainer");
+    const menuTags = document.getElementById("menuTags");
+    const menuCount = document.getElementById("menuCount");
+    const historyList = document.getElementById("historyList");
+    const soundToggleBtn = document.getElementById("soundToggleBtn");
+
+    let currentRotation = 0; // 라디안
+    let isSpinning = false;
+    let audioCtx = null;
+
+    function playTickSound() {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(620, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(180, audioCtx.currentTime + 0.04);
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.04);
+      } catch (e) {}
+    }
+
+    function playWinSound() {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          const start = audioCtx.currentTime + idx * 0.08;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.18, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.25);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(start);
+          osc.stop(start + 0.25);
+        });
+      } catch (e) {}
+    }
+
+    function drawWheel() {
+      const width = canvas.width;
+      const height = canvas.height;
+      const cx = width / 2;
+      const cy = height / 2;
+      const radius = width / 2 - 6;
+
+      ctx.clearRect(0, 0, width, height);
+
+      const items = state.items;
+      if (items.length === 0) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fillStyle = "#e2e8f0";
+        ctx.fill();
+        ctx.fillStyle = "#64748b";
+        ctx.font = "bold 22px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("메뉴를 1개 이상 추가해 주세요", cx, cy);
+        return;
+      }
+
+      const arc = (Math.PI * 2) / items.length;
+
+      items.forEach((item, i) => {
+        const startAngle = currentRotation + i * arc;
+        const endAngle = startAngle + arc;
+
+        // 부채꼴
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, startAngle, endAngle);
+        ctx.closePath();
+        ctx.fillStyle = PALETTE[i % PALETTE.length];
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#ffffff";
+        ctx.stroke();
+
+        // 텍스트
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(startAngle + arc / 2);
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#ffffff";
+        ctx.shadowColor = "rgba(0,0,0,0.35)";
+        ctx.shadowBlur = 4;
+
+        const fontSize = items.length > 12 ? 17 : items.length > 8 ? 20 : 24;
+        ctx.font = `bold ${fontSize}px sans-serif`;
+        const label = item.length > 9 ? item.slice(0, 8) + "…" : item;
+        ctx.fillText(label, radius - 26, 0);
+        ctx.restore();
+      });
+    }
+
+    function getSelectedIndex(rotation) {
+      const count = state.items.length;
+      if (count === 0) return -1;
+      const arc = (Math.PI * 2) / count;
+      // 상단 포인터 위치는 -Math.PI / 2 (또는 1.5 * Math.PI)
+      const pointerAngle = (Math.PI * 1.5 - (rotation % (Math.PI * 2)) + Math.PI * 4) % (Math.PI * 2);
+      return Math.floor(pointerAngle / arc) % count;
+    }
+
+    function spin() {
+      if (isSpinning || state.items.length === 0) return;
+      isSpinning = true;
+      spinBtn.disabled = true;
+      resultLabel.textContent = "두구두구... 고르는 중!";
+      resultValue.textContent = "🎲";
+
+      const startRotation = currentRotation;
+      const extraSpins = (5 + Math.random() * 4) * Math.PI * 2;
+      const targetRotation = startRotation + extraSpins;
+      const duration = 3800;
+      const startTime = performance.now();
+      let lastIndex = getSelectedIndex(startRotation);
+
+      function animate(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        // Ease-out quart
+        const ease = 1 - Math.pow(1 - progress, 4);
+        currentRotation = startRotation + (targetRotation - startRotation) * ease;
+
+        drawWheel();
+
+        const currentIndex = getSelectedIndex(currentRotation);
+        if (currentIndex !== lastIndex) {
+          lastIndex = currentIndex;
+          playTickSound();
+          pointer.classList.add("tick");
+          setTimeout(() => pointer.classList.remove("tick"), 60);
+        }
+
+        if (progress < 1) {
+          requestAnimationFrame(animate);
+        } else {
+          isSpinning = false;
+          spinBtn.disabled = false;
+          const winner = state.items[getSelectedIndex(currentRotation)];
+          resultLabel.textContent = "🎉 오늘의 당첨 메뉴는!";
+          resultValue.textContent = winner;
+          playWinSound();
+
+          state.history.unshift(winner);
+          if (state.history.length > 8) state.history.pop();
+          saveState();
+          renderHistory();
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    function renderPresets() {
+      presetContainer.innerHTML = "";
+      Object.keys(PRESETS).forEach((name) => {
+        const btn = document.createElement("button");
+        btn.className = "preset-btn" + (state.activePreset === name ? " active" : "");
+        btn.textContent = name;
+        btn.onclick = () => {
+          if (isSpinning) return;
+          state.activePreset = name;
+          state.items = [...PRESETS[name]];
+          saveState();
+          renderAll();
+        };
+        presetContainer.appendChild(btn);
+      });
+    }
+
+    function renderMenuTags() {
+      menuTags.innerHTML = "";
+      menuCount.textContent = state.items.length;
+      spinBtn.disabled = state.items.length === 0;
+
+      if (state.items.length === 0) {
+        menuTags.innerHTML = '<span class="empty-msg">등록된 메뉴가 없습니다. 위 입력창에서 메뉴를 추가해 보세요.</span>';
+        return;
+      }
+
+      state.items.forEach((item, idx) => {
+        const tag = document.createElement("span");
+        tag.className = "menu-tag";
+        tag.innerHTML = `
+          <span class="color-dot" style="background:${PALETTE[idx % PALETTE.length]}"></span>
+          <span>${item}</span>
+          <button class="remove-btn" title="삭제" aria-label="${item} 삭제">×</button>
+        `;
+        tag.querySelector(".remove-btn").onclick = () => {
+          if (isSpinning) return;
+          state.items.splice(idx, 1);
+          state.activePreset = "직접 편집";
+          saveState();
+          renderAll();
+        };
+        menuTags.appendChild(tag);
+      });
+    }
+
+    function renderHistory() {
+      historyList.innerHTML = "";
+      if (state.history.length === 0) {
+        historyList.innerHTML = '<span class="empty-msg">아직 돌린 기록이 없습니다.</span>';
+        return;
+      }
+      state.history.forEach((item) => {
+        const span = document.createElement("span");
+        span.className = "history-item";
+        span.textContent = item;
+        historyList.appendChild(span);
+      });
+    }
+
+    function renderSoundButton() {
+      soundToggleBtn.textContent = state.soundOn ? "🔊 소리 켜짐" : "🔇 무음";
+    }
+
+    function renderAll() {
+      renderPresets();
+      renderMenuTags();
+      renderHistory();
+      renderSoundButton();
+      drawWheel();
+    }
+
+    document.getElementById("addForm").onsubmit = (e) => {
+      e.preventDefault();
+      if (isSpinning) return;
+      const input = document.getElementById("menuInput");
+      const val = input.value.trim();
+      if (!val) return;
+      state.items.push(val);
+      state.activePreset = "직접 편집";
+      input.value = "";
+      saveState();
+      renderAll();
+    };
+
+    spinBtn.onclick = spin;
+
+    soundToggleBtn.onclick = () => {
+      state.soundOn = !state.soundOn;
+      saveState();
+      renderSoundButton();
+    };
+
+    document.getElementById("resetBtn").onclick = () => {
+      if (isSpinning) return;
+      state.activePreset = "전체 인기";
+      state.items = [...PRESETS["전체 인기"]];
+      saveState();
+      renderAll();
+    };
+
+    document.getElementById("clearAllBtn").onclick = () => {
+      if (isSpinning) return;
+      state.items = [];
+      state.activePreset = "직접 편집";
+      saveState();
+      renderAll();
+    };
+
+    document.getElementById("clearHistoryBtn").onclick = () => {
+      state.history = [];
+      saveState();
+      renderHistory();
+    };
+
+    renderAll();
+  </script>
+</body>
+</html>
