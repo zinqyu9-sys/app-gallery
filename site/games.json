@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T05:22:08.211Z",
+  "updatedAt": "2026-12-03T05:23:47.721Z",
   "games": [
     {
       "id": "21214",
@@ -47,6 +47,21 @@
       "updatedAt": "2026-12-01T04:58:09.471Z"
     },
     {
+      "id": "30510",
+      "studentNo": "30510",
+      "name": "김희윤",
+      "title": "에이블리 옷 찾기 도우미",
+      "description": "옷 종류, 색, 특징을 고르면 검색어를 만들고 에이블리와 최저가 비교 링크로 바로 연결해요.",
+      "category": "돈 관리",
+      "file": "30510.html",
+      "driveId": "1xCOxJOykpqYjZxlUEKnPogG7b1rTY-Mj",
+      "sourceName": "30510 김희윤 - 30510 ID.html",
+      "hash": "e352ad5197e9c322",
+      "size": 9038,
+      "addedAt": "2026-12-03T05:23:47.721Z",
+      "updatedAt": "2026-12-03T05:23:47.721Z"
+    },
+    {
       "id": "30512",
       "studentNo": "30512",
       "name": "박서희",
@@ -60,6 +75,21 @@
       "size": 27422,
       "addedAt": "2026-12-03T05:20:48.533Z",
       "updatedAt": "2026-12-03T05:20:48.533Z"
+    },
+    {
+      "id": "30514",
+      "studentNo": "30514",
+      "name": "성은효",
+      "title": "문제 풀이 노트 (API 키 버전)",
+      "description": "",
+      "category": "학습",
+      "file": "30514.html",
+      "driveId": "1WE34Qgzo_F4_lcpHNWU65Bdr_AJLZ3Bp",
+      "sourceName": "30514 성은효 - 성은효.html",
+      "hash": "a570e413104905a5",
+      "size": 7448,
+      "addedAt": "2026-12-03T05:23:47.721Z",
+      "updatedAt": "2026-12-03T05:23:47.721Z"
     },
     {
       "id": "30525",

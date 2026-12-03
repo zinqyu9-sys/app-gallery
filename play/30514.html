@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30514">(function(){try{var P="app:30514:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>문제 풀이 노트 (API 키 버전)</title>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6efe2;--card:#fffaf0;--ink:#5a4636;--sub:#9a8672;--acc:#b98f6a;--acc2:#e8d8bf;--line:#eadfca;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a2320;--card:#352c27;--ink:#f1e6d3;--sub:#b5a28d;--acc:#d2a97f;--acc2:#4a3d34;--line:#443830;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2a2320;--card:#352c27;--ink:#f1e6d3;--sub:#b5a28d;--acc:#d2a97f;--acc2:#4a3d34;--line:#443830;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Gowun Dodum','Apple SD Gothic Neo','Malgun Gothic',sans-serif;min-height:100vh}
+.wrap{max-width:460px;margin:0 auto;padding:28px 18px 40px}
+h1{font-family:'Gowun Batang',serif;font-size:26px;margin:0 0 4px}
+.sub{color:var(--sub);font-size:14px;margin-bottom:20px;font-family:'Gowun Batang',serif}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin-bottom:16px;box-shadow:0 6px 20px rgba(120,90,60,.07)}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px dashed var(--acc2);border-radius:18px;padding:26px 10px;color:var(--sub);cursor:pointer;text-align:center}
+.drop b{font-size:34px}
+#pv{display:none;width:100%;max-height:300px;object-fit:contain;border-radius:14px;margin-top:14px;background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 12px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);padding:7px 14px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fffaf0}
+textarea{width:100%;font:inherit;font-size:14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px;resize:none;height:60px}
+.btn{width:100%;margin-top:14px;border:none;border-radius:99px;padding:14px;font:inherit;font-size:16px;cursor:pointer;background:var(--acc);color:#fffaf0}
+.btn:disabled{opacity:.45}
+#out{white-space:pre-wrap;line-height:1.75;font-size:15px;display:none}
+#out b{font-family:'Gowun Batang',serif}
+input#key{width:100%;margin-top:12px;font:inherit;font-size:14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px}
+.note{color:var(--sub);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>문제 풀이 노트</h1>
+  <div class="sub">모르는 문제를 찍으면, 차근차근 풀어드려요.</div>
+  <div class="card">
+    <label class="drop" id="drop"><b>📷</b><span>문제를 촬영하거나 사진을 선택하세요</span>
+      <input id="pick" type="file" accept="image/*" hidden>
+    </label>
+    <img id="pv" alt="문제 미리보기">
+    <div class="chips" id="subs"></div>
+    <textarea id="memo" placeholder="추가 요청 (선택) 예: 중학생도 이해하게 쉽게 설명해줘"></textarea>
+    <input id="key" type="password" placeholder="Anthropic API 키 (sk-ant-...)" autocomplete="off">
+    <div class="note" style="text-align:left;margin-top:6px">키는 이 기기의 브라우저에만 저장돼요.</div>
+    <button class="btn" id="solve" disabled>풀이 보기</button>
+  </div>
+  <div class="card" id="out"></div>
+  <div class="note">AI 풀이는 틀릴 수 있어요. 중요한 문제는 꼭 검산해 보세요.</div>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)},blob=null,subj='자동',ac=null;
+['자동','수학','과학','영어','국어','기타'].forEach(function(s){var b=document.createElement('button');b.className='chip'+(s==subj?' on':'');b.textContent=s;b.onclick=function(){subj=s;[].forEach.call($('subs').children,function(c){c.classList.toggle('on',c.textContent==s)})};$('subs').appendChild(b)});
+function shrink(f){return new Promise(function(res,rej){var im=new Image();im.onload=function(){var s=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(res,'image/jpeg',.85)};im.onerror=rej;im.src=URL.createObjectURL(f)})}
+$('pick').onchange=async function(){var f=this.files[0];if(!f)return;try{blob=await shrink(f);$('pv').src=URL.createObjectURL(blob);$('pv').style.display='block';$('solve').disabled=false;$('drop').style.padding='12px'}catch(e){show('이미지를 읽지 못했어요. 다른 사진으로 시도해 주세요.')}};
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function show(t){var o=$('out');o.style.display='block';o.innerHTML=esc(t).replace(/^#+\s*(.+)$/gm,'<b>$1</b>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+var KEYN='solver-key';
+try{var sk=localStorage.getItem(KEYN);if(sk)$('key').value=sk}catch(e){}
+function b64(b){return new Promise(function(r){var f=new FileReader();f.onload=function(){r(f.result.split(',')[1])};f.readAsDataURL(b)})}
+$('solve').onclick=async function(){
+  var btn=this,key=$('key').value.trim();
+  if(!key){show('위의 칸에 API 키를 먼저 입력해 주세요.');return}
+  try{localStorage.setItem(KEYN,key)}catch(e){}
+  btn.disabled=true;show('문제를 읽고 풀이를 쓰는 중이에요…');
+  try{
+    var p='너는 따뜻하고 꼼꼼한 학습 튜터야. 첨부된 사진 속 문제를 한국어로 풀어줘.\n과목 힌트: '+subj+'\n추가 요청: '+($('memo').value.trim()||'없음')+'\n\n형식(제목은 ## 로, 강조는 **로):\n## 문제\n사진의 문제를 그대로 옮겨 적기 (보기가 있으면 포함)\n## 핵심 개념\n풀이에 쓰는 개념이나 공식을 짧게\n## 풀이 과정\n1단계, 2단계 … 로 번호를 붙여 왜 그렇게 하는지 이유와 함께 설명\n## 정답\n최종 답을 분명하게\n## 검산·팁\n답 확인 방법과 자주 하는 실수 한두 가지\n\n규칙: 수식은 LaTeX 없이 일반 텍스트로(예: x^2, 3/4, √2). 사진이 흐리거나 문제가 안 보이면 추측하지 말고 다시 찍어 달라고 말해줘. 여러 문제면 가장 뚜렷한 첫 문제부터 풀어줘.';
+    var res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:2500,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:await b64(blob)}},{type:'text',text:p}]}]})});
+    var d=await res.json();
+    if(!res.ok){show(res.status==401?'API 키가 올바르지 않아요.':res.status==429?'요청이 많아요. 잠시 후 다시 시도해 주세요.':'오류: '+((d.error&&d.error.message)||res.status));return}
+    show(d.content.map(function(c){return c.text||''}).join(''));
+  }catch(e){show('네트워크 오류예요. 인터넷 연결을 확인해 주세요.')}finally{btn.disabled=false}
+};
+</script>
+</body>
+</html>
