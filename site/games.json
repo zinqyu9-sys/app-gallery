@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T05:27:40.712Z",
+  "updatedAt": "2026-12-03T05:29:08.421Z",
   "games": [
     {
       "id": "21214",
@@ -45,6 +45,21 @@
       "size": 22855,
       "addedAt": "2026-12-01T04:58:09.471Z",
       "updatedAt": "2026-12-01T04:58:09.471Z"
+    },
+    {
+      "id": "30508",
+      "studentNo": "30508",
+      "name": "김지민",
+      "title": "대전 둔산동 날씨별 옷차림 추천",
+      "description": "기온과 날씨를 선택하고 오늘의 옷차림을 확인해 보세요.",
+      "category": "생활 편의",
+      "file": "30508.html",
+      "driveId": "1wQ9szDP49SgQtvmRYiwCqKTZeyi6FCCe",
+      "sourceName": "30508김지민 - 30508 ID.html",
+      "hash": "7d65d00d667e3542",
+      "size": 4849,
+      "addedAt": "2026-12-03T05:29:08.421Z",
+      "updatedAt": "2026-12-03T05:29:08.421Z"
     },
     {
       "id": "30510",
