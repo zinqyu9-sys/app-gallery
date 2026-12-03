@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30719">(function(){try{var P="app:30719:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>적정기술 솔루션</title>
+<style>
+:root{--green:#237a57;--mint:#eaf5ef;--ink:#20332a;--muted:#65766d;--line:#dce8e0}
+*{box-sizing:border-box}body{margin:0;background:#f5f8f5;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+header{background:linear-gradient(135deg,#1f7653,#56a77c);color:white;padding:34px 20px 42px}
+.wrap{max-width:920px;margin:auto}h1{font-size:clamp(28px,5vw,42px);margin:0 0 10px}header p{margin:0;line-height:1.6;opacity:.95}
+main{max-width:920px;margin:-18px auto 50px;padding:0 16px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 8px 24px #193b2710}
+h2{font-size:20px;margin:0 0 15px}.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+button,.choice{font:inherit;cursor:pointer}.choice{border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px 10px;text-align:left;color:var(--ink);transition:.15s}
+.choice:hover,.choice.selected{border-color:var(--green);background:var(--mint);box-shadow:inset 0 0 0 1px var(--green)}
+.choice b{display:block;margin-bottom:4px}.choice small{color:var(--muted)}
+select{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;font:inherit;background:white;color:var(--ink)}
+.primary{background:var(--green);color:white;border:0;border-radius:12px;padding:14px 20px;font-weight:700;width:100%;margin-top:16px}
+.primary:hover{background:#195f42}.result{display:none}.result.show{display:block}
+.badge{display:inline-block;background:var(--mint);color:var(--green);padding:5px 10px;border-radius:99px;font-size:13px;font-weight:700}
+.result h3{font-size:24px;margin:10px 0}.result p{line-height:1.7;color:#40554a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:15px}
+.info{background:#f7faf7;border:1px solid var(--line);padding:14px;border-radius:12px}.info b{display:block;margin-bottom:6px}
+.note{font-size:13px;color:var(--muted);line-height:1.6}.calc{display:grid;grid-template-columns:1fr 1fr;gap:10px}.calc label{font-size:14px;color:var(--muted)}input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;margin-top:6px}
+#waterResult{font-weight:700;color:var(--green);margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:0 15px 30px}
+@media(max-width:520px){.panel{padding:17px}.calc{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>🌱 적정기술 솔루션</h1>
+<p>우리 주변의 문제를 선택하고, 지역 환경에 맞는 지속 가능한 해결 방법을 찾아보세요.</p>
+</div></header>
+<main>
+<section class="panel">
+<h2>1. 해결하고 싶은 문제를 선택하세요</h2>
+<div class="choices" id="problems">
+<button class="choice selected" data-value="water"><b>💧 물 부족</b><small>깨끗한 물을 구하기 어려워요</small></button>
+<button class="choice" data-value="power"><b>☀️ 전력 부족</b><small>전기를 안정적으로 쓰기 어려워요</small></button>
+<button class="choice" data-value="heat"><b>🌬️ 더위와 냉방</b><small>전기 없이 시원하게 지내고 싶어요</small></button>
+<button class="choice" data-value="food"><b>🥬 식품 보관</b><small>음식이 쉽게 상해요</small></button>
+</div>
+</section>
+<section class="panel">
+<h2>2. 지역 환경을 선택하세요</h2>
+<select id="climate">
+<option value="hot">덥고 햇빛이 강한 지역</option>
+<option value="dry">건조하고 비가 적은 지역</option>
+<option value="rainy">비가 자주 내리는 지역</option>
+<option value="cold">춥거나 일교차가 큰 지역</option>
+<option value="general">환경 정보가 아직 없어요</option>
+</select>
+<button class="primary" id="recommend">적정기술 추천받기</button>
+</section>
+<section class="panel result" id="result" aria-live="polite">
+<span class="badge">맞춤형 추천 결과</span>
+<h3 id="title"></h3>
+<p id="summary"></p>
+<div class="grid">
+<div class="info"><b>작동 원리</b><span id="how"></span></div>
+<div class="info"><b>기대 효과</b><span id="benefit"></span></div>
+<div class="info"><b>장점</b><span id="pros"></span></div>
+<div class="info"><b>주의할 점</b><span id="caution"></span></div>
+</div>
+<p class="note" id="fit"></p>
+</section>
+<section class="panel">
+<h2>💧 빗물 수집량 간단 계산기</h2>
+<p class="note">지붕에 내린 비를 모을 때의 이론상 수집 가능량을 계산합니다. 실제 수집량은 지붕 재질, 여과 및 손실 등에 따라 줄어들 수 있어요.</p>
+<div class="calc">
+<label>지붕 면적 (㎡)<input type="number" id="area" min="0" step="0.1" value="30"></label>
+<label>강수량 (mm)<input type="number" id="rain" min="0" step="0.1" value="20"></label>
+</div>
+<button class="primary" id="calculate">수집 가능량 계산</button>
+<div id="waterResult" aria-live="polite">약 600L (이론상)</div>
+</section>
+<section class="panel">
+<h2>적정기술이란?</h2>
+<p>적정기술은 지역의 자연환경과 문화, 경제적 여건을 고려해 주민들이 쉽게 이용하고 유지·관리할 수 있도록 만든 기술입니다. 꼭 최신 기술일 필요는 없으며, 현지에서 구할 수 있는 재료와 기술을 활용하는 것도 중요합니다.</p>
+<p class="note">이 앱의 추천은 아이디어 탐색을 위한 교육용 안내입니다. 식수 정화, 전기 설비, 식품 보관 등은 실제 적용 전에 전문가의 검증과 안전 기준 확인이 필요합니다.</p>
+</section>
+</main>
+<footer>적정기술 솔루션 · 교육용 프로토타입</footer>
+<script>
+const data={
+water:{
+hot:{title:"태양열 증류기",summary:"햇빛을 이용해 물을 증발·응결시키는 방식으로 물을 모으는 아이디어입니다.",how:"태양열로 물을 증발시키고, 수증기가 식어 응결된 물을 별도로 모읍니다.",benefit:"전력 공급이 불안정한 곳에서도 햇빛을 활용할 수 있습니다.",pros:"구조가 비교적 단순하고 태양 에너지를 이용합니다.",caution:"모든 오염물질이 제거되는 것은 아닙니다. 응결수도 검사 없이 식수로 마시면 안 됩니다."},
+dry:{title:"빗물 저장 시스템",summary:"비가 드물게 내리더라도 내리는 시기에 빗물을 모아 저장하는 방법입니다.",how:"지붕 등에서 빗물을 모아 거름망과 저장 탱크를 거쳐 보관합니다.",benefit:"청소·관수 등 비음용 생활용수 수요를 줄이는 데 도움이 됩니다.",pros:"비가 오는 시기의 물을 나중에 활용할 수 있습니다.",caution:"식수로 사용하려면 적절한 처리와 수질 검사가 반드시 필요합니다."},
+rainy:{title:"빗물 저장 시스템",summary:"강수량이 많은 지역에서 빗물을 모아 필요한 곳에 활용하는 방법입니다.",how:"지붕 배수로의 빗물을 거르고 밀폐 탱크에 저장합니다.",benefit:"정원 물주기나 청소 등에 수돗물 사용을 줄일 수 있습니다.",pros:"지역에서 구할 수 있는 재료로 구성할 수 있습니다.",caution:"모기 번식과 오염을 막도록 탱크를 밀폐하고 정기적으로 관리해야 합니다."},
+cold:{title:"빗물 저장 및 해빙기 활용",summary:"비나 눈이 녹는 시기의 물을 안전하게 모아 비음용 용수로 활용하는 아이디어입니다.",how:"배수 시설로 물을 모으고 침전·여과 후 용도에 맞게 저장합니다.",benefit:"계절에 따른 물 공급 변화를 완화하는 데 도움이 됩니다.",pros:"지역의 강수·융설 자원을 활용합니다.",caution:"눈 녹은 물도 오염될 수 있으므로 식수로 바로 사용하면 안 됩니다."},
+general:{title:"빗물 저장 시스템",summary:"빗물을 모아 청소나 관수 등 비음용 용수로 활용하는 방법입니다.",how:"빗물을 모으고 거른 뒤 밀폐된 저장 용기에 보관합니다.",benefit:"수돗물 사용량을 줄이는 데 도움이 됩니다.",pros:"구조가 비교적 단순합니다.",caution:"식수로 사용하려면 전문적인 정수 처리와 수질 검사가 필요합니다."}
+},
+power:{
+hot:{title:"소형 태양광 조명",summary:"햇빛이 풍부한 낮에 전기를 저장해 밤에 조명으로 사용하는 방식입니다.",how:"태양광 패널이 전기를 만들고 충전 장치와 배터리에 저장합니다.",benefit:"전력망이 불안정한 장소의 야간 조명에 도움이 됩니다.",pros:"햇빛을 에너지원으로 사용하고 필요한 곳에 독립적으로 설치할 수 있습니다.",caution:"배터리 수명과 폐기, 패널의 그늘·먼지 관리가 필요합니다."},
+dry:{title:"독립형 태양광 시스템",summary:"전력망이 닿기 어려운 곳에서 태양광 패널과 저장 장치를 활용합니다.",how:"패널에서 생산한 전기를 충전 제어 장치와 배터리에 저장해 사용합니다.",benefit:"기본 조명이나 소형 기기의 전력 공급에 활용할 수 있습니다.",pros:"햇빛을 활용해 연료 운송 부담을 줄입니다.",caution:"발전량은 계절·날씨·설치 방향에 따라 달라지고 전기 설비는 전문가가 설치해야 합니다."},
+rainy:{title:"태양광+배터리 소형 전원",summary:"맑은 날 생산한 전기를 저장해 흐린 날의 기본 전력으로 활용하는 구성입니다.",how:"패널, 충전 제어기, 배터리, 사용 기기를 연결합니다.",benefit:"전력 공급을 보완할 수 있습니다.",pros:"필요한 기기 중심으로 작은 규모부터 시작할 수 있습니다.",caution:"장기간 흐린 날에는 발전량이 부족할 수 있어 사용량과 저장 용량을 검토해야 합니다."},
+cold:{title:"소형 태양광 독립 전원",summary:"일조 시간이 짧은 계절을 고려해 패널과 저장 장치를 설계하는 방식입니다.",how:"태양광 패널로 전기를 생산하고 배터리에 저장합니다.",benefit:"전력망이 약한 곳의 비상 조명 등에 활용할 수 있습니다.",pros:"연료를 계속 공급하지 않아도 됩니다.",caution:"눈 쌓임, 낮은 기온, 짧은 일조 시간을 고려한 설계가 필요합니다."},
+general:{title:"소형 태양광 조명",summary:"태양광으로 전기를 만들어 저장한 뒤 필요한 조명에 사용하는 기술입니다.",how:"패널이 전기를 생산하고 배터리에 저장합니다.",benefit:"전력망이 부족한 장소의 기본 조명을 지원합니다.",pros:"모듈형으로 필요한 규모에 맞출 수 있습니다.",caution:"설치와 배터리 관리는 안전 기준에 맞게 진행해야 합니다."}
+},
+heat:{
+hot:{title:"자연 환기와 차양",summary:"전기를 쓰는 냉방을 줄이기 위해 그늘과 공기의 흐름을 활용합니다.",how:"햇빛을 막는 차양을 설치하고 맞통풍이 생기도록 창과 환기구를 배치합니다.",benefit:"실내로 들어오는 열을 줄이고 체감 환경을 개선할 수 있습니다.",pros:"전력 사용이 거의 없고 유지비가 낮습니다.",caution:"외부 공기가 매우 덥거나 오염된 날에는 환기 시점을 조절해야 합니다."},
+dry:{title:"증발 냉각 원리 활용",summary:"건조한 환경에서 물의 증발 과정이 주변 열을 흡수하는 원리를 활용합니다.",how:"젖은 표면을 통과하는 공기가 증발 과정에서 냉각되는 원리입니다.",benefit:"조건이 맞으면 기계식 냉방 부담을 줄일 수 있습니다.",pros:"건조한 기후에서 효과를 기대할 수 있습니다.",caution:"습도가 높은 곳에서는 효과가 낮고 물 위생·곰팡이 관리가 필요합니다."},
+rainy:{title:"차양과 맞통풍 설계",summary:"습하고 더운 지역에서는 햇빛 차단과 공기 흐름 확보가 중요합니다.",how:"지붕·창에 차양을 두고 서로 마주 보는 개구부로 바람길을 만듭니다.",benefit:"실내 열 축적과 답답함을 줄이는 데 도움이 됩니다.",pros:"복잡한 장치 없이 건물 구조를 활용합니다.",caution:"습기와 곰팡이가 생기지 않도록 누수와 환기를 함께 관리해야 합니다."},
+cold:{title:"단열과 햇빛 활용",summary:"추운 지역에서는 낮의 햇빛을 활용하고 열이 빠져나가는 것을 줄입니다.",how:"단열재와 틈새 막기로 열 손실을 줄이고 햇빛이 드는 창을 활용합니다.",benefit:"난방 에너지 사용을 줄이는 데 도움이 됩니다.",pros:"일상적인 유지 관리가 비교적 쉽습니다.",caution:"환기를 지나치게 줄이면 실내 공기질이 나빠질 수 있습니다."},
+general:{title:"자연 환기와 차양",summary:"지역의 기후에 맞춰 햇빛을 차단하고 바람길을 확보하는 방법입니다.",how:"차양과 창의 배치로 햇빛 유입과 공기 흐름을 조절합니다.",benefit:"냉방 에너지 사용을 줄이는 데 도움이 됩니다.",pros:"전기 장치 의존도가 낮습니다.",caution:"지역의 습도와 바람, 외부 공기질을 고려해야 합니다."}
+},
+food:{
+hot:{title:"통풍형 증발 냉각 저장고",summary:"건조한 환경에서 증발 냉각 원리를 이용해 일부 농산물을 서늘하게 보관하는 아이디어입니다.",how:"젖은 모래나 천의 물이 증발하면서 주변 열을 흡수합니다.",benefit:"조건이 맞으면 저장 환경을 주변보다 낮은 온도로 만들 수 있습니다.",pros:"전기 없이 작동할 수 있고 단순한 재료를 활용합니다.",caution:"모든 식품에 적합하지 않고 온도·습도 관리가 필요합니다. 상하기 쉬운 식품은 안전한 냉장 보관이 우선입니다."},
+dry:{title:"증발 냉각 저장고",summary:"건조한 지역에서 물의 증발을 이용해 채소 등의 보관 환경을 개선하는 방식입니다.",how:"통풍이 되는 이중 용기 사이의 젖은 모래가 증발하며 열을 흡수합니다.",benefit:"적절한 조건에서 농산물의 신선도 유지에 도움을 줄 수 있습니다.",pros:"전기가 필요 없고 구조가 간단합니다.",caution:"습도가 높으면 효과가 낮으며 위생적으로 관리해야 합니다."},
+rainy:{title:"그늘·통풍형 저장 공간",summary:"습한 지역에서는 과도한 열과 습기가 쌓이지 않도록 저장 환경을 관리합니다.",how:"직사광선을 피하고 통풍을 확보하며 바닥과 벽의 습기를 관리합니다.",benefit:"일부 농산물의 보관 환경을 개선할 수 있습니다.",pros:"구조가 단순하고 별도 전력이 필요하지 않습니다.",caution:"습기가 많으면 곰팡이가 생길 수 있습니다. 냉장이 필요한 식품을 상온에 오래 두면 안 됩니다."},
+cold:{title:"보온·단열 저장 상자",summary:"온도 변화가 큰 환경에서 외부 온도 영향을 줄이는 단열 저장 방식입니다.",how:"단열재를 사용해 저장 공간의 온도 변화를 완만하게 합니다.",benefit:"식품 운반 중 온도 변화를 줄이는 데 보조적으로 활용할 수 있습니다.",pros:"구조가 단순하고 운반용으로 응용할 수 있습니다.",caution:"냉장고를 대체하지 않습니다. 냉장·냉동이 필요한 식품은 안전 온도를 유지해야 합니다."},
+general:{title:"그늘·통풍형 저장 공간",summary:"식품 종류와 지역 기후에 맞춰 빛, 열, 습기를 조절하는 저장 방법입니다.",how:"직사광선을 피하고 공기가 흐르도록 하며 청결을 유지합니다.",benefit:"일부 농산물의 보관 환경을 개선할 수 있습니다.",pros:"현지 재료로 만들고 관리하기 쉽습니다.",caution:"식품별 보관 조건이 다르므로 냉장 식품은 반드시 적정 온도에 보관해야 합니다."}
+}};
+let selected="water";
+document.querySelectorAll(".choice").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll(".choice").forEach(b=>b.classList.remove("selected"));
+ btn.classList.add("selected");selected=btn.dataset.value;
+}));
+document.getElementById("recommend").addEventListener("click",()=>{
+ const item=data[selected][document.getElementById("climate").value];
+ for(const [id,key] of [["title","title"],["summary","summary"],["how","how"],["benefit","benefit"],["pros","pros"],["caution","caution"]])document.getElementById(id).textContent=item[key];
+ document.getElementById("fit").textContent="참고: 실제 효과는 지역의 기후, 재료, 설치 조건에 따라 달라집니다. 적용 전 현지 주민의 필요와 유지·관리 가능성을 확인하세요.";
+ document.getElementById("result").classList.add("show");
+ document.getElementById("result").scrollIntoView({behavior:"smooth",block:"start"});
+});
+document.getElementById("calculate").addEventListener("click",()=>{
+ const a=Number(document.getElementById("area").value),r=Number(document.getElementById("rain").value);
+ if(a<0||r<0||!Number.isFinite(a)||!Number.isFinite(r)){document.getElementById("waterResult").textContent="0 이상의 숫자를 입력해 주세요.";return;}
+ const liters=a*r;document.getElementById("waterResult").textContent=`약 ${liters.toLocaleString("ko-KR",{maximumFractionDigits:1})}L (이론상 수집 가능량)`;
+});
+</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T01:56:02.080Z",
+  "updatedAt": "2026-12-03T01:59:31.969Z",
   "skipped": [
     {
       "sourceName": "book_log - 30722 ID.html",
@@ -14,6 +14,11 @@
     {
       "sourceName": "job_guide (3) - 30709 ID.html",
       "driveId": "1nexnwsa-SBAqnzdgI_z3Fu9LLaduFTb9",
+      "reason": "파일명에서 학번을 찾지 못함"
+    },
+    {
+      "sourceName": "오늘 뭐 먹지_ - 30711 ID.html",
+      "driveId": "1emUsOLAuG2T6m3VkJgB72eIwmpnafqAP",
       "reason": "파일명에서 학번을 찾지 못함"
     }
   ]
