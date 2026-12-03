@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30706">(function(){try{var P="app:30706:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>시력검사</title>
+<style>
+:root{box-sizing:border-box;--bg:#fff;--fg:#1a1a1a;--mut:#777;--card:#f2f3f5;--ac:#2563eb;--ok:#16a34a;--bad:#dc2626;--hl:#fde68a;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111214;--fg:#f1f1f1;--mut:#999;--card:#1f2125;--ac:#60a5fa;--hl:#5b4a0a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111214;--fg:#f1f1f1;--mut:#999;--card:#1f2125;--ac:#60a5fa;--hl:#5b4a0a;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+#app{height:100%;display:flex;flex-direction:column;max-width:560px;margin:0 auto}
+.bar{padding:10px 14px;display:flex;justify-content:space-between;font-size:13px;color:var(--mut);border-bottom:1px solid var(--card)}
+.bar b{color:var(--fg)}
+#chart{flex:1;overflow:auto;padding:14px;text-align:center}
+.row{display:flex;align-items:center;justify-content:center;margin:0 0 var(--g);position:relative}
+.lab{position:absolute;left:0;font-size:11px;color:var(--mut);font-family:sans-serif}
+.l{font-family:Arial,Helvetica,sans-serif;font-weight:700;line-height:1;padding:0 .12em;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;opacity:var(--c,1);filter:blur(var(--b,0))}
+.l svg{width:.72em;height:.72em;display:block}
+.l.cur{background:var(--hl);outline:2px solid var(--ac)}
+.row.done .l{opacity:.25}
+#pad{padding:8px 10px 10px;border-top:1px solid var(--card);background:var(--bg)}
+.kr{display:flex;gap:5px;justify-content:center;margin-bottom:5px}
+.g{display:grid;gap:8px}
+button{font:inherit;border:0;border-radius:9px;background:var(--card);color:var(--fg);padding:11px 0;font-size:17px;font-weight:700;cursor:pointer}
+.kr button{flex:1;min-width:0;max-width:44px;padding:10px 0}
+.er button{font-size:19px;padding:7px 0;max-width:none}
+button:active{background:var(--ac);color:#fff}
+button.wide{font-size:14px;font-weight:500;color:var(--mut);width:100%;margin-top:2px}
+button.pri{background:var(--ac);color:#fff;padding:14px 24px}
+.hint{text-align:center;font-size:13px;color:var(--mut);margin:0 0 8px}
+.pane{padding:24px 18px;overflow:auto;flex:1}
+.pane h1{margin:0 0 8px;font-size:24px}
+.pane p,.pane li{color:var(--mut);font-size:14px;line-height:1.6}
+.big{font-size:56px;font-weight:800;margin:6px 0;color:var(--ac)}
+.card{background:var(--card);border-radius:12px;padding:14px;margin:12px 0}
+.stat{display:flex;gap:8px}.stat div{flex:1;text-align:center}.stat b{display:block;font-size:20px}.stat small{color:var(--mut)}
+.rr{display:flex;align-items:center;gap:8px;font-size:12px;margin:4px 0}.rr i{flex:1;height:8px;background:var(--bg);border-radius:4px;overflow:hidden}.rr em{display:block;height:100%}
+label{font-size:13px;color:var(--mut);display:block;margin-top:10px}
+input[type=range]{width:100%}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const REF=9; // 기준 보정값: 1.0줄 글자 높이 9px = 시력 1.0 환산 기준
+const EMO=["✈️","🦋","🍎","🏠","🐟","🚗","⭐","🐶","🐱","🌙","🌳","🎈"];
+const EASY="DHKNORSVZ",HARD="BDEFGHKLNOPQRSTUVXZ";
+const DIRS=["→","↘","↓","↙","←","↖","↑","↗"],DPOS=[5,6,7,4,-1,0,3,2,1];
+const KEYS=["QWERTYUIOP","ASDFGHJKL","ZXCVBNM"];
+const ROWS=[[0.1,1],[0.15,2],[0.2,3],[0.3,4],[0.4,5],[0.5,5],[0.6,5],[0.7,5],[0.8,5],[0.9,5],[1.0,5],[1.2,5],[1.5,5],[2.0,5]];
+const LAST=ROWS.length-1;
+let base=REF,chart,r,i,res,pend=false,app=document.getElementById("app");
+const rnd=n=>Math.random()*n|0,fmt=v=>String(Math.round(v*100)/100),adj=a=>a;
+// 줄이 내려갈수록 통과 기준이 엄격해짐
+const need=(n,ri)=>n<5?Math.ceil(n*0.75-1e-9):ri<5?3:ri<9?4:5;
+
+function makeRow(ri,n){
+  const d=ri/LAST,out=[],used=new Set();
+  while(out.length<n){
+    const p=Math.random();let it;
+    if(ri>0&&p<0.32)it={t:"C",v:rnd(8)};
+    else if(ri>0&&p<0.58+0.1*d)it={t:"E",v:EMO[rnd(EMO.length)]};
+    else{const pool=d<0.25?EASY:HARD;it={t:"K",v:pool[rnd(pool.length)]}}
+    const key=it.t==="C"?"C"+it.v:it.t+it.v;
+    if(used.has(key))continue;used.add(key);out.push(it);
+  }
+  return out;
+}
+function glyph(it){
+  if(it.t==="C"){const a=.25,x=(2.5+2*Math.cos(a)).toFixed(2),y1=(2.5+2*Math.sin(a)).toFixed(2),y2=(2.5-2*Math.sin(a)).toFixed(2);
+    return `<svg viewBox="0 0 5 5" style="transform:rotate(${it.v*45}deg)"><path d="M${x} ${y1}A2 2 0 1 1 ${x} ${y2}" fill="none" stroke="currentColor" stroke-width="1"/></svg>`}
+  return it.v;
+}
+function start(){
+  chart=ROWS.map(([,n],ri)=>makeRow(ri,n));r=0;i=0;res=ROWS.map(()=>[]);pend=false;
+  app.innerHTML=`<div class="bar"><span>줄 <b id="sr">1</b>/${ROWS.length}</span><span>정답 <b id="sc">0</b>/<b id="st">0</b></span><span>추정 시력 <b id="se">-</b></span></div><div id="chart"></div><div id="pad"></div>`;
+  pad();draw();
+}
+function pad(){
+  const p=document.getElementById("pad");let h;
+  if(pend){
+    h=`<p class="hint">고리(C)가 벌어진 방향을 고르세요</p><div class="g" style="grid-template-columns:repeat(3,1fr)">${DPOS.map(d=>d<0?`<button data-q="1" style="font-size:13px;font-weight:500;color:var(--mut)">모름</button>`:`<button data-d="${d}" style="font-size:24px">${DIRS[d]}</button>`).join("")}</div><button class="wide" data-x="1">← 키보드로 돌아가기</button>`;
+  }else{
+    h=`<div class="kr er">${EMO.map(e=>`<button data-e="${e}">${e}</button>`).join("")}</div>`+KEYS.map(k=>`<div class="kr">${[...k].map(c=>`<button data-k="${c}">${c}</button>`).join("")}</div>`).join("")+`<button class="wide" data-q="1">잘 안 보여요 / 모르겠어요</button>`;
+  }
+  p.innerHTML=h;
+  p.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    const s=b.dataset;
+    if(s.q)return answer(null);
+    if(s.x){pend=false;return pad()}
+    if(s.e)return answer({t:"E",v:s.e});
+    if(s.d!==undefined)return answer({t:"C",v:+s.d});
+    if(s.k==="C"){pend=true;return pad()}
+    answer({t:"K",v:s.k});
+  });
+}
+function draw(){
+  const el=document.getElementById("chart");
+  el.innerHTML=chart.map((row,ri)=>{
+    const d=ri/LAST,H=base/ROWS[ri][0],fs=H/0.72;
+    const gap=H*(0.6-0.5*d); // 뒤로 갈수록 글자 간격이 좁아짐(군집 효과)
+    return `<div class="row${ri<r?" done":""}" style="--g:${Math.max(H*(0.8-0.4*d),5)}px;--c:${(1-0.5*d).toFixed(2)};--b:${(0.06*d).toFixed(3)}em;font-size:${fs}px"><span class="lab">${fmt(adj(ROWS[ri][0]))}</span>${row.map((it,k)=>`<span class="l${ri===r&&k===i?" cur":""}" style="margin:0 ${gap}px">${glyph(it)}</span>`).join("")}</div>`;
+  }).join("");
+  const cur=el.querySelector(".cur");
+  if(cur)el.scrollTop+=cur.getBoundingClientRect().top-el.getBoundingClientRect().top-el.clientHeight/2;
+  const all=res.flat();
+  sr.textContent=r+1;sc.textContent=all.filter(Boolean).length;st.textContent=all.length;
+  se.textContent=r>0?fmt(adj(ROWS[r-1][0])):"-";
+}
+function answer(a){
+  const it=chart[r][i],n=ROWS[r][1];
+  res[r].push(!!a&&a.t===it.t&&a.v===it.v);
+  const c=res[r].filter(Boolean).length,m=res[r].length-c;
+  if(m>n-need(n,r))return finish(r-1);
+  if(res[r].length===n){if(r===LAST)return finish(r);r++;i=0}else i++;
+  if(pend){pend=false;pad()}
+  draw();
+}
+function finish(idx){
+  const raw=idx>=0?ROWS[idx][0]:null,all=res.flat(),ok=all.filter(Boolean).length;
+  const a=raw===null?null:adj(raw);
+  const txt=a===null?`${fmt(adj(0.1))} 미만`:fmt(a)+(idx===LAST?" (최대)":"");
+  const msg=a===null?"가장 큰 줄도 통과하지 못했어요. 거리·화면 크기를 확인하고 안과 방문을 권해요."
+   :a>=1?"정상 범위의 시력이에요.":a>=0.7?"약간 낮은 편이에요. 불편하다면 정밀검사를 받아보세요.":"시력이 낮은 편이에요. 안과에서 정확한 검사를 받아보길 권해요.";
+  const bars=ROWS.map(([x,n],k)=>{if(!res[k].length)return"";const c=res[k].filter(Boolean).length;return `<div class="rr"><span style="width:34px">${fmt(adj(x))}</span><i><em style="width:${c/n*100}%;background:${c>=need(n,k)?"var(--ok)":"var(--bad)"}"></em></i><span>${c}/${n}</span></div>`}).join("");
+  const note="";
+  app.innerHTML=`<div class="pane"><h1>검사 결과</h1><div class="big">${txt}</div><p>${msg}</p>${note}
+  <div class="card stat"><div><b>${ok}/${all.length}</b><small>정답</small></div><div><b>${all.length?Math.round(ok/all.length*100):0}%</b><small>정답률</small></div><div><b>${all.length-ok}</b><small>오답</small></div></div>
+  <div class="card"><small style="color:var(--mut)">줄별 결과 (환산 시력 기준, 뒤쪽 줄은 더 많이 맞혀야 통과)</small>${bars}</div>
+  <p>※ 화면 크기·거리에 따라 오차가 있는 참고용 검사이며 의료 진단이 아닙니다.</p><button class="pri" id="again">다시 검사 (새 시력표)</button></div>`;
+  again.onclick=intro;
+}
+function intro(){
+  app.innerHTML=`<div class="pane"><h1>시력검사</h1>
+  <ol><li>한쪽 눈을 가리고 화면에서 약 50cm 떨어져 보세요.</li><li>노란 칸의 글자, 그림, 고리(C)를 하나씩 답하세요. 글자는 키보드, 그림은 위쪽 이모지 줄, 고리는 C를 누른 뒤 벌어진 방향을 고릅니다.</li><li>아래 줄로 갈수록 글자가 작아지고 간격이 좁아지며 흐려지고 살짝 번져 보여요. 통과 기준도 올라가 끝줄(2.0)은 5글자 모두 맞혀야 합니다. 최대 시력은 2.0이에요.</li></ol>
+  <div class="card"><p style="margin:0">화면 크기는 고정되어 있어요. 화면 밝기를 중간 이상으로 하고, 정확히 50cm 거리를 유지해 주세요.</p></div>
+  <button class="pri" id="go">검사 시작</button></div>`;
+  go.onclick=start;
+}
+document.addEventListener("keydown",e=>{
+  if(!document.getElementById("pad")||pend)return;
+  const k=e.key.toUpperCase();
+  if(/^[A-Z]$/.test(k)){if(k==="C"){pend=true;pad()}else answer({t:"K",v:k})}
+});
+intro();
+</script>
+</body>
+</html>

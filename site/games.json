@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T01:42:35.186Z",
+  "updatedAt": "2026-12-03T01:45:54.855Z",
   "games": [
     {
       "id": "21214",
@@ -197,6 +197,21 @@
       "updatedAt": "2026-12-02T04:53:23.621Z"
     },
     {
+      "id": "30706",
+      "studentNo": "30706",
+      "name": "김륜환",
+      "title": "시력검사",
+      "description": "",
+      "category": "계산·도구",
+      "file": "30706.html",
+      "driveId": "1FSNukdQDVPErj2hZKpU3GYCHFXjVJvN2",
+      "sourceName": "30706 김륜환 - 30706 ID.html",
+      "hash": "ebce44ba1eb1124a",
+      "size": 10123,
+      "addedAt": "2026-12-03T01:45:54.855Z",
+      "updatedAt": "2026-12-03T01:45:54.855Z"
+    },
+    {
       "id": "30707",
       "studentNo": "30707",
       "name": "김민찬",
@@ -225,6 +240,21 @@
       "size": 32960,
       "addedAt": "2026-12-02T04:48:53.988Z",
       "updatedAt": "2026-12-02T04:48:53.988Z"
+    },
+    {
+      "id": "30709",
+      "studentNo": "30709",
+      "name": "김주환",
+      "title": "직업 진로 안내",
+      "description": "직업을 입력하면 필요한 학과, 자격증, 관련 직업 3가지를 알려드려요.",
+      "category": "계산·도구",
+      "file": "30709.html",
+      "driveId": "1f7-UH0WTCwxczB7cNY-63R3mxBd_8usQ",
+      "sourceName": "30709김주환 - 30709 ID.html",
+      "hash": "af8d45dd82730457",
+      "size": 80199,
+      "addedAt": "2026-12-03T01:45:54.855Z",
+      "updatedAt": "2026-12-03T01:45:54.855Z"
     },
     {
       "id": "30710",
