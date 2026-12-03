@@ -1,4 +1,10 @@
 {
-  "updatedAt": "2026-12-03T01:31:42.895Z",
-  "skipped": []
+  "updatedAt": "2026-12-03T01:42:35.186Z",
+  "skipped": [
+    {
+      "sourceName": "job_guide (3) - 30709 ID.html",
+      "driveId": "1nexnwsa-SBAqnzdgI_z3Fu9LLaduFTb9",
+      "reason": "파일명에서 학번을 찾지 못함"
+    }
+  ]
 }
