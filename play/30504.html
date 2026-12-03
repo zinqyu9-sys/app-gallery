@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="ko">
+<head><script data-gallery-storage="30504">(function(){try{var P="app:30504:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나를 알아보는 재미 퀴즈</title>
+<style>
+  :root {
+    --bg: #f6f4fb;
+    --card: #ffffff;
+    --text: #25222f;
+    --muted: #6b6679;
+    --border: #e4e0ee;
+    --accent: #7c5cff;
+    --accent-ink: #ffffff;
+    --accent-soft: #ece8ff;
+    --pink: #ff6f9c;
+    --good: #2f9e6b;
+    --shadow: 0 6px 24px rgba(60, 40, 120, .08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17151f; --card: #211e2c; --text: #f0edf8; --muted: #a49fb5;
+      --border: #332f43; --accent: #9d86ff; --accent-ink: #15111f;
+      --accent-soft: #2e2848; --pink: #ff8db0; --good: #5fd3a0; --shadow: none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17151f; --card: #211e2c; --text: #f0edf8; --muted: #a49fb5;
+    --border: #332f43; --accent: #9d86ff; --accent-ink: #15111f;
+    --accent-soft: #2e2848; --pink: #ff8db0; --good: #5fd3a0; --shadow: none;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+    line-height: 1.6; font-size: 16px;
+  }
+  main { max-width: 560px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; letter-spacing: -.02em; }
+  .sub { color: var(--muted); margin: 0 0 20px; font-size: .95rem; }
+
+  .tabs { display: flex; gap: 6px; background: var(--card); border: 1px solid var(--border);
+          border-radius: 14px; padding: 5px; margin-bottom: 16px; }
+  .tab { flex: 1; border: 0; background: transparent; color: var(--muted); font: inherit;
+         font-size: .95rem; padding: 10px 6px; border-radius: 10px; cursor: pointer; }
+  .tab[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+  .tab:focus-visible, .btn:focus-visible, .choice:focus-visible, input:focus-visible {
+    outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+          padding: 22px 20px; box-shadow: var(--shadow); }
+  .card + .card { margin-top: 14px; }
+  .center { text-align: center; }
+  .big-emoji { font-size: 3.4rem; line-height: 1.1; margin-bottom: 6px; }
+  h2 { font-size: 1.2rem; margin: 0 0 10px; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--muted); }
+  .note { color: var(--muted); font-size: .85rem; margin-top: 14px; }
+
+  .btn { display: inline-block; border: 0; font: inherit; font-weight: 700; cursor: pointer;
+         background: var(--accent); color: var(--accent-ink); padding: 12px 20px;
+         border-radius: 12px; min-height: 46px; }
+  .btn.ghost { background: var(--accent-soft); color: var(--text); }
+  .btn.block { width: 100%; }
+  .btn:active { transform: scale(.98); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .row .btn { flex: 1; min-width: 130px; }
+
+  .progress { height: 8px; background: var(--accent-soft); border-radius: 99px; overflow: hidden; margin-bottom: 8px; }
+  .progress > div { height: 100%; width: 0; background: var(--accent); transition: width .25s; }
+  .qnum { color: var(--muted); font-size: .85rem; margin-bottom: 10px; }
+  .question { font-size: 1.2rem; font-weight: 700; margin: 0 0 16px; letter-spacing: -.01em; }
+  .choice { display: block; width: 100%; text-align: left; font: inherit; color: var(--text);
+            background: var(--card); border: 2px solid var(--border); border-radius: 14px;
+            padding: 14px 16px; margin-top: 10px; cursor: pointer; min-height: 52px; }
+  .choice:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .back { margin-top: 16px; background: none; border: 0; color: var(--muted); font: inherit;
+          cursor: pointer; padding: 6px 0; text-decoration: underline; }
+  .back[disabled] { visibility: hidden; }
+
+  .code { display: inline-block; background: var(--accent-soft); border-radius: 99px;
+          padding: 2px 14px; font-weight: 800; letter-spacing: .12em; margin-bottom: 6px; }
+  .axis { margin: 10px 0; }
+  .axis-label { display: flex; justify-content: space-between; font-size: .9rem; margin-bottom: 4px; }
+  .axis-bar { display: flex; height: 12px; border-radius: 99px; overflow: hidden; background: var(--border); }
+  .axis-bar .l { background: var(--accent); }
+  .axis-bar .r { background: var(--pink); }
+  .tipbox { background: var(--accent-soft); border-radius: 12px; padding: 12px 14px; margin-top: 14px; font-size: .95rem; }
+
+  label { display: block; font-weight: 600; margin: 0 0 6px; font-size: .95rem; }
+  input[type="text"] { width: 100%; font: inherit; padding: 12px 14px; border-radius: 12px;
+         border: 2px solid var(--border); background: var(--bg); color: var(--text); min-height: 48px; }
+  input[type="text"]:focus { border-color: var(--accent); }
+  .field + .field { margin-top: 12px; }
+  .form-btn { margin-top: 14px; }
+  .err { color: #d2365d; font-size: .9rem; min-height: 1.3em; margin: 8px 0 0; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .err { color: #ff8fab; } }
+
+  .fortune-head { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+  .scores { list-style: none; padding: 0; margin: 0 0 12px; }
+  .scores li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--border); }
+  .stars { color: #f5a623; letter-spacing: .08em; white-space: nowrap; }
+  .stars .off { color: var(--border); }
+  .lucky { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .lucky div { background: var(--accent-soft); border-radius: 12px; padding: 10px 12px; font-size: .92rem; }
+  .lucky b { display: block; font-size: .78rem; color: var(--muted); font-weight: 600; }
+  .message { font-weight: 600; }
+
+  .hearts { font-size: 1.7rem; letter-spacing: .1em; color: var(--pink); margin: 6px 0; }
+  .hearts .off { color: var(--border); }
+  .percent { font-size: 2.6rem; font-weight: 800; color: var(--accent); line-height: 1.1; }
+  .pair { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; word-break: keep-all; }
+
+  [hidden] { display: none !important; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+           background: var(--text); color: var(--bg); padding: 10px 18px; border-radius: 99px;
+           font-size: .9rem; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .toast.show { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>🔮 나를 알아보는 재미 퀴즈</h1>
+  <p class="sub">성향 퀴즈 · 오늘의 운세 · 이름 궁합</p>
+
+  <div class="tabs" role="tablist" aria-label="메뉴">
+    <button class="tab" role="tab" id="tab-quiz" aria-selected="true" aria-controls="panel-quiz">성향 퀴즈</button>
+    <button class="tab" role="tab" id="tab-fortune" aria-selected="false" aria-controls="panel-fortune">오늘의 운세</button>
+    <button class="tab" role="tab" id="tab-compat" aria-selected="false" aria-controls="panel-compat">이름 궁합</button>
+  </div>
+
+  <!-- 성향 퀴즈 -->
+  <section id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz">
+    <div id="quiz-start" class="card center">
+      <div class="big-emoji">🦊🐼🦉</div>
+      <h2>나는 어떤 동물일까?</h2>
+      <p class="muted">12개 질문에 답하면 16가지 동물 유형 중 하나가 나와요.<br>더 나와 가까운 쪽을 골라 주세요.</p>
+      <button class="btn block" id="quiz-go">시작하기</button>
+    </div>
+    <div id="quiz-play" class="card" hidden>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><div></div></div>
+      <div class="qnum" id="qnum"></div>
+      <p class="question" id="qtext"></p>
+      <div id="qchoices"></div>
+      <button class="back" id="qback">← 이전 질문</button>
+    </div>
+    <div id="quiz-result" class="card" hidden aria-live="polite"></div>
+  </section>
+
+  <!-- 오늘의 운세 -->
+  <section id="panel-fortune" role="tabpanel" aria-labelledby="tab-fortune" hidden>
+    <form class="card" id="fortune-form" novalidate>
+      <div class="field">
+        <label for="f-name">이름 (또는 별명)</label>
+        <input type="text" id="f-name" autocomplete="off" maxlength="20" placeholder="예: 다인">
+      </div>
+      <p class="err" id="f-err" role="alert"></p>
+      <button class="btn block" type="submit">오늘의 운세 보기</button>
+    </form>
+    <div id="fortune-result" class="card" hidden aria-live="polite"></div>
+  </section>
+
+  <!-- 이름 궁합 -->
+  <section id="panel-compat" role="tabpanel" aria-labelledby="tab-compat" hidden>
+    <form class="card" id="compat-form" novalidate>
+      <div class="field">
+        <label for="c-a">첫 번째 이름</label>
+        <input type="text" id="c-a" autocomplete="off" maxlength="20" placeholder="예: 다인">
+      </div>
+      <div class="field">
+        <label for="c-b">두 번째 이름</label>
+        <input type="text" id="c-b" autocomplete="off" maxlength="20" placeholder="예: 철수">
+      </div>
+      <p class="err" id="c-err" role="alert"></p>
+      <button class="btn block" type="submit">궁합 보기</button>
+    </form>
+    <div id="compat-result" class="card center" hidden aria-live="polite"></div>
+  </section>
+
+  <p class="note center">※ 오락용이에요. 성향 퀴즈는 MBTI 검사가 아니고, 운세와 궁합은 이름과 날짜로 계산한 재미용 숫자예요.</p>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+
+/* ---------------- 데이터 ---------------- */
+// [축, 질문, A 선택지, B 선택지, A 글자, B 글자]
+const QUESTIONS = [
+  ["EI", "쉬는 시간, 나는 주로?", "친구들과 수다를 떤다", "혼자 쉬거나 한두 명과 조용히 있는다", "E", "I"],
+  ["EI", "새 학기 첫날, 나는?", "내가 먼저 말을 건다", "누가 말을 걸어 주길 기다린다", "E", "I"],
+  ["EI", "에너지가 채워지는 순간은?", "사람 많은 곳에서 떠들고 났을 때", "혼자만의 시간을 보냈을 때", "E", "I"],
+  ["SN", "무언가를 설명 들을 때 더 좋은 건?", "구체적인 예시와 순서", "큰 그림과 아이디어", "S", "N"],
+  ["SN", "멍하니 있을 때 나는?", "오늘 있었던 일이나 할 일을 떠올린다", "있을 수 없는 일까지 상상한다", "S", "N"],
+  ["SN", "새로운 기기를 받으면?", "설명서대로 단계별로 해 본다", "일단 눌러 보며 감으로 익힌다", "S", "N"],
+  ["TF", "친구가 고민을 털어놓으면?", "해결 방법부터 같이 찾아 준다", "먼저 마음에 공감해 준다", "T", "F"],
+  ["TF", "조별 과제에서 결정을 할 때?", "효율과 논리가 가장 중요하다", "모두의 기분과 분위기가 중요하다", "T", "F"],
+  ["TF", "지적을 받으면?", "내용이 맞는지부터 따져 본다", "말투와 분위기가 먼저 신경 쓰인다", "T", "F"],
+  ["JP", "시험 공부는?", "계획표를 미리 짜서 한다", "마감이 다가오면 몰아서 집중한다", "J", "P"],
+  ["JP", "여행을 간다면?", "시간대별 일정을 짜 둔다", "발길 닿는 대로 움직인다", "J", "P"],
+  ["JP", "내 책상은?", "물건 자리가 정해져 있다", "어수선해 보여도 나만의 질서가 있다", "J", "P"]
+];
+
+// 유형: [이모지, 별명, 한 줄 소개, 어울리는 공부법]
+const TYPES = {
+  ISTJ: ["🦫", "성실한 비버", "맡은 일은 끝까지 해내는 믿음직한 건축가예요.", "계획표를 짜고 매일 체크하며 쌓아 가기"],
+  ISFJ: ["🐼", "다정한 판다", "조용히 주변을 챙기는 따뜻한 지킴이예요.", "친구에게 가르쳐 주듯 정리하며 외우기"],
+  INFJ: ["🦉", "신비로운 부엉이", "말수는 적어도 깊은 생각을 품은 조언자예요.", "조용한 곳에서 개념의 이유를 깊이 파고들기"],
+  INTJ: ["🦊", "전략가 여우", "멀리 보고 계획을 세우는 똑똑한 설계자예요.", "목표를 거꾸로 계산해 단계별 전략 세우기"],
+  ISTP: ["🐱", "침착한 고양이", "필요할 때 딱 움직이는 만능 문제 해결사예요.", "직접 풀어 보고 고장 내며 원리 익히기"],
+  ISFP: ["🦌", "감성 사슴", "섬세한 감각으로 아름다움을 찾는 예술가예요.", "그림이나 색으로 정리하는 시각 노트 만들기"],
+  INFP: ["🦦", "꿈꾸는 해달", "자기만의 세계와 가치를 소중히 하는 몽상가예요.", "좋아하는 주제와 이야기로 엮어서 공부하기"],
+  INTP: ["🐙", "호기심 문어", "궁금한 건 끝까지 파고드는 아이디어 연구가예요.", "왜 그런지 스스로 질문을 만들어 답해 보기"],
+  ESTP: ["🐆", "모험가 치타", "일단 부딪히고 보는 행동파 해결사예요.", "짧게 끊어서 퀴즈와 문제 풀이로 몰입하기"],
+  ESFP: ["🐬", "분위기 돌고래", "어디서든 즐거움을 만드는 인기 스타예요.", "친구와 같이 퀴즈 내기하며 공부하기"],
+  ENFP: ["🦋", "반짝 나비", "아이디어가 샘솟는 열정 가득 응원 요정이에요.", "마인드맵으로 연결하고 자주 장소를 바꿔 보기"],
+  ENTP: ["🦜", "토론왕 앵무새", "말과 아이디어로 판을 흔드는 도전가예요.", "친구와 토론하며 반대 입장까지 설명해 보기"],
+  ESTJ: ["🦁", "든든한 사자", "규칙과 책임으로 팀을 이끄는 리더예요.", "시간표와 목표 점수를 정하고 확인하기"],
+  ESFJ: ["🐶", "챙김이 강아지", "모두와 어울리며 분위기를 따뜻하게 하는 도우미예요.", "스터디 모임을 만들어 서로 확인해 주기"],
+  ENFJ: ["🐘", "응원단장 코끼리", "사람들의 가능성을 믿고 끌어 주는 멘토예요.", "배운 걸 친구에게 설명하며 함께 성장하기"],
+  ENTJ: ["🦅", "대장 독수리", "목표를 향해 길을 만들어 가는 지휘관이에요.", "큰 목표를 쪼개 일정에 넣고 속도 점검하기"]
+};
+const AXES = [["E", "외향", "I", "내향"], ["S", "현실", "N", "상상"], ["T", "논리", "F", "공감"], ["J", "계획", "P", "즉흥"]];
+
+const LUCKY_COLORS = ["빨강", "주황", "노랑", "초록", "하늘", "파랑", "보라", "분홍", "흰색", "검정"];
+const LUCKY_ITEMS = ["연필", "이어폰", "텀블러", "손수건", "노트", "열쇠고리", "초콜릿", "운동화", "책갈피", "물병"];
+const LUCKY_TIMES = ["아침 등굣길", "1교시 전", "점심시간 직후", "5교시", "하교 직전", "저녁 먹은 뒤"];
+const MESSAGES = [
+  "작은 용기가 큰 행운을 불러요. 먼저 인사해 보세요.",
+  "미뤄 둔 일 하나만 끝내면 하루가 가벼워져요.",
+  "오늘은 듣는 쪽이 이득이에요. 친구 이야기를 끝까지 들어 보세요.",
+  "새로운 방법으로 공부해 보면 의외로 잘 맞을 수 있어요.",
+  "서두르지 않아도 괜찮아요. 한 걸음씩 가면 도착해요.",
+  "고마운 사람에게 짧게 '고마워'라고 말해 보세요.",
+  "물을 자주 마시고 스트레칭을 하면 컨디션이 좋아져요.",
+  "실수해도 괜찮은 날이에요. 다시 해 보면 돼요."
+];
+
+/* ---------------- 도우미 ---------------- */
+const $ = (id) => document.getElementById(id);
+
+// 같은 글자는 늘 같은 숫자가 되는 해시와 난수 (Math.random은 쓰지 않아야 결과가 고정된다)
+function xmur3(str) {
+  let h = 1779033703 ^ str.length;
+  for (let i = 0; i < str.length; i++) {
+    h = Math.imul(h ^ str.charCodeAt(i), 3432918353);
+    h = (h << 13) | (h >>> 19);
+  }
+  return function () {
+    h = Math.imul(h ^ (h >>> 16), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    return (h ^= h >>> 16) >>> 0;
+  };
+}
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const normName = (s) => s.normalize("NFC").trim().toLowerCase().replace(/\s+/g, " ");
+const rngFrom = (text) => mulberry32(xmur3(text)());
+const randInt = (r, lo, hi) => lo + Math.floor(r() * (hi - lo + 1));
+const pick = (r, arr) => arr[Math.floor(r() * arr.length)];
+
+function el(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  if (props) for (const [k, v] of Object.entries(props)) {
+    if (k === "class") e.className = v; else if (k === "text") e.textContent = v; else e.setAttribute(k, v);
+  }
+  for (const kid of kids) if (kid != null) e.append(kid);
+  return e;
+}
+function stars(n) {
+  const s = el("span", { class: "stars", "aria-label": "5점 중 " + n + "점" });
+  s.append("★".repeat(n));
+  s.append(el("span", { class: "off", text: "★".repeat(5 - n), "aria-hidden": "true" }));
+  return s;
+}
+let toastTimer;
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+function store(key, value) { try { if (value === undefined) return localStorage.getItem(key); localStorage.setItem(key, value); } catch (e) { return null; } }
+
+/* ---------------- 탭 ---------------- */
+const TABS = ["quiz", "fortune", "compat"];
+function showTab(name) {
+  for (const t of TABS) {
+    $("tab-" + t).setAttribute("aria-selected", String(t === name));
+    $("panel-" + t).hidden = t !== name;
+  }
+}
+for (const t of TABS) {
+  $("tab-" + t).addEventListener("click", () => showTab(t));
+  $("tab-" + t).addEventListener("keydown", (e) => {
+    const i = TABS.indexOf(t);
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      const n = TABS[(i + (e.key === "ArrowRight" ? 1 : TABS.length - 1)) % TABS.length];
+      showTab(n); $("tab-" + n).focus();
+    }
+  });
+}
+
+/* ---------------- 성향 퀴즈 ---------------- */
+let order = [], answers = [];   // answers: 각 문항에서 고른 글자
+
+function shuffled(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function typeFromLetters(letters) {
+  return AXES.map(([x, , y]) => letters.filter((l) => l === x).length >= letters.filter((l) => l === y).length ? x : y).join("");
+}
+function startQuiz() {
+  order = shuffled(QUESTIONS); answers = [];
+  $("quiz-start").hidden = true; $("quiz-result").hidden = true; $("quiz-play").hidden = false;
+  renderQuestion();
+}
+function renderQuestion() {
+  const n = answers.length, q = order[n];
+  $("qnum").textContent = "질문 " + (n + 1) + " / " + order.length;
+  $("qtext").textContent = q[1];
+  const bar = $("quiz-play").querySelector(".progress");
+  bar.setAttribute("aria-valuenow", String(n));
+  bar.firstElementChild.style.width = (n / order.length * 100) + "%";
+  const box = $("qchoices"); box.replaceChildren();
+  [[q[2], q[4]], [q[3], q[5]]].forEach(([text, letter]) => {
+    const b = el("button", { class: "choice", type: "button", text });
+    b.addEventListener("click", () => choose(letter));
+    box.append(b);
+  });
+  $("qback").disabled = n === 0;
+  box.firstElementChild.focus({ preventScroll: true });
+}
+function choose(letter) {
+  answers.push(letter);
+  if (answers.length < order.length) renderQuestion(); else showResult();
+}
+function showResult() {
+  const code = typeFromLetters(answers);
+  const [emoji, name, desc, tip] = TYPES[code];
+  const box = $("quiz-result"); box.replaceChildren();
+  $("quiz-play").hidden = true; box.hidden = false;
+
+  const head = el("div", { class: "center" },
+    el("div", { class: "big-emoji", text: emoji, "aria-hidden": "true" }),
+    el("div", { class: "code", text: code }),
+    el("h2", { text: name }),
+    el("p", { text: desc }));
+  box.append(head);
+
+  for (const [x, xn, y, yn] of AXES) {
+    const a = answers.filter((l) => l === x).length, b = answers.filter((l) => l === y).length;
+    const total = a + b;
+    box.append(el("div", { class: "axis" },
+      el("div", { class: "axis-label" }, el("span", { text: xn + " " + a }), el("span", { text: b + " " + yn })),
+      el("div", { class: "axis-bar", role: "img", "aria-label": xn + " " + a + "개, " + yn + " " + b + "개" },
+        el("div", { class: "l", style: "width:" + (a / total * 100) + "%" }),
+        el("div", { class: "r", style: "width:" + (b / total * 100) + "%" }))));
+  }
+  box.append(el("div", { class: "tipbox", text: "📚 어울리는 공부법: " + tip }));
+  const again = el("button", { class: "btn ghost", type: "button", text: "다시 하기" });
+  const copy = el("button", { class: "btn", type: "button", text: "결과 복사" });
+  again.addEventListener("click", startQuiz);
+  copy.addEventListener("click", () => copyText(emoji + " 나의 유형은 " + code + " - " + name + "!\n" + desc, copy));
+  box.append(el("div", { class: "row" }, again, copy));
+  box.append(el("p", { class: "note", text: "실제 성격은 이 4글자보다 훨씬 다양해요." }));
+  bar100();
+  box.scrollIntoView({ block: "start", behavior: "smooth" });
+}
+function bar100() { const bar = $("quiz-play").querySelector(".progress"); bar.firstElementChild.style.width = "100%"; }
+function copyText(text, btn) {
+  const done = () => toast("복사했어요!");
+  const fallback = () => {
+    const ta = el("textarea", { style: "position:fixed;opacity:0" }); ta.value = text; document.body.append(ta);
+    ta.select();
+    try { document.execCommand("copy") ? done() : toast("복사할 수 없어요. 직접 선택해 주세요."); } catch (e) { toast("복사할 수 없어요. 직접 선택해 주세요."); }
+    ta.remove(); if (btn) btn.focus();
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+}
+$("quiz-go").addEventListener("click", startQuiz);
+$("qback").addEventListener("click", () => { if (answers.length) { answers.pop(); renderQuestion(); } });
+
+/* ---------------- 오늘의 운세 ---------------- */
+function todayKey() {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, "0");
+  return { key: d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()), m: d.getMonth() + 1, d: d.getDate() };
+}
+function makeFortune(name, dayKey) {
+  const r = rngFrom(normName(name) + "|" + dayKey);
+  return {
+    scores: ["공부운", "친구운", "건강운", "금전운"].map((k) => [k, randInt(r, 1, 5)]),
+    color: pick(r, LUCKY_COLORS), number: randInt(r, 1, 45),
+    item: pick(r, LUCKY_ITEMS), time: pick(r, LUCKY_TIMES), message: pick(r, MESSAGES)
+  };
+}
+$("fortune-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = $("f-name").value;
+  if (!normName(name)) { $("f-err").textContent = "이름을 입력해 주세요."; $("f-name").focus(); return; }
+  $("f-err").textContent = "";
+  store("fq-name", name.trim());
+  const t = todayKey(), f = makeFortune(name, t.key);
+  const box = $("fortune-result"); box.replaceChildren(); box.hidden = false;
+  box.append(el("div", { class: "fortune-head", text: name.trim() + "님의 " + t.m + "월 " + t.d + "일 운세" }));
+  const ul = el("ul", { class: "scores" });
+  for (const [k, v] of f.scores) ul.append(el("li", null, el("span", { text: k }), stars(v)));
+  box.append(ul);
+  const lucky = el("div", { class: "lucky" });
+  [["행운의 색", f.color], ["행운의 숫자", String(f.number)], ["행운의 물건", f.item], ["행운의 시간", f.time]]
+    .forEach(([k, v]) => lucky.append(el("div", null, el("b", { text: k }), v)));
+  box.append(lucky);
+  box.append(el("p", { class: "message", text: "💬 " + f.message }));
+  box.append(el("p", { class: "note", text: "같은 이름은 하루 동안 같은 결과가 나오고, 내일은 새로운 운세가 나와요." }));
+  box.scrollIntoView({ block: "nearest", behavior: "smooth" });
+});
+
+/* ---------------- 이름 궁합 ---------------- */
+function compatibility(a, b) {
+  const [x, y] = [normName(a), normName(b)].sort();   // 순서를 바꿔도 같은 값
+  return 50 + (xmur3(x + "|" + y)() % 51);
+}
+function compatComment(s) {
+  if (s >= 90) return "환상의 짝꿍! 함께하면 시너지가 커요.";
+  if (s >= 75) return "서로 잘 맞아요. 대화만 꾸준하면 좋아요.";
+  if (s >= 60) return "다른 점이 오히려 재미있는 사이예요.";
+  return "서로 배울 점이 많아요. 천천히 알아 가요.";
+}
+$("compat-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const a = $("c-a").value, b = $("c-b").value;
+  if (!normName(a)) { $("c-err").textContent = "첫 번째 이름을 입력해 주세요."; $("c-a").focus(); return; }
+  if (!normName(b)) { $("c-err").textContent = "두 번째 이름을 입력해 주세요."; $("c-b").focus(); return; }
+  $("c-err").textContent = "";
+  const s = compatibility(a, b), full = Math.floor(s / 10);
+  const box = $("compat-result"); box.replaceChildren(); box.hidden = false;
+  const hearts = el("div", { class: "hearts", "aria-label": "하트 10개 중 " + full + "개" }, "♥".repeat(full),
+    el("span", { class: "off", text: "♥".repeat(10 - full), "aria-hidden": "true" }));
+  box.append(el("div", { class: "pair", text: a.trim() + " ♥ " + b.trim() }),
+    el("div", { class: "percent", text: s + "%" }), hearts,
+    el("p", { text: compatComment(s) }),
+    el("p", { class: "note", text: "이름으로 계산한 재미용 숫자예요. 진짜 궁합은 서로 알아 가며 만들어져요." }));
+  box.scrollIntoView({ block: "nearest", behavior: "smooth" });
+});
+
+/* 지난번에 쓴 이름 불러오기 (저장소를 못 써도 문제없음) */
+const savedName = store("fq-name");
+if (savedName) { $("f-name").value = savedName; $("c-a").value = savedName; }
+</script>
+</body>
+</html>
