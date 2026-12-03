@@ -1,10 +1,11 @@
 // 방문할 때 자동 반영: 누가 갤러리를 열면 제출 폴더에 새 파일이 있는지 보고, 있으면 동기화를 시작한다.
 // (GitHub 의 '10분마다' 예약 실행은 늦거나 건너뛰는 일이 많아서 보완용)
-//  GET /api/refresh → { started } | { upToDate, tokenOk } | { recent } | { disabled } | { error }
+//  GET /api/refresh → { started, newFiles } | { upToDate } | { recent, running, newFiles } | { disabled } | { error }
+// 갤러리 화면은 열려 있는 동안 1분마다 이 주소를 부른다. 토큰(GitHub)은 새 파일이 있을 때만 쓴다.
 // 저장소 이름은 Vercel 이 알려 주는 값을, 제출 폴더 ID 는 저장소의 sync.config.json 을 쓴다 (고칠 것 없음).
 // 필요한 Vercel 환경 변수: GITHUB_TOKEN (이 저장소의 Actions 읽기·쓰기 권한 토큰, 매뉴얼 7단계)
 const WORKFLOW = "sync.yml";
-const COOLDOWN_MS = 3 * 60 * 1000;
+const COOLDOWN_MS = 90 * 1000; // 방금 시작한 동기화의 결과가 사이트에 올라오기 전에 또 시작하지 않도록
 const REPO = `${process.env.VERCEL_GIT_REPO_OWNER}/${process.env.VERCEL_GIT_REPO_SLUG}`;
 const BRANCH = process.env.VERCEL_GIT_COMMIT_REF || "main";
 
@@ -51,18 +52,22 @@ async function knownIds(host) {
 }
 
 export default async function handler(req, res) {
-  res.setHeader("Cache-Control", "no-store");
+  // 같은 15초 안에 여러 명이 열면 Vercel 이 이 답을 나눠 준다 (드라이브·GitHub 를 덜 부른다)
+  res.setHeader("Cache-Control", "public, max-age=0, s-maxage=15, stale-while-revalidate=5");
   if (!process.env.GITHUB_TOKEN) return res.status(200).json({ disabled: true });
   try {
+    // 1) 새 파일이 있는지 먼저 본다 (토큰 안 씀)
+    const [ids, known] = await Promise.all([folderHtmlIds(), knownIds(req.headers.host)]);
+    const fresh = ids.filter((id) => !known.has(id));
+    if (!fresh.length) return res.status(200).json({ upToDate: true });
+    // 2) 새 파일이 있을 때만 GitHub 에 묻는다: 이미 돌고 있거나 방금 돌았으면 기다린다
     const runs = await github(`/actions/workflows/${WORKFLOW}/runs?per_page=1`);
     if (!runs.ok) return res.status(200).json({ error: `GitHub 토큰 확인 실패 (${runs.status})` });
     const last = (await runs.json()).workflow_runs?.[0];
     if (last && (last.status !== "completed" || Date.now() - Date.parse(last.created_at) < COOLDOWN_MS)) {
-      return res.status(200).json({ recent: true, running: last.status !== "completed" });
+      return res.status(200).json({ recent: true, running: last.status !== "completed", newFiles: fresh.length });
     }
-    const [ids, known] = await Promise.all([folderHtmlIds(), knownIds(req.headers.host)]);
-    const fresh = ids.filter((id) => !known.has(id));
-    if (!fresh.length) return res.status(200).json({ upToDate: true, tokenOk: true });
+    // 3) 동기화 시작
     const r = await github(`/actions/workflows/${WORKFLOW}/dispatches`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
