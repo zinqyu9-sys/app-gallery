@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T05:23:47.721Z",
+  "updatedAt": "2026-12-03T05:27:40.712Z",
   "games": [
     {
       "id": "21214",
@@ -90,6 +90,21 @@
       "size": 7448,
       "addedAt": "2026-12-03T05:23:47.721Z",
       "updatedAt": "2026-12-03T05:23:47.721Z"
+    },
+    {
+      "id": "30518",
+      "studentNo": "30518",
+      "name": "어윤",
+      "title": "대전 로컬 맛집 랜덤 뽑기",
+      "description": "대전의 로컬 식당·카페·빵집 중 한 곳을 무작위로 골라드려요.",
+      "category": "생활 편의",
+      "file": "30518.html",
+      "driveId": "1yHMBu9sCCOE9E-n4y8Ah-fq_N2CDTAIl",
+      "sourceName": "30518 어윤  - 30518 ID.html",
+      "hash": "f56cab3f23d1295e",
+      "size": 11627,
+      "addedAt": "2026-12-03T05:27:40.712Z",
+      "updatedAt": "2026-12-03T05:27:40.712Z"
     },
     {
       "id": "30525",
@@ -662,11 +677,5 @@
       "updatedAt": "2026-12-02T04:56:51.918Z"
     }
   ],
-  "rejected": [
-    {
-      "who": "naesin-calculator-2.html",
-      "reason": "파일명에서 학번을 찾지 못함",
-      "fix": "파일 이름을 내 학번과 이름으로 저장해서 다시 올려 주세요. 예) 21214홍길동.html"
-    }
-  ]
+  "rejected": []
 }

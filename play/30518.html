@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head><script data-gallery-storage="30518">(function(){try{var P="app:30518:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대전 로컬 맛집 랜덤 뽑기</title>
+<style>
+:root{--ink:#202437;--muted:#687087;--accent:#6d5dfc;--bg:#f4f5fb}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#f2efff,#f8fbff 55%,#fff4ec);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:var(--ink);min-height:100vh;padding:24px}
+main{max-width:760px;margin:30px auto;background:#fff;border-radius:26px;padding:clamp(22px,5vw,42px);box-shadow:0 18px 55px #28305b18}
+h1{font-size:clamp(27px,5vw,38px);margin:0 0 8px;letter-spacing:-1.5px}.sub{color:var(--muted);margin:0 0 28px;line-height:1.6}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.badge{font-size:13px;background:#f0efff;color:#5143d9;padding:7px 11px;border-radius:99px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.filters button,.action{border:0;border-radius:12px;padding:11px 15px;font-weight:700;cursor:pointer}
+.filters button{background:#f1f2f7;color:#53596d}.filters button.active{background:#252943;color:#fff}
+.card{margin:24px 0;background:linear-gradient(135deg,#282b49,#4a438d);color:white;border-radius:22px;padding:28px;min-height:210px;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{font-size:13px;color:#d9d6ff}.picked{font-size:clamp(28px,6vw,42px);font-weight:850;letter-spacing:-1px;margin:9px 0}.meta{color:#e4e2ff}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.action{background:var(--accent);color:white;font-size:16px;padding:15px 22px}.action.secondary{background:#ecebff;color:#5143d9}
+a{color:inherit}.map{display:inline-block;margin-top:16px;color:#fff;font-weight:700;text-decoration:underline}
+.options{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:14px;margin:17px 0}.count{margin-left:auto;font-weight:700;color:#4f5570}
+details{margin-top:26px;border-top:1px solid #eceef4;padding-top:18px}summary{cursor:pointer;font-weight:750}.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:15px}.item{border:1px solid #eceef4;border-radius:12px;padding:11px;font-size:14px}.item b{display:block}.item small{color:var(--muted)}
+.note{font-size:12px;line-height:1.65;color:#858b9c;margin-top:24px}
+</style>
+</head>
+<body><main>
+<h1>오늘 뭐 먹지? 🍽️</h1>
+<p class="sub">대전의 로컬 식당·카페·빵집 중 한 곳을 무작위로 골라드려요.</p>
+<div class="badges"><span class="badge" id="totalBadge">후보 50곳</span><span class="badge">전국 단위 프랜차이즈 제외 기준</span><span class="badge">대전 로컬 후보</span></div>
+<strong>어떤 곳을 찾으세요?</strong>
+<div class="filters" id="filters">
+<button class="active" data-filter="전체">전체</button><button data-filter="식당">식당</button><button data-filter="카페">카페</button><button data-filter="빵집">빵집</button>
+</div>
+<div class="card" aria-live="polite">
+<div class="eyebrow" id="resultType">랜덤 선택을 눌러보세요</div>
+<div class="picked" id="resultName">어디로 가볼까요?</div>
+<div class="meta" id="resultMeta">후보 목록에서 한 곳을 골라드릴게요.</div>
+<a class="map" id="mapLink" href="#" target="_blank" rel="noopener" hidden>지도에서 검색 ↗</a>
+</div>
+<div class="actions"><button class="action" id="draw">🎲 한 곳 뽑기</button><button class="action secondary" id="reset">초기화</button></div>
+<div class="options"><label><input type="checkbox" id="noRepeat" checked> 이미 뽑힌 곳은 다시 뽑지 않기</label><span class="count" id="count"></span></div>
+<details><summary>후보 목록 보기</summary><div class="list" id="list"></div></details>
+<p class="note">※ 약 50곳을 추린 참고용 후보 목록이며 대전의 모든 음식점을 망라한 목록은 아닙니다. 폐업·이전·영업시간 변경이 있을 수 있으니 방문 전 지도에서 최신 정보를 확인하세요. 업종 분류와 지역 표기는 참고용입니다. 전국 프랜차이즈를 제외하는 기준으로 구성했으며, 대전에서 시작한 로컬 브랜드의 복수 매장은 포함될 수 있습니다.</p>
+</main>
+<script>
+const places = [{"name": "정동문화사", "type": "빵집", "area": "동구 원동", "note": "구움과자·피낭시에"}, {"name": "카페지니", "type": "카페·빵집", "area": "서구 갈마동", "note": "소금빵·통밀빵"}, {"name": "수제빵연구소", "type": "빵집", "area": "유성구 봉명동", "note": "단팥빵"}, {"name": "콜드버터베이크샵", "type": "빵집", "area": "중구 대흥동", "note": "소금빵"}, {"name": "대전사라다", "type": "빵집", "area": "유성구 지족동", "note": "사라다빵"}, {"name": "몽심", "type": "빵집", "area": "대덕구 오정동 등", "note": "구움과자·빵"}, {"name": "르뺑99-1", "type": "빵집", "area": "유성구 온천북로", "note": "베이커리"}, {"name": "연이가 베이크샵", "type": "빵집", "area": "서구 둔산동", "note": "구움과자"}, {"name": "빵, 한모금", "type": "빵집", "area": "동구 백룡로", "note": "소금빵·파이"}, {"name": "다소리과자점", "type": "빵집", "area": "중구 선화동", "note": "구움과자"}, {"name": "작은빵집 토포", "type": "빵집·카페", "area": "서구 원도안로", "note": "우리밀 식사빵"}, {"name": "소솜", "type": "빵집·카페", "area": "서구 원도안로", "note": "쿠키슈"}, {"name": "라블랑제", "type": "빵집", "area": "서구 도안동", "note": "천연발효빵"}, {"name": "싶빵공장", "type": "빵집", "area": "서구 도안동", "note": "페이스트리"}, {"name": "하레하레", "type": "빵집", "area": "서구 둔산동 등", "note": "베이커리"}, {"name": "콜마르브레드", "type": "빵집", "area": "유성구 어은동", "note": "베이커리"}, {"name": "꾸드뱅", "type": "빵집·카페", "area": "유성구 지족동", "note": "빵·에그타르트"}, {"name": "슬로우브레드", "type": "빵집", "area": "유성구 전민동", "note": "동네 베이커리"}, {"name": "그린베이커리", "type": "빵집", "area": "유성구 관평동", "note": "크루아상·에그타르트"}, {"name": "릴베이커스", "type": "빵집·카페", "area": "서구 탄방동", "note": "페이스트리"}, {"name": "광천식당", "type": "식당", "area": "중구 대흥동", "note": "두부두루치기"}, {"name": "진로집", "type": "식당", "area": "중구 대흥동", "note": "두부두루치기"}, {"name": "오씨칼국수", "type": "식당", "area": "동구 삼성동 등", "note": "물총칼국수"}, {"name": "대선칼국수", "type": "식당", "area": "서구 둔산동", "note": "칼국수·수육"}, {"name": "신도칼국수", "type": "식당", "area": "동구 정동", "note": "칼국수"}, {"name": "오문창순대국밥", "type": "식당", "area": "대덕구 중리동", "note": "순대국밥"}, {"name": "태평소국밥", "type": "식당", "area": "유성구 봉명동 등", "note": "소국밥"}, {"name": "한영식당", "type": "식당", "area": "중구 오류동", "note": "닭볶음탕"}, {"name": "와타요업", "type": "식당", "area": "서구 갈마동", "note": "텐동"}, {"name": "누오보나폴리", "type": "식당", "area": "유성구 궁동", "note": "화덕피자"}, {"name": "따봉시래기", "type": "식당", "area": "유성구 봉명동", "note": "시래기 요리"}, {"name": "오오타라멘", "type": "식당", "area": "서구 갈마동", "note": "라멘"}, {"name": "바로그집", "type": "식당", "area": "중구 은행동", "note": "떡볶이"}, {"name": "동은성", "type": "식당", "area": "중구 대흥동", "note": "중식"}, {"name": "적덕식당", "type": "식당", "area": "동구 용전동", "note": "돼지두루치기"}, {"name": "온천칼국수", "type": "식당", "area": "유성구 봉명동", "note": "칼국수"}, {"name": "공주칼국수", "type": "식당", "area": "서구 괴정동 등", "note": "칼국수·쭈꾸미"}, {"name": "스바라시라멘", "type": "식당", "area": "유성구 궁동", "note": "라멘"}, {"name": "대전갈비집", "type": "식당", "area": "중구 대흥동", "note": "갈비"}, {"name": "황토기와집", "type": "식당", "area": "유성구", "note": "한식"}, {"name": "커닝", "type": "카페", "area": "중구 대흥동", "note": "카페·디저트"}, {"name": "워크룸커피", "type": "카페", "area": "서구 갈마동", "note": "커피·디저트"}, {"name": "블랙노트", "type": "카페", "area": "대전", "note": "커피"}, {"name": "소신", "type": "카페·디저트", "area": "유성구 궁동", "note": "디저트"}, {"name": "두두당", "type": "카페", "area": "대덕구 용호동", "note": "베이커리 카페"}, {"name": "커피인터뷰 새여울", "type": "카페", "area": "대덕구 덕암동", "note": "커피"}, {"name": "NTBR", "type": "카페", "area": "대덕구 연축동", "note": "카페"}, {"name": "프릴리온", "type": "카페", "area": "대덕구 신탄진동", "note": "카페"}, {"name": "캡프로젝트", "type": "카페", "area": "대덕구 중리동", "note": "카페"}, {"name": "미인희카페", "type": "카페", "area": "대덕구 중리동", "note": "카페"}];
+let filter="전체", drawn=new Set(), current=null;
+const $=id=>document.getElementById(id);
+function categoryMatches(p){if(filter==="전체")return true;if(filter==="식당")return p.type.includes("식당");if(filter==="카페")return p.type.includes("카페");return p.type.includes("빵집")}
+function eligible(){return places.filter(categoryMatches)}
+function renderList(){ $("list").innerHTML=eligible().map(p=>`<div class="item"><b>${p.name}</b><small>${p.type} · ${p.area}<br>${p.note}</small></div>`).join("");$("totalBadge").textContent=`후보 ${eligible().length}곳`;updateCount()}
+function updateCount(){let left=eligible().filter(p=>!drawn.has(p.name)).length;$("count").textContent=`남은 후보 ${left} / ${eligible().length}`}
+document.querySelectorAll("[data-filter]").forEach(btn=>btn.addEventListener("click",()=>{filter=btn.dataset.filter;document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b===btn));current=null;$("resultType").textContent="필터 변경 완료";$("resultName").textContent="다시 뽑아보세요";$("resultMeta").textContent="선택한 종류에서 무작위로 골라드립니다.";$("mapLink").hidden=true;renderList()}));
+$("draw").addEventListener("click",()=>{
+ let pool=eligible();if($("noRepeat").checked)pool=pool.filter(p=>!drawn.has(p.name));
+ if(!pool.length){$("resultType").textContent="추첨 완료";$("resultName").textContent="모두 뽑았어요!";$("resultMeta").textContent="초기화하거나 중복 허용을 선택해 다시 뽑아보세요.";$("mapLink").hidden=true;return}
+ let p=pool[Math.floor(Math.random()*pool.length)];current=p;if($("noRepeat").checked)drawn.add(p.name);
+ $("resultType").textContent=`${p.type} · ${p.area}`;$("resultName").textContent=p.name;$("resultMeta").textContent=p.note;
+ $("mapLink").href="https://map.naver.com/p/search/"+encodeURIComponent("대전 "+p.name);$("mapLink").hidden=false;updateCount();
+});
+$("reset").addEventListener("click",()=>{drawn.clear();$("resultType").textContent="초기화 완료";$("resultName").textContent="다시 뽑아보세요";$("resultMeta").textContent="후보 목록이 모두 복원됐어요.";$("mapLink").hidden=true;updateCount()});
+$("noRepeat").addEventListener("change",updateCount);
+renderList();
+</script></body></html>
