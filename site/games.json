@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T02:34:00.041Z",
+  "updatedAt": "2026-12-04T02:36:14.617Z",
   "games": [
     {
       "id": "21214",
@@ -240,6 +240,21 @@
       "size": 11627,
       "addedAt": "2026-12-03T05:27:40.712Z",
       "updatedAt": "2026-12-03T05:27:40.712Z"
+    },
+    {
+      "id": "30519",
+      "studentNo": "30519",
+      "name": "윤채현",
+      "title": "수열 · 시그마 계산기",
+      "description": "수열을 생성하고, 시그마의 합 공식과 실제 계산 결과를 확인해 보세요.",
+      "category": "계산·도구",
+      "file": "30519.html",
+      "driveId": "1cjuOhPLPedvep6IyNsjpjFTaQWR2rHGH",
+      "sourceName": "30519윤채현 - 30519 ID.html",
+      "hash": "1a394fd34e9af10a",
+      "size": 23947,
+      "addedAt": "2026-12-04T02:36:14.617Z",
+      "updatedAt": "2026-12-04T02:36:14.617Z"
     },
     {
       "id": "30523",
@@ -679,7 +694,7 @@
     {
       "id": "30717",
       "studentNo": "30717",
-      "name": "송시환",
+      "name": "",
       "title": "미니 격투",
       "description": "",
       "category": "계산·도구",

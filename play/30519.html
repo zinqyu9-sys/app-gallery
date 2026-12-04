@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30519">(function(){try{var P="app:30519:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수열 · 시그마 계산기</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#667085;--line:#dfe5ef;--blue:#3568e8;--pale:#eaf0ff;--shadow:0 12px 35px #24365b12}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+header{background:linear-gradient(120deg,#193b91,#4779ed);color:white;padding:28px 20px}
+.wrap,main,footer{max-width:1100px;margin:auto}
+h1{margin:0 0 7px;font-size:clamp(24px,4vw,34px)}
+header p{margin:0;color:#e2eaff}
+main{padding:24px 16px 40px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{border:1px solid var(--line);background:white;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer;color:#344054}
+.tab.active{background:var(--blue);border-color:var(--blue);color:white}
+.grid{display:grid;grid-template-columns:minmax(280px,.85fr) minmax(320px,1.4fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:var(--shadow)}
+h2{font-size:18px;margin:0 0 14px}
+.formula{background:var(--pale);border-radius:12px;padding:13px 15px;font-size:18px;font-weight:700;color:#2449a5;margin-bottom:17px;overflow-wrap:anywhere}
+label{display:block;font-weight:650;font-size:14px;margin:12px 0 6px}
+input,select{width:100%;padding:11px 12px;border:1px solid #cfd7e5;border-radius:9px;background:white;font:inherit;color:var(--ink)}
+input:focus,select:focus{outline:2px solid #a9beff;border-color:var(--blue)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.hint{font-size:12px;color:var(--muted);line-height:1.6;margin-top:7px}
+button{cursor:pointer}
+button.primary{background:var(--blue);color:white;border:0;border-radius:10px;padding:12px 17px;font-weight:750;margin-top:16px;width:100%}
+button.secondary{background:#eef2f8;color:#344054;border:1px solid var(--line);border-radius:9px;padding:9px 12px}
+.result-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.badge{font-size:12px;background:#e8f7f0;color:#16845b;padding:5px 9px;border-radius:30px}
+.sequence{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0;max-height:280px;overflow:auto;padding:2px}
+.term{background:#f1f4fa;border:1px solid #e0e6f0;border-radius:9px;padding:9px 11px;font-variant-numeric:tabular-nums}
+.term b{display:block;color:var(--muted);font-size:11px;font-weight:600;margin-bottom:3px}
+.term.match{background:#fff1cc;border-color:#edbd4d}
+.searchbox{border-top:1px solid var(--line);padding-top:15px;margin-top:12px}
+.searchrow{display:grid;grid-template-columns:1fr auto;gap:8px}
+.searchrow button{margin:0;width:auto}
+.message{font-size:13px;margin-top:9px;color:var(--muted);min-height:20px}
+.error{color:#c43d4b}
+.hidden{display:none!important}
+.sigma-row{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;background:#fbfcff}
+.sigma-row-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;flex-wrap:wrap}
+.sigma-row-head>div{display:flex;gap:7px;align-items:center}
+.sigma-row-head label{margin:0}
+.sigma-row .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sigma-row input,.sigma-row select{padding:9px}
+.op-select{max-width:85px}
+.remove-sigma{padding:6px 9px!important;color:#a22;background:#fff1f1!important}
+.sigma-display{font-family:Georgia,serif;color:#2449a5;font-size:20px;margin:7px 0}
+.symbolic{background:#f5f7ff;border:1px solid #d9e2ff;border-radius:12px;padding:14px;margin:12px 0;line-height:1.9;overflow-wrap:anywhere}
+.symbolic .caption{font-size:12px;color:var(--muted);font-weight:650}
+.symbolic .math{font-family:Georgia,"Times New Roman",serif;font-size:21px;color:#2449a5}
+.final-result{border-top:1px solid #d9e2ff;margin-top:12px;padding-top:12px}
+.final-result .decimal{font-size:20px;font-weight:750;color:#172033}
+.final-result .fraction{font-size:20px;font-weight:750;color:#2449a5;margin-top:5px}
+footer{padding:0 16px 30px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.card{padding:16px}.fields{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+
+<body>
+<header>
+<div class="wrap">
+<h1>수열 · 시그마 계산기</h1>
+<p>수열을 생성하고, 시그마의 합 공식과 실제 계산 결과를 확인해 보세요.</p>
+</div>
+</header>
+
+<main>
+<nav class="tabs">
+<button class="tab active" data-mode="arithmetic">등차수열</button>
+<button class="tab" data-mode="geometric">등비수열</button>
+<button class="tab" data-mode="sigma">시그마</button>
+<button class="tab" data-mode="fibonacci">피보나치</button>
+</nav>
+
+<div class="grid">
+
+<section class="card">
+<h2 id="inputTitle">등차수열 설정</h2>
+<div class="formula" id="formula">aₙ = a₁ + d(n − 1)</div>
+
+<div id="arithFields">
+<div class="fields">
+<div>
+<label for="a1">첫째항 a₁</label>
+<input id="a1" type="number" value="2" step="any">
+</div>
+<div>
+<label for="d">공차 d</label>
+<input id="d" type="number" value="3" step="any">
+</div>
+</div>
+<label for="count">표시할 항 개수 (최대 1000)</label>
+<input id="count" type="number" min="1" max="1000" value="12">
+</div>
+
+<div id="geoFields" class="hidden">
+<div class="fields">
+<div>
+<label for="g1">첫째항 a₁</label>
+<input id="g1" type="number" value="2" step="any">
+</div>
+<div>
+<label for="r">공비 r</label>
+<input id="r" type="number" value="2" step="any">
+</div>
+</div>
+<label for="gcount">표시할 항 개수 (최대 1000)</label>
+<input id="gcount" type="number" min="1" max="1000" value="12">
+</div>
+
+<div id="sigmaFields" class="hidden">
+<p class="hint">
+시그마를 여러 개 추가하고 각 시그마를 +, −, ×, ÷로 연결할 수 있습니다.
+미지수 n은 시그마의 위끝에 사용할 수 있습니다.
+</p>
+
+<div id="sigmaRows"></div>
+<button class="secondary" id="addSigma" type="button">＋ 시그마 추가</button>
+
+<label for="nValue">n에 대입할 값 (선택 사항)</label>
+<input id="nValue" type="number" min="0" max="1000" step="1" placeholder="예: 10">
+
+<p class="hint">
+예: 아래끝 1, 위끝 n, 일반항 k^2를 입력하면
+n(n+1)(2n+1)/6을 표시합니다.
+n에 10을 넣으면 실제 합계도 함께 계산합니다.
+<br>
+합 공식 자동 정리는 0~3차 다항식에서 지원합니다.
+그 외 식은 시그마 기호 그대로 표시하며 n을 대입하면 실제 합계를 계산합니다.
+</p>
+
+<label for="scount">표시할 항 개수 (최대 1000)</label>
+<input id="scount" type="number" min="1" max="1000" value="10">
+</div>
+
+<div id="fibFields" class="hidden">
+<p class="hint">피보나치 수열은 앞의 두 항을 더해 다음 항을 만듭니다.</p>
+<div class="fields">
+<div>
+<label for="f1">첫째항</label>
+<input id="f1" type="number" value="1">
+</div>
+<div>
+<label for="f2">둘째항</label>
+<input id="f2" type="number" value="1">
+</div>
+</div>
+<label for="fcount">표시할 항 개수 (최대 1000)</label>
+<input id="fcount" type="number" min="1" max="1000" value="15">
+</div>
+
+<button class="primary" id="calculate">계산하기</button>
+<div class="message" id="inputMessage" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<div class="result-head">
+<h2>계산 결과</h2>
+<span class="badge" id="sumBadge">총 12개 항</span>
+</div>
+
+<div id="resultSummary" class="hint">입력값을 바꾸고 계산하기를 눌러 보세요.</div>
+<div id="symbolicResult" class="symbolic hidden"></div>
+<div class="sequence" id="sequence" aria-live="polite"></div>
+
+<div class="searchbox">
+<h2>항 / 숫자 검색</h2>
+<label for="searchType">검색 기준</label>
+<select id="searchType">
+<option value="index">몇 번째 항인지 찾기</option>
+<option value="value">값과 일치하는 항 찾기</option>
+</select>
+
+<label for="searchValue" id="searchLabel">항 번호</label>
+<div class="searchrow">
+<input id="searchValue" type="number" step="any" value="5">
+<button class="secondary" id="searchBtn">검색</button>
+</div>
+<div class="message" id="searchMessage" aria-live="polite"></div>
+</div>
+</section>
+
+</div>
+</main>
+
+<footer>
+계산은 브라우저 안에서 처리됩니다.
+시그마 일반항은 안전한 수식 계산기로 해석되며 자바스크립트 코드를 실행하지 않습니다.
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+let mode='arithmetic',terms=[];
+
+const configs={
+arithmetic:{title:'등차수열 설정',formula:'aₙ = a₁ + d(n − 1)'},
+geometric:{title:'등비수열 설정',formula:'aₙ = a₁ · rⁿ⁻¹'},
+sigma:{title:'시그마 설정',formula:'Σ₁ ± Σ₂ × Σ₃ …'},
+fibonacci:{title:'피보나치 수열 설정',formula:'a₁, a₂, aₙ = aₙ₋₁ + aₙ₋₂'}
+};
+
+function showMode(m){
+mode=m;
+document.querySelectorAll('.tab').forEach(b=>
+b.classList.toggle('active',b.dataset.mode===m));
+
+['arithFields','geoFields','sigmaFields','fibFields']
+.forEach(id=>$(id).classList.add('hidden'));
+
+const target={
+arithmetic:'arithFields',
+geometric:'geoFields',
+sigma:'sigmaFields',
+fibonacci:'fibFields'
+}[m];
+
+$(target).classList.remove('hidden');
+$('inputTitle').textContent=configs[m].title;
+$('formula').textContent=configs[m].formula;
+$('inputMessage').textContent='';
+calculate();
+}
+
+document.querySelectorAll('.tab').forEach(b=>
+b.addEventListener('click',()=>showMode(b.dataset.mode)));
+
+function num(id){
+const raw=$(id).value,v=Number(raw);
+if(raw.trim()===''||!Number.isFinite(v))
+throw Error('모든 입력값을 올바른 숫자로 입력해 주세요.');
+return v;
+}
+
+function count(id){
+const v=num(id);
+if(!Number.isInteger(v)||v<1||v>1000)
+throw Error('항 개수는 1부터 1000 사이의 정수여야 합니다.');
+return v;
+}
+
+function fmt(v){
+if(Math.abs(v)<1e-10)v=0;
+return Number(v.toPrecision(10)).toLocaleString('ko-KR',{
+maximumFractionDigits:8
+});
+}
+
+/* 유리수 근사 및 기약분수 변환 */
+
+function gcd(a,b){
+a=Math.abs(a);
+b=Math.abs(b);
+while(b){
+const t=b;
+b=a%b;
+a=t;
+}
+return a;
+}
+
+function toFraction(value){
+if(!Number.isFinite(value))return null;
+if(Math.abs(value)<1e-12)return {n:0,d:1};
+
+const sign=value<0?-1:1;
+const x=Math.abs(value);
+
+if(Math.abs(x-Math.round(x))<1e-10){
+return {n:sign*Math.round(x),d:1};
+}
+
+let h0=0,h1=1;
+let k0=1,k1=0;
+let z=x;
+
+for(let i=0;i<40;i++){
+const a=Math.floor(z);
+const h2=a*h1+h0;
+const k2=a*k1+k0;
+
+if(k2>100000||!Number.isSafeInteger(h2))break;
+
+h0=h1;
+h1=h2;
+k0=k1;
+k1=k2;
+
+if(Math.abs(x-h1/k1)<1e-10*Math.max(1,x)){
+const g=gcd(h1,k1);
+return {
+n:sign*(h1/g),
+d:k1/g
+};
+}
+
+const remainder=z-a;
+if(remainder<1e-14)break;
+z=1/remainder;
+}
+
+return null;
+}
+
+function fractionText(value){
+const f=toFraction(value);
+if(!f)return null;
+if(f.d===1)return String(f.n);
+return `${f.n}/${f.d}`;
+}
+
+function fractionHTML(value){
+const f=toFraction(value);
+if(!f)return '';
+if(f.d===1)return `<span>${f.n}</span>`;
+return `<span>${f.n}/${f.d}</span>`;
+}
+
+function tokenize(s){
+const out=[];
+let i=0;
+
+while(i<s.length){
+if(/\s/.test(s[i])){i++;continue}
+
+const rest=s.slice(i);
+const nm=rest.match(/^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?/i);
+const wm=rest.match(/^[a-zA-Z]+/);
+
+if(nm){
+out.push({t:'num',v:Number(nm[0])});
+i+=nm[0].length;
+}
+else if(wm){
+out.push({t:'id',v:wm[0].toLowerCase()});
+i+=wm[0].length;
+}
+else if('+-*/^(),'.includes(s[i])){
+out.push({t:s[i],v:s[i]});
+i++;
+}
+else throw Error('식에 사용할 수 없는 문자가 있습니다: '+s[i]);
+}
+
+return out;
+}
+
+function parseExpression(source,x,variable='k'){
+const ts=tokenize(source);
+let p=0;
+
+function peek(t){return ts[p]?.t===t}
+function eat(t){
+if(!peek(t))throw Error('수식의 괄호나 연산자를 확인해 주세요.');
+return ts[p++];
+}
+
+function primary(){
+if(peek('+')){p++;return primary()}
+if(peek('-')){p++;return -primary()}
+
+if(peek('num'))return eat('num').v;
+
+if(peek('(')){
+p++;
+const v=add();
+eat(')');
+return v;
+}
+
+if(peek('id')){
+const name=eat('id').v;
+
+if(name===variable.toLowerCase())return x;
+if(name==='pi'||name==='e')return name==='pi'?Math.PI:Math.E;
+
+if(peek('(')){
+p++;
+const a=add();
+eat(')');
+
+const fn={
+sin:Math.sin,cos:Math.cos,tan:Math.tan,
+sqrt:Math.sqrt,abs:Math.abs,
+log:Math.log,log10:Math.log10,
+exp:Math.exp,floor:Math.floor,ceil:Math.ceil
+};
+
+if(!fn[name])throw Error('지원하지 않는 함수: '+name);
+return fn[name](a);
+}
+
+throw Error('알 수 없는 변수 또는 함수: '+name);
+}
+
+throw Error('계산할 수 없는 수식입니다.');
+}
+
+function power(){
+let a=primary();
+if(peek('^')){
+p++;
+a=Math.pow(a,power());
+}
+return a;
+}
+
+function mul(){
+let a=power();
+while(peek('*')||peek('/')){
+const op=ts[p++].t,b=power();
+a=op==='*'?a*b:a/b;
+}
+return a;
+}
+
+function add(){
+let a=mul();
+while(peek('+')||peek('-')){
+const op=ts[p++].t,b=mul();
+a=op==='+'?a+b:a-b;
+}
+return a;
+}
+
+if(!ts.length)throw Error('시그마 식을 입력해 주세요.');
+
+const result=add();
+if(p!==ts.length)throw Error('수식 뒤에 불필요한 문자가 있습니다.');
+if(!Number.isFinite(result))
+throw Error('계산 결과가 유한한 숫자가 아닙니다.');
+
+return result;
+}
+
+function prettyExpr(expr,variable){
+let out=expr.replace(/\s+/g,'');
+out=out.replace(
+new RegExp('\\b'+variable+'\\s*\\^\\s*(\\d+)','gi'),
+(_,p)=>variable+({'2':'²','3':'³','4':'⁴','5':'⁵'}[p]||'^'+p)
+);
+return out.replace(/\*/g,'·').replace(/\bpi\b/gi,'π');
+}
+
+function applyOp(a,b,op){
+if(op==='+')return a+b;
+if(op==='-')return a-b;
+if(op==='*')return a*b;
+if(op==='/'){
+if(b===0)throw Error('0으로 나눌 수 없습니다.');
+return a/b;
+}
+return b;
+}
+
+function powerSum(power,u){
+if(power===0)return `(${u})`;
+if(power===1)return `(${u})(${u}+1)/2`;
+if(power===2)return `(${u})(${u}+1)(2(${u})+1)/6`;
+if(power===3)return `(${u})²(${u}+1)²/4`;
+return null;
+}
+
+function parsePolynomial(expr,variable){
+const normalized=expr.replace(/\s+/g,'').replace(/-/g,'+-');
+const chunks=normalized.split('+').filter(Boolean);
+const out=[];
+
+for(const chunk of chunks){
+const m=chunk.match(/^([+-]?)(?:(\d+(?:\.\d*)?|\.\d+)\*?)?([a-z]+)?(?:\^(\d+))?$/i);
+if(!m)return null;
+
+const sign=m[1]==='-'?-1:1;
+const coef=(m[2]===undefined?1:Number(m[2]))*sign;
+const v=(m[3]||'').toLowerCase();
+const pow=v?(m[4]===undefined?1:Number(m[4])):0;
+
+if(v&&v!==variable.toLowerCase())return null;
+if(!Number.isInteger(pow)||pow<0||pow>3)return null;
+
+out.push({coef,pow});
+}
+return out;
+}
+
+function polynomialSumFormula(expr,variable,lower,upper){
+const poly=parsePolynomial(expr,variable);
+if(!poly)return null;
+
+const L=Number(lower);
+if(!Number.isInteger(L)||L<0)return null;
+
+const pieces=[];
+
+for(const t of poly){
+let part;
+
+if(t.pow===0){
+part=`((${upper})-${L}+1)`;
+}
+else{
+const top=powerSum(t.pow,upper);
+const bottom=L===0?'0':powerSum(t.pow,String(L-1));
+part=L===0?top:`(${top}-(${bottom}))`;
+}
+
+pieces.push({coef:t.coef,part});
+}
+
+return pieces.map((t,i)=>
+`${i===0?'':' '}${t.coef<0?'−':i===0?'':'+'}${Math.abs(t.coef)===1?'':Math.abs(t.coef)+'·'}${t.part}`
+).join('');
+}
+
+function evalSum(expr,variable,lo,hi){
+if(!Number.isInteger(lo)||!Number.isInteger(hi)||
+lo<0||hi<lo||hi-lo+1>1000)
+throw Error('시그마 범위는 0 이상의 정수이며 최대 1000개 항까지 계산할 수 있습니다.');
+
+let total=0,values=[];
+
+for(let k=lo;k<=hi;k++){
+const v=parseExpression(expr,k,variable);
+total+=v;
+values.push(v);
+}
+
+if(!Number.isFinite(total))
+throw Error('시그마 합계가 너무 커서 계산할 수 없습니다.');
+
+return {total,values};
+}
+
+let sigmaCount=0;
+
+function addSigmaRow(){
+sigmaCount++;
+
+const row=document.createElement('div');
+row.className='sigma-row';
+
+row.innerHTML=`
+<div class="sigma-row-head">
+<span class="sig-title">시그마 ${sigmaCount}</span>
+<div>
+<label>연산</label>
+<select class="sig-op op-select">
+<option value="+">+</option>
+<option value="-">−</option>
+<option value="*">×</option>
+<option value="/">÷</option>
+</select>
+<button class="secondary remove-sigma" type="button">삭제</button>
+</div>
+</div>
+
+<div class="sigma-display">Σ <span class="sig-preview">k²</span></div>
+
+<div class="fields">
+<div>
+<label>합산 변수</label>
+<select class="sig-var">
+<option>k</option>
+<option>i</option>
+<option>j</option>
+</select>
+</div>
+
+<div>
+<label>일반항 f(변수)</label>
+<input class="sig-expr" value="k^2" spellcheck="false">
+</div>
+
+<div>
+<label>아래끝 (0 이상 정수)</label>
+<input class="sig-lower" type="number" min="0" step="1" value="1">
+</div>
+
+<div>
+<label>위끝 (숫자 또는 n)</label>
+<input class="sig-upper" value="n">
+</div>
+</div>`;
+
+const variable=row.querySelector('.sig-var');
+const expr=row.querySelector('.sig-expr');
+const preview=row.querySelector('.sig-preview');
+
+function update(){
+preview.textContent=prettyExpr(expr.value,variable.value);
+}
+
+variable.addEventListener('change',()=>{
+expr.value=expr.value.replace(/\bk\b/g,variable.value);
+update();
+});
+
+expr.addEventListener('input',update);
+
+row.querySelector('.remove-sigma').addEventListener('click',()=>{
+row.remove();
+renumberSigmaRows();
+});
+
+$('sigmaRows').appendChild(row);
+renumberSigmaRows();
+update();
+}
+
+function renumberSigmaRows(){
+[...document.querySelectorAll('.sigma-row')].forEach((r,i)=>{
+r.querySelector('.sig-title').textContent=`시그마 ${i+1}`;
+});
+}
+
+$('addSigma').addEventListener('click',addSigmaRow);
+
+function calculate(){
+try{
+let arr=[],desc='';
+
+$('symbolicResult').classList.add('hidden');
+$('symbolicResult').innerHTML='';
+
+if(mode==='arithmetic'){
+const a=num('a1'),d=num('d'),n=count('count');
+arr=Array.from({length:n},(_,i)=>a+i*d);
+desc=`첫째항 ${fmt(a)}, 공차 ${fmt(d)}`;
+
+}else if(mode==='geometric'){
+const a=num('g1'),r=num('r'),n=count('gcount');
+arr=Array.from({length:n},(_,i)=>a*Math.pow(r,i));
+desc=`첫째항 ${fmt(a)}, 공비 ${fmt(r)}`;
+
+}else if(mode==='fibonacci'){
+let a=num('f1'),b=num('f2'),n=count('fcount');
+
+for(let i=0;i<n;i++){
+arr.push(a);
+[a,b]=[b,a+b];
+
+if(!Number.isFinite(a)||!Number.isFinite(b))
+throw Error('항의 값이 너무 커져 계산할 수 없습니다.');
+}
+
+desc=`첫째항 ${fmt(num('f1'))}, 둘째항 ${fmt(num('f2'))}`;
+
+}else{
+
+const rows=[...document.querySelectorAll('.sigma-row')];
+
+if(!rows.length)
+throw Error('시그마를 하나 이상 추가해 주세요.');
+
+const nText=$('nValue').value.trim();
+const nValue=nText===''?null:Number(nText);
+
+if(nValue!==null&&(!Number.isInteger(nValue)||nValue<0||nValue>1000))
+throw Error('n 대입값은 0부터 1000 사이의 정수로 입력해 주세요.');
+
+let combined=null;
+let hasNumeric=false;
+let hasUnresolved=false;
+let formulaParts=[];
+let firstValues=[];
+
+rows.forEach((row,index)=>{
+
+const variable=row.querySelector('.sig-var').value;
+const expr=row.querySelector('.sig-expr').value.trim();
+const lowerText=row.querySelector('.sig-lower').value.trim();
+const upperText=row.querySelector('.sig-upper').value.trim();
+const op=row.querySelector('.sig-op').value;
+
+if(!expr)
+throw Error(`${index+1}번째 시그마의 일반항을 입력해 주세요.`);
+
+const lo=Number(lowerText);
+
+if(!/^\d+$/.test(lowerText)||!Number.isInteger(lo)||lo<0)
+throw Error(`${index+1}번째 시그마의 아래끝은 0 이상의 정수로 입력해 주세요.`);
+
+const upperIsN=upperText.toLowerCase()==='n';
+
+if(!upperIsN&&(!/^\d+$/.test(upperText)||!Number.isInteger(Number(upperText))))
+throw Error(`${index+1}번째 시그마의 위끝은 0 이상의 정수 또는 n으로 입력해 주세요.`);
+
+const hi=upperIsN?nValue:Number(upperText);
+
+if(hi!==null&&hi<lo)
+throw Error(`${index+1}번째 시그마는 위끝이 아래끝보다 작습니다.`);
+
+let formula;
+
+if(upperIsN){
+
+formula=polynomialSumFormula(expr,variable,lo,'n');
+
+if(formula===null){
+formula=`Σ<sub>${variable}=${lo}</sub><sup>n</sup>(${prettyExpr(expr,variable)})`;
+}else{
+formula=formula.replace(/²/g,'<sup>2</sup>').replace(/³/g,'<sup>3</sup>');
+}
+
+}else{
+
+const result=evalSum(expr,variable,lo,hi);
+formula=fmt(result.total);
+
+if(index===0)firstValues=result.values;
+
+}
+
+formulaParts.push({op,html:formula});
+
+if(hi!==null){
+
+const result=upperIsN?evalSum(expr,variable,lo,hi):null;
+const value=upperIsN?result.total:Number(formula);
+
+combined=combined===null?value:applyOp(combined,value,op);
+
+hasNumeric=true;
+
+if(index===0&&upperIsN){
+firstValues=result.values;
+}
+
+}else{
+hasUnresolved=true;
+}
+
+});
+
+const symbols={'+':'+','-':'−','*':'×','/':'÷'};
+
+const formulaHtml=formulaParts.map((part,i)=>
+`${i===0?'':` <span>${symbols[part.op]}</span> `}${part.html}`
+).join('');
+
+$('symbolicResult').classList.remove('hidden');
+
+let resultHTML=`
+<div class="caption">합의 공식 / 시그마 계산 결과</div>
+<div class="math">${formulaHtml}</div>
+`;
+
+/* 최종 결과: 소수와 기약분수 함께 표시 */
+
+if(hasNumeric&&!hasUnresolved){
+
+const fraction=fractionText(combined);
+
+resultHTML+=`
+<div class="final-result">
+<div class="caption">최종 계산 결과</div>
+<div class="decimal">${fmt(combined)}</div>
+${fraction!==null&&fraction!==fmt(combined)
+?`<div class="fraction">${fraction}</div>`
+:''}
+</div>
+`;
+
+}
+
+$('symbolicResult').innerHTML=resultHTML;
+
+desc=hasUnresolved
+?'n이 포함된 시그마는 공식 또는 시그마 기호 형태로 표시했습니다.'
+:'각 시그마의 계산 결과를 사칙연산했습니다.';
+
+arr=firstValues.slice(0,count('scount'));
+
+}
+
+terms=arr;
+$('sequence').innerHTML='';
+
+if(mode==='sigma'&&!arr.length){
+$('sequence').innerHTML=
+'<div class="hint">문자 n이 포함된 식은 위의 공식 영역에서 확인할 수 있습니다.</div>';
+}
+
+arr.forEach((v,i)=>{
+const el=document.createElement('div');
+el.className='term';
+el.dataset.index=i+1;
+el.dataset.value=String(v);
+
+el.innerHTML=`
+<b>${mode==='sigma'?'첫 번째 시그마 · 항 '+(i+1):'a₍'+(i+1)+'₎'}</b>
+<span>${fmt(v)}</span>
+`;
+
+$('sequence').appendChild(el);
+});
+
+$('sumBadge').textContent=
+mode==='sigma'?'시그마 결과':`총 ${arr.length}개 항`;
+
+$('resultSummary').textContent=desc;
+$('inputMessage').textContent='계산이 완료되었습니다.';
+$('inputMessage').className='message';
+
+$('searchMessage').textContent='';
+$('searchMessage').className='message';
+
+}catch(e){
+
+$('inputMessage').textContent=e.message;
+$('inputMessage').className='message error';
+
+terms=[];
+$('sequence').innerHTML='';
+$('symbolicResult').classList.add('hidden');
+
+}
+}
+
+$('calculate').addEventListener('click',calculate);
+
+$('searchType').addEventListener('change',()=>{
+$('searchLabel').textContent=
+$('searchType').value==='index'?'항 번호':'찾을 숫자';
+
+$('searchValue').value=
+$('searchType').value==='index'?'5':'';
+});
+
+$('searchBtn').addEventListener('click',()=>{
+
+document.querySelectorAll('.term').forEach(e=>
+e.classList.remove('match'));
+
+if(!terms.length){
+$('searchMessage').textContent=
+'검색할 숫자 항이 없습니다. 먼저 숫자 범위로 계산해 주세요.';
+return;
+}
+
+const v=Number($('searchValue').value);
+const type=$('searchType').value;
+let found=[];
+
+if(type==='index'){
+
+if(!Number.isInteger(v)||v<1||v>terms.length){
+$('searchMessage').textContent=
+`항 번호는 1부터 ${terms.length} 사이로 입력해 주세요.`;
+return;
+}
+
+found=[v-1];
+
+}else{
+
+if($('searchValue').value.trim()===''||!Number.isFinite(v)){
+$('searchMessage').textContent='검색할 숫자를 입력해 주세요.';
+return;
+}
+
+found=terms.map((x,i)=>
+Math.abs(x-v)<=1e-9*Math.max(1,Math.abs(v))?i:-1
+).filter(i=>i>=0);
+
+}
+
+if(!found.length){
+$('searchMessage').textContent='일치하는 항을 찾지 못했습니다.';
+return;
+}
+
+found.forEach(i=>
+document.querySelector(`.term[data-index="${i+1}"]`)?.classList.add('match')
+);
+
+$('searchMessage').textContent=
+type==='index'
+?`${v}번째 항은 ${fmt(terms[v-1])}입니다.`
+:`${fmt(v)}와 일치하는 항: ${found.map(i=>(i+1)+'번째').join(', ')}`;
+
+});
+
+document.addEventListener('keydown',e=>{
+if(e.key==='Enter'&&e.target.matches('input'))calculate();
+});
+
+addSigmaRow();
+showMode('arithmetic');
+
+</script>
+</body>
+</html>
