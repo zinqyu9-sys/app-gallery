@@ -1,6 +1,13 @@
 {
-  "updatedAt": "2026-12-03T05:34:41.195Z",
+  "updatedAt": "2026-12-04T02:34:00.041Z",
   "skipped": [
+    {
+      "sourceName": "30717_송시환 - 송시환.html",
+      "driveId": "1IZEColTpqAgHVI2Jf5k5VaC9o7mnhOsZ",
+      "reason": "새 버전으로 교체됨 (옛 파일)",
+      "studentNo": "30717",
+      "name": "송시환"
+    },
     {
       "sourceName": "mini_calculator - 30524 ID.html",
       "driveId": "13gdhNbMsl1LtX2P9HiogZKmkaAZubUif",

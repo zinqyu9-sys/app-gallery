@@ -18,7 +18,7 @@ canvas{border-radius:10px;display:block}
 .card p{color:var(--sub);font-size:14px;line-height:1.6;margin:8px 0}
 #mB{display:flex;flex-direction:column;gap:10px;margin:18px 0}
 #mB button{font:inherit;font-weight:700;font-size:18px;padding:16px;border-radius:14px;border:0;background:var(--gold);color:#201a00;cursor:pointer}
-#mB button:nth-child(2){background:var(--panel);color:var(--ink);border:2px solid var(--sub)}
+#mB button:not(:first-child){background:var(--panel);color:var(--ink);border:2px solid var(--sub)}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #ctl{display:flex;gap:14px;padding:8px 10px 10px}
 .grp{flex:1;display:flex;gap:6px;justify-content:space-between}
@@ -55,6 +55,7 @@ var ATK={p:{d:14,a:[4,8],r:62,dmg:6,m:9},k:{d:20,a:[7,12],r:84,dmg:9,m:13},s:{d:
 var KM=[{a:"l",d:"r",w:"u",f:"p",g:"k",h:"b",s:"s"},{ArrowLeft:"l",ArrowRight:"r",ArrowUp:"u",k:"p",l:"k",";":"b","/":"s"}];
 var LAB={l:"왼쪽",r:"오른쪽",u:"점프",p:"펀치",k:"킥",b:"방어",s:"필살기"};
 var sBtn=[];
+var diff=2,DN=["쉬움","보통","어려움"];
 
 /* 화면 버튼 */
 [0,1].forEach(function(p){
@@ -84,10 +85,11 @@ document.addEventListener("keyup",function(e){kb(e,0)});
 
 /* 캐릭터 */
 function mk(i){return{i:i,x:i?600:200,y:GY,vy:0,f:i?-1:1,hp:100,m:0,at:null,t:0,hs:0,bl:false,hit:false,w:0,cd:0,bk:0,kx:0,mv:false}}
+function diffMenu(){showMenu("난이도 선택","컴퓨터 상대의 강함을 골라요.",[["어려움 (기본)",function(){diff=2;start(1)}],["보통",function(){diff=1;start(1)}],["쉬움",function(){diff=0;start(1)}],["뒤로",mainMenu]])}
 function newRound(){F=[mk(0),mk(1)];state="ready";st=0;timer=3600;sparks=[]}
 function start(m){mode=m;wins=[0,0];round=1;K=[{},{}];document.body.className="m"+m;$("menu").classList.add("hide");newRound();fit()}
 function showMenu(t,s,btns){$("mT").textContent=t;$("mS").textContent=s;$("mB").innerHTML="";btns.forEach(function(b){var e=document.createElement("button");e.textContent=b[0];e.onclick=b[1];$("mB").appendChild(e)});$("menu").classList.remove("hide")}
-function mainMenu(){state="menu";F=null;document.body.className="m"+mode+" menuonly";showMenu("미니 격투","",[["1인용 (컴퓨터와 대결)",function(){start(1)}],["2인용 (둘이서)",function(){start(2)}]])}
+function mainMenu(){state="menu";F=null;document.body.className="m"+mode+" menuonly";showMenu("미니 격투","",[["1인용 (컴퓨터와 대결)",diffMenu],["2인용 (둘이서)",function(){start(2)}]])}
 
 function step(f,o,q){
   if(f.hp<=0)f.hs=999;
@@ -128,7 +130,7 @@ function step(f,o,q){
   f.x+=f.kx;f.kx*=.85;
   f.x=Math.max(30,Math.min(W-30,f.x));
 }
-function ai(f,o){
+function aiHard(f,o){
   var q={},d=Math.abs(o.x-f.x),tw=o.x>f.x?"r":"l",aw=tw==="r"?"l":"r",gr=f.y>=GY;
   f.cd--;
   if(f.hs>0)return q;
@@ -154,6 +156,35 @@ function ai(f,o){
   f.cd=4+(Math.random()*9|0);
   return q;
 }
+function aiEasy(f,o){
+  var q={},d=Math.abs(o.x-f.x),tw=o.x>f.x?"r":"l",aw=tw==="r"?"l":"r";
+  f.cd--;
+  if(f.bk>0){f.bk--;q.b=1;return q}
+  if(o.at&&d<115&&f.hs<=0&&Math.random()<.1){f.bk=14+(Math.random()*10|0);return q}
+  if(f.cd>0){if(d<55)q[aw]=1;return q}
+  if(f.m>=100&&d<140){q.s=1;f.cd=30;return q}
+  if(d>92){q[tw]=1;if(Math.random()<.012)q.u=1;return q}
+  var r=Math.random();
+  if(r<.5)q.p=1;else if(r<.85)q.k=1;else q[aw]=1;
+  f.cd=12+(Math.random()*24|0);
+  return q;
+}
+function aiNormal(f,o){
+  var q={},d=Math.abs(o.x-f.x),tw=o.x>f.x?"r":"l",aw=tw==="r"?"l":"r",gr=f.y>=GY;
+  f.cd--;
+  if(f.hs>0)return q;
+  if(f.bk>0){f.bk--;q.b=1;return q}
+  if(o.hs>0&&o.hp>0&&d<100&&Math.random()<.12){q[d<76?"p":"k"]=1;return q}
+  if(o.at&&d<ATK[o.at].r+30&&gr&&Math.random()<.06){f.bk=8+(Math.random()*8|0);q.b=1;return q}
+  if(f.m>=100&&d<140&&Math.random()<.12){q.s=1;f.cd=20;return q}
+  if(f.cd>0){if(d<55)q[aw]=1;return q}
+  if(d>96){q[tw]=1;if(Math.random()<.012)q.u=1;return q}
+  var r=Math.random();
+  if(r<.5)q.p=1;else if(r<.82)q.k=1;else q[aw]=1;
+  f.cd=8+(Math.random()*20|0);
+  return q;
+}
+function ai(f,o){return diff===0?aiEasy(f,o):diff===1?aiNormal(f,o):aiHard(f,o)}
 function update(){
   if(!F)return;
   if(state==="ready"){st++;if(st>110){state="fight";st=0}return}
@@ -239,7 +270,7 @@ function draw(){
   g.fillStyle="#fff";g.font="700 22px sans-serif";g.textAlign="center";
   g.fillText(Math.max(0,Math.ceil(timer/60)),400,34);
   g.font="600 13px sans-serif";g.textAlign="left";g.fillText("플레이어 1",22,70);
-  g.textAlign="right";g.fillText(mode===1?"컴퓨터":"플레이어 2",778,70);
+  g.textAlign="right";g.fillText(mode===1?"컴퓨터 ("+DN[diff]+")":"플레이어 2",778,70);
   [0,1].forEach(function(i){for(var n=0;n<2;n++){g.fillStyle=n<wins[i]?"#ffd23f":"rgba(255,255,255,.25)";g.beginPath();g.arc(i?770-n*18:30+n*18,86,6,0,7);g.fill()}});
   g.textAlign="center";g.fillStyle="#fff";g.strokeStyle="rgba(0,0,0,.6)";g.lineWidth=6;g.font="900 56px sans-serif";
   var t="";
