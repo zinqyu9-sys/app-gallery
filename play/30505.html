@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30505">(function(){try{var P="app:30505:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이차함수: 표준형과 일반형</title>
+<style>
+:root{--bg:#fafaf7;--card:#fff;--text:#1d1d1b;--muted:#6b6b66;--line:#e2e1db;--accent:#d9622b;--blue:#2b6ed9;--green:#1f9d63;--purple:#8a4fd1;--soft:#fdeee5;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--card:#201f1e;--text:#f1f0ea;--muted:#a3a29a;--line:#34332f;--accent:#f08a54;--blue:#6fa3ff;--green:#4cd08e;--purple:#b98cff;--soft:#33261e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161615;--card:#201f1e;--text:#f1f0ea;--muted:#a3a29a;--line:#34332f;--accent:#f08a54;--blue:#6fa3ff;--green:#4cd08e;--purple:#b98cff;--soft:#33261e;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;line-height:1.6}
+main{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:16px;margin:0 0 8px}
+.sub{margin:0 0 14px;color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.eqs{text-align:center;margin:0 0 10px;font-variant-numeric:tabular-nums}
+.eqs div{font-size:18px;font-weight:700}
+.eqs small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+label{display:block;font-size:14px;margin:8px 0 0}
+label b{color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+canvas{width:100%;height:340px;display:block;border-radius:10px;background:var(--bg);border:1px solid var(--line);margin-bottom:12px}
+.tabs{display:flex;gap:8px;margin:4px 0 6px}
+.tabs button,.presets button{padding:9px;font:inherit;font-size:14px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+.tabs button{flex:1;font-weight:600}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.presets button{flex:1 1 40%;font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted);margin-bottom:10px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+.row{padding:10px 12px;border-radius:10px;background:var(--soft);margin-bottom:8px;font-size:15px}
+.row small{display:block;color:var(--muted);font-size:12px}
+.row b{color:var(--accent)}
+.warn{color:#c0392b;font-weight:600}
+.tiny{font-size:13px;color:var(--muted);margin:0 0 6px}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:10px 0}
+.case{border:2px solid var(--line);border-radius:12px;padding:10px;font-size:13px}
+.case.on{border-color:var(--accent);background:var(--soft)}
+.case h3{margin:0;font-size:15px}
+.case canvas{height:130px;margin:6px 0}
+.case p{margin:0 0 4px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:center}
+th{color:var(--muted);font-weight:500}
+</style>
+</head>
+<body>
+<main>
+<h1>📐 이차함수: 표준형과 일반형</h1>
+<p class="sub">표준형 y = a(x − p)² + q 에서 꼭짓점 (p, q)와 축 x = p가 바로 보여요. 일반형과 어떻게 이어지는지도 같이 확인해 봐요. 값은 1씩 정수 단위로 바뀌어요. (일반형에서 표준형 입력으로 바꿀 때 p, q는 가장 가까운 정수로 맞춰져요.)</p>
+
+<div class="card">
+  <div class="eqs"><div id="eqS">-</div><small>표준형</small><div id="eqG" style="margin-top:6px">-</div><small>일반형</small></div>
+  <canvas id="cv"></canvas>
+  <div class="legend">
+    <span><span class="dot" style="background:var(--accent)"></span>내 그래프</span>
+    <span><span class="dot" style="background:var(--muted)"></span>y = ax² (이동 전)</span>
+    <span><span class="dot" style="background:var(--blue)"></span>꼭짓점·축</span>
+    <span><span class="dot" style="background:var(--green)"></span>x절편</span>
+    <span><span class="dot" style="background:var(--purple)"></span>y절편</span>
+  </div>
+  <label for="a">a (폭과 방향): <b id="av">1</b></label><input id="a" type="range" min="-5" max="5" step="1" value="1">
+  <div class="tabs"><button id="tS" class="on">표준형으로 입력</button><button id="tG">일반형으로 입력</button></div>
+  <div id="gS">
+    <label for="p">p (좌우 이동, 축의 위치): <b id="pv">0</b></label><input id="p" type="range" min="-5" max="5" step="1" value="0">
+    <label for="q">q (위아래 이동): <b id="qv">0</b></label><input id="q" type="range" min="-8" max="8" step="1" value="0">
+  </div>
+  <div id="gG" hidden>
+    <label for="b">b: <b id="bv">0</b></label><input id="b" type="range" min="-30" max="30" step="1" value="0">
+    <label for="c">c (y절편): <b id="cv2">0</b></label><input id="c" type="range" min="-30" max="30" step="1" value="0">
+  </div>
+  <div class="presets">
+    <button data-p="1,0,0">y = x²</button>
+    <button data-p="2,1,-3">y = 2(x − 1)² − 3</button>
+    <button data-p="-1,-2,4">y = −(x + 2)² + 4</button>
+    <button data-p="1,2,0">y = (x − 2)² (접함)</button>
+    <button data-p="1,0,2">y = x² + 2 (안 만남)</button>
+  </div>
+</div>
+
+<div class="card">
+  <h2>판별식 D의 부호와 x절편</h2>
+  <p class="tiny">모양(a)과 축(x = p)은 그대로 두고 q만 바꿨을 때, D = b² − 4ac의 부호에 따라 x절편이 달라지는 모습이에요. 이차방정식 ax² + bx + c = 0의 실근이 바로 x절편의 x좌표예요.</p>
+  <div class="row" id="now"></div>
+  <div class="cases">
+    <div class="case" id="k2"><h3>D &gt; 0</h3><canvas id="m2"></canvas><p><b>서로 다른 두 실근</b><br>x절편 2개 (x축과 두 점에서 만나요)</p><p class="tiny" id="d2"></p></div>
+    <div class="case" id="k1"><h3>D = 0</h3><canvas id="m1"></canvas><p><b>서로 같은 두 실근, 즉 중근</b><br>x절편 1개 (꼭짓점에서 x축에 접해요)</p><p class="tiny" id="d1"></p></div>
+    <div class="case" id="k0"><h3>D &lt; 0</h3><canvas id="m0"></canvas><p><b>실근이 없어요</b><br>x절편 없음 (x축과 만나지 않아요)</p><p class="tiny" id="d0"></p></div>
+  </div>
+  <table><thead><tr><th>판별식</th><th>이차방정식의 근</th><th>x절편</th></tr></thead><tbody>
+    <tr><td>D &gt; 0</td><td>서로 다른 두 실근</td><td>2개</td></tr>
+    <tr><td>D = 0</td><td>서로 같은 두 실근 (중근)</td><td>1개</td></tr>
+    <tr><td>D &lt; 0</td><td>실근 없음</td><td>0개</td></tr>
+  </tbody></table>
+  <p class="tiny" style="margin-top:10px">위쪽 그래프에서 q(또는 c) 슬라이더를 움직여 보세요. a &gt; 0이면 q가 커질수록 두 x절편이 축 쪽으로 모이다가 하나로 겹치고(D = 0), 그다음 사라져요(D &lt; 0).</p>
+</div>
+
+<div class="card"><h2>그래프가 알려주는 것</h2><div id="out"></div></div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+const r = n => { n = +n.toFixed(2); return n === 0 ? '0' : n.toLocaleString('ko-KR').replace('-','−'); };
+const ab = n => r(Math.abs(n));
+const R = 10, EPS = 1e-9;
+let mode = 'std';
+
+const stdStr = (a,p,q) => {
+  const pre = a===1 ? '' : a===-1 ? '−' : r(a);
+  const sq = p===0 ? 'x²' : `(x ${p>0?'−':'+'} ${ab(p)})²`;
+  return `y = ${pre}${sq}${q===0 ? '' : ` ${q<0?'−':'+'} ${ab(q)}`}`;
+};
+const genStr = (a,b,c) => {
+  const t = (n,s,first) => n===0 ? '' : (first ? (n<0?'−':'') : (n<0?' − ':' + ')) + (Math.abs(n)===1 && s ? '' : ab(n)) + s;
+  return 'y = ' + (t(a,'x²',true) + t(b,'x',a===0) + t(c,'',a===0 && b===0) || '0');
+};
+
+function draw(a,p,q,b,c,D){
+  const d = devicePixelRatio||1, W = cv.clientWidth, H = cv.clientHeight;
+  cv.width = W*d; cv.height = H*d; ctx.setTransform(d,0,0,d,0,0);
+  const s = Math.min(W,H)/(2*R), ox = W/2, oy = H/2, X = x => ox+x*s, Y = y => oy-y*s;
+  ctx.font = '11px system-ui'; ctx.lineWidth = 1;
+  for(let i=-R;i<=R;i++){
+    ctx.strokeStyle = css('--line'); ctx.beginPath(); ctx.moveTo(X(i),0); ctx.lineTo(X(i),H); ctx.moveTo(0,Y(i)); ctx.lineTo(W,Y(i)); ctx.stroke();
+    if(i && i%2===0){ ctx.fillStyle = css('--muted'); ctx.fillText(i, X(i)-4, Y(0)+13); ctx.fillText(i, X(0)+4, Y(i)+4); }
+  }
+  ctx.strokeStyle = css('--muted'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(0,oy); ctx.lineTo(W,oy); ctx.moveTo(ox,0); ctx.lineTo(ox,H); ctx.stroke();
+  ctx.fillStyle = css('--muted'); ctx.fillText('x', W-12, oy-6); ctx.fillText('y', ox+6, 12);
+  const curve = (f, col, w, dash) => {
+    ctx.strokeStyle = col; ctx.lineWidth = w; ctx.setLineDash(dash||[]); ctx.beginPath(); let on = false;
+    for(let px=0; px<=W; px+=2){ const x = (px-ox)/s, y = f(x); if(Math.abs(y)>R*1.6){on=false;continue;} on ? ctx.lineTo(px,Y(y)) : ctx.moveTo(px,Y(y)); on = true; }
+    ctx.stroke(); ctx.setLineDash([]);
+  };
+  curve(x => a*x*x, css('--muted'), 1.5, [5,4]);
+  // 꼭짓점과 축, 평행이동 표시
+  ctx.strokeStyle = css('--blue'); ctx.lineWidth = 1; ctx.setLineDash([4,4]);
+  ctx.beginPath(); ctx.moveTo(X(p),0); ctx.lineTo(X(p),H); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(X(0),Y(q)); ctx.lineTo(X(p),Y(q)); ctx.lineTo(X(p),Y(0)); ctx.stroke(); ctx.setLineDash([]);
+  curve(x => a*x*x+b*x+c, css('--accent'), 3);
+  const pt = (x,y,col,txt) => { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(X(x),Y(y),5.5,0,7); ctx.fill(); if(txt) ctx.fillText(txt, Math.min(W-70,Math.max(4,X(x)+8)), Y(y)-8); };
+  if(D > EPS){ const h = Math.sqrt(D)/(2*Math.abs(a)); ctx.strokeStyle = css('--green'); ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(X(p-h),Y(0)); ctx.lineTo(X(p+h),Y(0)); ctx.stroke(); [p-h,p+h].forEach(x => pt(x,0,css('--green'),`(${r(x)}, 0)`)); ctx.fillStyle = css('--green'); ctx.fillText(`축에서 양쪽으로 ${r(h)}`, Math.min(W-100,Math.max(4,X(p)-36)), Y(0)+28); } else if(D === 0) pt(p,0,css('--green'),`(${r(p)}, 0)`);
+  pt(0,c,css('--purple'),`(0, ${r(c)})`);
+  pt(p,q,css('--blue'),`꼭짓점 (${r(p)}, ${r(q)})`);
+  ctx.fillStyle = css('--blue'); ctx.fillText(`x = ${r(p)}`, Math.min(W-50,X(p)+4), H-6);
+}
+
+function update(){
+  const a = +$('a').value; $('av').textContent = r(a);
+  if(a === 0){
+    $('eqS').textContent = $('eqG').textContent = 'a = 0';
+    $('out').innerHTML = '<div class="row warn">a가 0이면 x²항이 사라져서 이차함수가 아니에요. a를 0이 아닌 값으로 바꿔 주세요.</div>';
+    return;
+  }
+  let p,q,b,c,D;
+  if(mode === 'std'){ p = +$('p').value; q = +$('q').value; b = -2*a*p; c = a*p*p+q; D = -4*a*q; }
+  else { b = +$('b').value; c = +$('c').value; D = b*b-4*a*c; p = -b/(2*a); q = -D/(4*a); }
+  if(Math.abs(D) < EPS) D = 0;
+  $('pv').textContent = r(p); $('qv').textContent = r(q); $('bv').textContent = r(b); $('cv2').textContent = r(c);
+  const ra = +a.toFixed(2), rp = +p.toFixed(2), rq = +q.toFixed(2), rb = +b.toFixed(2), rc = +c.toFixed(2);
+  $('eqS').textContent = stdStr(ra,rp,rq); $('eqG').textContent = genStr(ra,rb,rc);
+  const abs = Math.abs(a), up = a > 0;
+  const width = abs>1 ? '<b>좁아요</b>' : abs<1 ? '<b>넓어요</b>' : '<b>y = x²와 같아요</b>';
+  let xi;
+  if(D > 0){ const t = Math.sqrt(D); xi = `<b>두 점</b>에서 만나요: x = p ± √(−q÷a) = <b>${r((-b-t)/(2*a))}</b>, <b>${r((-b+t)/(2*a))}</b><br>(a와 q의 부호가 달라요: a·q < 0 ⟺ D > 0)`; }
+  else if(D === 0) xi = `꼭짓점이 x축 위에 있어서 <b>한 점</b>에서 만나요: x = <b>${r(p)}</b><br>(q = 0 ⟺ D = 0)`;
+  else xi = `<b>만나지 않아요</b>. ${up?'위로':'아래로'} 볼록한데 꼭짓점이 x축 ${q>0?'위':'아래'}에 있기 때문이에요.<br>(a와 q의 부호가 같아요: a·q > 0 ⟺ D < 0)`;
+  const half = D>0 ? Math.sqrt(D)/(2*Math.abs(a)) : 0, sqD = Math.sqrt(Math.max(D,0));
+  let linkRow = `<div class="row"><small>⑧ 판별식과 x절편의 위치</small>x = (−b ± √D) ÷ 2a = p ± √D÷2|a| 이므로, x절편은 <b>축 x = ${r(p)}에서 좌우로 똑같은 거리</b>에 있어요.<br>`;
+  if(D > 0){
+    const x1 = p-half, x2 = p+half;
+    linkRow += `거리 = √${r(D)} ÷ ${r(2*Math.abs(a))} = <b>${r(half)}</b> → x = ${r(p)} − ${r(half)} = <b>${r(x1)}</b>, x = ${r(p)} + ${r(half)} = <b>${r(x2)}</b><br>두 x절편 사이의 거리 = √D÷|a| = <b>${r(2*half)}</b>. (a가 같을 때) D가 커질수록 두 점이 멀어지고, D가 작아질수록 축 쪽으로 모여요.<br>` + (Number.isInteger(sqD) ? `D = ${r(D)} = ${r(sqD)}² 이 완전제곱수라서 x절편이 깔끔한 수이고, 인수분해도 돼요: y = ${r(a)}(x ${x1<0?'+':'−'} ${ab(x1)})(x ${x2<0?'+':'−'} ${ab(x2)})` : `D = ${r(D)}는 완전제곱수가 아니라서 √${r(D)}가 근호로 남아요. x절편은 소수로 나타나요.`);
+  } else if(D === 0) linkRow += `D = 0이면 √D = 0이라서 두 근이 서로 같아져요(<b>중근</b>). x절편이 하나로 겹쳐요: x = p = <b>${r(p)}</b> (꼭짓점이 x축 위에 있어요)`;
+  else linkRow += `D < 0이면 √D가 실수가 아니라서 <b>실근이 없고</b>, x절편도 없어요. D가 줄어들면 두 x절편이 축 쪽으로 모이다 하나로 겹치고(D = 0), 더 줄면 사라져요.`;
+  linkRow += '</div>';
+  $('out').innerHTML = `
+  <div class="row"><small>① 꼭짓점과 축 (표준형에서 바로 읽기)</small>${stdStr(ra,rp,rq)} → 꼭짓점 <b>(${r(p)}, ${r(q)})</b>, 축 <b>x = ${r(p)}</b><br>괄호 안이 (x − p)라서 p의 부호가 반대로 보이는 것에 주의해요.</div>
+  <div class="row"><small>② 그래프의 개형</small>a = ${r(a)} ${up?'> 0 → <b>아래로 볼록</b>(∪). 꼭짓점이 가장 낮아서 <b>최솟값 '+r(q)+'</b>':'< 0 → <b>위로 볼록</b>(∩). 꼭짓점이 가장 높아서 <b>최댓값 '+r(q)+'</b>'}<br>x < ${r(p)}에서 ${up?'감소':'증가'}, x > ${r(p)}에서 ${up?'증가':'감소'}하고, 축 x = ${r(p)}를 기준으로 좌우 대칭이에요.</div>
+  <div class="row"><small>③ 폭</small>|a| = ${r(abs)} → y = x²보다 ${width}. 꼭짓점에서 1만큼 ${up?'올라간':'내려간'} 높이의 폭 = 2÷√|a| = <b>${r(2/Math.sqrt(abs))}</b><br>폭과 모양은 a로만 정해져요. p, q는 모양을 그대로 두고 옮기기만 해요.</div>
+  <div class="row"><small>④ 평행이동</small>y = ${r(a)}x²을 x축 방향으로 <b>${r(p)}</b>, y축 방향으로 <b>${r(q)}</b>만큼 평행이동한 그래프예요. (회색 점선 → 주황 곡선)</div>
+  <div class="row"><small>⑤ 표준형 ↔ 일반형</small>표준형 → 일반형: b = −2ap = −2×${r(a)}×${r(p)} = <b>${r(b)}</b>, c = ap² + q = ${r(a)}×${r(p)}² + ${r(q)} = <b>${r(c)}</b><br>일반형 → 표준형(완전제곱식): p = −b÷2a = <b>${r(p)}</b>, q = c − b²÷4a = <b>${r(q)}</b></div>
+  <div class="row"><small>⑥ y절편</small>x = 0일 때 y = c = <b>${r(c)}</b> → 점 (0, ${r(c)})</div>
+  <div class="row"><small>⑦ 판별식 D = b² − 4ac 와 x절편</small>D = ${r(b)}² − 4×${r(a)}×${r(c)} = <b>${r(D)}</b> (또는 D = −4aq)<br>${xi}</div>${linkRow}`;
+  draw(a,p,q,b,c,D); cases(a,p,D);
+}
+
+function mini(id,a,p,q){
+  const cn = $(id), x = cn.getContext('2d'), d = devicePixelRatio||1, W = cn.clientWidth, H = cn.clientHeight;
+  cn.width = W*d; cn.height = H*d; x.setTransform(d,0,0,d,0,0);
+  const sx = W/12, sy = H/16, X = v => W/2+(v-p)*sx, Y = v => H/2-v*sy;
+  x.strokeStyle = css('--muted'); x.lineWidth = 1.5; x.beginPath(); x.moveTo(0,Y(0)); x.lineTo(W,Y(0)); x.stroke();
+  x.strokeStyle = css('--blue'); x.lineWidth = 1; x.setLineDash([3,3]); x.beginPath(); x.moveTo(X(p),0); x.lineTo(X(p),H); x.stroke(); x.setLineDash([]);
+  x.strokeStyle = css('--accent'); x.lineWidth = 2.5; x.beginPath(); let on = false;
+  for(let px=0; px<=W; px+=2){ const v = p+(px-W/2)/sx, y = a*(v-p)*(v-p)+q; if(Math.abs(y)>12){on=false;continue;} on ? x.lineTo(px,Y(y)) : x.moveTo(px,Y(y)); on = true; }
+  x.stroke();
+  const dot = (vx,vy,col) => { x.fillStyle = col; x.beginPath(); x.arc(X(vx),Y(vy),5,0,7); x.fill(); };
+  const D = -4*a*q;
+  if(D > 0){ const h = Math.sqrt(-q/a); dot(p-h,0,css('--green')); dot(p+h,0,css('--green')); } else if(D === 0) dot(p,0,css('--green'));
+  dot(p,q,css('--blue'));
+}
+function cases(a,p,D){
+  const s = a > 0 ? 1 : -1;
+  [['m2',-3*s,'d2'],['m1',0,'d1'],['m0',3*s,'d0']].forEach(([id,q,did]) => { mini(id,a,p,q); $(did).textContent = `예: q = ${r(q)} → D = ${r(-4*a*q)}`; });
+  const k = D > 0 ? 2 : D === 0 ? 1 : 0;
+  [0,1,2].forEach(i => $('k'+i).classList.toggle('on', i === k));
+  $('now').innerHTML = `내 그래프: D = <b>${r(D)}</b> → ` + ['D &lt; 0이므로 <b>실근이 없어서 x절편이 없어요</b>.', 'D = 0이므로 <b>서로 같은 두 실근(중근)</b>이고, x절편은 꼭짓점 하나예요.', 'D &gt; 0이므로 <b>서로 다른 두 실근</b>이고, x절편이 2개예요.'][k];
+}
+
+function setMode(m){
+  const a = +$('a').value;
+  if(a !== 0){
+    if(mode === 'std' && m === 'gen'){ const p = +$('p').value, q = +$('q').value; $('b').value = -2*a*p; $('c').value = a*p*p+q; }
+    if(mode === 'gen' && m === 'std'){ const b = +$('b').value, c = +$('c').value; $('p').value = -b/(2*a); $('q').value = c - b*b/(4*a); }
+  }
+  mode = m; $('tS').classList.toggle('on', m==='std'); $('tG').classList.toggle('on', m==='gen');
+  $('gS').hidden = m !== 'std'; $('gG').hidden = m !== 'gen'; update();
+}
+['a','p','q','b','c'].forEach(id => $(id).addEventListener('input', update));
+$('tS').onclick = () => setMode('std'); $('tG').onclick = () => setMode('gen');
+document.querySelectorAll('.presets button').forEach(btn => btn.onclick = () => {
+  const [a,p,q] = btn.dataset.p.split(',').map(Number);
+  $('a').value = a; $('p').value = p; $('q').value = q; $('b').value = -2*a*p; $('c').value = a*p*p+q; update();
+});
+addEventListener('resize', update);
+update();
+</script>
+</body>
+</html>
