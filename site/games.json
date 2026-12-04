@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T02:59:32.139Z",
+  "updatedAt": "2026-12-04T03:11:00.093Z",
   "games": [
     {
       "id": "21214",
@@ -324,12 +324,15 @@
       "description": "",
       "category": "계산·도구",
       "file": "30523-2.html",
-      "driveId": "1S5z2g4lmy6KPYvpb0w1VwqMhE0e246eK",
-      "sourceName": "30523이은율 - 30523 ID.html",
-      "hash": "f43cf831d7072000",
-      "size": 17574,
+      "driveId": "1Xblw-NBwQR16bN0F92FYdQrtOp3XD6x9",
+      "sourceName": "30523 이은율  - 30523 ID.html",
+      "hash": "fccb381b713d411a",
+      "size": 16624,
       "addedAt": "2026-12-04T02:59:32.139Z",
-      "updatedAt": "2026-12-04T02:59:32.139Z"
+      "updatedAt": "2026-12-04T03:11:00.093Z",
+      "replaced": [
+        "1S5z2g4lmy6KPYvpb0w1VwqMhE0e246eK"
+      ]
     },
     {
       "id": "30524",
