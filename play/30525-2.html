@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30525-2">(function(){try{var P="app:30525-2:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIBE MATCH | 나만의 이상형 연예인 찾기</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Pretendard & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti for Celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* 커스텀 스타일 및 애니메이션 정의 */
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            background-color: #09090b;
+            color: #fafafa;
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Outfit', 'Pretendard', sans-serif;
+        }
+
+        /* 배경 오로라 블러 효과 */
+        .aurora-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            background: radial-gradient(circle at 15% 20%, rgba(236, 72, 153, 0.18), transparent 40%),
+                        radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.22), transparent 45%),
+                        radial-gradient(circle at 50% 85%, rgba(59, 130, 246, 0.18), transparent 50%),
+                        #09090b;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.45;
+            animation: float 12s infinite ease-in-out alternate;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, -40px) scale(1.1); }
+        }
+
+        /* 글래스모피즘 카드 */
+        .glass-card {
+            background: rgba(24, 24, 27, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+        }
+
+        .glass-option {
+            background: rgba(39, 39, 42, 0.55);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .glass-option:hover {
+            background: rgba(63, 63, 70, 0.75);
+            border-color: rgba(236, 72, 153, 0.6);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px -8px rgba(236, 72, 153, 0.25);
+        }
+
+        .glass-option:active {
+            transform: scale(0.98);
+        }
+
+        /* 페이드 인 업 애니메이션 */
+        .animate-fade-up {
+            animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 이미지 줌 효과 */
+        .celeb-photo-wrap img {
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .celeb-photo-wrap:hover img {
+            transform: scale(1.06);
+        }
+
+        /* 그라데이션 텍스트 */
+        .text-gradient {
+            background: linear-gradient(135deg, #f472b6 0%, #c084fc 50%, #60a5fa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 토스트 알림 */
+        #toast {
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-pink-500 selection:text-white">
+
+    <!-- 배경 오로라 효과 -->
+    <div class="aurora-bg">
+        <div class="blob bg-pink-500 w-80 h-80 top-10 left-10"></div>
+        <div class="blob bg-violet-600 w-96 h-96 bottom-10 right-10" style="animation-delay: -4s;"></div>
+        <div class="blob bg-sky-500 w-72 h-72 top-1/2 left-1/2" style="animation-delay: -8s;"></div>
+    </div>
+
+    <!-- 상단 네비게이션 바 -->
+    <header class="w-full max-w-4xl mx-auto px-5 pt-6 pb-2 flex items-center justify-between z-10">
+        <button onclick="resetApp()" class="flex items-center gap-2 group focus:outline-none">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-pink-500 via-purple-500 to-indigo-500 flex items-center justify-center shadow-lg shadow-pink-500/20 group-hover:rotate-12 transition-transform">
+                <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+            </div>
+            <span class="font-display font-extrabold text-xl tracking-tight text-white">VIBE<span class="text-pink-400">MATCH</span></span>
+        </button>
+
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-medium px-3 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300">
+                ✨ AI 취향 알고리즘
+            </span>
+        </div>
+    </header>
+
+    <!-- 메인 컨테이너 -->
+    <main class="flex-grow flex items-center justify-center px-4 py-6 z-10">
+        <div id="app-container" class="w-full max-w-2xl">
+            
+            <!-- 1. 시작 화면: 성별 범주 & 모드 선택 -->
+            <section id="screen-start" class="glass-card rounded-3xl p-7 sm:p-10 text-center animate-fade-up">
+                <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-pink-500/15 border border-pink-500/30 text-pink-300 text-xs font-semibold mb-5">
+                    <i data-lucide="heart" class="w-3.5 h-3.5 fill-pink-400 text-pink-400"></i>
+                    <span>당신의 심장을 뛰게 할 운명의 스타는?</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+                    내 취향 저격<br>
+                    <span class="text-gradient">이상형 연예인 찾기</span>
+                </h1>
+
+                <p class="text-zinc-400 text-sm sm:text-base max-w-md mx-auto mb-8 leading-relaxed">
+                    분위기, 웃는 모습, 데이트 스타일, 패션 바이브까지!<br>
+                    먼저 찾고 싶은 이상형의 <strong class="text-zinc-200">성별 카테고리</strong>를 선택해주세요.
+                </p>
+
+                <!-- 성별 선택 카드 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-7">
+                    <button onclick="selectGender('male')" id="btn-gender-male"
+                        class="group relative overflow-hidden rounded-2xl p-6 text-left border border-white/10 bg-gradient-to-br from-indigo-950/70 via-zinc-900/90 to-zinc-900 hover:border-indigo-400/70 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                        <div class="absolute -right-4 -bottom-4 w-28 h-28 bg-indigo-500/20 rounded-full blur-2xl group-hover:bg-indigo-500/35 transition-all"></div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-2xl">
+                                🤵🏻‍♂️
+                            </span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-300 bg-indigo-500/15 px-2.5 py-1 rounded-full">
+                                MALE STARS
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-1 group-hover:text-indigo-300 transition-colors">남자 연예인</h3>
+                        <p class="text-xs text-zinc-400 leading-relaxed">
+                            청량남신부터 냉미남, 다정다감 연하남, 으른섹시 배우까지
+                        </p>
+                    </button>
+
+                    <button onclick="selectGender('female')" id="btn-gender-female"
+                        class="group relative overflow-hidden rounded-2xl p-6 text-left border border-white/10 bg-gradient-to-br from-pink-950/70 via-zinc-900/90 to-zinc-900 hover:border-pink-400/70 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+                        <div class="absolute -right-4 -bottom-4 w-28 h-28 bg-pink-500/20 rounded-full blur-2xl group-hover:bg-pink-500/35 transition-all"></div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-12 h-12 rounded-2xl bg-pink-500/20 border border-pink-400/30 flex items-center justify-center text-2xl">
+                                👸🏻
+                            </span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-pink-300 bg-pink-500/15 px-2.5 py-1 rounded-full">
+                                FEMALE STARS
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-1 group-hover:text-pink-300 transition-colors">여자 연예인</h3>
+                        <p class="text-xs text-zinc-400 leading-relaxed">
+                            인간 비타민, 시크 고양이상, 청순 첫사랑, 러블리 여신까지
+                        </p>
+                    </button>
+                </div>
+
+                <!-- 플레이 방식 안내 배지 -->
+                <div class="flex flex-wrap items-center justify-center gap-3 text-xs text-zinc-400 pt-4 border-t border-white/10">
+                    <span class="flex items-center gap-1.5"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400"></i> 6가지 취향 바이브 테스트</span>
+                    <span class="text-zinc-600">•</span>
+                    <span class="flex items-center gap-1.5"><i data-lucide="trophy" class="w-3.5 h-3.5 text-amber-400"></i> 1:1 이상형 월드컵 지원</span>
+                </div>
+            </section>
+
+            <!-- 1.5 모드 선택 모달/화면 (성별 선택 후) -->
+            <section id="screen-mode" class="hidden glass-card rounded-3xl p-7 sm:p-10 text-center animate-fade-up">
+                <button onclick="showScreen('screen-start')" class="inline-flex items-center gap-1 text-xs text-zinc-400 hover:text-white mb-6 transition-colors">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> 성별 다시 선택하기
+                </button>
+
+                <div id="selected-gender-badge" class="inline-block px-3.5 py-1 rounded-full text-xs font-bold mb-3"></div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">어떤 방식으로 찾아볼까요?</h2>
+                <p class="text-zinc-400 text-sm mb-8">원하는 테스트 방식을 선택하면 바로 시작됩니다!</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- 방식 1: 취향 바이브 퀴즈 -->
+                    <button onclick="startQuiz()" class="glass-option rounded-2xl p-6 text-left flex flex-col justify-between group">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-pink-500 to-rose-500 flex items-center justify-center mb-4 shadow-lg shadow-pink-500/20">
+                                <i data-lucide="sliders" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <h3 class="text-lg font-bold text-white">취향 바이브 분석</h3>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-pink-500/20 text-pink-300">추천</span>
+                            </div>
+                            <p class="text-xs text-zinc-400 leading-relaxed mb-4">
+                                6개의 질문으로 분위기, 눈웃음, 데이트 스타일을 정밀 분석하여 싱크로율(%)을 계산합니다.
+                            </p>
+                        </div>
+                        <div class="flex items-center text-xs font-semibold text-pink-400 group-hover:translate-x-1 transition-transform">
+                            테스트 시작하기 <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+                        </div>
+                    </button>
+
+                    <!-- 방식 2: 1:1 이상형 월드컵 -->
+                    <button onclick="startWorldCup()" class="glass-option rounded-2xl p-6 text-left flex flex-col justify-between group">
+                        <div>
+                            <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-500 flex items-center justify-center mb-4 shadow-lg shadow-amber-500/20">
+                                <i data-lucide="trophy" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <h3 class="text-lg font-bold text-white">1:1 이상형 월드컵</h3>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">8강전</span>
+                            </div>
+                            <p class="text-xs text-zinc-400 leading-relaxed mb-4">
+                                두 명의 스타 중 더 끌리는 쪽을 직관적으로 클릭! 토너먼트로 최애 1인을 가려냅니다.
+                            </p>
+                        </div>
+                        <div class="flex items-center text-xs font-semibold text-amber-400 group-hover:translate-x-1 transition-transform">
+                            월드컵 시작하기 <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+                        </div>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 2. 취향 바이브 퀴즈 화면 -->
+            <section id="screen-quiz" class="hidden glass-card rounded-3xl p-6 sm:p-9 animate-fade-up">
+                <!-- 상단 진행바 -->
+                <div class="flex items-center justify-between text-xs font-semibold text-zinc-400 mb-2">
+                    <span id="quiz-step-text" class="text-pink-400">QUESTION 01 / 06</span>
+                    <span id="quiz-percent-text">16%</span>
+                </div>
+                <div class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden mb-7">
+                    <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 transition-all duration-500 rounded-full" style="width: 16.6%"></div>
+                </div>
+
+                <!-- 질문 제목 -->
+                <div class="mb-6">
+                    <span id="quiz-category-tag" class="inline-block text-[11px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-md bg-white/5 text-zinc-300 mb-2">
+                        VIBE CHECK
+                    </span>
+                    <h2 id="quiz-question" class="text-xl sm:text-2xl font-bold text-white leading-snug">
+                        질문 내용이 여기에 표시됩니다
+                    </h2>
+                </div>
+
+                <!-- 선택지 리스트 -->
+                <div id="quiz-options" class="space-y-3">
+                    <!-- JS로 동적 렌더링 -->
+                </div>
+
+                <!-- 하단 이전 버튼 -->
+                <div class="mt-6 pt-4 border-t border-white/10 flex justify-between items-center">
+                    <button id="btn-quiz-prev" onclick="prevQuestion()" class="text-xs text-zinc-400 hover:text-white flex items-center gap-1 transition-colors">
+                        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> 이전 질문
+                    </button>
+                    <span class="text-[11px] text-zinc-500">직관적으로 끌리는 선택지를 골라보세요</span>
+                </div>
+            </section>
+
+            <!-- 2.5. 1:1 이상형 월드컵 화면 -->
+            <section id="screen-worldcup" class="hidden glass-card rounded-3xl p-5 sm:p-8 animate-fade-up">
+                <div class="flex items-center justify-between mb-5">
+                    <div>
+                        <span id="wc-round-badge" class="inline-block px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-extrabold">
+                            8강전 (1/4)
+                        </span>
+                    </div>
+                    <button onclick="showScreen('screen-mode')" class="text-xs text-zinc-400 hover:text-white">
+                        모드 변경
+                    </button>
+                </div>
+
+                <h2 class="text-center text-xl sm:text-2xl font-extrabold mb-6">
+                    더 설레는 <span class="text-gradient">이상형</span>을 선택하세요!
+                </h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 relative">
+                    <!-- VS 배지 -->
+                    <div class="hidden sm:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-zinc-950 border-2 border-pink-500 items-center justify-center font-display font-black text-xs text-pink-400 shadow-xl">
+                        VS
+                    </div>
+
+                    <!-- 후보 A -->
+                    <div id="wc-card-a" onclick="pickWorldCupWinner(0)" class="cursor-pointer group rounded-2xl overflow-hidden bg-zinc-900/90 border border-white/10 hover:border-pink-500 transition-all duration-300 hover:-translate-y-1 shadow-xl">
+                        <div class="celeb-photo-wrap relative aspect-[3/4] w-full overflow-hidden bg-zinc-800">
+                            <img id="wc-img-a" src="" alt="후보 1" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent"></div>
+                            <div class="absolute bottom-3 left-3 right-3">
+                                <span id="wc-tag-a" class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-pink-500/80 text-white mb-1.5"></span>
+                                <h3 id="wc-name-a" class="text-xl font-extrabold text-white"></h3>
+                                <p id="wc-sub-a" class="text-xs text-zinc-300"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 후보 B -->
+                    <div id="wc-card-b" onclick="pickWorldCupWinner(1)" class="cursor-pointer group rounded-2xl overflow-hidden bg-zinc-900/90 border border-white/10 hover:border-indigo-500 transition-all duration-300 hover:-translate-y-1 shadow-xl">
+                        <div class="celeb-photo-wrap relative aspect-[3/4] w-full overflow-hidden bg-zinc-800">
+                            <img id="wc-img-b" src="" alt="후보 2" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent"></div>
+                            <div class="absolute bottom-3 left-3 right-3">
+                                <span id="wc-tag-b" class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/80 text-white mb-1.5"></span>
+                                <h3 id="wc-name-b" class="text-xl font-extrabold text-white"></h3>
+                                <p id="wc-sub-b" class="text-xs text-zinc-300"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. 분석 로딩 화면 -->
+            <section id="screen-loading" class="hidden glass-card rounded-3xl p-10 text-center animate-fade-up">
+                <div class="relative w-20 h-20 mx-auto mb-6">
+                    <div class="absolute inset-0 rounded-full border-4 border-pink-500/20"></div>
+                    <div class="absolute inset-0 rounded-full border-4 border-t-pink-500 border-r-purple-500 animate-spin"></div>
+                    <div class="absolute inset-0 flex items-center justify-center text-2xl">💘</div>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-bold mb-2">당신의 이상형 바이브 분석 중...</h2>
+                <p id="loading-subtext" class="text-sm text-zinc-400">분위기와 설렘 포인트를 매칭하고 있어요</p>
+            </section>
+
+            <!-- 4. 결과 화면 -->
+            <section id="screen-result" class="hidden glass-card rounded-3xl overflow-hidden animate-fade-up">
+                <!-- 상단 결과 헤더 배너 -->
+                <div class="bg-gradient-to-r from-pink-600/30 via-purple-600/30 to-indigo-600/30 border-b border-white/10 px-6 py-4 flex items-center justify-between">
+                    <span class="text-xs font-bold tracking-wider uppercase text-pink-300 flex items-center gap-1.5">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i> YOUR DESTINY VIBE
+                    </span>
+                    <span id="result-match-score" class="px-3 py-1 rounded-full bg-pink-500 text-white text-xs font-extrabold shadow-lg shadow-pink-500/30">
+                        취향 일치율 98%
+                    </span>
+                </div>
+
+                <div class="p-6 sm:p-8">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                        <!-- 연예인 프로필 사진 카드 -->
+                        <div class="md:col-span-5">
+                            <div class="celeb-photo-wrap relative aspect-[3/4] w-full max-w-[280px] mx-auto rounded-2xl overflow-hidden border-2 border-white/15 shadow-2xl bg-zinc-800">
+                                <img id="result-photo" src="" alt="이상형 연예인 사진" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                                <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+                                    <span id="result-job" class="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-white/15 backdrop-blur-md text-white">
+                                        배우 · 가수
+                                    </span>
+                                    <span class="text-xs text-pink-300 font-bold">♥ IDEAL TYPE</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 연예인 상세 분석 텍스트 -->
+                        <div class="md:col-span-7 text-center md:text-left">
+                            <p id="result-subtitle" class="text-sm font-semibold text-pink-400 mb-1">
+                                시선을 사로잡는 청량 비주얼
+                            </p>
+                            <h1 id="result-name" class="text-3xl sm:text-4xl font-black text-white tracking-tight mb-3">
+                                연예인 이름
+                            </h1>
+
+                            <!-- 해시태그 -->
+                            <div id="result-tags" class="flex flex-wrap justify-center md:justify-start gap-1.5 mb-5">
+                                <!-- JS 동적 태그 -->
+                            </div>
+
+                            <!-- 설명 박스 -->
+                            <div class="rounded-2xl bg-white/5 border border-white/10 p-4 mb-5 text-left">
+                                <h3 class="text-xs font-bold text-zinc-300 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                                    <i data-lucide="heart-handshake" class="w-4 h-4 text-pink-400"></i> 왜 이 스타와 찰떡궁합일까요?
+                                </h3>
+                                <p id="result-desc" class="text-sm text-zinc-300 leading-relaxed">
+                                    상세 매칭 설명이 여기에 들어갑니다.
+                                </p>
+                            </div>
+
+                            <!-- 설렘 포인트 바 -->
+                            <div class="space-y-2.5 text-left">
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="text-zinc-400">비주얼 & 분위기 싱크로</span>
+                                        <span id="stat-visual-val" class="font-bold text-pink-400">99%</span>
+                                    </div>
+                                    <div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+                                        <div id="stat-visual-bar" class="h-full bg-pink-500 rounded-full" style="width: 99%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1">
+                                        <span class="text-zinc-400">데이트 설렘 케미 지수</span>
+                                        <span id="stat-chem-val" class="font-bold text-purple-400">96%</span>
+                                    </div>
+                                    <div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+                                        <div id="stat-chem-bar" class="h-full bg-purple-500 rounded-full" style="width: 96%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2순위 / 3순위 추천 이상형 -->
+                    <div id="runner-ups-section" class="mt-7 pt-6 border-t border-white/10">
+                        <h4 class="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-3 text-center md:text-left">
+                            ✨ 당신의 취향에 가까운 또 다른 스타
+                        </h4>
+                        <div id="runner-ups-list" class="grid grid-cols-2 gap-3">
+                            <!-- JS 동적 렌더링 -->
+                        </div>
+                    </div>
+
+                    <!-- 하단 액션 버튼들 -->
+                    <div class="mt-7 pt-5 border-t border-white/10 flex flex-col sm:flex-row gap-3">
+                        <button onclick="copyResultText()" class="flex-1 py-3.5 px-5 rounded-xl bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 hover:opacity-95 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-pink-500/25 transition-all active:scale-98">
+                            <i data-lucide="share-2" class="w-4 h-4"></i> 결과 공유하기 (복사)
+                        </button>
+                        <button onclick="resetApp()" class="py-3.5 px-5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i> 다시 하기
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="w-full text-center py-4 text-[11px] text-zinc-500 z-10">
+        © 2026 VIBE MATCH • 재미로 즐기는 이상형 연예인 취향 분석 테스트
+    </footer>
+
+    <!-- 토스트 메시지 -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-20 opacity-0 pointer-events-none z-50 px-5 py-3 rounded-full bg-zinc-900/95 border border-pink-500/40 text-white text-xs font-semibold shadow-2xl flex items-center gap-2 backdrop-blur-md">
+        <i data-lucide="check-circle" class="w-4 h-4 text-pink-400"></i>
+        <span id="toast-message">클립보드에 결과가 복사되었습니다!</span>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. 연예인 데이터베이스 (남자 / 여자 범주)
+        // 실제 위키미디어 공용 인물 사진 URL + 로드 실패 시 감각적인 SVG 포스터 자동 폴백 적용
+        // ==========================================
+        const CELEBRITIES = {
+            male: [
+                {
+                    id: 'chaeunwoo',
+                    name: '차은우',
+                    job: '배우 · 가수 (ASTRO)',
+                    subtitle: '만화를 찢고 나온 청량 조각미남',
+                    photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Cha_Eun-woo_in_2023.jpg/600px-Cha_Eun-woo_in_2023.jpg',
+                    tags: ['#얼굴천재', '#청량남신', '#다정다감', '#정석미남'],
+                    traits: { vibe: 'fresh', smile: 'bright', date: 'walk', style: 'clean', charm: 'gentle' },
+                    desc: '맑고 투명한 에너지와 보고만 있어도 미소가 지어지는 완벽한 비주얼을 선호하시는군요! 다정하게 눈을 맞추며 산책하거나 소소한 일상을 함께 나눌 때 가장 큰 설렘을 느끼는 타입입니다.',
+                    visualScore: 99,
+                    chemScore: 97,
+                    palette: ['#3b82f6', '#8b5cf6']
+                },
+                {
+                    id: 'byeonwooseok',
+                    name: '변우석',
+                    job: '배우',
+                    subtitle: '설레는 피지컬과 첫사랑 기억 조작남',
+                    photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Byeon_Woo-seok_in_2024.jpg/600px-Byeon_Woo-seok_in_2024.jpg',
+                    tags: ['#문짝남', '#첫사랑재질', '#멍뭉미', '#설레는키차이'],
+                    traits: { vibe: 'fresh', smile: 'eye', date: 'activity', style: 'casual', charm: 'puppy' },
+                    desc: '소년미 넘치는 해맑은 웃음과 듬직한 피지컬의 반전 매력에 약하시네요! 학창 시절 짝사랑했던 선배처럼 다정하고 장난기 가득한 데이트를 꿈꾸는 당신과 완벽한 케미를 자랑합니다.',
+                    visualScore: 98,
+                    chemScore: 99,
+                    palette: ['#0ea5e9', '#6366f1']
+                },
+                {
+                    id: 'v_bts',
+                    name: '뷔 (김태형)',
+                    job: '가수 (BTS) · 아티스트',
+                    subtitle: '몽환적인 아우라와 깊고 따뜻한 저음',
+                    photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/V_at_Incheon_Airport_on_May_15%2C_2023.jpg/600px-V_at_Incheon_Airport_on_May_15%2C_2023.jpg',
+                    tags: ['#분위기천재', '#동굴저음', '#예술가감성', '#반전매력'],
+                    traits: { vibe: 'chic', smile: 'eye', date: 'exhibition', style: 'vintage', charm: 'deep' },
+                    desc: '남들과는 다른 독보적인 분위기와 감각적인 취향을 중요시하는 당신! 전시회나 재즈 바에서 깊은 대화를 나누고, 무심한 듯 세심하게 챙겨주는 로맨틱한 매력에 강하게 끌립니다.',
+                    visualScore: 99,
+                    chemScore: 96,
+                    palette: ['#8b5cf6', '#ec4899']
+                },
+                {
+                    id: 'parkbogum',
+                    name: '박보검',
+                    job: '배우',
+                    subtitle: '햇살처럼 따뜻한 선한 눈망울의 정석',
+                    photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Park_Bo-gum_in_2023.jpg/600px-Park_Bo-gum_in_2023.jpg',
+                    tags: ['#햇살미소', '#다정함끝판왕', '#바른생활', '#따뜻한음색'],
+                    traits: { vibe: 'warm', smile: 'bright', date: 'cafe', style: 'clean', charm: 'gentle' },
+                    desc: '상대방을 편안하게 만들어주는 따뜻한 배려심과 선한 인상을 최우선으로 보시는군요! 함께 맛있는 음식을 먹고 진심 어린 응원을 주고받는 안정적이고 포근한 연애가 잘 어울립니다.',
+                    visualScore: 97,
+                    chemScore: 98,
+                    palette: ['#f59e0b', '#ec4899']
+                },
+                {
+                    id: 'sonseokgu',
+                    name: '손석구',
+                    job: '배우',
+                    subtitle: '치명적인 어른 섹시와 자유로운 영혼',
+                    photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Son_Suk-ku_in_2023.jpg/600px-Son_Suk-ku_in_2023.jpg',
+                    tags: ['#으른섹시', '#유죄인간', '#무심한다정함', '#카리스마'],
+                    traits: { vibe: 'charisma', smile: 'smirk', date: 'drive', style: 'rugged', charm: 'deep' },
+                    desc: '꾸미지 않은 자연스러움 속에서 뿜어져 나오는 성숙한 카리스마에 설레는 타입! 밤 드라이브를 하며 솔직하고 담백한 대화를 나누는 어른스러운 로맨스를 원하고 계시네요.',
+                    visualScore: 96,
+                    chemScore: 98,
+                    palette: ['#475569', '#0f172a']
+                },
+                {
+                    id: 'songkang',
+                    name: '송강',
+                    job: '배우',
+                    subtitle: '화려한 냉미남 비주얼 속 순수한 대형견미',
+                    photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Song_Kang_in_2022.jpg/600px-Song_Kang_in_2022.jpg',
+                    tags: ['#만찢남', '#태평양어깨', '#냉온미남', '#로맨스장인'],
+                    traits: { vibe: 'chic', smile: 'bright', date: 'activity', style: 'trendy', charm: 'puppy' },
+                    desc: '첫인상은 화려하고 도도해 보이지만, 웃을 때는 순수하고 애교 넘치는 반전 매력에 약하시군요! 함께 운동하거나 액티비티를 즐기며 에너지를 주고받는 연애가 찰떡입니다.',
+                    visualScore: 98,
+                    chemScore: 95,
+                    palette: ['#6366f1', '#ec4899']
+                },
+                {
+                    id: 'junghaein',
+                    name: '정해인',
+                    job: '배우',
+                    subtitle: '연하남의 정석, 맑고 단단한 밀크남',
+                    photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Jung_Hae-in_in_2023.jpg/600px-Jung_Hae-in_in_2023.jpg',
+                    tags: ['#연하남정석', '#밀크남', '#꿀떨어지는눈빛', '#단단한내면'],
+                    traits: { vibe: 'warm', smile: 'eye', date: 'walk', style: 'clean', charm: 'gentle' },
+                    desc: '과하지 않은 담백함과 오직 나만 바라봐 줄 것 같은 진중한 눈빛에 마음을 빼앗기는 스타일! 조용한 골목길 산책이나 집 앞에서의 짧은 만남조차 영화처럼 만드는 로맨티스트가 어울립니다.',
+                    visualScore: 97,
+                    chemScore: 97,
+                    palette: ['#10b981', '#3b82f6']
+                },
+                {
+                    id: 'parkseojoon',
+                    name: '박서준',
+                    job: '배우',
+                    subtitle: '유쾌한 센스와 든든한 남사친의 정석',
+                    photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Park_Seo-joon_in_2023.jpg/600px-Park_Seo-joon_in_2023.jpg',
+                    tags: ['#남친짤장인', '#유머감각', '#든든함', '#패셔니스타'],
+                    traits: { vibe: 'charisma', smile: 'eye', date: 'cafe', style: 'trendy', charm: 'puppy' },
+                    desc: '함께 있을 때 웃음이 끊이지 않는 유쾌함과 센스 있는 패션 감각을 중요시하시네요! 친구처럼 편안하면서도 결정적인 순간엔 누구보다 든든하게 지켜주는 타입과 최고의 궁합입니다.',
+                    visualScore: 96,
+                    chemScore: 96,
+                    palette: ['#f97316', '#ef4444']
+                }
+            ],
+            female: [
+                {
+                    id: 'karina',
+                    name: '카리나',
+                    job: '가수 (aespa)',
+                    subtitle: 'AI보다 완벽한 비주얼과 털털한 반전 매력',
+                    photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Karina_at_Incheon_Airport_in_2023.jpg/600px-Karina_at_Incheon_Airport_in_2023.jpg',
+                    tags: ['#CG비주얼', '#냉미녀온성격', '#카리스마', '#반전털털함'],
+                    traits: { vibe: 'chic', smile: 'bright', date: 'cafe', style: 'trendy', charm: 'cool' },
+                    desc: '화려하고 세련된 아우라를 지녔지만, 실제로는 다정하고 유머 감각 넘치는 반전 매력에 끌리시는군요! 맛있는 디저트를 먹으며 수다 떠는 소소한 데이트에서도 빛나는 케미를 보여줍니다.',
+                    visualScore: 99,
+                    chemScore: 98,
+                    palette: ['#8b5cf6', '#ec4899']
+                },
+                {
+                    id: 'jangwonyoung',
+                    name: '장원영',
+                    job: '가수 (IVE)',
+                    subtitle: '긍정 에너지 가득한 럭키비키 인간 비타민',
+                    photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Jang_Won-young_in_2023.jpg/600px-Jang_Won-young_in_2023.jpg',
+                    tags: ['#러블리끝판왕', '#원영적사고', '#인형비주얼', '#긍정에너지'],
+                    traits: { vibe: 'fresh', smile: 'bright', date: 'exhibition', style: 'lovely', charm: 'lovely' },
+                    desc: '언제 어디서나 밝고 사랑스러운 에너지를 뿜어내며 주변까지 행복하게 만드는 타입이 이상형이시네요! 예쁜 핫플레이스를 함께 탐방하며 사진을 찍어주는 로맨틱한 데이트가 찰떡입니다.',
+                    visualScore: 99,
+                    chemScore: 97,
+                    palette: ['#ec4899', '#f43f5e']
+                },
+                {
+                    id: 'goyounjung',
+                    name: '고윤정',
+                    job: '배우',
+                    subtitle: '신비로운 분위기와 시원시원한 미소의 조화',
+                    photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Go_Youn-jung_in_2023.jpg/600px-Go_Youn-jung_in_2023.jpg',
+                    tags: ['#분위기여신', '#신비로움', '#털털한웃음', '#화보장인'],
+                    traits: { vibe: 'chic', smile: 'eye', date: 'exhibition', style: 'clean', charm: 'cool' },
+                    desc: '우아하고 신비로운 첫인상 뒤에 숨겨진 털털하고 쿨한 성격에 매력을 느끼는 당신! 감각적인 전시회를 관람하거나 조용한 공간에서 취향을 공유하는 감성적인 연애가 잘 어울립니다.',
+                    visualScore: 98,
+                    chemScore: 97,
+                    palette: ['#6366f1', '#14b8a6']
+                },
+                {
+                    id: 'suzy',
+                    name: '수지',
+                    job: '배우 · 가수',
+                    subtitle: '시대를 초월하는 청순함과 설레는 눈웃음',
+                    photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Bae_Suzy_in_2023.jpg/600px-Bae_Suzy_in_2023.jpg',
+                    tags: ['#국민첫사랑', '#청순가련', '#살인미소', '#자연스러운매력'],
+                    traits: { vibe: 'fresh', smile: 'eye', date: 'walk', style: 'clean', charm: 'warm' },
+                    desc: '인위적이지 않은 맑고 깨끗한 매력, 그리고 마주 볼 때마다 심장이 멎을 것 같은 환한 미소를 선호하시네요! 한강 산책이나 소소한 일상 속에서도 늘 설렘을 느낄 수 있는 타입입니다.',
+                    visualScore: 98,
+                    chemScore: 99,
+                    palette: ['#38bdf8', '#818cf8']
+                },
+                {
+                    id: 'hansohee',
+                    name: '한소희',
+                    job: '배우',
+                    subtitle: '퇴폐미와 다정함이 공존하는 치명적 아우라',
+                    photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Han_So-hee_in_2023.jpg/600px-Han_So-hee_in_2023.jpg',
+                    tags: ['#치명적매력', '#걸크러시', '#예술가바이브', '#팬사랑장인'],
+                    traits: { vibe: 'charisma', smile: 'smirk', date: 'drive', style: 'vintage', charm: 'cool' },
+                    desc: '자신만의 색깔이 뚜렷하고 당당한 카리스마를 지닌 분에게 강하게 끌리는군요! 자유로운 영혼처럼 밤바다로 드라이브를 떠나거나 솔직한 감정을 표현하는 열정적인 연애가 어울립니다.',
+                    visualScore: 98,
+                    chemScore: 96,
+                    palette: ['#e11d48', '#4c1d95']
+                },
+                {
+                    id: 'kimjiwon',
+                    name: '김지원',
+                    job: '배우',
+                    subtitle: '우아한 기품과 사랑스러운 애교의 완벽 밸런스',
+                    photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Kim_Ji-won_in_2024.jpg/600px-Kim_Ji-won_in_2024.jpg',
+                    tags: ['#우아함', '#로코여신', '#또렷한이목구비', '#사랑스러움'],
+                    traits: { vibe: 'warm', smile: 'bright', date: 'cafe', style: 'lovely', charm: 'warm' },
+                    desc: '단정하고 기품 있는 분위기 속에서도 사랑하는 사람 앞에서는 한없이 사랑스러워지는 스타일을 원하시네요! 서로를 존중하고 아껴주며 영화 속 한 장면 같은 로맨스를 만들어갈 수 있습니다.',
+                    visualScore: 98,
+                    chemScore: 98,
+                    palette: ['#f472b6', '#a855f7']
+                },
+                {
+                    id: 'iu',
+                    name: '아이유 (IU)',
+                    job: '가수 · 배우',
+                    subtitle: '섬세한 감성과 따뜻한 위로를 건네는 아티스트',
+                    photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/IU_at_Brokers_VIP_Premiere_in_2022.jpg/600px-IU_at_Brokers_VIP_Premiere_in_2022.jpg',
+                    tags: ['#감성충만', '#음색여신', '#섬세한배려', '#요정미'],
+                    traits: { vibe: 'warm', smile: 'eye', date: 'walk', style: 'vintage', charm: 'warm' },
+                    desc: '외적인 화려함만큼이나 내면의 깊이와 따뜻한 대화를 중요하게 생각하시는군요! 좋아하는 음악을 함께 듣고 밤새 이야기를 나누어도 지루할 틈 없는 소울메이트 같은 연애가 딱입니다.',
+                    visualScore: 97,
+                    chemScore: 99,
+                    palette: ['#c084fc', '#fb7185']
+                },
+                {
+                    id: 'winter',
+                    name: '윈터',
+                    job: '가수 (aespa)',
+                    subtitle: '새하얀 강아지 같은 청순함과 무대 위 반전 카리스마',
+                    photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Winter_at_Incheon_Airport_in_2023.jpg/600px-Winter_at_Incheon_Airport_in_2023.jpg',
+                    tags: ['#말티쥬상', '#청량음색', '#귀여움과시크', '#보호본능'],
+                    traits: { vibe: 'fresh', smile: 'eye', date: 'activity', style: 'casual', charm: 'lovely' },
+                    desc: '순수하고 귀여운 강아지 같은 비주얼과 똑 부러지는 반전 매력에 약하시네요! 놀이공원이나 맛집 탐방처럼 활기차고 즐거운 데이트를 함께할 때 가장 행복한 에너지를 느낄 수 있습니다.',
+                    visualScore: 98,
+                    chemScore: 97,
+                    palette: ['#38bdf8', '#f472b6']
+                }
+            ]
+        };
+
+        // ==========================================
+        // 2. 취향 바이브 분석 질문 데이터 (6문항)
+        // ==========================================
+        const QUIZ_QUESTIONS = [
+            {
+                category: '01 · FIRST IMPRESSION',
+                question: '처음 마주쳤을 때, 가장 심장이 쿵 내려앉는 분위기는?',
+                options: [
+                    { text: '청량한 이온음료처럼 맑고 깨끗한 에너지', sub: '햇살 아래 싱그럽게 빛나는 첫사랑 느낌', traitKey: 'vibe', traitVal: 'fresh', icon: '☀️' },
+                    { text: '도도하고 신비로운 냉미남·냉미녀 아우라', sub: '쉽게 다가갈 수 없을 것 같은 세련된 매력', traitKey: 'vibe', traitVal: 'chic', icon: '🌙' },
+                    { text: '보고만 있어도 마음이 녹아내리는 포근함', sub: '다정하고 선한 눈빛이 매력적인 온미남·온미녀', traitKey: 'vibe', traitVal: 'warm', icon: '🧸' },
+                    { text: '눈빛 하나로 공간을 압도하는 깊은 카리스마', sub: '성숙하고 치명적인 어른의 분위기', traitKey: 'vibe', traitVal: 'charisma', icon: '🔥' }
+                ]
+            },
+            {
+                category: '02 · SMILE & EYE CONTACT',
+                question: '당신이 가장 약한 상대방의 웃는 모습은?',
+                options: [
+                    { text: '눈이 반달 모양으로 접히는 사랑스러운 눈웃음', sub: '장난기 가득하고 해맑게 웃는 표정', traitKey: 'smile', traitVal: 'eye', icon: '😊' },
+                    { text: '주변까지 환하게 밝히는 시원하고 반짝이는 미소', sub: '건치 미소와 함께 터지는 긍정 에너지', traitKey: 'smile', traitVal: 'bright', icon: '✨' },
+                    { text: '평소엔 무표정하다가 나에게만 살짝 짓는 미소', sub: '나만 볼 수 있는 특별한 반전 설렘', traitKey: 'smile', traitVal: 'smirk', icon: '😏' }
+                ]
+            },
+            {
+                category: '03 · IDEAL DATE VIBE',
+                question: '주말 오후, 이상형과 함께하고 싶은 로망 데이트는?',
+                options: [
+                    { text: '노을 지는 한강이나 공원을 나란히 걷는 산책 데이트', sub: '소소한 대화를 나누며 발맞춰 걷는 시간', traitKey: 'date', traitVal: 'walk', icon: '🌿' },
+                    { text: '분위기 좋은 감성 카페에서 디저트 먹으며 수다 떨기', sub: '서로의 일상을 공유하고 사진 찍어주는 시간', traitKey: 'date', traitVal: 'cafe', icon: '☕' },
+                    { text: '감각적인 전시회 관람 또는 조용한 야간 드라이브', sub: '취향과 감성을 깊이 나누는 로맨틱한 시간', traitKey: 'date', traitVal: 'exhibition', icon: '🎨' },
+                    { text: '놀이공원이나 액티비티를 즐기며 신나게 웃기', sub: '텐션 높고 활기찬 에너지를 공유하는 시간', traitKey: 'date', traitVal: 'activity', icon: '🎢' }
+                ]
+            },
+            {
+                category: '04 · FASHION & STYLING',
+                question: '데이트 날, 상대방이 입고 나왔을 때 가장 설레는 룩은?',
+                options: [
+                    { text: '깔끔한 셔츠나 니트, 슬랙스 등 단정한 남친·여친룩', sub: '군더더기 없이 세련된 미니멀 스타일', traitKey: 'style', traitVal: 'clean', icon: '👔' },
+                    { text: '트렌디하고 힙한 감각이 돋보이는 패셔너블한 룩', sub: '어디서든 시선을 사로잡는 스타일리시함', traitKey: 'style', traitVal: 'trendy', icon: '🕶️' },
+                    { text: '후드티나 데님 등 꾸안꾸 내추럴 캐주얼룩', sub: '편안하면서도 풋풋한 매력이 살아나는 스타일', traitKey: 'style', traitVal: 'casual', icon: '👟' },
+                    { text: '빈티지하거나 클래식한 무드가 감도는 감성 룩', sub: '독특한 분위기와 개성이 느껴지는 스타일', traitKey: 'style', traitVal: 'vintage', icon: '🧥' }
+                ]
+            },
+            {
+                category: '05 · HEARTBEAT POINT',
+                question: '연애할 때 가장 크게 설렘을 느끼는 결정적 순간은?',
+                options: [
+                    { text: '나의 사소한 말도 기억하고 세심하게 챙겨줄 때', sub: '다정함과 배려심이 느껴지는 순간', traitKey: 'charm', traitVal: 'gentle', icon: '💌' },
+                    { text: '나만 바라보며 애교 부리거나 해맑게 안겨올 때', sub: '대형견·강아지 같은 순수한 애정 표현', traitKey: 'charm', traitVal: 'puppy', icon: '🐶' },
+                    { text: '쿨하고 당당하다가 결정적일 때 진심을 고백할 때', sub: '솔직하고 거침없는 직진 매력', traitKey: 'charm', traitVal: 'cool', icon: '💘' },
+                    { text: '낮고 따뜻한 목소리로 진지하게 내 편이 되어줄 때', sub: '듬직하고 깊은 내면이 느껴지는 순간', traitKey: 'charm', traitVal: 'deep', icon: '🌌' }
+                ]
+            },
+            {
+                category: '06 · FINAL VIBE CHECK',
+                question: '마지막 질문! 당신이 꿈꾸는 연애의 한 줄 요약은?',
+                options: [
+                    { text: '청춘 영화의 한 장면처럼 풋풋하고 설레는 연애', sub: '매일이 첫사랑처럼 두근거리는 관계', traitKey: 'vibe', traitVal: 'fresh', icon: '🎬' },
+                    { text: '서로의 취향을 존중하며 영감을 주고받는 감각적인 연애', sub: '함께 있을 때 가장 빛나는 워너비 커플', traitKey: 'vibe', traitVal: 'chic', icon: '🥂' },
+                    { text: '지친 하루 끝에 가장 편안한 안식처가 되어주는 연애', sub: '언제나 내 편이 되어주는 따뜻한 관계', traitKey: 'vibe', traitVal: 'warm', icon: '🏡' },
+                    { text: '강렬하게 끌리고 깊이 빠져드는 운명 같은 연애', sub: '헤어나올 수 없는 치명적인 로맨스', traitKey: 'vibe', traitVal: 'charisma', icon: '🌹' }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // 3. 상태 관리 변수
+        // ==========================================
+        let selectedGender = null; // 'male' | 'female'
+        let currentQuestionIdx = 0;
+        let userAnswers = []; // 선택한 옵션 객체 저장
+        let finalMatchedCeleb = null;
+
+        // 이상형 월드컵 상태
+        let wcPool = [];
+        let wcNextRound = [];
+        let wcMatchIdx = 0;
+        let wcRoundSize = 8;
+
+        // ==========================================
+        // 4. 이미지 폴백 (외부 URL 로딩 실패 시 고퀄리티 SVG 아트 카드 생성)
+        // ==========================================
+        function createFallbackAvatar(celeb) {
+            const [c1, c2] = celeb.palette || ['#ec4899', '#8b5cf6'];
+            const initial = celeb.name.charAt(0);
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+                    <defs>
+                        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="${c1}" />
+                            <stop offset="100%" stop-color="${c2}" />
+                        </linearGradient>
+                        <radialGradient id="glow" cx="50%" cy="35%" r="55%">
+                            <stop offset="0%" stop-color="rgba(255,255,255,0.35)" />
+                            <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+                        </radialGradient>
+                    </defs>
+                    <rect width="600" height="800" fill="url(#bg)" />
+                    <rect width="600" height="800" fill="url(#glow)" />
+                    <circle cx="300" cy="270" r="105" fill="rgba(255,255,255,0.22)" />
+                    <path d="M130 660 C130 500, 470 500, 470 660 Z" fill="rgba(255,255,255,0.18)" />
+                    <text x="300" y="305" font-family="sans-serif" font-size="92" font-weight="900" fill="rgba(255,255,255,0.9)" text-anchor="middle">${initial}</text>
+                    <text x="300" y="455" font-family="sans-serif" font-size="22" font-weight="700" fill="rgba(255,255,255,0.75)" text-anchor="middle" letter-spacing="4">VIBE STAR</text>
+                </svg>
+            `;
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        function setCelebImage(imgEl, celeb) {
+            imgEl.onerror = function() {
+                this.onerror = null;
+                this.src = createFallbackAvatar(celeb);
+            };
+            imgEl.src = celeb.photo;
+        }
+
+        // ==========================================
+        // 5. 화면 전환 및 초기 설정
+        // ==========================================
+        function showScreen(screenId) {
+            const screens = ['screen-start', 'screen-mode', 'screen-quiz', 'screen-worldcup', 'screen-loading', 'screen-result'];
+            screens.forEach(id => {
+                const el = document.getElementById(id);
+                if (id === screenId) {
+                    el.classList.remove('hidden');
+                    // 애니메이션 재실행
+                    el.classList.remove('animate-fade-up');
+                    void el.offsetWidth;
+                    el.classList.add('animate-fade-up');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+            lucide.createIcons();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function selectGender(gender) {
+            selectedGender = gender;
+            const badge = document.getElementById('selected-gender-badge');
+            if (gender === 'male') {
+                badge.textContent = '🤵🏻‍♂️ 남자 연예인 이상형 찾기';
+                badge.className = 'inline-block px-3.5 py-1 rounded-full text-xs font-bold mb-3 bg-indigo-500/20 text-indigo-300 border border-indigo-500/30';
+            } else {
+                badge.textContent = '👸🏻 여자 연예인 이상형 찾기';
+                badge.className = 'inline-block px-3.5 py-1 rounded-full text-xs font-bold mb-3 bg-pink-500/20 text-pink-300 border border-pink-500/30';
+            }
+            showScreen('screen-mode');
+        }
+
+        function resetApp() {
+            selectedGender = null;
+            currentQuestionIdx = 0;
+            userAnswers = [];
+            finalMatchedCeleb = null;
+            showScreen('screen-start');
+        }
+
+        // ==========================================
+        // 6. 모드 A: 취향 바이브 분석 퀴즈 로직
+        // ==========================================
+        function startQuiz() {
+            currentQuestionIdx = 0;
+            userAnswers = [];
+            renderQuestion();
+            showScreen('screen-quiz');
+        }
+
+        function renderQuestion() {
+            const q = QUIZ_QUESTIONS[currentQuestionIdx];
+            const total = QUIZ_QUESTIONS.length;
+            const percent = Math.round(((currentQuestionIdx + 1) / total) * 100);
+
+            document.getElementById('quiz-step-text').textContent = `QUESTION 0${currentQuestionIdx + 1} / 0${total}`;
+            document.getElementById('quiz-percent-text').textContent = `${percent}%`;
+            document.getElementById('quiz-progress-bar').style.width = `${percent}%`;
+            document.getElementById('quiz-category-tag').textContent = q.category;
+            document.getElementById('quiz-question').textContent = q.question;
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'glass-option w-full rounded-2xl p-4 sm:p-5 text-left flex items-center gap-4 group';
+                btn.innerHTML = `
+                    <div class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform">
+                        ${opt.icon}
+                    </div>
+                    <div class="flex-grow">
+                        <div class="font-bold text-sm sm:text-base text-white group-hover:text-pink-300 transition-colors">${opt.text}</div>
+                        <div class="text-xs text-zinc-400 mt-0.5">${opt.sub}</div>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500 group-hover:text-pink-400 group-hover:translate-x-1 transition-all shrink-0"></i>
+                `;
+                btn.onclick = () => handleSelectOption(opt);
+                optionsContainer.appendChild(btn);
+            });
+
+            // 이전 버튼 상태
+            const prevBtn = document.getElementById('btn-quiz-prev');
+            if (currentQuestionIdx === 0) {
+                prevBtn.onclick = () => showScreen('screen-mode');
+                prevBtn.innerHTML = `<i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> 모드 선택`;
+            } else {
+                prevBtn.onclick = prevQuestion;
+                prevBtn.innerHTML = `<i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> 이전 질문`;
+            }
+
+            lucide.createIcons();
+        }
+
+        function handleSelectOption(option) {
+            userAnswers[currentQuestionIdx] = option;
+
+            if (currentQuestionIdx < QUIZ_QUESTIONS.length - 1) {
+                currentQuestionIdx++;
+                renderQuestion();
+            } else {
+                calculateQuizResult();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIdx > 0) {
+                currentQuestionIdx--;
+                renderQuestion();
+            }
+        }
+
+        function calculateQuizResult() {
+            showScreen('screen-loading');
+
+            const candidates = CELEBRITIES[selectedGender];
+            const scored = candidates.map(celeb => {
+                let score = 70; // 기본 베이스 점수
+                userAnswers.forEach((ans, qIdx) => {
+                    const weight = (qIdx === 0 || qIdx === 5) ? 6 : 5;
+                    if (celeb.traits[ans.traitKey] === ans.traitVal) {
+                        score += weight;
+                    } else {
+                        // 부분 유사도 보너스
+                        score += 1;
+                    }
+                });
+                // 미세한 랜덤 변별력 추가 (동점 방지)
+                score += Math.floor(Math.random() * 3);
+                return { ...celeb, matchScore: Math.min(99, score) };
+            });
+
+            scored.sort((a, b) => b.matchScore - a.matchScore);
+
+            setTimeout(() => {
+                displayResult(scored[0], scored.slice(1, 3), true);
+            }, 1300);
+        }
+
+        // ==========================================
+        // 7. 모드 B: 1:1 이상형 월드컵 로직 (8강 토너먼트)
+        // ==========================================
+        function startWorldCup() {
+            const list = [...CELEBRITIES[selectedGender]];
+            // 셔플
+            for (let i = list.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [list[i], list[j]] = [list[j], list[i]];
+            }
+            wcPool = list.slice(0, 8);
+            wcNextRound = [];
+            wcMatchIdx = 0;
+            wcRoundSize = 8;
+
+            renderWorldCupMatch();
+            showScreen('screen-worldcup');
+        }
+
+        function renderWorldCupMatch() {
+            const roundBadge = document.getElementById('wc-round-badge');
+            const totalMatchesInRound = wcRoundSize / 2;
+
+            if (wcRoundSize === 2) {
+                roundBadge.textContent = '🏆 결승전 (FINAL)';
+            } else {
+                roundBadge.textContent = `${wcRoundSize}강전 (${wcMatchIdx + 1}/${totalMatchesInRound})`;
+            }
+
+            const celebA = wcPool[wcMatchIdx * 2];
+            const celebB = wcPool[wcMatchIdx * 2 + 1];
+
+            setCelebImage(document.getElementById('wc-img-a'), celebA);
+            document.getElementById('wc-tag-a').textContent = celebA.tags[0];
+            document.getElementById('wc-name-a').textContent = celebA.name;
+            document.getElementById('wc-sub-a').textContent = celebA.subtitle;
+
+            setCelebImage(document.getElementById('wc-img-b'), celebB);
+            document.getElementById('wc-tag-b').textContent = celebB.tags[0];
+            document.getElementById('wc-name-b').textContent = celebB.name;
+            document.getElementById('wc-sub-b').textContent = celebB.subtitle;
+        }
+
+        function pickWorldCupWinner(choiceIndex) {
+            const winner = wcPool[wcMatchIdx * 2 + choiceIndex];
+            const runnerUp = wcPool[wcMatchIdx * 2 + (choiceIndex === 0 ? 1 : 0)];
+            wcNextRound.push(winner);
+
+            // 결승전이었다면 바로 결과 출력
+            if (wcRoundSize === 2) {
+                showScreen('screen-loading');
+                document.getElementById('loading-subtext').textContent = '월드컵 최종 우승 스타의 매력을 분석하고 있어요';
+                const others = CELEBRITIES[selectedGender]
+                    .filter(c => c.id !== winner.id && c.id !== runnerUp.id)
+                    .slice(0, 1);
+
+                setTimeout(() => {
+                    displayResult(
+                        { ...winner, matchScore: 100 },
+                        [{ ...runnerUp, matchScore: 95 }, ...others.map(o => ({ ...o, matchScore: 91 }))],
+                        false
+                    );
+                }, 1000);
+                return;
+            }
+
+            wcMatchIdx++;
+            // 현재 라운드 종료 시 다음 라운드로 진출
+            if (wcMatchIdx >= wcRoundSize / 2) {
+                wcPool = [...wcNextRound];
+                wcNextRound = [];
+                wcMatchIdx = 0;
+                wcRoundSize = wcPool.length;
+            }
+
+            renderWorldCupMatch();
+        }
+
+        // ==========================================
+        // 8. 결과 렌더링 및 공유 기능
+        // ==========================================
+        function displayResult(winner, runnerUps, isQuizMode) {
+            finalMatchedCeleb = winner;
+
+            document.getElementById('result-match-score').textContent = isQuizMode
+                ? `취향 일치율 ${winner.matchScore}%`
+                : `👑 이상형 월드컵 우승`;
+
+            setCelebImage(document.getElementById('result-photo'), winner);
+            document.getElementById('result-job').textContent = winner.job;
+            document.getElementById('result-subtitle').textContent = winner.subtitle;
+            document.getElementById('result-name').textContent = winner.name;
+            document.getElementById('result-desc').textContent = winner.desc;
+
+            // 태그 렌더링
+            const tagsWrap = document.getElementById('result-tags');
+            tagsWrap.innerHTML = '';
+            winner.tags.forEach(tag => {
+                const span = document.createElement('span');
+                span.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-pink-500/15 border border-pink-500/30 text-pink-300';
+                span.textContent = tag;
+                tagsWrap.appendChild(span);
+            });
+
+            // 게이지 바 업데이트
+            document.getElementById('stat-visual-val').textContent = `${winner.visualScore}%`;
+            document.getElementById('stat-visual-bar').style.width = `${winner.visualScore}%`;
+            document.getElementById('stat-chem-val').textContent = `${winner.chemScore}%`;
+            document.getElementById('stat-chem-bar').style.width = `${winner.chemScore}%`;
+
+            // 2, 3순위 스타 렌더링
+            const runnerList = document.getElementById('runner-ups-list');
+            runnerList.innerHTML = '';
+            runnerUps.forEach((star, index) => {
+                const card = document.createElement('div');
+                card.className = 'flex items-center gap-3 p-2.5 rounded-2xl bg-white/5 border border-white/10';
+                card.innerHTML = `
+                    <img id="runner-img-${index}" src="" alt="${star.name}" class="w-12 h-12 rounded-xl object-cover shrink-0 bg-zinc-800">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-sm font-bold text-white truncate">${star.name}</span>
+                            <span class="text-[10px] font-bold text-pink-400 shrink-0">${star.matchScore}%</span>
+                        </div>
+                        <p class="text-[11px] text-zinc-400 truncate">${star.tags[0]} ${star.tags[1]}</p>
+                    </div>
+                `;
+                runnerList.appendChild(card);
+                setCelebImage(document.getElementById(`runner-img-${index}`), star);
+            });
+
+            showScreen('screen-result');
+
+            // 축하 컨페티 발사
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 70,
+                    spread: 65,
+                    origin: { y: 0.6 },
+                    colors: ['#ec4899', '#a855f7', '#6366f1', '#38bdf8']
+                });
+            }
+        }
+
+        function copyResultText() {
+            if (!finalMatchedCeleb) return;
+            const shareText = `[VIBE MATCH ✨ 이상형 연예인 찾기]\n나의 운명의 이상형 스타는 '${finalMatchedCeleb.name}' (${finalMatchedCeleb.subtitle})!\n${finalMatchedCeleb.tags.join(' ')}\n\n나도 내 이상형 연예인 찾으러 가기 👉 VIBE MATCH`;
+
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = shareText;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(`'${finalMatchedCeleb.name}' 매칭 결과가 클립보드에 복사되었어요!`);
+            } catch (err) {
+                showToast('결과 복사에 실패했습니다.');
+            }
+            document.body.removeChild(tempTextarea);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2800);
+        }
+
+        // 초기 아이콘 렌더링
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
