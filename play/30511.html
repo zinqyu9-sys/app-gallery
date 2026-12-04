@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30511">(function(){try{var P="app:30511:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>가계부</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--sub:#6b7280;--line:#e5e7eb;--pri:#3b82f6;--exp:#ef4444;--inc:#10b981}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111418;--card:#1b2026;--tx:#eef0f3;--sub:#9aa3af;--line:#2a313a;--pri:#60a5fa;--exp:#f87171;--inc:#34d399}}
+:root[data-theme="dark"]{--bg:#111418;--card:#1b2026;--tx:#eef0f3;--sub:#9aa3af;--line:#2a313a;--pri:#60a5fa;--exp:#f87171;--inc:#34d399}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;max-width:520px;margin:0 auto;padding:16px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;border:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.nav h1{font-size:18px;margin:0}
+.nav button{background:none;border:1px solid var(--line);color:var(--tx);border-radius:10px;width:36px;height:36px;font-size:16px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.sum small{display:block;color:var(--sub);font-size:12px;margin-bottom:4px}
+.sum b{font-size:15px}
+.inc{color:var(--inc)}.exp{color:var(--exp)}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{flex:1;padding:9px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--sub);font-size:14px}
+.tabs button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+input,select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font-size:16px;margin-bottom:8px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.add{width:100%;padding:12px;border:0;border-radius:10px;background:var(--pri);color:#fff;font-size:16px;font-weight:600}
+.sec{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--tx);font-size:14px}
+h2{font-size:14px;color:var(--sub);margin:0 0 10px}
+.bar{margin-bottom:10px}
+.bar div.t{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+.bar div.b{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar div.b i{display:block;height:100%;background:var(--pri)}
+.day{font-size:12px;color:var(--sub);margin:12px 0 4px}
+.it{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.it:last-child{border-bottom:0}
+.it .l span{display:block;font-size:12px;color:var(--sub)}
+.it .r{display:flex;align-items:center;gap:10px;font-weight:600}
+.it .r button{background:none;border:0;color:var(--sub);font-size:18px}
+.empty{color:var(--sub);text-align:center;padding:20px 0;font-size:14px}
+</style>
+</head>
+<body>
+<div class="nav"><button id="prev">‹</button><h1 id="ym"></h1><button id="next">›</button></div>
+
+<div class="card sum">
+<div><small>수입</small><b class="inc" id="sInc">0</b></div>
+<div><small>지출</small><b class="exp" id="sExp">0</b></div>
+<div><small>잔액</small><b id="sBal">0</b></div>
+</div>
+
+<div class="card">
+<div class="tabs"><button id="tExp" class="on">지출</button><button id="tInc">수입</button></div>
+<input id="amt" type="number" inputmode="numeric" placeholder="금액 (원)">
+<div class="row2">
+<select id="cat"></select>
+<input id="date" type="date">
+</div>
+<input id="memo" placeholder="메모 (선택)">
+<button class="add" id="add">추가</button>
+</div>
+
+<div class="card"><h2>카테고리별 지출</h2><div id="cats"></div></div>
+<div class="card"><h2>내역</h2><div id="list"></div></div>
+<div class="card"><h2>내 기기에 저장</h2>
+<div class="row2"><button class="sec" id="exJson">백업 파일 저장</button><button class="sec" id="exCsv">CSV로 저장</button></div>
+<button class="sec" id="imp" style="margin-top:8px">백업 파일 불러오기</button>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<div class="empty" id="msg" style="padding:8px 0 0"></div></div>
+
+<script>
+const CATS={exp:["식비","교통","주거","쇼핑","문화","의료","기타"],inc:["급여","용돈","부수입","기타"]};
+let type="exp",items=[],cur=new Date();cur.setDate(1);
+const $=id=>document.getElementById(id);
+const won=n=>n.toLocaleString("ko-KR")+"원";
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
+function load(){try{items=JSON.parse(localStorage.getItem("gagyebu")||"[]")}catch(e){items=[]}}
+function save(){try{localStorage.setItem("gagyebu",JSON.stringify(items))}catch(e){}}
+function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function setType(t){type=t;$("tExp").classList.toggle("on",t==="exp");$("tInc").classList.toggle("on",t==="inc");
+$("cat").innerHTML=CATS[t].map(c=>`<option>${c}</option>`).join("")}
+function render(){
+const k=key(cur);$("ym").textContent=cur.getFullYear()+"년 "+(cur.getMonth()+1)+"월";
+const m=items.filter(i=>i.date.startsWith(k)).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+const inc=m.filter(i=>i.type==="inc").reduce((s,i)=>s+i.amt,0),exp=m.filter(i=>i.type==="exp").reduce((s,i)=>s+i.amt,0);
+$("sInc").textContent=won(inc);$("sExp").textContent=won(exp);$("sBal").textContent=won(inc-exp);
+const by={};m.filter(i=>i.type==="exp").forEach(i=>by[i.cat]=(by[i.cat]||0)+i.amt);
+const ents=Object.entries(by).sort((a,b)=>b[1]-a[1]);
+$("cats").innerHTML=ents.length?ents.map(([c,v])=>`<div class="bar"><div class="t"><span>${c}</span><span>${won(v)} · ${Math.round(v/exp*100)}%</span></div><div class="b"><i style="width:${v/exp*100}%"></i></div></div>`).join(""):'<div class="empty">지출 내역이 없어요</div>';
+let h="",last="";
+m.forEach(i=>{if(i.date!==last){last=i.date;const d=new Date(i.date);h+=`<div class="day">${d.getMonth()+1}월 ${d.getDate()}일 (${"일월화수목금토"[d.getDay()]})</div>`}
+h+=`<div class="it"><div class="l">${esc(i.memo||i.cat)}<span>${i.cat}</span></div><div class="r"><span class="${i.type}">${i.type==="exp"?"-":"+"}${won(i.amt)}</span><button data-id="${i.id}" aria-label="삭제">×</button></div></div>`});
+$("list").innerHTML=h||'<div class="empty">내역이 없어요. 위에서 추가해 보세요</div>'}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+$("tExp").onclick=()=>setType("exp");$("tInc").onclick=()=>setType("inc");
+$("prev").onclick=()=>{cur.setMonth(cur.getMonth()-1);render()};
+$("next").onclick=()=>{cur.setMonth(cur.getMonth()+1);render()};
+$("add").onclick=()=>{const amt=parseInt($("amt").value,10);if(!amt||amt<=0){$("amt").focus();return}
+const date=$("date").value||today();
+items.push({id:Date.now(),type,amt,cat:$("cat").value,date,memo:$("memo").value.trim()});save();
+$("amt").value="";$("memo").value="";const d=new Date(date);cur=new Date(d.getFullYear(),d.getMonth(),1);render()};
+$("list").onclick=e=>{const id=e.target.dataset.id;if(id){items=items.filter(i=>String(i.id)!==id);save();render()}};
+function say(t){$("msg").textContent=t}
+async function saveFile(name,data){
+try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"text/plain;charset=utf-8"}));a.download=name;document.body.appendChild(a);a.click();a.remove();say("저장했어요")}catch(e){say("저장하지 못했어요")}}
+$("exJson").onclick=()=>{if(!items.length){say("저장할 내역이 없어요");return}saveFile("가계부-백업-"+today()+".json",JSON.stringify(items))};
+$("exCsv").onclick=()=>{if(!items.length){say("저장할 내역이 없어요");return}
+const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+const rows=[["날짜","구분","카테고리","금액","메모"]].concat(items.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(i=>[i.date,i.type==="exp"?"지출":"수입",i.cat,i.amt,i.memo]));
+saveFile("가계부-"+today()+".csv","\uFEFF"+rows.map(r=>r.map(q).join(",")).join("\n"))};
+$("imp").onclick=()=>$("file").click();
+$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+r.onload=()=>{try{const a=JSON.parse(r.result);if(!Array.isArray(a))throw 0;
+const ids=new Set(items.map(i=>i.id));let n=0;
+a.forEach(i=>{if(i&&i.date&&i.amt>0&&(i.type==="exp"||i.type==="inc")&&!ids.has(i.id)){items.push({id:i.id||Date.now()+n,type:i.type,amt:+i.amt,cat:String(i.cat||"기타"),date:String(i.date),memo:String(i.memo||"")});n++}});
+save();render();say(n+"건을 불러왔어요")}catch(x){say("올바른 백업 파일이 아니에요")}};
+r.readAsText(f);e.target.value=""};
+load();$("date").value=today();setType("exp");render();
+</script>
+</body>
+</html>
