@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T02:42:39.774Z",
+  "updatedAt": "2026-12-04T02:52:32.953Z",
   "games": [
     {
       "id": "21214",
@@ -330,21 +330,6 @@
       "size": 3536,
       "addedAt": "2026-12-03T05:42:42.069Z",
       "updatedAt": "2026-12-03T05:42:42.069Z"
-    },
-    {
-      "id": "30525",
-      "studentNo": "30525",
-      "name": "정다훈",
-      "title": "내 이상형 찾기 💗",
-      "description": "나와 잘 맞는 이상형은 어떤 사람일까? 10가지 질문으로 알아보자!",
-      "category": "계산·도구",
-      "file": "30525.html",
-      "driveId": "1F-YFoZzc52hO2MT8qHbFY5jyBYAxOpA1",
-      "sourceName": "30525정다훈 - 30525 ID.html",
-      "hash": "a68e79c605005b89",
-      "size": 6010,
-      "addedAt": "2026-12-03T05:22:08.211Z",
-      "updatedAt": "2026-12-03T05:22:08.211Z"
     },
     {
       "id": "30525-2",
@@ -754,20 +739,17 @@
     {
       "id": "30717",
       "studentNo": "30717",
-      "name": "",
+      "name": "송시환",
       "title": "미니 격투",
       "description": "",
       "category": "계산·도구",
       "file": "30717.html",
       "driveId": "1pJfCAuZ4Stc6FulJ5HxIg4qCZ3yqCNNz",
-      "sourceName": "30717_송시환격투v2 - 송시환.html",
+      "sourceName": "30717송시환 - 송시환.html",
       "hash": "802067905db3d7a6",
       "size": 14293,
       "addedAt": "2026-12-03T02:06:08.537Z",
-      "updatedAt": "2026-12-04T02:34:00.041Z",
-      "replaced": [
-        "1IZEColTpqAgHVI2Jf5k5VaC9o7mnhOsZ"
-      ]
+      "updatedAt": "2026-12-04T02:34:00.041Z"
     },
     {
       "id": "30718",

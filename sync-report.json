@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T02:39:26.623Z",
+  "updatedAt": "2026-12-04T02:52:32.953Z",
   "skipped": [
     {
       "sourceName": "30505김수연 - 30505 ID.html",
@@ -7,13 +7,6 @@
       "reason": "같은 파일을 두 번 올림 (한 번만 게시)",
       "studentNo": "30505",
       "name": "김수연"
-    },
-    {
-      "sourceName": "30717_송시환 - 송시환.html",
-      "driveId": "1IZEColTpqAgHVI2Jf5k5VaC9o7mnhOsZ",
-      "reason": "새 버전으로 교체됨 (옛 파일)",
-      "studentNo": "30717",
-      "name": "송시환"
     },
     {
       "sourceName": "mini_calculator - 30524 ID.html",
