@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko"><head><script data-gallery-storage="30511-2">(function(){try{var P="app:30511-2:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>피자 가게 사장님</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#2b2118;--mut:#7a6a5a;--red:#c8372d;--grn:#3f6b3a;--gold:#e8a317;--dough:#f1c77a;--line:#e3d8c4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1f1914;--card:#2a221b;--ink:#f3ebdd;--mut:#b5a590;--line:#43382c;--dough:#d9a85a}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Jua','Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+#app{max-width:480px;margin:0 auto;padding:0 12px 24px}
+.top{margin:0 -12px;padding:10px 12px;background:repeating-conic-gradient(var(--red) 0 25%,#fff 0 50%) 0 0/28px 28px;}
+.bar{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:12px;padding:8px 12px;font-size:18px}
+.scene{font-size:26px;min-height:36px;text-align:center;margin:8px 0 2px;letter-spacing:4px}
+.tabs{display:flex;gap:8px;margin:10px 0}
+.tabs button{flex:1;padding:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;font-size:17px}
+.tabs button.on{background:var(--red);border-color:var(--red);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.cust{display:flex;gap:10px;align-items:center}
+.cust .face{font-size:46px}
+.bubble{flex:1;font-size:16px;line-height:1.4}
+.want{font-size:24px;margin-top:2px}
+.pizza{position:relative;width:min(260px,70vw);aspect-ratio:1;margin:6px auto;border-radius:50%;background:radial-gradient(circle,#e24b34 0 62%,var(--dough) 63%);border:6px solid #c98f3e;box-shadow:inset 0 0 0 4px #fff3;overflow:hidden}
+.pizza.baked{filter:saturate(.9) brightness(.92)}
+.pizza span{position:absolute;font-size:26px;transform:translate(-50%,-50%)}
+.pizza .cheese{position:absolute;inset:14%;border-radius:50%;background:#ffd95a99}
+.side{display:flex;gap:6px;margin:8px 0 2px}.side button{flex:1;padding:7px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:14px}.side button.on{background:var(--gold);border-color:var(--gold);color:#2b2118}.pizza .mid{position:absolute;left:50%;top:0;bottom:0;width:3px;background:#fffa;transform:translateX(-50%)}
+.cut{position:absolute;left:50%;top:50%;width:50%;height:3px;margin-top:-1.5px;transform-origin:0 50%;background:#fff;box-shadow:0 0 0 1px #0005;pointer-events:none}.cut.g{background:none;box-shadow:none}.cut.g::after{content:'';position:absolute;right:3px;top:-4px;width:11px;height:11px;border-radius:50%;background:var(--gold)}.pizza.cutting{cursor:crosshair;touch-action:manipulation}
+.tops{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tops button{padding:8px 0;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:12px}
+.tops button b{display:block;font-size:26px;font-weight:400}
+.tops button:active{transform:scale(.94)}.tops button.on{border-color:var(--red);background:#c8372d22}.pizza{cursor:pointer}
+.row{display:flex;gap:8px;margin-top:10px}
+.btn{flex:1;padding:13px;border:0;border-radius:12px;font:inherit;font-size:18px;color:#fff;background:var(--grn)}
+.btn.sec{background:var(--card);color:var(--ink);border:2px solid var(--line);flex:.5}
+.btn.big{background:var(--red)}
+.btn:disabled{opacity:.4}
+.meter{height:30px;border-radius:15px;background:#e8c88a;position:relative;margin:12px 0;border:2px solid var(--line)}
+.meter i{position:absolute;top:-6px;width:6px;height:38px;background:var(--ink);border-radius:3px}
+.item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.item .e{font-size:30px;width:40px;text-align:center}
+.item .t{flex:1;font-size:16px}.item small{display:block;color:var(--mut);font-size:13px}
+.item button{padding:8px 12px;border:0;border-radius:10px;background:var(--gold);color:#2b2118;font:inherit;font-size:15px}
+.item button:disabled{background:var(--line);color:var(--mut)}
+h3{margin:4px 0 6px;font-weight:400;font-size:19px}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 70px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:17px;opacity:0;pointer-events:none;transition:opacity .2s;text-align:center;z-index:9}
+.toast.show{opacity:1}
+.hide{display:none}
+</style></head><body><div id="app">
+<div class="top"><div class="bar"><span>🍕 <span id="day"></span></span><span id="money">💰 0원</span></div></div>
+<div class="scene" id="scene"></div>
+<div class="tabs"><button id="t1" class="on" onclick="tab(1)">주방</button><button id="t2" onclick="tab(2)">상점</button></div>
+
+<div id="kitchen">
+ <div class="card cust"><div class="face" id="face"></div><div class="bubble"><div id="clock" style="font-size:20px;margin-bottom:2px"></div><span id="say"></span><div class="want" id="want"></div></div></div>
+ <div class="card">
+  <div class="pizza" id="pizza"></div>
+  <div id="prog" style="font-size:14px;text-align:center;margin:6px 0;min-height:20px"></div>
+  <div class="side" style="justify-content:center;font-size:13px;color:var(--mut)">재료를 고른 뒤 피자를 눌러 원하는 곳에 올려요</div>
+  <div class="tops" id="tops"></div>
+  <div class="row"><button class="btn sec" onclick="undo()">되돌리기</button><button class="btn big" id="bakeBtn" onclick="startBake()">오븐에 굽기</button></div>
+ </div>
+ <div class="card hide" id="cutBox"><h3>✂️ 피자를 잘라요</h3><div id="cutMsg" style="margin-bottom:8px;font-size:16px;line-height:1.4"></div><div class="row"><button class="btn sec" onclick="undoCut()">되돌리기</button><button class="btn" id="cutDone" onclick="finishCut()">다 잘랐어요</button></div></div>
+<div class="card hide" id="bakeBox"><h3>알맞게 익으면 꺼내요!<br><small id="diff" style="color:var(--mut)"></small></h3><div class="meter"><i id="needle"></i></div><button class="btn" onclick="stopBake()">꺼내기</button></div>
+</div>
+
+<div id="shop" class="hide">
+ <div class="card"><h3>새 재료</h3><div id="shopIng"></div></div>
+ <div class="card"><h3>가게 꾸미기</h3><div id="shopDec"></div></div>
+</div>
+</div><div class="toast" id="toast"></div>
+<script>const TOPS=[
+{id:'pep',e:'🍖',n:'페퍼로니',cost:0,price:1500},
+{id:'mush',e:'🍄',n:'버섯',cost:0,price:1000},
+{id:'olive',e:'🫒',n:'올리브',cost:3000,price:1200},
+{id:'onion',e:'🧅',n:'양파',cost:4000,price:1000},
+{id:'corn',e:'🌽',n:'옥수수',cost:6000,price:1300},
+{id:'pepper',e:'🫑',n:'피망',cost:8000,price:1500},
+{id:'pine',e:'🍍',n:'파인애플',cost:12000,price:2200},
+{id:'bacon',e:'🥓',n:'베이컨',cost:18000,price:2800},
+{id:'shrimp',e:'🦐',n:'새우',cost:30000,price:4000}];
+const DECOR=[
+{id:'plant',e:'🪴',n:'화분',cost:5000,b:.05},
+{id:'lamp',e:'🏮',n:'등불',cost:12000,b:.07},
+{id:'table',e:'🪑',n:'원목 테이블',cost:20000,b:.08},
+{id:'art',e:'🖼️',n:'이탈리아 그림',cost:35000,b:.10},
+{id:'music',e:'🎻',n:'바이올린 연주',cost:60000,b:.12},
+{id:'sign',e:'⭐',n:'미슐랭 간판',cost:120000,b:.20}];
+const FACES=['👩','👨','👵','👴','🧑‍🎓','👧','👦','🧑‍🍳','👩‍🦰','🧔'];
+const HELLO=['안녕하세요! 주문할게요.','배고파요~ 빨리 주세요!','여기 피자 맛집이라면서요?','오늘은 이걸로 부탁해요.','친구 추천으로 왔어요!'];
+let S={money:0,served:0,own:['pep','mush'],dec:[]};
+let order=null,pie=[],side='A',baking=false,lock=false,raf=0,bk=null,cuts=[],phase='build',bres=null;
+const $=id=>document.getElementById(id);
+const T=id=>TOPS.find(t=>t.id==id);
+const names=a=>a.map(i=>T(i).e).join('');
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const mult=()=>1+DECOR.filter(d=>S.dec.includes(d.id)).reduce((a,d)=>a+d.b,0);
+const sh=a=>[...a].sort(()=>Math.random()-.5);
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('show'),2600)}
+function tab(n){$('kitchen').classList.toggle('hide',n!=1);$('shop').classList.toggle('hide',n!=2);$('t1').classList.toggle('on',n==1);$('t2').classList.toggle('on',n==2);if(n==2)renderShop()}
+function head(){$('money').textContent='💰 '+won(S.money);$('day').textContent='손님 '+S.served+'명 · 수입 +'+Math.round((mult()-1)*100)+'%';
+ $('scene').textContent=S.dec.length?DECOR.filter(d=>S.dec.includes(d.id)).map(d=>d.e).join(' '):'🏠 아직 휑한 가게'}
+function setSide(s){side=s;document.querySelectorAll('.side button').forEach(b=>b.classList.toggle('on',b.dataset.s==s))}
+function newOrder(){
+ lock=false;
+ const pool=TOPS.filter(t=>S.own.includes(t.id)).map(t=>t.id);
+ const types=['n','n'];
+ if(S.served>=2)types.push('h');
+ if(S.served>=3)types.push('l');
+ if(pool.length>=3&&S.served>=4)types.push('x','x');
+ const ty=types[Math.floor(Math.random()*types.length)];
+ let L={},R={},txt;
+ if(ty=='n'){
+  const k=1+Math.floor(Math.random()*Math.min(pool.length,1+Math.floor(S.served/3),5));
+  const c=sh(pool).slice(0,k);c.forEach(i=>{L[i]=1;R[i]=1});
+  txt='🍕 '+c.map(i=>T(i).e+T(i).n).join(' + ');
+ }else if(ty=='h'){
+  const n=pool.length>=4&&Math.random()>.5?2:1,s=sh(pool),a=s.slice(0,n),b=s.slice(n,2*n);
+  a.forEach(i=>L[i]=1);b.forEach(i=>R[i]=1);
+  txt='🌗 반반 피자! 왼쪽 '+names(a)+' / 오른쪽 '+names(b);
+ }else if(ty=='l'){
+  const i=sh(pool)[0];L[i]=R[i]=3;
+  txt='🔥 '+T(i).e+T(i).n+' 듬뿍! 3개 이상 올려주세요';
+ }else{
+  const c=sh(pool).slice(0,Math.min(5,pool.length)),ex=c[0];
+  c.slice(1).forEach(i=>{L[i]=1;R[i]=1});
+  txt='🚫 '+names(c)+' 다 올려주세요. 단, '+T(ex).e+T(ex).n+'만 빼고!';
+ }
+ const sum=o=>Object.entries(o).reduce((a,[i,m])=>a+T(i).price*m,0);
+ const pay=Math.round((5000+(sum(L)+sum(R))/2)*mult()/100)*100;
+ const SL=ty=='h'?[4,6,6,8]:[6,6,6,6,6,4,8,8,12,5,7,10];const slices=SL[Math.floor(Math.random()*SL.length)];
+ order={ty,L,R,pay,slices};pie=[];cuts=[];phase='build';setSide('A');
+ S.money+=pay;
+ $('face').textContent=FACES[Math.floor(Math.random()*FACES.length)];
+ $('say').textContent=HELLO[Math.floor(Math.random()*HELLO.length)];
+ $('want').innerHTML=txt+'<br>✂️ <b>'+slices+'조각</b>으로 잘라주세요<br><small style="color:var(--mut)">선결제 '+won(pay)+' 받음 💵</small>';
+ toast('선결제 +'+won(pay));startClock();
+ renderKitchen()}
+function drawPizza(){
+ const p=$('pizza'),f=cuts.length?cuts[0]:null;let g='';
+ if(phase=='cut'&&f!=null)for(let i=1;i<order.slices;i++)g+=`<div class="cut g" style="transform:rotate(${f+i*360/order.slices}deg)"></div>`;
+ p.innerHTML='<div class="cheese"></div>'+(order.ty=='h'?'<div class="mid"></div>':'')+pie.map(x=>`<span style="left:${x.x}%;top:${x.y}%">${x.e}</span>`).join('')+g+cuts.map(a=>`<div class="cut" style="transform:rotate(${a}deg)"></div>`).join('')}
+function cnts(sd){const c={};pie.filter(x=>x.s=='A'||x.s==sd).forEach(x=>c[x.id]=(c[x.id]||0)+1);return c}
+function prog(){const f=sd=>{const r=order[sd],c=cnts(sd);return Object.keys(r).map(i=>T(i).e+(c[i]||0)+'/'+r[i]+((c[i]||0)>=r[i]?'✅':'')).join(' ')+Object.keys(c).filter(i=>!r[i]).map(i=>' ❌'+T(i).e).join('')};
+ $('prog').textContent=order.ty=='h'?'왼쪽 '+f('L')+'  |  오른쪽 '+f('R'):f('L')}
+function ui(on){document.querySelectorAll('#pizza ~ .side,#pizza ~ #tops,#pizza ~ .row,#prog').forEach(e=>e.style.display=on?'':'none')}
+function renderKitchen(){
+ const p=$('pizza');p.className='pizza';ui(true);prog();
+ p.innerHTML='<div class="cheese"></div>'+(order.ty=='h'?'<div class="mid"></div>':'')+pie.map(x=>`<span style="left:${x.x}%;top:${x.y}%">${x.e}</span>`).join('');
+ $('tops').innerHTML=TOPS.filter(t=>S.own.includes(t.id)).map(t=>`<button class="${sel==t.id?'on':''}" onclick="add('${t.id}')"><b>${t.e}</b>${t.n}</button>`).join('');
+ $('bakeBtn').disabled=!pie.length;head()}
+let sel='pep',t0=0,clk=0;
+function tick(){const s=Math.floor((performance.now()-t0)/1000),c=$('clock');
+ c.textContent='⏱️ '+s+'초 '+(s<=30?'😊 빠르게!':s<=50?'😐 조금 느려요':'😡 화났어요!');
+ c.style.color=s<=30?'var(--grn)':s<=50?'#b87a00':'var(--red)';
+ if(s>50&&$('face').textContent!='😡')$('face').textContent='😡'}
+function startClock(){clearInterval(clk);t0=performance.now();tick();clk=setInterval(tick,250)}
+function add(id){if(baking||lock)return;sel=id;renderKitchen()}
+function undo(){if(baking||lock)return;pie.pop();renderKitchen()}
+function startBake(){
+ if(baking||lock||!pie.length)return;
+ const d=new Set(pie.map(x=>x.id)).size;
+ const w=Math.max(.16,.40-.045*(d-1)),per=Math.max(1000,2000-150*(d-1)),c=.4+Math.random()*.2,m=.14;
+ bk={lo:c-w/2,hi:c+w/2,m};
+ const P=v=>(v*100).toFixed(1)+'%';
+ document.querySelector('.meter').style.background=`linear-gradient(90deg,#e8c88a ${P(bk.lo-m)},#b8d98a ${P(bk.lo-m)} ${P(bk.lo)},#5fb04a ${P(bk.lo)} ${P(bk.hi)},#b8d98a ${P(bk.hi)} ${P(bk.hi+m)},#3a2a20 ${P(bk.hi+m)})`;
+ $('diff').textContent='재료 '+d+'종 · 난이도 '+'★'.repeat(Math.min(5,d))+'☆'.repeat(Math.max(0,5-d));
+ baking=true;ui(false);$('bakeBox').classList.remove('hide');$('bakeBtn').disabled=true;
+ const t0=performance.now();
+ const step=now=>{const ph=((now-t0)/per)%2;const v=ph<1?ph:2-ph;$('needle').style.left='calc('+(v*100)+'% - 3px)';$('needle').dataset.v=v;raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+function judge(){
+ let tot=0;
+ ['L','R'].forEach(sd=>{
+  const req=order[sd],cnt={};
+  pie.filter(x=>x.s=='A'||x.s==sd).forEach(x=>cnt[x.id]=(cnt[x.id]||0)+1);
+  const ids=Object.keys(req);let hit=0,ex=0;
+  ids.forEach(i=>hit+=Math.min(1,(cnt[i]||0)/req[i]));
+  Object.entries(cnt).forEach(([i,c])=>{if(!req[i])ex+=c});
+  tot+=Math.max(0,(hit-ex*.4)/ids.length)});
+ return tot/2}
+function stopBake(){
+ cancelAnimationFrame(raf);baking=false;lock=true;
+ const v=+$('needle').dataset.v;
+ $('bakeBox').classList.add('hide');$('pizza').classList.add('baked');
+ let bs,bm;
+ if(v>=bk.lo&&v<=bk.hi){bs=1;bm='완벽하게 구워졌네요'}
+ else if(v>=bk.lo-bk.m&&v<=bk.hi+bk.m){bs=.85;bm='굽기는 괜찮네요'}
+ else if(v<bk.lo){bs=.6;bm='덜 익었어요'}else{bs=.6;bm='너무 탔어요'}
+ bres={bs,bm};phase='cut';cuts=[];startCut();return}
+function finishCut(){
+ $('cutBox').classList.add('hide');$('pizza').classList.remove('cutting');phase='done';
+ const {bs,bm}=bres,cs=cutScore();clearInterval(clk);const el=Math.floor((performance.now()-t0)/1000);
+ const acc=judge(),q=acc*bs*cs.f,pay=order.pay;
+ const am=acc>=.95?'주문대로 정확해요':acc>=.6?'주문이랑 조금 달라요':'주문한 거랑 달라요';
+ let d=0,face,res;
+ const fast=el<=30,slow=el>50,rnd=Math.random();
+ if(slow){d=-pay;face='😡';res='너무 오래 걸렸어요! 화나서 전액 환불 '+won(d)}
+ else if(q>=.95||(fast&&q>=.75&&rnd<.7)){d=Math.round(pay*.4);face='😍';res=(fast?'빨라서 기분 좋아요! ':'대만족! ')+'팁 +'+won(d)}
+ else if(q>=.75||(fast&&q>=.4&&rnd<.5)){d=Math.round(pay*.15);face='😊';res=(fast?'빨라서 기분 좋아요. ':'만족해요. ')+'팁 +'+won(d)}
+ else if(q>=.4){face='😐';res='그냥 먹을게요.'}
+ else if(q>=.2){d=-Math.round(pay*.5);face='😕';res='절반 환불해 주세요. '+won(d)}
+ else{d=-pay;face='😡';res='못 먹겠어요! 전액 환불 '+won(d)}
+ const before=S.money;S.money=Math.max(0,S.money+d);
+ S.served++;
+ $('face').textContent=face;
+ $('say').textContent=bm+', '+am+', '+cs.m+'. ⏱️'+el+'초';
+ $('want').innerHTML='<b>'+res+'</b>';
+ toast(res);head();
+ setTimeout(newOrder,2400)}
+function startCut(){
+ $('bakeBox').classList.add('hide');$('cutBox').classList.remove('hide');$('pizza').classList.add('cutting');cutUI();drawPizza()}
+function cutUI(){const n=order.slices;$('cutMsg').innerHTML='<b>'+n+'조각</b>으로 잘라요. 피자를 톡 누르면 가운데부터 그 방향으로 칼선이 그어져요. ('+cuts.length+'/'+n+')<br><small style="color:var(--mut)">첫 선을 그으면 나머지 위치가 노란 점으로 보여요.</small>';$('cutDone').disabled=cuts.length!=n}
+$('pizza').addEventListener('click',e=>{
+ const r=$('pizza').getBoundingClientRect();
+ if(phase=='build'&&!baking&&!lock){
+  const x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
+  if(Math.hypot(x-50,y-50)>46)return;
+  if(pie.length>=24){toast('토핑이 너무 많아요');return}
+  pie.push({id:sel,e:T(sel).e,x,y,s:order.ty=='h'?(x<50?'L':'R'):'A'});renderKitchen();return}
+ if(phase!='cut'||cuts.length>=order.slices)return;
+ cuts.push(Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI);
+ cutUI();drawPizza()});
+function undoCut(){cuts.pop();cutUI();drawPizza()}
+function cutScore(){
+ const n=order.slices,a=cuts.map(x=>((x%360)+360)%360).sort((p,q)=>p-q);
+ let err=0;for(let i=0;i<n;i++){const g=i<n-1?a[i+1]-a[i]:a[0]+360-a[i];err+=Math.abs(g-360/n)}
+ const s=Math.max(0,1-err/n/(360/n)*1.2);
+ return s>=.8?{f:1,m:'조각이 고르게 잘렸어요'}:s>=.55?{f:.9,m:'조각 크기가 약간 들쑥날쑥해요'}:{f:.75,m:'조각 크기가 너무 제각각이에요'}}
+function renderShop(){
+ $('shopIng').innerHTML=TOPS.map(t=>{const o=S.own.includes(t.id);return `<div class="item"><div class="e">${t.e}</div><div class="t">${t.n}<small>토핑 1개당 ${won(t.price)}</small></div><button ${o||S.money<t.cost?'disabled':''} onclick="buy('i','${t.id}')">${o?'보유중':won(t.cost)}</button></div>`}).join('');
+ $('shopDec').innerHTML=DECOR.map(d=>{const o=S.dec.includes(d.id);return `<div class="item"><div class="e">${d.e}</div><div class="t">${d.n}<small>이후 모든 주문 수입 +${Math.round(d.b*100)}%</small></div><button ${o||S.money<d.cost?'disabled':''} onclick="buy('d','${d.id}')">${o?'설치됨':won(d.cost)}</button></div>`}).join('');head()}
+function buy(k,id){const l=k=='i'?TOPS:DECOR,it=l.find(x=>x.id==id);if(S.money<it.cost)return;
+ S.money-=it.cost;(k=='i'?S.own:S.dec).push(id);toast(it.e+' '+it.n+(k=='i'?' 재료를 샀어요!':' 설치 완료!'));renderShop()}
+newOrder();
+</script></body></html>
