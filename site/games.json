@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T03:15:17.881Z",
+  "updatedAt": "2026-12-04T04:05:55.647Z",
   "games": [
     {
       "id": "21214",
@@ -630,6 +630,21 @@
       "size": 10124,
       "addedAt": "2026-12-03T02:04:06.629Z",
       "updatedAt": "2026-12-03T02:04:06.629Z"
+    },
+    {
+      "id": "30706-3",
+      "studentNo": "30706",
+      "name": "김륜환",
+      "title": "훈련장 FPS",
+      "description": "화면을 드래그해서(PC는 클릭 후 마우스 이동) 시점을 돌려 보며 맞춰 보세요.",
+      "category": "계산·도구",
+      "file": "30706-3.html",
+      "driveId": "1hESqZEc4UH11HBHACSmjx2KjWKta6AvU",
+      "sourceName": "30706. 김륜환 - 30706 ID.html",
+      "hash": "579cacce1830f9c3",
+      "size": 41883,
+      "addedAt": "2026-12-04T04:05:55.647Z",
+      "updatedAt": "2026-12-04T04:05:55.647Z"
     },
     {
       "id": "30707-2",
