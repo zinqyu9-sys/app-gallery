@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T01:06:12.673Z",
+  "updatedAt": "2026-12-07T01:08:25.529Z",
   "games": [
     {
       "id": "21214",
@@ -542,6 +542,21 @@
       "updatedAt": "2026-12-07T00:52:07.228Z"
     },
     {
+      "id": "30620",
+      "studentNo": "30620",
+      "name": "장하윤",
+      "title": "악녀의 시녀는 퇴직금을 원합니다 - 로판 생존 시뮬레이션",
+      "description": "🖼️ 캐릭터 사진 및 이름 설정",
+      "category": "계산·도구",
+      "file": "30620.html",
+      "driveId": "1azQOBRRV65oh7dMAUT2P1q8MuF4HT95a",
+      "sourceName": "30620 장하윤 - 30620 ID.html",
+      "hash": "e38d2893542bd187",
+      "size": 133659,
+      "addedAt": "2026-12-07T01:08:25.529Z",
+      "updatedAt": "2026-12-07T01:08:25.529Z"
+    },
+    {
       "id": "30621",
       "studentNo": "30621",
       "name": "장현선",
@@ -1037,11 +1052,5 @@
       "updatedAt": "2026-12-02T04:56:51.918Z"
     }
   ],
-  "rejected": [
-    {
-      "who": "code_artifact (2).html",
-      "reason": "파일명에서 학번을 찾지 못함",
-      "fix": "파일 이름을 내 학번과 이름으로 저장해서 다시 올려 주세요. 예) 21214홍길동.html"
-    }
-  ]
+  "rejected": []
 }

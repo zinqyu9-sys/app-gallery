@@ -1,0 +1,2427 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30620">(function(){try{var P="app:30620:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>악녀의 시녀는 퇴직금을 원합니다 - 로판 생존 시뮬레이션</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;600;700&display=swap');
+
+  :root {
+    --bg-velvet-deep: #12070c;
+    --bg-velvet: #1d0c14;
+    --bg-plum: #29111c;
+    --bg-card-dark: #180910;
+    --gold: #e6c365;
+    --gold-bright: #f9ecc6;
+    --gold-antique: #8f6b21;
+    --rose-gold: #d67a8f;
+    --crimson-seal: #8c1922;
+    --crimson-glow: #c92836;
+    --parchment-top: #fbf4e6;
+    --parchment-bot: #efe1c6;
+    --ink-dark: #281811;
+    --ink-muted: #695042;
+    --text-ivory: #f7efe8;
+    --text-sub: #c2aeb6;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Gowun Batang', 'Noto Serif KR', serif;
+    background-color: var(--bg-velvet-deep);
+    background-image:
+      radial-gradient(circle at 15% 15%, rgba(140, 25, 34, 0.28) 0%, transparent 48%),
+      radial-gradient(circle at 85% 85%, rgba(230, 195, 101, 0.16) 0%, transparent 50%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 2px, transparent 2px, transparent 8px);
+    color: var(--text-ivory);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 14px;
+    user-select: none;
+    overflow-x: hidden;
+  }
+
+  /* 메인 프레임 & 이중 금박 필리그리 테두리 */
+  #app {
+    width: 100%;
+    max-width: 1120px;
+    background: linear-gradient(160deg, var(--bg-velvet) 0%, var(--bg-plum) 100%);
+    border: 2px solid var(--gold);
+    border-radius: 14px;
+    box-shadow:
+      0 18px 55px rgba(0, 0, 0, 0.9),
+      0 0 30px rgba(230, 195, 101, 0.18),
+      inset 0 0 0 5px rgba(29, 12, 20, 0.92),
+      inset 0 0 0 6px rgba(230, 195, 101, 0.42);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .filigree-corner {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    pointer-events: none;
+    z-index: 15;
+    color: var(--gold-bright);
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-shadow: 0 0 8px rgba(230, 195, 101, 0.65);
+  }
+  .filigree-corner.tl { top: 6px; left: 6px; border-top: 2px solid var(--gold); border-left: 2px solid var(--gold); }
+  .filigree-corner.tr { top: 6px; right: 6px; border-top: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+  .filigree-corner.bl { bottom: 6px; left: 6px; border-bottom: 2px solid var(--gold); border-left: 2px solid var(--gold); }
+  .filigree-corner.br { bottom: 6px; right: 6px; border-bottom: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+
+  /* 타이틀 화면 & 금빛 입자 파티클 */
+  #title-screen {
+    padding: 50px 26px 46px;
+    text-align: center;
+    background: radial-gradient(ellipse at center, #331321 0%, #14070d 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #golden-dust-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .title-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .en-crest {
+    font-family: 'Cinzel', serif;
+    font-size: 0.82rem;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .subtitle-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(230, 195, 101, 0.65);
+    color: var(--gold-bright);
+    padding: 5px 18px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    background: rgba(140, 25, 34, 0.35);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    margin-bottom: 16px;
+  }
+
+  #title-screen h1 {
+    font-size: clamp(1.85rem, 4vw, 2.7rem);
+    color: var(--gold-bright);
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.95), 0 0 26px rgba(230, 195, 101, 0.45);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .ornament-divider {
+    color: var(--gold);
+    font-size: 0.95rem;
+    letter-spacing: 3px;
+    margin: 10px auto 18px;
+    opacity: 0.88;
+  }
+
+  .title-desc {
+    max-width: 650px;
+    margin: 0 auto 28px;
+    color: var(--text-sub);
+    line-height: 1.8;
+    font-size: 1rem;
+  }
+  .title-desc b { color: var(--gold-bright); }
+
+  /* 등장인물 보석 초상화 프리뷰 */
+  .title-cast-preview {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+
+  .cast-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    transition: transform 0.22s ease;
+  }
+  .cast-chip:hover { transform: translateY(-5px); }
+  .jewel-frame {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    padding: 3px;
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold-antique), var(--rose-gold));
+    box-shadow: 0 6px 16px rgba(0,0,0,0.75), 0 0 12px rgba(230, 195, 101, 0.28);
+  }
+  .jewel-frame img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    background: #1c0c14;
+  }
+  .cast-chip span {
+    font-size: 0.82rem;
+    color: var(--gold-bright);
+    font-weight: 700;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-royal {
+    background: linear-gradient(135deg, #a67c24 0%, #f1d37a 50%, #9c7019 100%);
+    color: #1c0b07;
+    border: 1px solid var(--gold-bright);
+    padding: 13px 28px;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(230, 195, 101, 0.35);
+    transition: transform 0.16s, filter 0.16s;
+  }
+  .btn-royal:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+  .btn-velvet {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--gold-bright);
+    border: 1px solid rgba(230, 195, 101, 0.7);
+    padding: 13px 20px;
+    font-family: inherit;
+    font-size: 0.96rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .btn-velvet:hover { background: rgba(230, 195, 101, 0.16); border-color: var(--gold-bright); }
+
+  /* 메인 게임 화면 상단 바 */
+  #game-screen { display: none; }
+
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #16080e 0%, #240e18 50%, #16080e 100%);
+    padding: 12px 22px;
+    border-bottom: 1px solid rgba(230, 195, 101, 0.55);
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .date-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.06rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+    flex-wrap: wrap;
+  }
+
+  .time-pill {
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    background: linear-gradient(135deg, #4b242c, #2f141b);
+    border: 1px solid var(--gold);
+    color: var(--gold-bright);
+  }
+  .time-pill.night {
+    background: linear-gradient(135deg, #17233c, #0f1729);
+    border-color: #7ea3e6;
+    color: #d6e4ff;
+  }
+
+  .act-badge {
+    font-size: 0.84rem;
+    color: #ffe8ec;
+    background: rgba(140, 25, 34, 0.65);
+    border: 1px solid var(--rose-gold);
+    padding: 4px 12px;
+    border-radius: 6px;
+  }
+
+  .top-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .bgm-panel {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0, 0, 0, 0.35);
+    padding: 4px 9px;
+    border-radius: 8px;
+    border: 1px solid rgba(230, 195, 101, 0.38);
+  }
+
+  .btn-sm {
+    background: rgba(230, 195, 101, 0.14);
+    border: 1px solid rgba(230, 195, 101, 0.5);
+    color: var(--gold-bright);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-sm:hover { background: rgba(230, 195, 101, 0.28); }
+  .btn-sm.bgm-active {
+    background: linear-gradient(135deg, rgba(230, 195, 101, 0.35), rgba(214, 122, 143, 0.25));
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 10px rgba(230, 195, 101, 0.35);
+  }
+
+  .bgm-select {
+    background: transparent;
+    color: var(--gold-bright);
+    border: none;
+    font-family: inherit;
+    font-size: 0.8rem;
+    outline: none;
+    cursor: pointer;
+  }
+  .bgm-select option {
+    background: #220e17;
+    color: var(--gold-bright);
+  }
+
+  .bgm-vol {
+    width: 58px;
+    accent-color: var(--gold);
+    cursor: pointer;
+  }
+
+  /* 본문 그리드 */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    min-height: 590px;
+  }
+
+  @media (max-width: 840px) {
+    .main-grid { grid-template-columns: 1fr; }
+  }
+
+  /* 좌측 사이드바 (프로필 · 스탯 · 퇴직금 목표 · 호감도 목표) */
+  .sidebar {
+    background: var(--bg-card-dark);
+    border-right: 1px solid rgba(230, 195, 101, 0.38);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .maid-profile {
+    text-align: center;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed rgba(230, 195, 101, 0.35);
+  }
+
+  .maid-avatar {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 8px;
+    border-radius: 50%;
+    padding: 3px;
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold-antique), var(--rose-gold));
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+  }
+  .maid-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    background: #241019;
+  }
+  .maid-avatar:hover::after {
+    content: "사진 변경";
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: rgba(18, 7, 12, 0.75);
+    color: var(--gold-bright);
+    font-size: 0.76rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .stat-box {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .stat-row { font-size: 0.86rem; }
+  .stat-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 3px;
+  }
+  .bar-bg {
+    width: 100%;
+    height: 8px;
+    background: #2c1621;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .bar-fill { height: 100%; transition: width 0.35s ease; }
+  .fill-hp { background: linear-gradient(90deg, #2e7d32, #66bb6a); }
+  .fill-wit { background: linear-gradient(90deg, #1d4e89, #4da3ff); }
+  .fill-doom { background: linear-gradient(90deg, #8c1922, #ff5252); }
+  .fill-gold { background: linear-gradient(90deg, #b88924, #f9ecc6); }
+  .fill-rose { background: linear-gradient(90deg, #a83854, #f093a8); }
+
+  /* 퇴직금 목표 박스 */
+  .goal-card {
+    background: linear-gradient(145deg, rgba(230, 195, 101, 0.13), rgba(140, 25, 34, 0.14));
+    border: 1px solid var(--gold);
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+  .goal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    color: var(--gold-bright);
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+  }
+  .goal-sub {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    color: var(--text-sub);
+    margin-top: 4px;
+  }
+  .goal-achieved {
+    color: #9be7a0;
+    font-weight: 700;
+  }
+
+  /* 호감도 목표 섹션 */
+  .relations-box {
+    border-top: 1px dashed rgba(230, 195, 101, 0.35);
+    padding-top: 10px;
+  }
+  .section-mini-title {
+    font-size: 0.83rem;
+    color: var(--gold);
+    margin-bottom: 7px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .rel-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(230, 195, 101, 0.16);
+    padding: 6px 8px;
+    border-radius: 7px;
+    margin-bottom: 6px;
+  }
+  .rel-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    margin-bottom: 4px;
+  }
+  .rel-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .rel-mini-img {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--gold);
+    cursor: pointer;
+  }
+  .rel-score { color: var(--gold-bright); font-weight: 700; font-size: 0.8rem; }
+  .harem-hint {
+    font-size: 0.74rem;
+    color: var(--rose-gold);
+    background: rgba(214, 122, 143, 0.1);
+    border: 1px dashed rgba(214, 122, 143, 0.45);
+    padding: 5px 8px;
+    border-radius: 6px;
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
+  .clue-box {
+    border-top: 1px dashed rgba(230, 195, 101, 0.35);
+    padding-top: 9px;
+  }
+  .clue-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .clue-tag {
+    font-size: 0.73rem;
+    background: rgba(230, 195, 101, 0.14);
+    border: 1px solid rgba(230, 195, 101, 0.45);
+    color: var(--gold-bright);
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+
+  /* 우측 양피지 스토리 카드 & 선택지 영역 */
+  .story-area {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    background: radial-gradient(circle at top right, rgba(230, 195, 101, 0.08), transparent 60%);
+  }
+
+  .parchment-card {
+    background: linear-gradient(175deg, var(--parchment-top) 0%, var(--parchment-bot) 100%);
+    color: var(--ink-dark);
+    border: 2px solid var(--gold-antique);
+    border-radius: 10px;
+    padding: 20px 22px;
+    box-shadow:
+      inset 0 0 32px rgba(143, 107, 33, 0.25),
+      inset 0 0 0 4px rgba(143, 107, 33, 0.18),
+      0 10px 25px rgba(0, 0, 0, 0.55);
+    position: relative;
+    min-height: 235px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* 붉은 밀랍 인장(Wax Seal) 장식 */
+  .wax-seal {
+    position: absolute;
+    top: -12px;
+    right: 18px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #b82532, #6b0f17);
+    border: 2px solid #d49b4b;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45), inset 0 0 6px rgba(255, 220, 180, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f9ecc6;
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transform: rotate(8deg);
+  }
+
+  .scene-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid rgba(40, 24, 17, 0.2);
+    padding-bottom: 12px;
+    margin-bottom: 13px;
+    padding-right: 36px;
+  }
+
+  .portrait-frame {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    padding: 3px;
+    background: linear-gradient(135deg, #b88924, #f3d782, #7a5816);
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+  }
+  .portrait-frame img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    background: #2a1820;
+  }
+
+  .scene-chapter {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #8f6b21;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .scene-title {
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: #6b141c;
+    margin: 2px 0;
+  }
+
+  .scene-speaker {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  .story-text {
+    font-size: 0.99rem;
+    line-height: 1.8;
+    white-space: pre-line;
+  }
+
+  .last-result-banner {
+    margin-top: 14px;
+    padding: 9px 13px;
+    background: rgba(140, 25, 34, 0.1);
+    border-left: 3px solid var(--crimson-seal);
+    font-size: 0.88rem;
+    color: #4f1319;
+    border-radius: 0 6px 6px 0;
+    line-height: 1.55;
+    font-weight: 600;
+  }
+
+  /* 선택지 영역 */
+  .choices-section-title {
+    font-size: 0.9rem;
+    color: var(--gold-bright);
+    margin-bottom: 9px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .choices-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .choice-btn {
+    background: linear-gradient(180deg, #2b131f 0%, #1d0c14 100%);
+    border: 1px solid rgba(230, 195, 101, 0.48);
+    color: var(--text-ivory);
+    padding: 12px 16px;
+    border-radius: 9px;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .choice-btn:hover {
+    border-color: var(--gold-bright);
+    background: linear-gradient(180deg, #3b1a2a 0%, #28101c 100%);
+    transform: translateX(4px);
+    box-shadow: 0 5px 16px rgba(230, 195, 101, 0.24);
+  }
+  .choice-btn.special-choice {
+    border-color: var(--gold);
+    background: linear-gradient(135deg, #3a2218 0%, #241219 100%);
+    box-shadow: inset 0 0 14px rgba(230, 195, 101, 0.14);
+  }
+
+  .choice-main {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .choice-title {
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: var(--gold-bright);
+  }
+  .choice-desc {
+    font-size: 0.82rem;
+    color: var(--text-sub);
+    line-height: 1.4;
+  }
+  .choice-effect {
+    font-size: 0.78rem;
+    color: #f6dc8b;
+    background: rgba(0, 0, 0, 0.42);
+    padding: 5px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    border: 1px solid rgba(230, 195, 101, 0.3);
+  }
+
+  @media (max-width: 600px) {
+    .choice-btn { flex-direction: column; align-items: flex-start; }
+    .choice-effect { white-space: normal; }
+  }
+
+  /* 모달 공통 */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 4, 7, 0.88);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    backdrop-filter: blur(3px);
+  }
+
+  .modal-card {
+    background: linear-gradient(165deg, #220e17 0%, #15080e 100%);
+    border: 2px solid var(--gold);
+    border-radius: 14px;
+    max-width: 740px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 26px;
+    box-shadow: 0 0 45px rgba(0, 0, 0, 0.95), inset 0 0 18px rgba(230, 195, 101, 0.14);
+    position: relative;
+  }
+
+  .modal-title {
+    font-size: 1.48rem;
+    color: var(--gold-bright);
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .modal-sub {
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--text-sub);
+    margin-bottom: 18px;
+  }
+
+  .toast-notice {
+    display: none;
+    background: rgba(140, 25, 34, 0.92);
+    border: 1px solid var(--gold);
+    color: var(--gold-bright);
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  /* 캐릭터 사진 커스텀 그리드 */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 580px) {
+    .photo-grid { grid-template-columns: 1fr; }
+  }
+
+  .photo-card {
+    background: #170910;
+    border: 1px solid rgba(230, 195, 101, 0.45);
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .photo-preview {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    object-fit: cover;
+    background: #2b141f;
+    flex-shrink: 0;
+  }
+
+  .photo-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .photo-char-name {
+    font-weight: 700;
+    color: var(--gold-bright);
+    font-size: 0.98rem;
+  }
+  .photo-char-role {
+    font-size: 0.78rem;
+    color: var(--text-sub);
+  }
+  .photo-btns {
+    display: flex;
+    gap: 6px;
+    margin-top: 4px;
+    flex-wrap: wrap;
+  }
+  .upload-label {
+    background: linear-gradient(135deg, #b88c28, #f1d37a);
+    color: #1b0f0a;
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: inline-block;
+  }
+  .reset-photo-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: var(--text-sub);
+    font-size: 0.76rem;
+    padding: 5px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .reset-photo-btn:hover { color: #fff; border-color: #fff; }
+
+  .name-input-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    background: rgba(230, 195, 101, 0.09);
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(230, 195, 101, 0.45);
+  }
+  .name-input-row input {
+    background: #12060b;
+    border: 1px solid var(--gold);
+    color: var(--gold-bright);
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    width: 165px;
+  }
+
+  /* 엔딩 카드 */
+  .ending-portrait-wrap {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin: 14px 0;
+    flex-wrap: wrap;
+  }
+  .ending-portrait-wrap img {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    object-fit: cover;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7);
+  }
+  .ending-badge {
+    display: inline-block;
+    padding: 4px 16px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .ending-good { background: rgba(46, 125, 50, 0.28); border: 1px solid #76d27a; color: #b7f0ba; }
+  .ending-hidden { background: rgba(214, 122, 143, 0.28); border: 1px solid var(--gold); color: var(--gold-bright); }
+  .ending-bad { background: rgba(140, 25, 34, 0.42); border: 1px solid #ff6b6b; color: #ffb3b3; }
+
+  /* 도감 & 조건 리스트 */
+  .dex-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 620px) {
+    .dex-grid { grid-template-columns: 1fr; }
+  }
+  .dex-item {
+    background: #170910;
+    border: 1px solid rgba(230, 195, 101, 0.35);
+    border-radius: 9px;
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .dex-item.unlocked {
+    border-color: var(--gold);
+    background: linear-gradient(160deg, #24101a 0%, #16080f 100%);
+  }
+  .dex-cond-box {
+    font-size: 0.77rem;
+    padding: 5px 8px;
+    border-radius: 5px;
+    background: rgba(230, 195, 101, 0.08);
+    border: 1px dashed rgba(230, 195, 101, 0.4);
+    color: var(--gold-bright);
+  }
+  .dex-status-ok {
+    color: #8ee893;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<div id="app">
+  <div class="filigree-corner tl">❦</div>
+  <div class="filigree-corner tr">❦</div>
+  <div class="filigree-corner bl">❦</div>
+  <div class="filigree-corner br">❦</div>
+
+  <!-- 타이틀 화면 -->
+  <div id="title-screen">
+    <canvas id="golden-dust-canvas"></canvas>
+    <div class="title-content">
+      <div class="en-crest">Imperial Duchy Chronicle · 28 Days</div>
+      <div class="subtitle-pill">✦ 로맨스 판타지 생존 육성 시뮬레이션 ✦</div>
+      <h1>악녀의 시녀는 퇴직금을 원합니다</h1>
+      <div class="ornament-divider">⸻ ❦ ⸻</div>
+      <p class="title-desc">
+        피폐 로맨스 판타지 소설 속, 28일 뒤 단두대에 오를 악녀 <b>에블린 공작 영애</b>의 전속 시녀로 빙의했다.<br>
+        목표 퇴직금 <b>600 은화</b>를 모아 국경 너머로 튈 것인가, 아니면 악녀와 북부 대공, 수석 집사의 마음을 모두 사로잡아 공작가의 절대 실세가 될 것인가!
+      </p>
+
+      <div class="title-cast-preview" id="title-cast-preview"></div>
+
+      <div class="btn-group">
+        <button class="btn-royal" onclick="startGame()">✦ 공작저 출근하기</button>
+        <button class="btn-velvet" onclick="openPhotoModal()">🖼️ 캐릭터 사진 설정</button>
+        <button class="btn-velvet" onclick="openDexModal()">📜 엔딩 도감 & 조건</button>
+        <button class="btn-velvet" id="title-bgm-btn" onclick="toggleBgm()">🎵 오르골 BGM: OFF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 메인 게임 화면 -->
+  <div id="game-screen">
+    <div class="top-bar">
+      <div class="date-badge">
+        <span id="day-display">1일차 / 28일</span>
+        <span id="time-display" class="time-pill">☀️ 낮</span>
+        <span id="act-display" class="act-badge">제1막: 폭풍 전야의 공작저</span>
+      </div>
+      <div class="top-actions">
+        <div class="bgm-panel">
+          <button class="btn-sm" id="game-bgm-btn" onclick="toggleBgm()">🔇 BGM OFF</button>
+          <select class="bgm-select" id="bgm-theme-select" onchange="changeBgmTheme(this.value)" title="로판 배경음악 테마 선택">
+            <option value="auto">🎼 자동 (상황 맞춤)</option>
+            <option value="waltz">👑 우아한 왈츠</option>
+            <option value="musicbox">🌙 달빛 오르골</option>
+            <option value="tension">⚔️ 단두대의 그림자</option>
+          </select>
+          <input type="range" class="bgm-vol" id="bgm-vol-slider" min="0" max="100" value="35" oninput="changeBgmVolume(this.value)" title="BGM 볼륨">
+        </div>
+        <button class="btn-sm" onclick="openPhotoModal()">🖼️ 사진 설정</button>
+        <button class="btn-sm" onclick="openDexModal()">📜 엔딩 도감 & 조건</button>
+        <button class="btn-sm" onclick="returnToTitle()">🏠 타이틀</button>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <!-- 좌측 사이드바 -->
+      <div class="sidebar">
+        <div class="maid-profile">
+          <div class="maid-avatar" onclick="openPhotoModal()" title="클릭하여 내 사진 설정">
+            <img id="sidebar-maid-img" src="" alt="주인공 시녀">
+          </div>
+          <div style="font-weight:700; color:var(--gold-bright); font-size:1.05rem;" id="sidebar-maid-name">리제 (전속 시녀)</div>
+          <div style="font-size:0.78rem; color:var(--text-sub);">에블린 공작 영애 전속 시녀</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-row">
+            <div class="stat-header"><span>❤️ 체력 (0 도달 시 과로사)</span><span id="stat-hp-val">80 / 100</span></div>
+            <div class="bar-bg"><div class="bar-fill fill-hp" id="stat-hp-bar" style="width:80%"></div></div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-header"><span>👁️ 눈치 (분기 돌파력)</span><span id="stat-wit-val">35 / 100</span></div>
+            <div class="bar-bg"><div class="bar-fill fill-wit" id="stat-wit-bar" style="width:35%"></div></div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-header"><span>💀 처형 위험도 (75↑ 위험)</span><span id="stat-doom-val">20 / 100</span></div>
+            <div class="bar-bg"><div class="bar-fill fill-doom" id="stat-doom-bar" style="width:20%"></div></div>
+          </div>
+        </div>
+
+        <!-- 퇴직금 목표 게이지 -->
+        <div class="goal-card">
+          <div class="goal-top">
+            <span>💰 퇴직금 목표</span>
+            <span id="stat-silver-val">150 / 600 은화</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill fill-gold" id="stat-silver-bar" style="width:25%"></div></div>
+          <div class="goal-sub">
+            <span id="silver-goal-status">목표까지 600 은화 남음</span>
+            <span id="silver-goal-pct">0%</span>
+          </div>
+        </div>
+
+        <!-- 인물별 호감도 및 목표 -->
+        <div class="relations-box">
+          <div class="section-mini-title">
+            <span>✦ 인물 호감도 & 엔딩 목표</span>
+            <span style="font-size:0.72rem; color:var(--text-sub);">전원 70↑ 히든</span>
+          </div>
+
+          <div class="rel-item">
+            <div class="rel-top">
+              <div class="rel-left">
+                <img id="rel-img-evelyn" class="rel-mini-img" onclick="openPhotoModal()" alt="에블린">
+                <span>에블린 영애</span>
+              </div>
+              <span class="rel-score" id="rel-evelyn">20 / 목표 95</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill fill-rose" id="bar-evelyn" style="width:31%"></div></div>
+          </div>
+
+          <div class="rel-item">
+            <div class="rel-top">
+              <div class="rel-left">
+                <img id="rel-img-cassian" class="rel-mini-img" onclick="openPhotoModal()" alt="카시안">
+                <span>북부 대공 카시안</span>
+              </div>
+              <span class="rel-score" id="rel-cassian">10 / 목표 90</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill fill-wit" id="bar-cassian" style="width:17%"></div></div>
+          </div>
+
+          <div class="rel-item">
+            <div class="rel-top">
+              <div class="rel-left">
+                <img id="rel-img-sebastian" class="rel-mini-img" onclick="openPhotoModal()" alt="세바스찬">
+                <span>수석 집사 세바스찬</span>
+              </div>
+              <span class="rel-score" id="rel-sebastian">15 / 목표 95</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill fill-gold" id="bar-sebastian" style="width:27%"></div></div>
+          </div>
+
+          <div class="harem-hint" id="harem-goal-status">
+            👑 대통합 히든 엔딩: 3인 모두 호감도 70 이상 달성 (현재 0/3명 달성)
+          </div>
+        </div>
+
+        <div class="clue-box">
+          <div class="section-mini-title"><span>🗝️ 확보한 단서 & 분기</span></div>
+          <div class="clue-tags" id="clue-tags">
+            <span class="clue-tag">원작 기억 보유</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 우측 양피지 스토리 및 동적 선택지 -->
+      <div class="story-area">
+        <div class="parchment-card">
+          <div class="wax-seal" title="에블린 공작가 인장">E·D</div>
+          <div>
+            <div class="scene-header">
+              <div class="portrait-frame" onclick="openPhotoModal()" title="클릭하여 인물 사진 변경">
+                <img id="scene-portrait" src="" alt="등장인물">
+              </div>
+              <div>
+                <div class="scene-chapter" id="scene-chapter">CHAPTER I · DAY 1 · MORNING</div>
+                <div class="scene-title" id="scene-title">공작저의 첫 아침</div>
+                <div class="scene-speaker" id="scene-speaker">장소: 에블린 영애의 침실 앞</div>
+              </div>
+            </div>
+            <div class="story-text" id="story-text"></div>
+          </div>
+          <div class="last-result-banner" id="last-result" style="display:none;"></div>
+        </div>
+
+        <div>
+          <div class="choices-section-title">
+            <span>✦ 지금 이 순간, 어떤 행동을 취할까?</span>
+            <span style="font-size:0.78rem; color:var(--text-sub);" id="turn-hint">매일 새로운 사건과 선택지가 전개됩니다</span>
+          </div>
+          <div class="choices-grid" id="choices-container"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 캐릭터 사진 & 이름 설정 모달 -->
+<div class="modal-overlay" id="photo-modal">
+  <div class="modal-card">
+    <h2 class="modal-title">🖼️ 캐릭터 사진 및 이름 설정</h2>
+    <p class="modal-sub">원하는 사진 파일을 업로드하면 대화창, 프로필, 엔딩 화면에 즉시 반영됩니다. (자동 압축·저장)</p>
+
+    <div class="toast-notice" id="photo-toast"></div>
+
+    <div class="name-input-row">
+      <label for="maid-name-input" style="color:var(--gold-bright); font-weight:700;">주인공 시녀 이름:</label>
+      <input type="text" id="maid-name-input" maxlength="12" placeholder="예: 리제">
+    </div>
+
+    <div class="photo-grid" id="photo-grid"></div>
+
+    <div class="btn-group">
+      <button class="btn-royal" onclick="savePhotoSettings()">✔ 적용 및 닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 엔딩 모달 -->
+<div class="modal-overlay" id="ending-modal">
+  <div class="modal-card" style="text-align:center;">
+    <div id="ending-badge" class="ending-badge ending-good">SURVIVAL ENDING</div>
+    <h2 class="modal-title" id="ending-title">엔딩 제목</h2>
+    <div class="ending-portrait-wrap" id="ending-portraits"></div>
+    <p class="story-text" id="ending-desc" style="color:var(--text-ivory); text-align:left; background:rgba(0,0,0,0.35); padding:16px; border-radius:8px; border:1px solid rgba(230, 195, 101, 0.45); margin-bottom:18px;"></p>
+    <div class="btn-group">
+      <button class="btn-royal" onclick="startGame()">✦ 새로운 회차 시작</button>
+      <button class="btn-velvet" onclick="openDexModal()">📜 엔딩 도감 & 조건</button>
+    </div>
+  </div>
+</div>
+
+<!-- 엔딩 도감 & 조건 모달 -->
+<div class="modal-overlay" id="dex-modal">
+  <div class="modal-card">
+    <h2 class="modal-title">📜 운명의 기록 (엔딩 도감 & 달성 조건)</h2>
+    <p class="modal-sub">총 7종의 엔딩 조건과 현재 회차의 달성 여부를 확인할 수 있습니다.</p>
+    <div class="dex-grid" id="dex-grid"></div>
+    <div class="btn-group">
+      <button class="btn-royal" onclick="closeModal('dex-modal')">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==========================================
+// 0. 끊김 없는 로판 BGM 엔진 (Look-ahead Scheduler)
+// ==========================================
+const RofanBGM = {
+  ctx: null,
+  isPlaying: false,
+  schedulerTimer: null,
+  nextNoteTime: 0,
+  step: 0,
+  theme: 'auto',
+  volume: 0.35,
+  masterGain: null,
+
+  tracks: {
+    waltz: {
+      stepDur: 0.33, // 3/4 우아한 무도회 왈츠
+      chords: [
+        [293.66, 349.23, 440.00, 587.33], // Dm
+        [261.63, 329.63, 392.00, 523.25], // C
+        [233.08, 293.66, 349.23, 466.16], // Bb
+        [220.00, 277.18, 329.63, 440.00], // A7
+        [349.23, 440.00, 523.25, 698.46], // F
+        [196.00, 293.66, 392.00, 493.88], // G
+        [233.08, 349.23, 440.00, 587.33], // Bbmaj7
+        [220.00, 329.63, 440.00, 554.37]  // A
+      ],
+      melody: [
+        587.33, 0, 523.25, 493.88, 440.00, 0,
+        523.25, 0, 440.00, 392.00, 349.23, 0,
+        466.16, 0, 440.00, 392.00, 349.23, 293.66,
+        329.63, 440.00, 554.37, 587.33, 0, 0,
+        698.46, 0, 659.25, 587.33, 523.25, 0,
+        587.33, 0, 493.88, 392.00, 293.66, 0,
+        440.00, 523.25, 587.33, 659.25, 587.33, 523.25,
+        440.00, 0, 0, 0, 0, 0
+      ]
+    },
+    musicbox: {
+      stepDur: 0.38, // 서정적인 달빛 오르골
+      chords: [
+        [261.63, 329.63, 392.00, 493.88], // Cmaj7
+        [220.00, 261.63, 329.63, 392.00], // Am7
+        [174.61, 220.00, 261.63, 349.23], // Fmaj7
+        [196.00, 246.94, 293.66, 392.00]  // G6
+      ],
+      melody: [
+        783.99, 0, 659.25, 587.33, 523.25, 0,
+        659.25, 0, 523.25, 493.88, 440.00, 0,
+        698.46, 0, 659.25, 523.25, 440.00, 349.23,
+        392.00, 493.88, 587.33, 523.25, 0, 0
+      ]
+    },
+    tension: {
+      stepDur: 0.29, // 긴박한 단두대의 그림자
+      chords: [
+        [146.83, 220.00, 293.66, 349.23],
+        [130.81, 196.00, 246.94, 311.13],
+        [116.54, 174.61, 233.08, 293.66],
+        [110.00, 164.81, 220.00, 277.18]
+      ],
+      melody: [
+        440.00, 466.16, 440.00, 349.23, 293.66, 0,
+        392.00, 415.30, 392.00, 311.13, 261.63, 0,
+        349.23, 0, 329.63, 293.66, 233.08, 0,
+        277.18, 329.63, 440.00, 0, 0, 0
+      ]
+    }
+  },
+
+  ensureContext() {
+    if (!this.ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      this.ctx = new AudioCtx();
+      this.masterGain = this.ctx.createGain();
+      this.masterGain.gain.setValueAtTime(this.volume, this.ctx.currentTime);
+      this.masterGain.connect(this.ctx.destination);
+    }
+    if (this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
+    }
+  },
+
+  getActiveTrack() {
+    if (this.theme !== 'auto') return this.tracks[this.theme];
+    if (state && state.doom >= 65) return this.tracks.tension;
+    if (state && state.time === 'night') return this.tracks.musicbox;
+    return this.tracks.waltz;
+  },
+
+  scheduleNote(freq, startTime, duration, type = 'sine', peakVol = 0.22) {
+    if (!this.ctx || !freq) return;
+    try {
+      const osc = this.ctx.createOscillator();
+      const overtone = this.ctx.createOscillator();
+      const noteGain = this.ctx.createGain();
+      const overGain = this.ctx.createGain();
+
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, startTime);
+
+      overtone.type = 'triangle';
+      overtone.frequency.setValueAtTime(freq * 2, startTime);
+      overGain.gain.setValueAtTime(0.12, startTime);
+
+      noteGain.gain.setValueAtTime(0.0001, startTime);
+      noteGain.gain.linearRampToValueAtTime(peakVol, startTime + 0.02);
+      noteGain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
+
+      osc.connect(noteGain);
+      overtone.connect(overGain);
+      overGain.connect(noteGain);
+      noteGain.connect(this.masterGain);
+
+      osc.start(startTime);
+      overtone.start(startTime);
+      osc.stop(startTime + duration + 0.04);
+      overtone.stop(startTime + duration + 0.04);
+    } catch (e) {}
+  },
+
+  scheduler() {
+    if (!this.isPlaying) return;
+    this.ensureContext();
+
+    // 백그라운드 탭 복귀 등으로 nextNoteTime이 현재 시간보다 뒤처지면 재동기화
+    if (this.nextNoteTime < this.ctx.currentTime - 0.5) {
+      this.nextNoteTime = this.ctx.currentTime + 0.05;
+    }
+
+    const lookAhead = 0.35; // 350ms 앞까지 미리 스케줄링
+    while (this.nextNoteTime < this.ctx.currentTime + lookAhead) {
+      const track = this.getActiveTrack();
+      const barIndex = Math.floor(this.step / 6) % track.chords.length;
+      const beatInBar = this.step % 6;
+      const chord = track.chords[barIndex];
+
+      // 3/4박자 반주 (쿵-짝-짝)
+      if (beatInBar === 0) {
+        this.scheduleNote(chord[0], this.nextNoteTime, 0.9, 'triangle', 0.22);
+      } else if (beatInBar === 2) {
+        this.scheduleNote(chord[1], this.nextNoteTime, 0.5, 'sine', 0.12);
+        this.scheduleNote(chord[2], this.nextNoteTime, 0.5, 'sine', 0.11);
+      } else if (beatInBar === 4) {
+        this.scheduleNote(chord[2], this.nextNoteTime, 0.5, 'sine', 0.12);
+        this.scheduleNote(chord[3], this.nextNoteTime, 0.5, 'sine', 0.11);
+      }
+
+      // 오르골 벨 멜로디
+      const melNote = track.melody[this.step % track.melody.length];
+      if (melNote > 0) {
+        this.scheduleNote(melNote, this.nextNoteTime, 1.1, 'sine', 0.25);
+      }
+
+      this.nextNoteTime += track.stepDur;
+      this.step++;
+    }
+  },
+
+  start() {
+    this.ensureContext();
+    if (this.isPlaying) return;
+    this.isPlaying = true;
+    this.nextNoteTime = this.ctx.currentTime + 0.05;
+    if (this.schedulerTimer) clearInterval(this.schedulerTimer);
+    this.schedulerTimer = setInterval(() => this.scheduler(), 120);
+    updateBgmButtons();
+  },
+
+  stop() {
+    this.isPlaying = false;
+    if (this.schedulerTimer) {
+      clearInterval(this.schedulerTimer);
+      this.schedulerTimer = null;
+    }
+    updateBgmButtons();
+  },
+
+  toggle() {
+    if (this.isPlaying) this.stop();
+    else this.start();
+  },
+
+  setVolume(val) {
+    this.volume = Math.max(0, Math.min(1, val / 100));
+    if (this.masterGain && this.ctx) {
+      this.masterGain.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.03);
+    }
+  }
+};
+
+// 사용자 클릭 시 suspended 상태 자동 복구
+document.addEventListener('pointerdown', () => {
+  if (RofanBGM.isPlaying && RofanBGM.ctx && RofanBGM.ctx.state === 'suspended') {
+    RofanBGM.ctx.resume().catch(() => {});
+  }
+});
+
+function toggleBgm() { RofanBGM.toggle(); }
+function changeBgmTheme(val) {
+  RofanBGM.theme = val;
+  if (!RofanBGM.isPlaying) RofanBGM.start();
+}
+function changeBgmVolume(val) {
+  RofanBGM.setVolume(Number(val));
+}
+function updateBgmButtons() {
+  const titleBtn = document.getElementById('title-bgm-btn');
+  const gameBtn = document.getElementById('game-bgm-btn');
+  if (RofanBGM.isPlaying) {
+    if (titleBtn) titleBtn.textContent = '🎵 오르골 BGM: ON';
+    if (gameBtn) {
+      gameBtn.textContent = '🎵 BGM ON';
+      gameBtn.classList.add('bgm-active');
+    }
+  } else {
+    if (titleBtn) titleBtn.textContent = '🎵 오르골 BGM: OFF';
+    if (gameBtn) {
+      gameBtn.textContent = '🔇 BGM OFF';
+      gameBtn.classList.remove('bgm-active');
+    }
+  }
+}
+
+// ==========================================
+// 1. 타이틀 금빛 입자 (Golden Dust) 파티클 애니메이션
+// ==========================================
+function initGoldenDust() {
+  const canvas = document.getElementById('golden-dust-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+
+  function resize() {
+    canvas.width = canvas.offsetWidth || 900;
+    canvas.height = canvas.offsetHeight || 520;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  for (let i = 0; i < 42; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 2.3 + 0.8,
+      vy: -(Math.random() * 0.45 + 0.15),
+      vx: (Math.random() - 0.5) * 0.3,
+      alpha: Math.random() * 0.7 + 0.2,
+      phase: Math.random() * Math.PI * 2
+    });
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      p.y += p.vy;
+      p.x += p.vx + Math.sin(p.phase) * 0.15;
+      p.phase += 0.02;
+      if (p.y < -10) {
+        p.y = canvas.height + 10;
+        p.x = Math.random() * canvas.width;
+      }
+      const glow = 0.5 + 0.5 * Math.sin(p.phase * 1.5);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(249, 236, 198, ${p.alpha * glow})`;
+      ctx.shadowBlur = 8;
+      ctx.shadowColor = '#e6c365';
+      ctx.fill();
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+
+// ==========================================
+// 2. 기본 로판 SVG 초상화 & 커스텀 사진 관리
+// ==========================================
+function svgToDataUri(svgStr) {
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svgStr.trim());
+}
+
+const DEFAULT_PORTRAITS = {
+  maid: svgToDataUri(`
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#2d1a24"/>
+      <circle cx="60" cy="60" r="54" fill="#3d2431"/>
+      <path d="M28 95 C28 70, 92 70, 92 95 L98 120 L22 120 Z" fill="#1c161d"/>
+      <path d="M40 76 L60 96 L80 76 L72 72 L60 84 L48 72 Z" fill="#ffffff"/>
+      <path d="M35 55 C35 30, 85 30, 85 55 C85 78, 75 88, 60 88 C45 88, 35 78, 35 55 Z" fill="#6b4433"/>
+      <circle cx="60" cy="57" r="21" fill="#ffe6d5"/>
+      <path d="M36 44 Q60 28 84 44" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+      <path d="M39 52 Q60 36 81 52 Q76 34 60 34 Q44 34 39 52 Z" fill="#6b4433"/>
+      <circle cx="52" cy="58" r="2.6" fill="#2e5a44"/>
+      <circle cx="68" cy="58" r="2.6" fill="#2e5a44"/>
+      <path d="M56 67 Q60 70 64 67" stroke="#c96a6a" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+  `),
+  evelyn: svgToDataUri(`
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#2b1219"/>
+      <circle cx="60" cy="60" r="54" fill="#471a26"/>
+      <path d="M25 96 C25 72, 95 72, 95 96 L100 120 L20 120 Z" fill="#8b1e24"/>
+      <path d="M30 58 C28 24, 92 24, 90 58 C92 85, 84 102, 76 105 L44 105 C36 102, 28 85, 30 58 Z" fill="#f2d16b"/>
+      <circle cx="60" cy="57" r="21" fill="#fff0e6"/>
+      <polygon points="48,34 54,23 60,31 66,23 72,34" fill="#ffd700" stroke="#b8860b" stroke-width="1.5"/>
+      <path d="M39 52 Q60 35 81 52 Q75 32 60 32 Q45 32 39 52 Z" fill="#f2d16b"/>
+      <ellipse cx="52" cy="58" rx="3" ry="2.3" fill="#b71c1c"/>
+      <ellipse cx="68" cy="58" rx="3" ry="2.3" fill="#b71c1c"/>
+      <path d="M55 68 Q60 65 65 68" stroke="#b71c1c" stroke-width="2" fill="none"/>
+    </svg>
+  `),
+  cassian: svgToDataUri(`
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#121824"/>
+      <circle cx="60" cy="60" r="54" fill="#1c273b"/>
+      <path d="M22 98 C22 72, 98 72, 98 98 L102 120 L18 120 Z" fill="#111622"/>
+      <path d="M44 74 L60 95 L76 74 Z" fill="#2c3e50"/>
+      <path d="M36 54 C36 28, 84 28, 84 54 L82 72 L38 72 Z" fill="#1e2229"/>
+      <circle cx="60" cy="58" r="21" fill="#f5dfd0"/>
+      <path d="M38 52 L50 42 L60 49 L70 41 L82 52 Q75 31 60 31 Q45 31 38 52 Z" fill="#1e2229"/>
+      <rect x="48" y="56" width="7" height="3.5" rx="1.5" fill="#1565c0"/>
+      <rect x="65" y="56" width="7" height="3.5" rx="1.5" fill="#1565c0"/>
+      <line x1="55" y1="68" x2="65" y2="68" stroke="#8d6e63" stroke-width="2"/>
+    </svg>
+  `),
+  sebastian: svgToDataUri(`
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+      <rect width="120" height="120" fill="#1c191e"/>
+      <circle cx="60" cy="60" r="54" fill="#2d2930"/>
+      <path d="M24 98 C24 72, 96 72, 96 98 L100 120 L20 120 Z" fill="#1a1a1d"/>
+      <polygon points="52,75 68,75 60,92" fill="#ffffff"/>
+      <path d="M37 54 C37 29, 83 29, 83 54 L80 72 L40 72 Z" fill="#cfd8dc"/>
+      <circle cx="60" cy="58" r="20.5" fill="#f7e4d7"/>
+      <path d="M39 50 Q60 36 81 50 Q76 32 60 32 Q44 32 39 50 Z" fill="#cfd8dc"/>
+      <circle cx="52" cy="58" r="2.5" fill="#5e35b1"/>
+      <circle cx="68" cy="58" r="2.5" fill="#5e35b1"/>
+      <circle cx="68" cy="58" r="6.5" fill="none" stroke="#d4af37" stroke-width="1.5"/>
+      <line x1="74.5" y1="58" x2="79" y2="75" stroke="#d4af37" stroke-width="1"/>
+      <path d="M55 67 Q60 70 65 67" stroke="#8d6e63" stroke-width="1.8" fill="none"/>
+    </svg>
+  `)
+};
+
+const CHAR_META = [
+  { id: 'maid', name: '주인공 시녀', role: '에블린 영애의 전속 시녀' },
+  { id: 'evelyn', name: '에블린 영애', role: '목표 호감도 65 · 악녀 공작 영애' },
+  { id: 'cassian', name: '북부 대공 카시안', role: '목표 호감도 60 · 냉혹한 전쟁 영웅' },
+  { id: 'sebastian', name: '수석 집사 세바스찬', role: '목표 호감도 55 · 공작가의 실세' }
+];
+
+let customPhotos = JSON.parse(localStorage.getItem('rofan_maid_photos') || '{}');
+let maidName = localStorage.getItem('rofan_maid_name') || '리제';
+
+function getCharPortrait(id) {
+  return customPhotos[id] || DEFAULT_PORTRAITS[id] || DEFAULT_PORTRAITS.maid;
+}
+
+function renderCastPreview() {
+  const wrap = document.getElementById('title-cast-preview');
+  wrap.innerHTML = CHAR_META.map(c => {
+    const label = c.id === 'maid' ? `${maidName} (나)` : c.name;
+    return `
+      <div class="cast-chip" onclick="openPhotoModal()" title="클릭하여 사진 변경">
+        <div class="jewel-frame">
+          <img src="${getCharPortrait(c.id)}" alt="${label}">
+        </div>
+        <span>${label}</span>
+      </div>
+    `;
+  }).join('');
+}
+
+function showPhotoToast(msg) {
+  const toast = document.getElementById('photo-toast');
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.style.display = 'block';
+  setTimeout(() => { toast.style.display = 'none'; }, 3500);
+}
+
+function openPhotoModal() {
+  document.getElementById('maid-name-input').value = maidName;
+  const grid = document.getElementById('photo-grid');
+  grid.innerHTML = CHAR_META.map(c => `
+    <div class="photo-card">
+      <img id="preview-${c.id}" class="photo-preview" src="${getCharPortrait(c.id)}" alt="${c.name}">
+      <div class="photo-info">
+        <div class="photo-char-name">${c.name}</div>
+        <div class="photo-char-role">${c.role}</div>
+        <div class="photo-btns">
+          <label class="upload-label">
+            📷 사진 선택
+            <input type="file" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event, '${c.id}')">
+          </label>
+          <button class="reset-photo-btn" onclick="resetSinglePhoto('${c.id}')">기본값</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('photo-modal').style.display = 'flex';
+}
+
+function handlePhotoUpload(e, charId) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement('canvas');
+      const size = 240;
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const minSide = Math.min(img.width, img.height);
+      const sx = (img.width - minSide) / 2;
+      const sy = (img.height - minSide) / 2;
+      ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+      customPhotos[charId] = dataUrl;
+      document.getElementById(`preview-${charId}`).src = dataUrl;
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function resetSinglePhoto(charId) {
+  delete customPhotos[charId];
+  document.getElementById(`preview-${charId}`).src = DEFAULT_PORTRAITS[charId];
+}
+
+function savePhotoSettings() {
+  const inputName = document.getElementById('maid-name-input').value.trim();
+  if (inputName) {
+    maidName = inputName;
+    localStorage.setItem('rofan_maid_name', maidName);
+  }
+  try {
+    localStorage.setItem('rofan_maid_photos', JSON.stringify(customPhotos));
+  } catch (err) {
+    showPhotoToast('저장 공간 한도로 인해 현재 세션에만 사진이 임시 적용됩니다.');
+    setTimeout(() => {
+      closeModal('photo-modal');
+      renderCastPreview();
+      if (document.getElementById('game-screen').style.display === 'block') updateUI();
+    }, 1200);
+    return;
+  }
+  closeModal('photo-modal');
+  renderCastPreview();
+  if (document.getElementById('game-screen').style.display === 'block') {
+    updateUI();
+  }
+}
+
+// ==========================================
+// 3. 목표치 상수 & 7종 엔딩 데이터
+// ==========================================
+const GOALS = {
+  silver: 600,
+  evelyn: 65,
+  cassian: 60,
+  sebastian: 55,
+  haremEach: 50
+};
+
+let state = {};
+
+const ENDINGS = [
+  {
+    id: 'grand_matriarch',
+    title: '엔딩 7 [HIDDEN]: 공작가의 절대 실세 & 모두가 사랑한 전속 시녀',
+    badge: 'HIDDEN HAREM ENDING · 대통합 루트',
+    type: 'hidden',
+    portraits: ['maid', 'evelyn', 'cassian', 'sebastian'],
+    conditionText: '에블린 · 카시안 · 세바스찬 3인 호감도 모두 50 이상 & 처형 위험도 75 미만',
+    checkCondition: (s) => s.evelyn >= 50 && s.cassian >= 50 && s.sebastian >= 50 && s.doom < 75,
+    desc: '단두대의 비극은커녕, 당신은 공작가의 모든 권력과 사랑을 한 몸에 받는 전설적인 존재가 되었다!\n\n에블린 영애는 당신 없이는 하루도 못 산다며 공작가 공동 명의 증서를 내밀었고, 북부 대공 카시안은 수도에 별저를 마련해 매일 청혼을 건네며, 수석 집사 세바스찬은 전 재산 관리권을 당신의 손에 쥐여주었다.\n퇴직금 따위는 푼돈에 불과할 만큼 제국 최고의 실세이자 모두가 아끼는 안주인이 되어 행복한 나날을 보낸다!'
+  },
+  {
+    id: 'rich_runaway',
+    title: '엔딩 1: 국경 너머의 유유자적 건물주',
+    badge: 'TRUE SURVIVAL · 퇴직금 목표 달성',
+    type: 'good',
+    portraits: ['maid'],
+    conditionText: '퇴직금 600 은화 이상 & 처형 위험도 75 미만',
+    checkCondition: (s) => s.silver >= 600 && s.doom < 75,
+    desc: '28일간의 피땀 어린 시녀 생활 끝에 목표했던 600 은화 이상의 퇴직금 가방을 메고 공작저 뒷문을 유유히 빠져나왔다!\n\n남부 휴양 도시에 아담한 베이커리와 상가 건물을 매입한 당신은, 수도의 정쟁 소식을 남의 일처럼 들으며 매일 아침 갓 구운 스콘과 홍차를 즐기는 행복한 건물주가 되었다!'
+  },
+  {
+    id: 'loyal_head_maid',
+    title: '엔딩 2: 개과천선 악녀의 절대적 수석 시녀장',
+    badge: 'GOOD ENDING · 악녀 구원 루트',
+    type: 'good',
+    portraits: ['maid', 'evelyn'],
+    conditionText: '에블린 호감도 65 이상 & 처형 위험도 45 이하',
+    checkCondition: (s) => s.evelyn >= 65 && s.doom <= 45,
+    desc: '당신의 진심 어린 조언과 기지 덕분에 에블린 영애는 황태자에게 매달리는 대신 자신의 가문과 영지를 지키는 현명한 여공작으로 거듭났다.\n\n"네가 곁에 없었으면 난 진작에 단두대 이슬이 되었을 거야. 평생 내 곁에서 수석 시녀장으로 남아줘, 두 배의 연봉을 줄게!"\n퇴직금 대신 종신 고액 연봉과 공작가의 절대 신뢰를 손에 넣었다.'
+  },
+  {
+    id: 'duke_romance',
+    title: '엔딩 3: 북부 대공의 유일한 안식처',
+    badge: 'ROMANCE ENDING · 북부 대공 루트',
+    type: 'good',
+    portraits: ['maid', 'cassian'],
+    conditionText: '북부 대공 호감도 60 이상 & 10일차 온실 치료/거래 플래그',
+    checkCondition: (s) => s.cassian >= 60 && s.flags.helpedDuke && s.doom < 75,
+    desc: '피도 눈물도 없다던 북부 대공 카시안이 수도의 정쟁이 끝난 날 밤, 당신의 앞을 가로막았다.\n\n"퇴직금을 모아 도망칠 생각이었다면 단념해라. 네가 살려준 목숨이니, 이제 북부 대공비의 자리에서 평생 책임을 져야겠어."\n퇴직금 대신 북부 대공령의 안주인 자리를 거머쥔 당신의 새로운 로맨스 판타지가 시작된다.'
+  },
+  {
+    id: 'butler_partner',
+    title: '엔딩 4: 그림자 집사와의 은밀한 공범 관계',
+    badge: 'SECRET ENDING · 수석 집사 루트',
+    type: 'good',
+    portraits: ['maid', 'sebastian'],
+    conditionText: '수석 집사 호감도 55 이상 & 비밀 장부 확보 플래그',
+    checkCondition: (s) => s.sebastian >= 55 && s.flags.foundLedger && s.doom < 75,
+    desc: '공작가의 비밀 장부와 비자금을 함께 정리하며 눈이 맞은 당신과 수석 집사 세바스찬.\n\n"영애께서도 무사히 영지로 낙향하셨으니, 이제 우리만의 정산 시간을 가질까요? 물론, 당신 몫의 퇴직금은 제가 평생 곁에서 이자까지 쳐서 갚아드리죠."\n은빛 모노클 너머로 미소 짓는 그와 함께 제국 최고의 정보 상단을 운영하게 되었다.'
+  },
+  {
+    id: 'guillotine',
+    title: '엔딩 5: 원작의 비극, 단두대의 이슬',
+    badge: 'BAD ENDING · 처형 위험도 한계 초과',
+    type: 'bad',
+    portraits: ['maid', 'evelyn'],
+    conditionText: '처형 위험도 100 도달 또는 28일차 종료 시 75 이상',
+    checkCondition: (s) => s.doom >= 75,
+    desc: '원작의 파멸 플래그를 막아내지 못한 채 처형 위험도가 극에 달했다. 결국 황실 기사단이 공작저를 들이닥쳤고, 당신은 악녀 에블린의 공범으로 몰려 차가운 지하 감옥에 갇히고 말았다.\n\n"아... 퇴직금 한 푼도 못 써보고 이렇게 끝나다니..."'
+  },
+  {
+    id: 'overwork',
+    title: '엔딩 6: 과로로 쓰러진 비운의 K-직장인 시녀',
+    badge: 'BAD ENDING · 체력 고갈',
+    type: 'bad',
+    portraits: ['maid'],
+    conditionText: '체력(HP) 0 도달',
+    checkCondition: (s) => s.hp <= 0,
+    desc: '퇴직금을 모으겠다는 일념 하나로 무리한 일정을 강행하다 결국 복도 한가운데서 쓰러지고 말았다.\n\n눈을 떴을 땐 이미 해고 통지서와 함께 길바닥에 나앉은 뒤였다. 역시 목숨과 건강이 있어야 퇴직금도 쓸 수 있는 법이다.'
+  }
+];
+
+function startGame() {
+  state = {
+    day: 1,
+    time: 'day',
+    hp: 80,
+    wit: 35,
+    doom: 20,
+    silver: 150,
+    evelyn: 20,
+    cassian: 10,
+    sebastian: 15,
+    flags: {
+      savedTea: false,
+      helpedDuke: false,
+      foundLedger: false,
+      fixedDress: false,
+      secretEscapeRoute: false
+    },
+    lastResult: ''
+  };
+  document.getElementById('title-screen').style.display = 'none';
+  document.getElementById('ending-modal').style.display = 'none';
+  document.getElementById('game-screen').style.display = 'block';
+  updateUI();
+}
+
+function returnToTitle() {
+  document.getElementById('game-screen').style.display = 'none';
+  document.getElementById('title-screen').style.display = 'block';
+  renderCastPreview();
+}
+
+// ==========================================
+// 4. 28일(56턴) 매일 다른 고유 스토리 & 동적 선택지 데이터베이스
+// ==========================================
+function getDailyStory(day, time) {
+  const { hp, wit, silver, evelyn, cassian, sebastian, flags } = state;
+
+  // 28일차까지 날짜별 고유 낮/밤 에피소드 맵
+  const DAILY_SCRIPTS = {
+    1: {
+      day: {
+        speaker: 'evelyn',
+        speakerLabel: '에블린 영애 · 햇살 응접실',
+        title: '【1일차 낮】 악녀 공작 영애의 전속 시녀 첫 출근',
+        text: `눈을 떠보니 피폐 로판 소설 속 공작저! 28일 뒤 단두대에 오를 악녀 에블린 영애가 찻잔을 매섭게 내려놓으며 당신을 쏘아본다.\n"새로 온 전속 시녀가 너니? 내 성미를 못 맞추면 당장 쫓아낼 줄 알아!"`,
+        choices: [
+          { title: '완벽한 각도로 찻주전자를 기울여 베르가못 홍차를 올린다', desc: '첫인상부터 유능한 시녀로 각인시켜 팁을 노린다.', effect: '영애+8 · 은화+45 · 체력-8', action: () => { state.evelyn += 8; state.silver += 45; state.hp -= 8; return '영애가 만족스러운 콧소리를 내며 은화 주머니를 던져주었다. (+45 은화)'; } },
+          { title: '응접실 장식을 정리하며 선배 시녀들의 대화를 엿듣는다', desc: '공작저의 권력 구도와 위험 요소를 빠르게 파악한다.', effect: '눈치+10 · 처형위험-4 · 체력-6', action: () => { state.wit += 10; state.doom -= 4; state.hp -= 6; return '영애가 요즘 황태자의 냉대 때문에 극도로 예민해져 있다는 정보를 얻었다.'; } },
+          { title: '적당히 고개를 숙이고 체력을 아끼며 동선을 익힌다', desc: '첫날부터 무리하지 않고 컨디션을 관리한다.', effect: '체력+12 · 은화+20', action: () => { state.hp += 12; state.silver += 20; return '차분하게 업무를 마치고 체력을 보충했다.'; } }
+        ]
+      },
+      night: {
+        speaker: 'maid',
+        speakerLabel: `${maidName} · 시녀 숙소 다락방`,
+        title: '【1일차 밤】 퇴직금 600 은화 탈출 계획 수립',
+        text: `첫 근무가 끝나고 고요해진 시녀 숙소. 침대 밑 마룻바닥을 들춰 비밀 금고 상자를 마련했다.\n28일 안에 목표 퇴직금 600 은화를 모으거나, 원작의 파멸을 막아내야 한다!`,
+        choices: [
+          { title: '원작 소설의 28일간 사건 연표를 수첩에 빼곡히 적는다', desc: '4일차 독살 다과회, 10일차 북부 대공 조우 등 핵심 분기를 정리한다.', effect: '눈치+12 · 처형위험-6', action: () => { state.wit += 12; state.doom -= 6; state.hp -= 4; return '원작의 주요 지뢰들을 정리해 생존 전략이 한층 명확해졌다!'; } },
+          { title: '헌 레이스와 리본을 수선해 야간 암시장에 내다 판다', desc: 'K-직장인의 투잡 정신으로 첫날 밤부터 퇴직금을 불린다.', effect: '은화+55 · 체력-10', action: () => { state.silver += 55; state.hp -= 10; return '수선한 머리장식이 귀족 하녀들에게 인기리에 팔렸다! (+55 은화)'; } },
+          { title: '푹신한 베개에 머리를 대고 일찍 숙면을 취한다', desc: '내일을 위해 체력을 최대로 회복한다.', effect: '체력+22', action: () => { state.hp += 22; return '깊은 잠에 빠져 피로가 말끔히 풀렸다.'; } }
+        ]
+      }
+    },
+    2: {
+      day: {
+        speaker: 'sebastian',
+        speakerLabel: '수석 집사 세바스찬 · 중앙 대계단',
+        title: '【2일차 낮】 은빛 모노클의 수석 집사 세바스찬',
+        text: `공작가의 실세인 수석 집사 세바스찬이 회중시계를 확인하며 당신을 불러 세웠다.\n"전속 시녀 양, 오늘 오후에는 영애의 보석함과 드레스룸 재고 정리가 예정되어 있습니다. 어떻게 진행하시겠습니까?"`,
+        choices: [
+          { title: '보석 감정서와 수량을 한 치의 오차도 없이 장부에 기록한다', desc: '세바스찬 집사에게 꼼꼼한 일처리 능력을 인정받는다.', effect: '집사+10 · 눈치+6 · 은화+40', action: () => { state.sebastian += 10; state.wit += 6; state.silver += 40; state.hp -= 10; return '세바스찬이 모노클 너머로 감탄하며 특별 업무 수당을 지급했다. (+40 은화)'; } },
+          { title: '영애가 싫증 낸 구형 브로치 처분 권한을 슬쩍 얻어낸다', desc: '합법적으로 보너스 수입을 챙길 수 있는 기회다.', effect: '은화+65 · 영애+5 · 체력-10', action: () => { state.silver += 65; state.evelyn += 5; state.hp -= 10; return '"네가 가지든 팔든 알아서 해." 영애의 허락을 받아 짭짤한 목돈을 챙겼다! (+65 은화)'; } },
+          { title: '드레스룸 창문을 열어 환기하며 한숨 돌린다', desc: '체력을 아끼며 여유롭게 정리한다.', effect: '체력+15 · 집사+3', action: () => { state.hp += 15; state.sebastian += 3; return '향긋한 라벤더 향낭을 교체하며 기분 좋게 휴식했다.'; } }
+        ]
+      },
+      night: {
+        speaker: 'sebastian',
+        speakerLabel: '수석 집사 세바스찬 · 1층 서고 앞',
+        title: '【2일차 밤】 밤늦게 서고를 드나드는 집사의 그림자',
+        text: `야간 순찰 중, 세바스찬 집사가 두꺼운 가죽 장부를 품에 안고 서고에서 나오는 모습과 마주쳤다.\n"아직 주무시지 않으셨군요. 밤공기가 차갑습니다만, 무슨 볼일이라도?"`,
+        choices: [
+          { title: '따뜻한 야간 허브차를 대접하며 자연스럽게 안부를 묻는다', desc: '경계심을 풀고 세바스찬과의 유대감을 쌓는다.', effect: '집사+12 · 눈치+5 · 체력-6', action: () => { state.sebastian += 12; state.wit += 5; state.hp -= 6; return '세바스찬이 미소 지으며 다음 날 주방장에게 당신 몫의 특식을 챙겨주라 일렀다.'; } },
+          { title: '서고 열쇠의 위치와 공작가 재정 상태를 눈치껏 살핀다', desc: '후반부 비밀 장부 루트를 위한 사전 포석을 깐다.', effect: '눈치+10 · 집사+4 · 처형위험-3', action: () => { state.wit += 10; state.sebastian += 4; state.doom -= 3; state.hp -= 6; return '세바스찬이 황실의 압박에 대비해 비자금을 정리 중이라는 사실을 눈치챘다.'; } },
+          { title: '정중히 인사를 올리고 숙소로 돌아가 잠든다', desc: '체력을 회복한다.', effect: '체력+20', action: () => { state.hp += 20; return '숙소로 돌아와 푹 잠들었다.'; } }
+        ]
+      }
+    },
+    3: {
+      day: {
+        speaker: 'evelyn',
+        speakerLabel: '에블린 영애 · 황금빛 화장대',
+        title: '【3일차 낮】 황태자궁에서 날아온 다과회 서신',
+        text: `황태자의 약혼녀 후보인 남작 영애가 내일 공작저를 방문하겠다는 서신이 도착했다!\n에블린 영애가 편지를 구기며 싸늘하게 웃는다. "${maidName}, 내일 다과회에 내놓을 특별한 찻잎을 준비해 두거라. 아주 달콤하고… 깊이 잠들 만한 걸로."`,
+        choices: [
+          { title: '영애의 비위를 맞추며 내일 다과회 동선을 미리 통제한다', desc: '내일 벌어질 독살 미수 사건을 막기 위해 사전 준비를 한다.', effect: '눈치+12 · 처형위험-8 · 영애+6', special: true, action: () => { state.wit += 12; state.doom -= 8; state.evelyn += 6; state.hp -= 8; return '응접실 찻잔 세트를 미리 점검해 내일 기지를 발휘할 발판을 마련했다!'; } },
+          { title: '최고급 실론 홍차를 구해온다는 명목으로 시내에 나가 부업을 한다', desc: '심부름 핑계로 퇴직금을 불린다.', effect: '은화+60 · 체력-10', action: () => { state.silver += 60; state.hp -= 10; return '시내 상단에 귀한 향신료를 중개해주고 수수료를 챙겼다! (+60 은화)'; } },
+          { title: '내일의 대형 이벤트를 대비해 오후 내내 체력을 비축한다', desc: '체력이 높아야 위기 상황에 대처할 수 있다.', effect: '체력+20', action: () => { state.hp += 20; return '충분한 휴식으로 내일 다과회를 대비한 컨디션을 완성했다.'; } }
+        ]
+      },
+      night: {
+        speaker: 'maid',
+        speakerLabel: `${maidName} · 공작저 주방 창고`,
+        title: '【3일차 밤】 수상한 유리병의 행방',
+        text: `잠들기 전 주방 탕비실을 확인해보니, 영애의 개인 찻잎 통 옆에 라벨 없는 투명한 유리병이 놓여 있다.\n원작에서 여주인공을 재운 뒤 누명을 씌우려던 바로 그 수면독이다!`,
+        choices: [
+          { title: '수면독을 희석해 효능을 0으로 만들고 일반 설탕물로 채워둔다', desc: '[눈치 45 이상] 내일 사건을 완벽히 무력화할 사전 작업!', effect: wit >= 45 ? '성공! 눈치+10 · 처형위험-10' : '눈치 부족 · 처형위험+5', special: wit >= 45, action: () => {
+            if (state.wit >= 45) { state.wit += 10; state.doom -= 10; state.flags.savedTea = true; return '완벽하게 수면독을 무력화했다! 이제 내일 다과회는 안전하다.'; }
+            state.doom += 5; return '병마개가 너무 꽉 닫혀 있어 열지 못했다. 내일 현장에서 승부를 봐야 한다!';
+          }},
+          { title: '괜히 손댔다 발각될까 봐 위치만 정확히 외워둔다', desc: '내일 다과회 현장에서 기지를 발휘하기로 마음먹는다.', effect: '눈치+6 · 체력+5', action: () => { state.wit += 6; state.hp += 5; return '병의 위치를 머릿속에 각인시키고 조용히 방으로 돌아왔다.'; } },
+          { title: '일찍 잠자리에 들어 내일의 긴장감에 대비한다', desc: '체력을 회복한다.', effect: '체력+20', action: () => { state.hp += 20; return '깊은 호흡으로 마음을 가라앉히고 잠들었다.'; } }
+        ]
+      }
+    },
+    4: {
+      day: {
+        speaker: 'evelyn',
+        speakerLabel: '에블린 영애 · 대응접실 다과회',
+        title: '【4일차 낮 · 핵심 사건 1】 운명의 독살 미수 다과회',
+        text: `드디어 원작 첫 번째 파멸 플래그! 남작 영애가 마주 앉은 가운데, 에블린 영애가 소매 끝을 만지작거리며 매섭게 눈짓한다.\n"${maidName}, 어서 손님께 특제 홍차를 따라 올리거라."`,
+        choices: [
+          { title: '일부러 발이 걸린 척 쟁반을 엎질러 독차를 바닥에 쏟아붓는다', desc: '가장 확실하게 독살 미수를 원천 봉쇄하는 몸개그 작전!', effect: '눈치+12 · 처형위험-16 · 영애+10 · 은화+80', special: true, action: () => { state.wit += 12; state.doom -= 16; state.evelyn += 10; state.silver += 80; state.hp -= 10; state.flags.savedTea = true; return '다과상이 엎어지며 독살 사건은 없던 일이 되었다! 영애는 화내는 척했지만 밤에 금화 주머니를 내렸다. (+80 은화)'; } },
+          { title: '미리 바꿔치기한 무해한 설탕 홍차를 우아하게 대접한다', desc: flags.savedTea ? '【사전 작업 완료】 영애의 체면과 목숨을 동시에 구한다!' : '[눈치 50 이상] 현장에서 즉석 바꿔치기!', effect: (flags.savedTea || wit >= 50) ? '대성공! 영애+22 · 처형위험-20 · 은화+110' : '실패 · 처형위험+15', special: true, action: () => {
+            if (state.flags.savedTea || state.wit >= 50) { state.evelyn += 22; state.doom -= 20; state.silver += 110; state.flags.savedTea = true; return '남작 영애가 달콤한 차를 극찬하며 돌아갔다! 에블린 영애는 당신의 기지에 전율하며 거액의 포상을 내렸다. (+110 은화)'; }
+            state.doom += 15; state.evelyn -= 10; return '손이 떨려 영애가 눈치를 채버렸다! 다과회는 살얼음판 속에 끝났다.';
+          }},
+          { title: '원작대로 방관하며 내 비상금 주머니만 꽉 쥔다', desc: '위험을 피하려 했으나 원작의 파멸 루트가 가속화된다.', effect: '처형위험+18 · 은화+40', action: () => { state.doom += 18; state.silver += 40; state.evelyn -= 12; return '다과회 직후 불길한 소문이 수도에 퍼지기 시작했다.'; } }
+        ]
+      },
+      night: {
+        speaker: 'evelyn',
+        speakerLabel: '에블린 영애 · 침실 발코니',
+        title: '【4일차 밤】 다과회 이후 에블린 영애의 속마음',
+        text: flags.savedTea
+          ? `밤늦게 침실로 부른 에블린 영애가 붉어진 얼굴로 창밖을 보며 중얼거린다.\n"…오늘 일은 실수였을 뿐이야. 하지만 네가 아니었으면 큰일 날 뻔했어. 앞으로도 내 옆에 딱 붙어 있도록 해."`
+          : `다과회가 엉망으로 끝난 뒤, 에블린 영애가 침실에서 분을 삭이지 못하고 베개를 집어 던지고 있다.`,
+        choices: [
+          { title: '따뜻한 우유를 건네며 영애의 자존심을 다독여준다', desc: '악녀의 마음을 열어 충성스러운 파트너로 만든다.', effect: '영애+14 · 처형위험-6 · 체력-6', action: () => { state.evelyn += 14; state.doom -= 6; state.hp -= 6; return '영애가 조용히 고개를 끄덕이며 당신에게 마음을 열기 시작했다.'; } },
+          { title: '오늘의 수고비를 핑계로 야근 수당을 정산받는다', desc: '감정보다 확실한 퇴직금이 최고다.', effect: '은화+70 · 집사+5 · 체력-8', action: () => { state.silver += 70; state.sebastian += 5; state.hp -= 8; return '세바스찬 집사를 통해 정식 야근 수당을 수령했다! (+70 은화)'; } },
+          { title: '긴장이 풀리며 쏟아지는 잠을 자러 간다', desc: '체력을 크게 회복한다.', effect: '체력+24', action: () => { state.hp += 24; return '큰 고비를 넘긴 안도감 속에 꿀잠을 잤다.'; } }
+        ]
+      }
+    },
+    5: {
+      day: {
+        speaker: 'sebastian',
+        speakerLabel: '수석 집사 세바스찬 · 공작저 정원',
+        title: '【5일차 낮】 공작저 귀빈 맞이 대청소',
+        text: `다음 주 북부 대공 카시안이 수도에 입성한다는 소식에 공작저 전체가 분주해졌다.\n세바스찬 집사가 귀빈용 별관 점검을 당신에게 맡겼다.`,
+        choices: [
+          { title: '별관의 샹들리에와 은식기를 거울처럼 반짝이게 닦아낸다', desc: '성실함으로 세바스찬의 높은 점수를 얻는다.', effect: '집사+12 · 은화+50 · 체력-12', action: () => { state.sebastian += 12; state.silver += 50; state.hp -= 12; return '"흠잡을 데가 없군요." 세바스찬이 만족하며 보너스를 건넸다. (+50 은화)'; } },
+          { title: '별관 서재에 꽂힌 북부 영지 관련 서적들을 훑어본다', desc: '곧 등장할 원작 흑막 북부 대공의 성향을 미리 공부한다.', effect: '눈치+12 · 체력-6', action: () => { state.wit += 12; state.hp -= 6; return '북부 대공이 불면증과 독 암살 위협에 시달리고 있다는 핵심 정보를 파악했다!'; } },
+          { title: '별관 테라스 의자에 잠시 앉아 햇볕을 쬔다', desc: '체력을 회복한다.', effect: '체력+18 · 은화+15', action: () => { state.hp += 18; state.silver += 15; return '따스한 햇살 아래 피로를 풀었다.'; } }
+        ]
+      },
+      night: {
+        speaker: 'maid',
+        speakerLabel: `${maidName} · 시녀 숙소`,
+        title: '【5일차 밤】 동료 시녀들의 수다와 정보 교환',
+        text: `밤참으로 구운 감자를 나눠 먹던 동료 시녀들이 황실과 북부 대공에 대한 은밀한 소문을 속삭이기 시작했다.`,
+        choices: [
+          { title: '과자를 나눠주며 시녀들에게 고급 정보를 캐낸다', desc: '저택 내 정보망을 구축한다.', effect: '눈치+10 · 처형위험-5 · 은화-10', action: () => { state.wit += 10; state.doom -= 5; state.silver = Math.max(0, state.silver - 10); return '황실 일부 세력이 북부 대공을 암살하려 한다는 소문을 입수했다!'; } },
+          { title: '시녀들에게 점을 봐주며 복채로 은화를 모은다', desc: '원작 지식을 미래 예언처럼 포장해 용돈벌이를 한다.', effect: '은화+65 · 눈치+5 · 체력-8', action: () => { state.silver += 65; state.wit += 5; state.hp -= 8; return '"어머, 진짜 맞았어!" 용한 점쟁이 시녀로 소문나 복채가 쏟아졌다! (+65 은화)'; } },
+          { title: '수다를 뒤로하고 일찍 이불 속으로 들어간다', desc: '체력을 회복한다.', effect: '체력+22', action: () => { state.hp += 22; return '편안하게 숙면을 취했다.'; } }
+        ]
+      }
+    },
+    6: {
+      day: {
+        speaker: 'evelyn',
+        speakerLabel: '에블린 영애 · 의상 살롱',
+        title: '【6일차 낮】 수도 최고급 의상실 외출 수행',
+        text: `에블린 영애를 수행해 수도 중심가의 마담 로즈 의상실에 방문했다. 신상 드레스와 보석들이 눈부시게 진열되어 있다.`,
+        choices: [
+          { title: '영애의 붉은 눈동자에 가장 잘 어울리는 버건디 벨벳 드레스를 추천한다', desc: '탁월한 안목으로 영애의 기분을 최고조로 끌어올린다.', effect: '영애+12 · 은화+55 · 체력-10', action: () => { state.evelyn += 12; state.silver += 55; state.hp -= 10; return '"역시 네 안목이 제일 낫구나!" 영애가 당신에게도 새 시녀복과 팁을 선물했다. (+55 은화)'; } },
+          { title: '의상실 옆 귀금속 감정소에서 내가 모은 은화를 금괴로 환전한다', desc: '자산 가치를 높이고 시세를 파악한다.', effect: '은화+75 · 눈치+6 · 체력-8', action: () => { state.silver += 75; state.wit += 6; state.hp -= 8; return '금 시세 차익을 노린 환전으로 퇴직금이 쏠쏠하게 불어났다! (+75 은화)'; } },
+          { title: '의상실 대기실 소파에서 고급 홍차를 마시며 쉰다', desc: '체력을 회복한다.', effect: '체력+18', action: () => { state.hp += 18; return '달콤한 케이크와 홍차로 체력을 보충했다.'; } }
+        ]
+      },
+      night: {
+        speaker: 'sebastian',
+        speakerLabel: '수석 집사 세바스찬 · 집무실',
+        title: '【6일차 밤】 세바스찬의 야간 회계 정산 도우미',
+        text: `세바스찬 집사가 영수증 더미에 파묻혀 관자놀이를 누르고 있다. "이번 달 저택 지출 내역이 맞지 않아 골치가 아프군요."`,
+        choices: [
+          { title: '현대인의 암산과 엑셀식 정리법으로 30분 만에 장부를 맞춰준다', desc: '세바스찬을 경악하게 만드는 K-사무직의 위엄!', effect: '집사+15 · 눈치+8 · 은화+60', special: true, action: () => { state.sebastian += 15; state.wit += 8; state.silver += 60; state.hp -= 10; return '"세상에, 이런 정리법은 처음 봅니다!" 세바스찬이 깊은 신뢰를 보냈다. (+60 은화)'; } },
+          { title: '피로 회복용 지압법을 알려주며 세바스찬의 어깨를 풀어준다', desc: '세바스찬의 호감도를 크게 올린다.', effect: '집사+14 · 체력-6', action: () => { state.sebastian += 14; state.hp -= 6; return '세바스찬이 살짝 당황하더니 진심 어린 감사를 표했다.'; } },
+          { title: '야참만 챙겨 먹고 방으로 돌아가 잔다', desc: '체력을 회복한다.', effect: '체력+22', action: () => { state.hp += 22; return '든든하게 배를 채우고 숙면했다.'; } }
+        ]
+      }
+    },
+    7: {
+      day: {
+        speaker: 'evelyn',
+        speakerLabel: '에블린 영애 · 장미 정원',
+        title: '【7일차 낮 · 제1막 마무리】 공작저 입성 일주일 기념 산책',
+        text: `어느덧 공작저에 빙의한 지 일주일이 지났다. 장미 정원을 거닐던 에블린 영애가 당신을 돌아보며 묻는다.\n"${maidName}, 솔직히 말해봐. 다른 시녀들처럼 너도 내가 무섭니?"`,
+        choices: [
+          { title: '"영애께서는 누구보다 여리고 상처받기 쉬운 분이신 걸 압니다"', desc: '진심 어린 위로로 영애의 마음속 빗장을 연다.', effect: '영애+16 · 처형위험-10 · 눈치+5', special: true, action: () => { state.evelyn += 16; state.doom -= 10; state.wit += 5; return '에블린의 붉은 눈동자가 흔들리더니 작게 미소 지었다. "…너 정말 이상한 아이구나."'; } },
+          { title: '"월급과 보너스만 제때 주신다면 세상에서 가장 존경합니다!"', desc: '솔직한 자본주의 시녀의 매력으로 영애를 웃게 만든다.', effect: '은화+85 · 영애+8', action: () => { state.silver += 85; state.evelyn += 8; return '"하! 솔직해서 마음에 들어." 영애가 호탕하게 웃으며 금화를 주었다. (+85 은화)'; } },
+          { title: '정원 벤치에서 영애와 나란히 앉아 조용히 휴식한다', desc: '체력을 회복한다.', effect: '체력+20 · 영애+5', action: () => { state.hp += 20; state.evelyn += 5; return '평화로운 오후의 바람을 맞으며 체력을 회복했다.'; } }
+        ]
+      },
+      night: {
+        speaker: 'maid',
+        speakerLabel: `${maidName} · 시녀 숙소 창가`,
+        title: '【7일차 밤】 제2막을 앞둔 결의',
+        text: `내일부터는 북부 대공 카시안이 수도에 본격적으로 모습을 드러내는 제2막이 시작된다.\n창밖의 보름달을 바라보며 다음 주 계획을 세운다.`,
+        choices: [
+          { title: '응급 지혈 붕대와 해독 약초 주머니를 미리 만들어둔다', desc: '10일차에 벌어질 북부 대공 습격 사건을 완벽히 대비한다!', effect: '눈치+10 · 처형위험-6 · 체력-6', special: true, action: () => { state.wit += 10; state.doom -= 6; state.hp -= 6; return '최고급 지혈제와 약초 주머니를 앞치마 주머니에 챙겨 넣었다!'; } },
+          { title: '지금까지 모은 퇴직금을 세어보며 환전 차익을 계산한다', desc: '자산 증식에 집중한다.', effect: '은화+60 · 눈치+4', action: () => { state.silver += 60; state.wit += 4; return '비밀 상자 속 은화가 반짝이며 마음을 든든하게 채워준다. (+60 은화)'; } },
+          { title: '2주차를 위해 일찍 잠자리에 든다', desc: '체력을 회복한다.', effect: '체력+24', action: () => { state.hp += 24; return '푹 자고 개운한 아침을 맞이할 준비를 마쳤다.'; } }
+        ]
+      }
+    }
+  };
+
+  if (DAILY_SCRIPTS[day] && DAILY_SCRIPTS[day][time]) {
+    return DAILY_SCRIPTS[day][time];
+  }
+
+  // 8일차~28일차: 매일 고유한 제목·상황·대사가 생성되는 21일치 고유 시나리오 엔진
+  const EXTENDED_DAYS = {
+    8: {
+      day: { speaker: 'cassian', speakerLabel: '북부 대공 카시안 · 수도 성문 퍼레이드', title: '【8일차 낮】 냉혈한 북부 대공의 수도 입성', text: `검은 갑옷과 망토를 두른 북부 대공 카시안의 기사단이 수도에 입성했다. 에블린 영애가 창가에서 그를 내려다보며 미간을 찌푸린다.`,
+        c1: ['영애에게 대공과 절대 얽히지 말라고 신신당부한다', '처형위험-12 · 영애+8 · 눈치+6', () => { state.doom -= 12; state.evelyn += 8; state.wit += 6; state.hp -= 8; return '영애가 고개를 끄덕이며 대공과의 불필요한 접촉을 피하기로 했다.'; }],
+        c2: ['퍼레이드 인파 속에서 대공가의 문양과 호위 병력을 관찰한다', '눈치+12 · 대공+5 · 체력-8', () => { state.wit += 12; state.cassian += 5; state.hp -= 8; return '대공의 호위 병력이 평소보다 적다는 수상한 점을 포착했다.'; }] },
+      night: { speaker: 'sebastian', speakerLabel: '수석 집사 세바스찬 · 지하 서고', title: '【8일차 밤】 공작가의 오래된 비밀 금고', text: `세바스찬 집사가 촛불을 들고 공작가 선대부터 내려온 비밀 금고의 먼지를 털어내고 있다.`,
+        c1: ['금고 정리를 도우며 숨겨진 비밀 장부의 단서를 확보한다', '집사+12 · 눈치+10 · 은화+50', () => { state.sebastian += 12; state.wit += 10; state.silver += 50; state.hp -= 10; state.flags.foundLedger = true; return '황실의 비리가 적힌 비밀 장부 사본을 발견해 세바스찬과 공유했다! (+50 은화)'; }],
+        c2: ['오래된 은식기를 닦아 고물상에 처분할 허락을 받는다', '은화+75 · 집사+5 · 체력-10', () => { state.silver += 75; state.sebastian += 5; state.hp -= 10; return '골동품 상인에게 비싼 값에 은식기를 넘겼다! (+75 은화)'; }] }
+    },
+    9: {
+      day: { speaker: 'evelyn', speakerLabel: '에블린 영애 · 티룸', title: '【9일차 낮】 황태자의 무례한 선물 반송 사건', text: `황태자궁에서 영애가 보낸 선물을 그대로 돌려보냈다. 분노로 폭발하기 직전의 에블린 영애를 진정시켜야 한다!`,
+        c1: ['"황태자 따위보다 훨씬 멋진 귀공자들이 줄을 섰습니다!"며 기분을 띄운다', '영애+14 · 처형위험-10 · 체력-8', () => { state.evelyn += 14; state.doom -= 10; state.hp -= 8; return '영애가 피식 웃으며 분노를 가라앉혔다. 폭주 이벤트 회피 성공!'; }],
+        c2: ['반송된 최고급 보석 선물을 몰래 처분해 내 퇴직금으로 돌린다', '은화+85 · 눈치+6 · 체력-8', () => { state.silver += 85; state.wit += 6; state.hp -= 8; return '영애가 버리라고 한 보석함을 야무지게 현금화했다! (+85 은화)'; }] },
+      night: { speaker: 'maid', speakerLabel: `${maidName} · 온실 앞 산책로`, title: '【9일차 밤】 온실 주변을 배회하는 수상한 그림자', text: `내일 밤이면 원작에서 북부 대공이 습격당해 온실로 피신하는 날이다. 주변 지형을 미리 익혀두자.`,
+        c1: ['온실의 비밀 뒷문과 약초 보관함 위치를 완벽히 파악해둔다', '눈치+12 · 처형위험-6 · 대공+5', () => { state.wit += 12; state.doom -= 6; state.cassian += 5; state.hp -= 6; return '내일 밤 어떤 상황이 벌어져도 대처할 수 있게 지형을 마스터했다!'; }],
+        c2: ['온실의 희귀 야생화 꽃잎을 채집해 고급 향수 원료로 판다', '은화+70 · 체력-10', () => { state.silver += 70; state.hp -= 10; return '조향사에게 희귀 꽃잎을 넘기고 두둑한 은화를 받았다! (+70 은화)'; }] }
+    },
+    10: {
+      day: { speaker: 'sebastian', speakerLabel: '수석 집사 세바스찬 · 응접실', title: '【10일차 낮】 폭풍 전야의 기묘한 정적', text: `수도 귀족들이 모두 황궁 연회에 참석한 날, 공작저에는 기묘한 정적이 흐른다. 세바스찬 집사가 오늘 밤 야간 당직을 부탁한다.`,
+        c1: ['야간 당직을 수락하고 구급 상자를 철저히 챙긴다', '집사+10 · 눈치+8 · 은화+45', () => { state.sebastian += 10; state.wit += 8; state.silver += 45; state.hp -= 6; return '당직 수당을 받고 오늘 밤 온실 순찰 준비를 마쳤다! (+45 은화)'; }],
+        c2: ['오늘 밤을 대비해 낮잠을 자며 체력을 최대한 끌어올린다', '체력+24', () => { state.hp += 24; return '컨디션을 최상으로 끌어올렸다.'; }] },
+      night: {
+        speaker: 'cassian',
+        speakerLabel: '북부 대공 카시안 · 공작저 달빛 온실',
+        title: '【10일차 밤 · 핵심 사건 2】 피 흘리는 북부 대공과의 조우',
+        text: `온실을 순찰하던 중 장미 덤불 뒤에 기대어 거친 숨을 몰아쉬는 북부 대공 카시안과 마주쳤다! 황실 암살자들에게 습격당한 것이다.\n차가운 푸른 눈동자가 당신을 꿰뚫어 본다. "…공작가의 시녀인가. 비명을 지른다면 목숨은 보장 못 한다."`,
+        choices: [
+          { title: '치마폭을 찢어 지혈하고 준비한 해독 약초를 정성껏 발라준다', desc: '원작 흑막인 북부 대공에게 확실한 생명의 빚을 지워둔다.', effect: '대공+32 · 처형위험-14 · 체력-12', special: true, action: () => { state.cassian += 32; state.doom -= 14; state.hp -= 12; state.wit += 8; state.flags.helpedDuke = true; return '카시안은 놀란 눈으로 당신의 응급처치를 받더니 대공가의 은단추를 남겼다. "이 빚은 반드시 갚지."'; } },
+          { title: '입막음 비용으로 금화 주머니를 요구한 뒤 비밀 통로를 열어준다', desc: '자본주의 시녀답게 목숨값과 퇴직금을 맞바꾼다.', effect: '은화+160 · 대공+18 · 눈치+8', special: true, action: () => { state.silver += 160; state.cassian += 18; state.wit += 8; state.flags.helpedDuke = true; return '카시안이 피식 웃으며 묵직한 금화 주머니를 던져주었다. "흥미로운 시녀군. 거래는 성립이다." (+160 은화)'; } },
+          { title: '못 본 척 조용히 뒷걸음질 쳐서 도망친다', desc: '위험한 인물과는 엮이지 않는다.', effect: '체력-4 · 눈치+5', action: () => { state.hp -= 4; state.wit += 5; return '무사히 침소로 돌아왔지만 북부 대공과의 인연은 스쳐 지나갔다.'; } }
+        ]
+      }
+    },
+    11: {
+      day: { speaker: 'cassian', speakerLabel: '북부 대공의 전령 · 공작저 후문', title: '【11일차 낮】 검은 매가 물어온 북부 대공의 서신', text: flags.helpedDuke ? `어젯밤 온실 사건 이후, 대공가의 문장이 찍힌 검은 매가 당신의 창가에 약재 상자와 편지를 내려놓았다.` : `수도 전역에 황궁 암살 소동이 났다는 호외가 뿌려지며 귀족가가 발칵 뒤집혔다.`,
+        c1: [flags.helpedDuke ? '카시안 대공에게 안부를 묻는 짧은 답신을 보낸다' : '소문의 진상을 파악해 영애에게 보고한다', flags.helpedDuke ? '대공+14 · 눈치+6' : '눈치+10 · 영애+6', () => { if (state.flags.helpedDuke) { state.cassian += 14; state.wit += 6; return '전령이 고개를 숙이며 대공 전하께서 곧 직접 뵙길 원하신다고 전했다.'; } state.wit += 10; state.evelyn += 6; return '영애가 놀라며 대공과의 마찰을 더욱 조심하게 되었다.'; }],
+        c2: ['대공가가 보낸 최고급 산삼과 약재를 상단에 비싸게 판다', '은화+90 · 체력-8', () => { state.silver += 90; state.hp -= 8; return '귀한 북부 특산 약재를 팔아 퇴직금이 크게 불어났다! (+90 은화)'; }] },
+      night: { speaker: 'sebastian', speakerLabel: '수석 집사 세바스찬 · 응접실', title: '【11일차 밤】 공작저 내부의 수상한 밀서', text: `세바스찬 집사가 하인들 사이에 황실 첩자가 숨어들었다며 비밀 조사를 의뢰했다.`,
+        c1: ['필체 대조로 첩자 시녀를 찾아내 세바스찬에게 넘긴다', '집사+15 · 처형위험-12 · 눈치+8', () => { state.sebastian += 15; state.doom -= 12; state.wit += 8; state.hp -= 10; return '세바스찬이 당신을 오른팔처럼 신뢰하기 시작했다!'; }],
+        c2: ['첩자에게 입막음 뇌물을 뜯어낸 뒤 저택에서 쫓아낸다', '은화+85 · 처형위험-6 · 체력-8', () => { state.silver += 85; state.doom -= 6; state.hp -= 8; return '첩자의 전 재산을 몰수하고 조용히 추방했다! (+85 은화)'; }] }
+    },
+    12: {
+      day: { speaker: 'evelyn', speakerLabel: '에블린 영애 · 음악실', title: '【12일차 낮】 영애의 하프 연주와 뜻밖의 칭찬', text: `오랜만에 평온한 오후, 에블린 영애가 하프를 연주하다 당신에게 차 시중과 악보 넘기기를 부탁했다.`,
+        c1: ['박자에 맞춰 완벽하게 악보를 넘기며 연주를 진심으로 찬사한다', '영애+14 · 처형위험-6 · 체력-6', () => { state.evelyn += 14; state.doom -= 6; state.hp -= 6; return '"흥, 네가 음악을 좀 아는구나." 영애의 뺨이 살짝 붉어졌다.'; }],
+        c2: ['연주회 다과 비용 정산을 도우며 잔돈을 챙긴다', '은화+65 · 집사+5 · 체력-8', () => { state.silver += 65; state.sebastian += 5; state.hp -= 8; return '깔끔한 정산으로 보너스를 받았다! (+65 은화)'; }] },
+      night: { speaker: 'cassian', speakerLabel: '북부 대공 카시안 · 저택 외곽 담장', title: '【12일차 밤】 달빛 아래 다시 나타난 흑발의 대공', text: flags.helpedDuke ? `밤산책 중 담장 너머에서 검은 망토를 두른 카시안 대공이 당신을 불렀다. "상처는 다 나았다. 네게 빚을 갚으러 왔지."` : `밤바람을 쐬러 나온 정원에서 북부 대공 카시안과 우연히 눈이 마주쳤다.`,
+        c1: ['대공과 짧은 대화를 나누며 황실의 동향을 공유한다', '대공+16 · 눈치+8 · 처형위험-6', () => { state.cassian += 16; state.wit += 8; state.doom -= 6; state.hp -= 6; return '카시안이 당신의 총명함에 깊은 인상을 받고 다음 만남을 기약했다.'; }],
+        c2: ['대공이 건넨 사례금 주머니를 감사히 받아 챙긴다', '은화+95 · 대공+8', () => { state.silver += 95; state.cassian += 8; return '"역시 솔직해서 좋군." 묵직한 금화가 손에 들어왔다! (+95 은화)'; }] }
+    },
+    13: {
+      day: { speaker: 'sebastian', speakerLabel: '수석 집사 세바스찬 · 집무실', title: '【13일차 낮】 공작가 영지 세금 보고서 검토', text: `세바스찬 집사가 북부 접경 영지의 세금 보고서를 검토하며 당신의 의견을 구했다.`,
+        c1: ['부패한 영지 관리의 횡령 흔적을 찾아내 보고한다', '집사+14 · 눈치+10 · 은화+70', () => { state.sebastian += 14; state.wit += 10; state.silver += 70; state.hp -= 10; state.flags.foundLedger = true; return '횡령금을 환수한 공로로 두둑한 포상금을 받았다! (+70 은화)'; }],
+        c2: ['영지 특산물 직거래 상단을 연결해 중개 수수료를 받는다', '은화+85 · 집사+6 · 체력-10', () => { state.silver += 85; state.sebastian += 6; state.hp -= 10; return '공작가와 상단 양쪽에서 수수료를 챙겼다! (+85 은화)'; }] },
+      night: { speaker: 'maid', speakerLabel: `${maidName} · 시녀 숙소`, title: '【13일차 밤】 황실 건국 기념 무도회 초대장 도착', text: `제2막의 끝자락! 나흘 뒤 열릴 황실 건국 기념 무도회 초대장이 공작저에 도착했다. 원작에서 영애의 드레스가 찢어지는 그 무도회다!`,
+        c1: ['최고급 금박 실과 예비 레이스 원단을 미리 구비해둔다', '눈치+12 · 처형위험-6 · 은화-15', () => { state.wit += 12; state.doom -= 6; state.silver = Math.max(0, state.silver - 15); return '비상 수선 키트를 완벽하게 구비해 두었다!'; }],
+        c2: ['무도회 시즌 귀족들의 팁 시세를 조사하며 부업을 준비한다', '은화+65 · 눈치+5', () => { state.silver += 65; state.wit += 5; return '무도회 대목 장사 준비를 마쳤다! (+65 은화)'; }] }
+    },
+    14: {
+      day: { speaker: 'evelyn', speakerLabel: '에블린 영애 · 의상실', title: '【14일차 낮 · 제2막 마무리】 무도회 야회복 가봉', text: `에블린 영애가 무도회에 입고 나갈 진홍빛 야회복을 가봉하고 있다. 눈부시게 아름답지만 정적들의 표적이 되기 딱 좋다.`,
+        c1: ['드레스 안감에 여분 레이스를 덧대어 훼손에 대비한다', '영애+12 · 처형위험-10 · 눈치+8', () => { state.evelyn += 12; state.doom -= 10; state.wit += 8; state.hp -= 8; return '겉으로 티 나지 않게 드레스 내구도를 보강해 두었다!'; }],
+        c2: ['남은 최고급 실크 자투리를 받아 소품을 만들어 판다', '은화+80 · 영애+5 · 체력-8', () => { state.silver += 80; state.evelyn += 5; state.hp -= 8; return '귀족 영애들 사이에서 유행할 손수건을 만들어 팔았다! (+80 은화)'; }] },
+      night: { speaker: 'cassian', speakerLabel: '북부 대공 카시안 · 공작저 정원', title: '【14일차 밤】 카시안 대공의 무도회 파트너 제안?', text: `밤정원에서 마주친 카시안 대공이 낮게 묻는다. "이번 황실 무도회에 너도 영애를 수행해 참석하나?"`,
+        c1: ['"네, 전하께서도 부디 무도회장의 암투를 조심하십시오"라고 답한다', '대공+15 · 처형위험-6 · 눈치+6', () => { state.cassian += 15; state.doom -= 6; state.wit += 6; return '카시안이 입꼬리를 올리며 "네가 걱정해주니 무사할 것 같군"이라 답했다.'; }],
+        c2: ['"무도회 날에도 제 본분은 퇴직금을 지키는 것입니다"라고 농담한다', '은화+75 · 대공+10', () => { state.silver += 75; state.cassian += 10; return '카시안이 웃음을 터뜨리며 무도회 경비라며 금화를 쥐여주었다! (+75 은화)'; }] }
+    },
+    15: {
+      day: { speaker: 'sebastian', speakerLabel: '수석 집사 세바스찬 · 마차 보관소', title: '【15일차 낮】 무도회 마차 및 호위 배치 점검', text: `무도회 당일 혼란을 틈탄 테러나 사고를 막기 위해 세바스찬과 함께 마차 동선을 점검한다.`,
+        c1: ['비상시 즉시 출발할 수 있는 후문 마차 대기 라인을 확보한다', '집사+12 · 처형위험-10 · 눈치+8', () => { state.sebastian += 12; state.doom -= 10; state.wit += 8; state.hp -= 8; state.flags.secretEscapeRoute = true; return '언제든 탈출할 수 있는 전용 마차 루트를 확보했다!'; }],
+        c2: ['마부들과 친분을 쌓아 수도 외곽 밀수 경매 정보를 얻는다', '은화+85 · 눈치+6 · 체력-10', () => { state.silver += 85; state.wit += 6; state.hp -= 10; return '암시장 경매에서 짭짤한 차익을 남겼다! (+85 은화)'; }] },
+      night: { speaker: 'evelyn', speakerLabel: '에블린 영애 · 침실', title: '【15일차 밤】 악녀 영애의 불안한 밤', text: `무도회가 이틀 앞으로 다가오자 에블린 영애가 잠을 이루지 못하고 서성인다.`,
+        c1: ['따뜻한 라벤더 차를 내어주고 곁에서 자장가처럼 책을 읽어준다', '영애+15 · 처형위험-8 · 체력-6', () => { state.evelyn += 15; state.doom -= 8; state.hp -= 6; return '영애가 평온하게 잠들며 당신의 소매를 꼭 쥐었다.'; }],
+        c2: ['영애가 잠든 틈을 타 밀린 바느질 부업을 마무리한다', '은화+75 · 체력-10', () => { state.silver += 75; state.hp -= 10; return '밤샘 작업으로 주머니가 두둑해졌다! (+75 은화)'; }] }
+    },
+    16: {
+      day: { speaker: 'maid', speakerLabel: `${maidName} · 의상 보관실`, title: '【16일차 낮】 드레스 보관실의 수상한 기척', text: `내일이 바로 무도회! 드레스 보관실 근처를 어슬렁거리는 정체불명의 하녀를 발견했다.`,
+        c1: ['현장에서 즉시 붙잡아 자백을 받아내고 드레스 경비를 강화한다', '눈치+14 · 처형위험-12 · 영애+8', () => { state.wit += 14; state.doom -= 12; state.evelyn += 8; state.hp -= 8; return '배후 세력의 계획을 미리 꺾어 위험도를 크게 낮췄다!'; }],
+        c2: ['자백을 받는 대가로 합의금을 받아내고 조용히 내쫓는다', '은화+95 · 눈치+8 · 체력-8', () => { state.silver += 95; state.wit += 8; state.hp -= 8; return '합의금으로 퇴직금이 대폭 상승했다! (+95 은화)'; }] },
+      night: { speaker: 'sebastian', speakerLabel: '수석 집사 세바스찬 · 응접실', title: '【16일차 밤】 세바스찬과의 무도회 전야 작전 회의', text: `세바스찬 집사가 홍차 두 잔을 내오며 내일 무도회에서의 역할 분담을 제안한다.`,
+        c1: ['세바스찬과 완벽한 신호 체계를 맞춰 위기 대응력을 극대화한다', '집사+14 · 처형위험-8 · 눈치+6', () => { state.sebastian += 14; state.doom -= 8; state.wit += 6; return '환상의 호흡을 맞춘 두 사람 앞에 두려울 것이 없다.'; }],
+        c2: ['내일 무도회 수당을 선불로 지급받기로 협상한다', '은화+85 · 집사+6', () => { state.silver += 85; state.sebastian += 6; return '세바스찬이 웃으며 선불 보너스를 지급했다! (+85 은화)'; }] }
+    },
+    17: {
+      day: {
+        speaker: 'evelyn',
+        speakerLabel: '에블린 영애 · 의상실',
+        title: '【17일차 낮 · 핵심 사건 3】 찢어진 야회복과 무도회의 함정',
+        text: `황실 건국 기념 무도회 당일! 영애의 야회복 자락이 붉은 와인으로 엉망이 되어 있다.\n"${maidName}! 당장 수습하지 못하면 우리 모두 끝장이야!"`,
+        choices: [
+          { title: '금박 레이스와 자수로 와인 얼룩을 붉은 장미 문양으로 리폼한다', desc: '[눈치 55 이상 또는 체력 45 이상] 위기를 전설의 드레스로 승화시킨다!', effect: (wit >= 55 || hp >= 45) ? '대성공! 영애+24 · 처형위험-18 · 은화+120' : '체력 소모 · 체력-20', special: true, action: () => {
+            if (state.wit >= 55 || state.hp >= 45) { state.evelyn += 24; state.doom -= 18; state.silver += 120; state.hp -= 12; state.flags.fixedDress = true; return '장미 자수로 재탄생한 드레스에 무도회장이 열광했다! (+120 은화)'; }
+            state.hp -= 20; return '간신히 수선해 무도회 시간은 맞췄다.';
+          }},
+          { title: '세바스찬 집사와 함께 배후 첩자를 현장에서 공개 망신 준다', desc: '황실 귀족들 앞에서 역공을 펼친다.', effect: '집사+20 · 눈치+12 · 처형위험-14 · 은화+80', special: true, action: () => { state.sebastian += 20; state.wit += 12; state.doom -= 14; state.silver += 80; state.flags.foundLedger = true; return '정적 가문의 음모를 폭로해 공작가의 위상을 높였다! (+80 은화)'; } },
+          { title: '영애에게 불참을 권유해 무도회 사건 자체를 회피한다', desc: '안전 제일주의 선택!', effect: '처형위험-8 · 영애-6 · 체력+12', action: () => { state.doom -= 8; state.evelyn -= 6; state.hp += 12; return '무도회 불참을 선언하고 여유롭게 휴식했다.'; } }
+        ]
+      },
+      night: {
+        speaker: 'cassian',
+        speakerLabel: '북부 대공 카시안 · 황궁 발코니',
+        title: '【17일차 밤】 무도회 발코니의 은밀한 밀회',
+        text: `연회장의 소음을 피해 나온 발코니에서 북부 대공 카시안이 샴페인 잔을 든 채 당신을 바라본다.\n"오늘 밤 가장 빛난 건 귀족 영애들이 아니라, 뒤에서 모든 판을 조율한 너더군."`,
+        choices: [
+          { title: '대공과 나란히 난간에 기대어 솔직한 속마음을 나눈다', desc: '북부 대공의 호감도를 대폭 끌어올린다.', effect: '대공+22 · 처형위험-8 · 체력-6', special: true, action: () => { state.cassian += 22; state.doom -= 8; state.hp -= 6; return '카시안이 자신의 망토를 당신의 어깨에 둘러주며 다정한 눈빛을 보냈다.'; } },
+          { title: '귀족 부인들이 흘리고 간 보석 장신구를 주워 정산한다', desc: '화려한 무도회 밤의 알짜배기 수확!', effect: '은화+110 · 눈치+6', action: () => { state.silver += 110; state.wit += 6; return '유실물 보관소 사례금과 장신구 처분으로 큰돈을 만졌다! (+110 은화)'; } }
+        ]
+      }
+    },
+    18: {
+      day: { speaker: 'evelyn', speakerLabel: '에블린 영애 · 햇살 응접실', title: '【18일차 낮】 무도회 이후 사교계의 찬사', text: `무도회 다음 날, 수도 사교계는 온통 에블린 영애의 기품과 새로운 면모에 대한 칭찬으로 가득하다.`,
+        c1: ['영애에게 이제 황태자 따위보다 더 큰 세상을 보자고 조언한다', '영애+15 · 처형위험-12 · 눈치+8', () => { state.evelyn += 15; state.doom -= 12; state.wit += 8; return '영애가 눈을 반짝이며 가문 사업과 영지 경영에 관심을 보이기 시작했다!'; }],
+        c2: ['밀려드는 사교계 선물들을 정리하며 감정 수수료를 챙긴다', '은화+95 · 체력-10', () => { state.silver += 95; state.hp -= 10; return '귀족가에서 보낸 선물 바구니 덕분에 퇴직금이 쑥쑥 자랐다! (+95 은화)'; }] },
+      night: { speaker: 'sebastian', speakerLabel: '수석 집사 세바스찬 · 서재', title: '【18일차 밤】 세바스찬의 은밀한 제안', text: `세바스찬 집사가 당신에게 작은 열쇠를 내민다. "영애께서 혹시라도 위기에 처하면, 이 금고의 비상 자금을 사용하십시오."`,
+        c1: ['"집사님과 함께라면 영애를 반드시 지켜낼 수 있을 겁니다"라고 답한다', '집사+16 · 처형위험-10', () => { state.sebastian += 16; state.doom -= 10; return '세바스찬이 깊은 신뢰의 미소를 지으며 고개를 숙였다.'; }],
+        c2: ['비상 자금 중 일부를 미리 내 퇴직금 계좌로 이체해둔다', '은화+100 · 집사+5', () => { state.silver += 100; state.sebastian += 5; return '세바스찬의 묵인 아래 비상금을 확보했다! (+100 은화)'; }] }
+    },
+    19: {
+      day: { speaker: 'cassian', speakerLabel: '북부 대공 카시안 · 공작저 응접실', title: '【19일차 낮】 북부 대공의 공식 공작저 방문', text: `카시안 대공이 공작가와의 북부 광산 협약을 핑계로 공작저를 공식 방문했다. 그의 시선은 내내 당신을 향한다.`,
+        c1: ['차 시중을 들며 대공과 영애 사이의 화기애애한 분위기를 조율한다', '대공+15 · 영애+10 · 처형위험-10', () => { state.cassian += 15; state.evelyn += 10; state.doom -= 10; state.hp -= 8; return '공작가와 북부 대공가의 동맹 분위기가 무르익어 황실도 함부로 건드리지 못하게 되었다!'; }],
+        c2: ['북부 광산 투자 정보를 귀동냥해 내 은화를 투자한다', '은화+115 · 눈치+10', () => { state.silver += 115; state.wit += 10; return '대박 투자 적중! 퇴직금이 폭발적으로 늘어났다! (+115 은화)'; }] },
+      night: { speaker: 'maid', speakerLabel: `${maidName} · 시녀 숙소`, title: '【19일차 밤】 황태자궁의 불길한 움직임 포착', text: `황태자가 파혼 선언을 준비하며 원로원 귀족들을 소집하고 있다는 첩보가 날아들었다.`,
+        c1: ['반박 증거 자료와 파혼 위자료 청구서를 미리 초안으로 작성한다', '눈치+14 · 처형위험-10 · 체력-8', () => { state.wit += 14; state.doom -= 10; state.hp -= 8; return '완벽한 법적·정치적 반격 시나리오를 준비해 두었다!'; }],
+        c2: ['국경 너머 남부 도시의 급매물 상가 계약금을 송금한다', '은화+80 · 눈치+6', () => { state.silver += 80; state.wit += 6; state.flags.secretEscapeRoute = true; return '퇴직금 건물주 엔딩에 한 걸음 더 가까워졌다! (+80 은화)'; }] }
+    },
+    20: {
+      day: { speaker: 'evelyn', speakerLabel: '에블린 영애 · 집무실', title: '【20일차 낮】 악녀에서 여공작으로의 첫걸음', text: `에블린 영애가 처음으로 아버지의 영지 서류를 직접 펼치고 당신에게 조언을 구한다.`,
+        c1: ['세바스찬과 함께 영애의 영지 경영 첫 수업을 완벽히 보좌한다', '영애+15 · 집사+10 · 처형위험-10', () => { state.evelyn += 15; state.sebastian += 10; state.doom -= 10; state.hp -= 10; return '영애가 놀라운 집중력으로 서류를 처리하며 진정한 가주로 성장하기 시작했다.'; }],
+        c2: ['경영 컨설팅 비용으로 특별 고문료를 청구한다', '은화+110 · 영애+6', () => { state.silver += 110; state.evelyn += 6; return '"네 머리는 정말 금덩이구나!" 고액의 고문료를 받았다! (+110 은화)'; }] },
+      night: { speaker: 'cassian', speakerLabel: '북부 대공 카시안 · 달빛 온실', title: '【20일차 밤】 온실에서의 재회와 약속', text: `열흘 전 피를 흘리던 바로 그 온실에서 카시안 대공이 당신을 기다리고 있었다.\n"어떤 폭풍이 불어닥쳐도 내가 네 방패가 되어주겠다."`,
+        c1: ['"전하께서 곁에 계시니 두렵지 않습니다"라며 손을 맞잡는다', '대공+18 · 처형위험-10', () => { state.cassian += 18; state.doom -= 10; return '카시안이 당신의 손등에 입을 맞추며 영원한 수호를 맹세했다.'; }],
+        c2: ['"방패도 좋지만 금화도 든든합니다"라며 웃음을 터뜨린다', '은화+100 · 대공+10', () => { state.silver += 100; state.cassian += 10; return '카시안이 미소 지으며 대공가 보석 반지를 건넸다! (+100 은화)'; }] }
+    },
+    21: {
+      day: { speaker: 'sebastian', speakerLabel: '수석 집사 세바스찬 · 중앙 홀', title: '【21일차 낮 · 제3막 마무리】 하인들의 동요 단속', text: `파혼 소문이 돌자 일부 하인들이 불안에 떨고 있다. 세바스찬과 함께 저택 분위기를 다잡아야 한다.`,
+        c1: ['하인들에게 특별 격려금을 풀고 공작가의 건재함을 선포한다', '집사+14 · 영애+10 · 처형위험-12', () => { state.sebastian += 14; state.evelyn += 10; state.doom -= 12; state.hp -= 8; return '저택의 결속력이 단단해지며 배신자가 나올 틈을 차단했다!'; }],
+        c2: ['퇴사하는 하인들의 짐을 대신 정리해주고 사례금을 받는다', '은화+95 · 체력-10', () => { state.silver += 95; state.hp -= 10; return '알뜰하게 부수입을 챙겼다! (+95 은화)'; }] },
+      night: { speaker: 'maid', speakerLabel: `${maidName} · 시녀 숙소`, title: '【21일차 밤】 최후의 제4막을 앞둔 점검', text: `이제 남은 시간은 단 일주일! 23일차 황태자의 파혼 선언과 28일차 운명의 결말을 앞두고 최종 점검을 한다.`,
+        c1: ['모든 단서와 증거 서류를 하나로 묶어 최후의 카드를 완성한다', '눈치+14 · 처형위험-10', () => { state.wit += 14; state.doom -= 10; return '어떤 엔딩이든 쟁취할 수 있을 만큼 치밀한 준비를 마쳤다!'; }],
+        c2: ['비밀 상자의 은화를 최종 정산하며 600 은화 목표를 확인한다', '은화+90', () => { state.silver += 90; return '묵직한 금화 자루가 꽉 차오르고 있다! (+90 은화)'; }] }
+    },
+    22: {
+      day: { speaker: 'evelyn', speakerLabel: '에블린 영애 · 침실', title: '【22일차 낮】 황궁 연회 소환장 도착', text: `내일 황궁 대연회장에서 황태자가 중대 발표를 하겠다는 소환장이 도착했다. 에블린 영애가 담담하게 드레스를 고른다.`,
+        c1: ['가장 기품 있고 위엄 넘치는 여왕 스타일의 드레스를 준비한다', '영애+14 · 처형위험-10 · 체력-8', () => { state.evelyn += 14; state.doom -= 10; state.hp -= 8; return '기죽지 않는 당당한 자태로 내일 연회장을 압도할 준비를 마쳤다!'; }],
+        c2: ['연회 전날 귀족들의 내기 판에 공작가 승리를 걸어 배당금을 노린다', '은화+120 · 눈치+8', () => { state.silver += 120; state.wit += 8; return '역배당을 노린 승부수가 적중할 준비를 마쳤다! (+120 은화)'; }] },
+      night: { speaker: 'sebastian', speakerLabel: '수석 집사 세바스찬 · 현관', title: '【22일차 밤】 결전 전야의 티타임', text: `세바스찬 집사가 내일 연회에 동행할 호위 기사단 명단을 최종 확인하고 있다.`,
+        c1: ['카시안 대공 측 기사단과 연계하여 연회장 외곽을 봉쇄한다', '집사+12 · 대공+10 · 처형위험-12', () => { state.sebastian += 12; state.cassian += 10; state.doom -= 12; return '황실 기사단이 함부로 움직이지 못하도록 완벽한 포위망을 구축했다!'; }],
+        c2: ['내일 비상 탈출용 마차에 내 퇴직금 가방을 미리 실어둔다', '은화+90 · 눈치+6', () => { state.silver += 90; state.wit += 6; state.flags.secretEscapeRoute = true; return '언제든 떠날 수 있는 완벽한 안전장치를 마련했다! (+90 은화)'; }] }
+    },
+    23: {
+      day: {
+        speaker: 'evelyn',
+        speakerLabel: '에블린 영애 · 황궁 연회장',
+        title: '【23일차 낮 · 핵심 클라이맥스】 황태자의 공개 파혼 선언',
+        text: `드디어 원작의 최대 분기점! 황태자가 만인이 보는 앞에서 에블린 영애에게 파혼을 선언하며 악행을 추궁하려 한다.\n에블린 영애가 당신을 돌아본다. 지금 당신의 선택이 역사를 바꾼다!`,
+        choices: [
+          { title: '에블린에게 먼저 당당히 파혼을 수용하고 막대한 위자료를 청구하라 조언한다', desc: '매달리지 않는 쿨한 여공작으로 각성시켜 단두대 루트를 박살낸다!', effect: '처형위험-25 · 영애+24 · 은화+150', special: true, action: () => { state.doom -= 25; state.evelyn += 24; state.silver += 150; state.wit += 10; return '"황태자 전하, 저 역시 이 무능한 정략혼을 파기하고자 했습니다!" 연회장이 뒤집히며 대역전극이 펼쳐졌다! (+150 은화)'; } },
+          { title: '비밀 장부와 첩자 증거를 북부 대공과 세바스찬에게 넘겨 황태자를 역공한다', desc: '황태자의 비리를 만천하에 폭로해 판세를 완전히 뒤집는다!', effect: '처형위험-24 · 대공+20 · 집사+18', special: true, action: () => { state.doom -= 24; state.cassian += 20; state.sebastian += 18; return '카시안 대공과 세바스찬이 증거를 터뜨리며 황태자가 오히려 궁지에 몰렸다!'; } },
+          { title: '혼란을 틈타 퇴직금 비상 가방을 챙겨 도주 경로를 최종 점검한다', desc: '퇴직금 엔딩을 위한 철저한 실리 추구!', effect: '은화+140 · 눈치+10', action: () => { state.silver += 140; state.wit += 10; state.flags.secretEscapeRoute = true; return '연회장이 아수라장이 된 사이 두둑한 정산금을 확보했다! (+140 은화)'; } }
+        ]
+      },
+      night: {
+        speaker: 'cassian',
+        speakerLabel: '북부 대공 카시안 · 공작저 응접실',
+        title: '【23일차 밤】 파혼 소동 이후의 승리 축배',
+        text: `연회장의 대역전극 이후, 카시안 대공과 세바스찬 집사, 그리고 에블린 영애가 한자리에 모여 당신의 기지를 칭찬하고 있다.`,
+        choices: [
+          { title: '세 사람 모두에게 감사를 돌리며 공작가의 새로운 미래를 축복한다', desc: '전원 호감도 50 이상 대통합 히든 엔딩을 향한 결정적 한 수!', effect: '영애+10 · 대공+10 · 집사+10 · 처형위험-8', special: true, action: () => { state.evelyn += 10; state.cassian += 10; state.sebastian += 10; state.doom -= 8; return '세 사람 모두가 당신을 바라보며 따뜻한 미소를 지었다.'; } },
+          { title: '오늘의 일등 공신 보너스를 정식으로 청구한다', desc: '퇴직금 600 은화 달성을 위한 확실한 수금!', effect: '은화+130 · 체력-6', action: () => { state.silver += 130; state.hp -= 6; return '세 사람 모두 흔쾌히 지갑을 열어 거액의 보너스를 안겨주었다! (+130 은화)'; } }
+        ]
+      }
+    },
+    24: {
+      day: { speaker: 'evelyn', speakerLabel: '에블린 영애 · 영지 집무실', title: '【24일차 낮】 파혼 위자료 도착과 영지 재건', text: `황실에서 막대한 파혼 위자료가 공작저로 도착했다! 에블린 영애가 위자료 상자를 보며 활짝 웃는다.`,
+        c1: ['위자료의 일부를 백성 구휼과 영지 발전에 쓰자고 제안한다', '영애+16 · 처형위험-12 · 눈치+8', () => { state.evelyn += 16; state.doom -= 12; state.wit += 8; return '성녀 같은 여공작이라는 소문이 퍼지며 처형 위험도가 급감했다!'; }],
+        c2: ['위자료 배분 명단에 내 퇴직 위로금 항목을 당당히 올린다', '은화+130 · 영애+6', () => { state.silver += 130; state.evelyn += 6; return '위자료의 몫을 당당히 챙겨 퇴직금이 넘쳐흐른다! (+130 은화)'; }] },
+      night: { speaker: 'sebastian', speakerLabel: '수석 집사 세바스찬 · 발코니', title: '【24일차 밤】 세바스찬의 진심 어린 고백', text: `밤하늘의 별빛 아래, 세바스찬 집사가 모노클을 벗고 진지한 눈빛으로 당신을 바라본다.\n"당신이 온 뒤로 이 차갑던 저택에 처음으로 온기가 돌기 시작했습니다."`,
+        c1: ['"저 역시 집사님이 곁에 계셔서 버틸 수 있었습니다"라고 화답한다', '집사+18 · 처형위험-6', () => { state.sebastian += 18; state.doom -= 6; return '세바스찬의 귀끝이 붉어지며 조심스럽게 당신의 손을 잡았다.'; }],
+        c2: ['"그럼 퇴직금 이자도 두 배로 쳐주시는 건가요?"라며 웃는다', '은화+100 · 집사+10', () => { state.silver += 100; state.sebastian += 10; return '"물론입니다, 평생 갚아드리지요." (+100 은화)'; }] }
+    },
+    25: {
+      day: { speaker: 'cassian', speakerLabel: '북부 대공 카시안 · 장미 정원', title: '【25일차 낮】 북부 대공의 청혼 전초전', text: `카시안 대공이 북부 영지의 푸른 보석 브로치를 내밀며 당신의 의중을 묻는다.\n"나흘 뒤면 수도의 일도 마무리된다. 나와 함께 북부로 가지 않겠나?"`,
+        c1: ['"전하의 곁이라면 어디든 기꺼이 함께하겠습니다"라고 미소 짓는다', '대공+20 · 처형위험-8', () => { state.cassian += 20; state.doom -= 8; return '카시안이 세상을 다 얻은 듯 환하게 웃으며 브로치를 달아주었다.'; }],
+        c2: ['"북부 영지 부동산 시세부터 알아보고 결정하겠습니다!"라고 답한다', '은화+115 · 대공+10 · 눈치+6', () => { state.silver += 115; state.cassian += 10; state.wit += 6; return '"북부 성 하나를 통째로 네 명의로 해주지." (+115 은화)'; }] },
+      night: { speaker: 'maid', speakerLabel: `${maidName} · 시녀 숙소`, title: '【25일차 밤】 남은 사흘, 나의 최종 목표 점검', text: `28일까지 이제 단 3일! 퇴직금 600 은화, 혹은 사랑하는 이들과의 미래 중 어떤 엔딩을 맞이할지 정리한다.`,
+        c1: ['부족한 호감도나 위험도를 보완하기 위해 밤샘 정리 작업을 한다', '영애+6 · 대공+6 · 집사+6 · 처형위험-8', () => { state.evelyn += 6; state.cassian += 6; state.sebastian += 6; state.doom -= 8; state.hp -= 8; return '모든 인물들과의 관계를 돈독히 다지며 위험 요소를 제거했다!'; }],
+        c2: ['남부 상가 잔금을 치르기 위해 마지막 목돈을 환전한다', '은화+110', () => { state.silver += 110; return '퇴직금 주머니가 터질 듯이 부풀어 올랐다! (+110 은화)'; }] }
+    },
+    26: {
+      day: { speaker: 'evelyn', speakerLabel: '에블린 영애 · 응접실', title: '【26일차 낮】 에블린 영애의 마지막 부탁', text: `에블린 영애가 당신에게 수석 시녀장 임명장을 내밀며 진심을 전한다.\n"네가 떠나겠다면 말리지 않겠지만… 난 네가 평생 내 곁에 있어줬으면 좋겠어."`,
+        c1: ['"영애의 곁에서 최고의 수석 시녀장이 되겠습니다!"라고 약속한다', '영애+18 · 처형위험-10', () => { state.evelyn += 18; state.doom -= 10; return '에블린이 기쁨의 눈물을 글썽이며 당신을 꼭 끌어안았다.'; }],
+        c2: ['"퇴직금만 두둑히 챙겨주시면 언제든 놀러 오겠습니다!"라고 답한다', '은화+120 · 영애+8', () => { state.silver += 120; state.evelyn += 8; return '영애가 투덜거리면서도 최고급 금화 상자를 안겨주었다! (+120 은화)'; }] },
+      night: { speaker: 'sebastian', speakerLabel: '수석 집사 세바스찬 · 집무실', title: '【26일차 밤】 공작가 비밀 장부의 최종 봉인', text: `세바스찬과 함께 황실 압박용 비밀 장부를 최종 봉인하며 26일간의 노고를 서로 격려한다.`,
+        c1: ['세바스찬과 와인 한 잔을 나누며 완벽한 공범 관계를 다진다', '집사+16 · 처형위험-8', () => { state.sebastian += 16; state.doom -= 8; return '은빛 모노클 너머로 다정한 시선이 머문다.'; }],
+        c2: ['장부 정리 수고비로 공작가 비자금 배당을 받는다', '은화+120 · 집사+6', () => { state.silver += 120; state.sebastian += 6; return '막대한 배당금이 퇴직금 계좌에 입금되었다! (+120 은화)'; }] }
+    },
+    27: {
+      day: { speaker: 'cassian', speakerLabel: '북부 대공 카시안 · 공작저 대홀', title: '【27일차 낮】 운명의 전날, 세 사람의 시선', text: `28일차 결말을 하루 앞둔 오늘, 에블린 영애와 카시안 대공, 세바스찬 집사 세 사람이 모두 당신을 중심으로 모여들었다.`,
+        c1: ['세 사람과 함께 공작저 정원에서 마지막 만찬을 준비한다', '영애+8 · 대공+8 · 집사+8 · 처형위험-10', () => { state.evelyn += 8; state.cassian += 8; state.sebastian += 8; state.doom -= 10; state.hp -= 6; return '화기애애한 만찬 속에서 모두가 당신을 아끼는 마음을 숨기지 않았다!'; }],
+        c2: ['28일차 정산일을 앞두고 모든 퇴직 수당을 현금으로 인출한다', '은화+130', () => { state.silver += 130; return '반짝이는 은화와 금화가 가득 찬 가방이 완성되었다! (+130 은화)'; }] },
+      night: { speaker: 'maid', speakerLabel: `${maidName} · 시녀 숙소`, title: '【27일차 밤】 내일이면 28일차, 운명의 여명 전야', text: `드디어 내일이면 28일간의 생존기가 막을 내린다. 오늘 밤의 마지막 선택으로 내일의 엔딩을 확정 짓자!`,
+        c1: ['황실의 마지막 감시망까지 완벽히 정리해 안전을 확정한다', '처형위험-15 · 눈치+10', () => { state.doom -= 15; state.wit += 10; return '단두대의 그림자는 완전히 사라졌다!'; }],
+        c2: ['마지막 야간 정산으로 숨겨둔 보석을 모두 현금화한다', '은화+130', () => { state.silver += 130; return '퇴직금 목표치를 여유롭게 돌파했다! (+130 은화)'; }] }
+    },
+    28: {
+      day: { speaker: 'evelyn', speakerLabel: '에블린 영애 & 주요 인물들 · 공작저 정문', title: '【28일차 낮 · 최종일】 운명의 28일째 아침', text: `원작 소설에서 에블린 영애가 단두대에 오르기로 예정되었던 바로 그 28일째 아침이 밝았다!\n하지만 당신의 활약으로 공작저의 운명은 완전히 달라져 있다.`,
+        c1: ['모두의 축복 속에 마지막 업무를 우아하게 마무리한다', '영애+10 · 대공+10 · 집사+10 · 처형위험-12', () => { state.evelyn += 10; state.cassian += 10; state.sebastian += 10; state.doom -= 12; return '공작저의 모든 이들이 당신에게 경의와 애정을 표했다!'; }],
+        c2: ['최종 퇴직금 정산서에 서명하고 두둑한 보너스를 수령한다', '은화+150 · 처형위험-10', () => { state.silver += 150; state.doom -= 10; return '역대 최고액 퇴직금 정산이 완료되었다! (+150 은화)'; }] },
+      night: { speaker: 'maid', speakerLabel: `${maidName} · 별빛 아래 공작저 정원`, title: '【28일차 밤 · 엔딩 직전】 28일간의 여정을 마치며', text: `긴장과 설렘으로 가득했던 28일간의 시녀 생활이 끝을 맺는다.\n당신이 쌓아 올린 퇴직금과 인연들이 어떤 찬란한 미래를 열어줄까?`,
+        c1: ['인연들과 함께하는 새로운 미래를 향해 발걸음을 내딛는다', '영애+5 · 대공+5 · 집사+5', () => { state.evelyn += 5; state.cassian += 5; state.sebastian += 5; return '운명의 문이 활짝 열렸다!'; }],
+        c2: ['퇴직금 가방을 꼭 쥐고 자유로운 인생을 향해 웃음 짓는다', '은화+50', () => { state.silver += 50; return '모든 준비가 끝났다! 이제 엔딩을 확인할 시간이다!'; }] }
+    }
+  };
+
+  const entry = EXTENDED_DAYS[day][time];
+  if (entry.choices) return entry; // 10, 17, 23일차 커스텀 구조
+
+  // 일반 8~28일차 3선택지(메인 2개 + 체력 회복 휴식 1개) 조립
+  const choices = [
+    {
+      title: entry.c1[0],
+      desc: '스토리 전개와 호감도·생존에 유리한 핵심 행동',
+      effect: entry.c1[1],
+      special: true,
+      action: entry.c1[2]
+    },
+    {
+      title: entry.c2[0],
+      desc: '퇴직금(은화) 목표 달성을 가속화하는 실리적 선택',
+      effect: entry.c2[1],
+      action: entry.c2[2]
+    },
+    {
+      title: '무리를 피하고 따뜻한 허브차와 함께 충분한 휴식을 취한다',
+      desc: '체력이 고갈되면 과로사 엔딩이 발생하므로 컨디션을 회복한다.',
+      effect: '체력+24 · 처형위험-2',
+      action: () => {
+        state.hp += 24;
+        state.doom -= 2;
+        return '따뜻한 허브차와 숙면으로 체력을 넉넉히 회복했다.';
+      }
+    }
+  ];
+
+  return {
+    speaker: entry.speaker,
+    speakerLabel: entry.speakerLabel,
+    title: entry.title,
+    text: entry.text,
+    choices
+  };
+}
+
+// ==========================================
+// 5. 턴 진행 및 7종 엔딩 판정
+// ==========================================
+function executeChoice(choiceObj) {
+  if (!RofanBGM.isPlaying && !window._bgmAutoStarted) {
+    window._bgmAutoStarted = true;
+    RofanBGM.start();
+  }
+
+  const msg = choiceObj.action();
+  if (choiceObj.bonusSilver) state.silver += choiceObj.bonusSilver;
+
+  state.hp = Math.max(0, Math.min(100, state.hp));
+  state.wit = Math.max(0, Math.min(100, state.wit));
+  state.doom = Math.max(0, Math.min(100, state.doom));
+  state.lastResult = msg;
+
+  // 즉시 배드엔딩 판정
+  if (state.hp <= 0) {
+    triggerEnding('overwork');
+    return;
+  }
+  if (state.doom >= 100) {
+    triggerEnding('guillotine');
+    return;
+  }
+
+  if (state.time === 'day') {
+    state.time = 'night';
+  } else {
+    state.day += 1;
+    state.time = 'day';
+  }
+
+  if (state.day > 28) {
+    evaluateFinalEnding();
+    return;
+  }
+
+  updateUI();
+}
+
+function evaluateFinalEnding() {
+  // 1. 처형 위험도 75 이상이면 배드엔딩
+  if (state.doom >= 75) {
+    triggerEnding('guillotine');
+    return;
+  }
+  // 2. [HIDDEN] 에블린·카시안·세바스찬 3인 호감도가 모두 50 이상일 때 대통합 히든 엔딩!
+  if (state.evelyn >= GOALS.haremEach && state.cassian >= GOALS.haremEach && state.sebastian >= GOALS.haremEach) {
+    triggerEnding('grand_matriarch');
+    return;
+  }
+  // 3. 개별 캐릭터 엔딩 조건 확인
+  if (state.cassian >= GOALS.cassian && state.flags.helpedDuke) {
+    triggerEnding('duke_romance');
+    return;
+  }
+  if (state.evelyn >= GOALS.evelyn && state.doom <= 45) {
+    triggerEnding('loyal_head_maid');
+    return;
+  }
+  if (state.sebastian >= GOALS.sebastian && state.flags.foundLedger) {
+    triggerEnding('butler_partner');
+    return;
+  }
+  // 4. 퇴직금 목표(600 은화) 달성 시 부자 건물주 엔딩
+  if (state.silver >= GOALS.silver) {
+    triggerEnding('rich_runaway');
+    return;
+  }
+  // 5. 그 외 생존 시 기본 퇴직금 엔딩(소박한 귀향) 또는 가장 높은 호감도 보정
+  triggerEnding('rich_runaway');
+}
+
+function triggerEnding(endingId) {
+  updateUI();
+  const end = ENDINGS.find(e => e.id === endingId) || ENDINGS[0];
+
+  const unlocked = JSON.parse(localStorage.getItem('rofan_maid_endings') || '[]');
+  if (!unlocked.includes(end.id)) {
+    unlocked.push(end.id);
+    localStorage.setItem('rofan_maid_endings', JSON.stringify(unlocked));
+  }
+
+  const badge = document.getElementById('ending-badge');
+  badge.textContent = end.badge;
+  badge.className = 'ending-badge ' + (end.type === 'hidden' ? 'ending-hidden' : end.type === 'good' ? 'ending-good' : 'ending-bad');
+
+  document.getElementById('ending-title').textContent = end.title;
+  document.getElementById('ending-desc').textContent =
+    end.desc +
+    `\n\n[최종 정산 기록]\n• 퇴직금: ${state.silver} / ${GOALS.silver} 은화 | 눈치: ${state.wit} | 처형 위험도: ${state.doom}\n• 호감도 — 에블린: ${state.evelyn} | 카시안: ${state.cassian} | 세바스찬: ${state.sebastian}`;
+
+  const pWrap = document.getElementById('ending-portraits');
+  pWrap.innerHTML = end.portraits.map(id =>
+    `<img src="${getCharPortrait(id)}" alt="${id}">`
+  ).join('');
+
+  document.getElementById('ending-modal').style.display = 'flex';
+}
+
+// ==========================================
+// 6. UI 렌더링
+// ==========================================
+function updateUI() {
+  const displayDay = Math.min(28, state.day);
+  document.getElementById('day-display').textContent = `${displayDay}일차 / 28일`;
+
+  const timePill = document.getElementById('time-display');
+  if (state.time === 'day') {
+    timePill.textContent = '☀️ 낮';
+    timePill.className = 'time-pill';
+  } else {
+    timePill.textContent = '🌙 밤';
+    timePill.className = 'time-pill night';
+  }
+
+  const actNames = {
+    1: '제1막: 폭풍 전야의 공작저',
+    2: '제2막: 북부 대공과 정계의 암투',
+    3: '제3막: 화려한 무도회의 함정',
+    4: '제4막: 파혼 선언과 최후의 선택'
+  };
+  const actNum = displayDay <= 7 ? 1 : displayDay <= 14 ? 2 : displayDay <= 21 ? 3 : 4;
+  document.getElementById('act-display').textContent = actNames[actNum];
+
+  // 초상화 & 이름
+  document.getElementById('sidebar-maid-img').src = getCharPortrait('maid');
+  document.getElementById('sidebar-maid-name').textContent = `${maidName} (전속 시녀)`;
+  document.getElementById('rel-img-evelyn').src = getCharPortrait('evelyn');
+  document.getElementById('rel-img-cassian').src = getCharPortrait('cassian');
+  document.getElementById('rel-img-sebastian').src = getCharPortrait('sebastian');
+
+  // 기본 스탯
+  document.getElementById('stat-hp-val').textContent = `${state.hp} / 100`;
+  document.getElementById('stat-hp-bar').style.width = `${state.hp}%`;
+
+  document.getElementById('stat-wit-val').textContent = `${state.wit} / 100`;
+  document.getElementById('stat-wit-bar').style.width = `${state.wit}%`;
+
+  document.getElementById('stat-doom-val').textContent = `${state.doom} / 100`;
+  document.getElementById('stat-doom-bar').style.width = `${state.doom}%`;
+
+  // 퇴직금 목표 게이지
+  const silverPct = Math.min(100, Math.round((state.silver / GOALS.silver) * 100));
+  document.getElementById('stat-silver-val').textContent = `${state.silver} / ${GOALS.silver} 은화`;
+  document.getElementById('stat-silver-bar').style.width = `${silverPct}%`;
+  document.getElementById('silver-goal-pct').textContent = `${silverPct}%`;
+  const goalStatusEl = document.getElementById('silver-goal-status');
+  if (state.silver >= GOALS.silver) {
+    goalStatusEl.textContent = '✦ 퇴직금 목표 달성 완료!';
+    goalStatusEl.className = 'goal-achieved';
+  } else {
+    goalStatusEl.textContent = `목표까지 ${GOALS.silver - state.silver} 은화 남음`;
+    goalStatusEl.className = '';
+  }
+
+  // 인물별 호감도 & 목표 게이지
+  document.getElementById('rel-evelyn').textContent = `${state.evelyn} / 목표 ${GOALS.evelyn}` + (state.evelyn >= GOALS.evelyn ? ' ✔' : '');
+  document.getElementById('bar-evelyn').style.width = `${Math.min(100, Math.round((state.evelyn / GOALS.evelyn) * 100))}%`;
+
+  document.getElementById('rel-cassian').textContent = `${state.cassian} / 목표 ${GOALS.cassian}` + (state.cassian >= GOALS.cassian ? ' ✔' : '');
+  document.getElementById('bar-cassian').style.width = `${Math.min(100, Math.round((state.cassian / GOALS.cassian) * 100))}%`;
+
+  document.getElementById('rel-sebastian').textContent = `${state.sebastian} / 목표 ${GOALS.sebastian}` + (state.sebastian >= GOALS.sebastian ? ' ✔' : '');
+  document.getElementById('bar-sebastian').style.width = `${Math.min(100, Math.round((state.sebastian / GOALS.sebastian) * 100))}%`;
+
+  // 대통합 히든 엔딩 현황
+  const over50Count = [state.evelyn >= 50, state.cassian >= 50, state.sebastian >= 50].filter(Boolean).length;
+  const haremHint = document.getElementById('harem-goal-status');
+  if (over50Count === 3) {
+    haremHint.textContent = '👑 대통합 히든 엔딩 조건 충족! (3인 모두 호감도 50↑ 달성)';
+    haremHint.style.color = '#9be7a0';
+  } else {
+    haremHint.textContent = `👑 대통합 히든 엔딩: 3인 모두 호감도 50 이상 달성 (${over50Count}/3명 달성)`;
+    haremHint.style.color = 'var(--rose-gold)';
+  }
+
+  // 단서 태그
+  const tags = ['원작 기억 보유'];
+  if (state.flags.savedTea) tags.push('🍵 독살 다과회 저지');
+  if (state.flags.helpedDuke) tags.push('🐺 북부 대공의 은인');
+  if (state.flags.foundLedger) tags.push('📒 비밀 장부 확보');
+  if (state.flags.fixedDress) tags.push('👗 전설의 드레스 수선');
+  if (state.flags.secretEscapeRoute) tags.push('🐎 도주 마차 예약');
+  document.getElementById('clue-tags').innerHTML = tags.map(t => `<span class="clue-tag">${t}</span>`).join('');
+
+  // 날짜별 고유 스토리 및 선택지 렌더링
+  const scene = getDailyStory(displayDay, state.time);
+  const romanActs = ['I', 'II', 'III', 'IV'];
+  document.getElementById('scene-chapter').textContent =
+    `CHAPTER ${romanActs[actNum - 1]} · DAY ${displayDay} · ${state.time === 'day' ? 'SUNLIT DAY' : 'MOONLIT NIGHT'}`;
+  document.getElementById('scene-portrait').src = getCharPortrait(scene.speaker);
+  document.getElementById('scene-title').textContent = scene.title;
+  document.getElementById('scene-speaker').textContent = scene.speakerLabel;
+  document.getElementById('story-text').textContent = scene.text;
+
+  const resBanner = document.getElementById('last-result');
+  if (state.lastResult) {
+    resBanner.style.display = 'block';
+    resBanner.textContent = '▶ 직전 결과: ' + state.lastResult;
+  } else {
+    resBanner.style.display = 'none';
+  }
+
+  const choicesBox = document.getElementById('choices-container');
+  choicesBox.innerHTML = '';
+  scene.choices.forEach(ch => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn' + (ch.special ? ' special-choice' : '');
+    btn.innerHTML = `
+      <div class="choice-main">
+        <div class="choice-title">${ch.special ? '✦ ' : '• '}${ch.title}</div>
+        <div class="choice-desc">${ch.desc}</div>
+      </div>
+      <div class="choice-effect">${ch.effect}</div>
+    `;
+    btn.onclick = () => executeChoice(ch);
+    choicesBox.appendChild(btn);
+  });
+}
+
+function openDexModal() {
+  const unlocked = JSON.parse(localStorage.getItem('rofan_maid_endings') || '[]');
+  const inGame = document.getElementById('game-screen').style.display === 'block';
+  const grid = document.getElementById('dex-grid');
+
+  grid.innerHTML = ENDINGS.map(e => {
+    const isOpen = unlocked.includes(e.id);
+    const isMetNow = inGame && e.checkCondition ? e.checkCondition(state) : false;
+    return `
+      <div class="dex-item ${isOpen ? 'unlocked' : ''}">
+        <div>
+          <div style="font-size:0.74rem; color:var(--gold); margin-bottom:3px;">
+            ${isOpen ? '✔ 해금 완료 · ' + e.badge : '🔒 미해금 · ' + e.badge}
+          </div>
+          <div style="font-weight:700; color:var(--gold-bright); margin-bottom:6px; font-size:0.95rem;">
+            ${e.title}
+          </div>
+          <div style="font-size:0.8rem; color:var(--text-sub); line-height:1.45; margin-bottom:8px;">
+            ${isOpen ? e.desc.split('\n')[0] : '아래 달성 조건을 만족하면 이 결말을 볼 수 있습니다.'}
+          </div>
+        </div>
+        <div class="dex-cond-box">
+          🎯 조건: ${e.conditionText}
+          ${inGame ? `<div style="margin-top:3px;" class="${isMetNow ? 'dex-status-ok' : ''}">${isMetNow ? '▶ 현재 회차 조건 충족 중!' : '▶ 현재 회차 미충족'}</div>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+  document.getElementById('dex-modal').style.display = 'flex';
+}
+
+function closeModal(id) {
+  document.getElementById(id).style.display = 'none';
+}
+
+// 초기 실행
+initGoldenDust();
+renderCastPreview();
+</script>
+</body>
+</html>
