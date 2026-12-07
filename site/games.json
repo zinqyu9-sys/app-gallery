@@ -1,21 +1,6 @@
 {
-  "updatedAt": "2026-12-07T01:16:08.004Z",
+  "updatedAt": "2026-12-07T01:19:26.444Z",
   "games": [
-    {
-      "id": "1945",
-      "studentNo": "1945",
-      "name": "",
-      "title": "여명: 1919–1945 (경성 비밀결사 기록)",
-      "description": "어둠이 깊을수록 새벽은 가까워진다 — 대한독립 비밀공작 시뮬레이션",
-      "category": "건강",
-      "file": "1945.html",
-      "driveId": "1qE1ZBHBhJ6Hbv7CwPzqhoRmEi0cGm2bG",
-      "sourceName": "30620 장하윤 -1919_1945 - 30620 ID.html",
-      "hash": "4a720e4d2fe4d087",
-      "size": 114335,
-      "addedAt": "2026-12-07T01:12:00.086Z",
-      "updatedAt": "2026-12-07T01:12:00.086Z"
-    },
     {
       "id": "21214",
       "studentNo": "30000",
@@ -439,13 +424,13 @@
     {
       "id": "30603",
       "studentNo": "30603",
-      "name": "",
+      "name": "김나윤",
       "title": "이모지 + 포스터 조각 퀴즈 배틀! 🎬🔥",
       "description": "4개의 이모지 와 확대된 포스터 조각 을 보고 6명의 영화 고수 라이벌을 제치고 1위 챔피언 에 오르세요!",
       "category": "학습",
       "file": "30603.html",
-      "driveId": "1HuCrh5XBTLnPzhhuKNaSq-9pPqqiOp36",
-      "sourceName": "30603 김나윤 이모지,포스터 일부분 퀴즈 - 배윤슬.html",
+      "driveId": "1RnxvNlZyf3tv43otC96hH2EYZhG54Zie",
+      "sourceName": "30603 김나윤 - 배윤슬.html",
       "hash": "7324813ddbca0f89",
       "size": 100935,
       "addedAt": "2026-12-07T01:16:08.004Z",
@@ -570,6 +555,21 @@
       "size": 13118,
       "addedAt": "2026-12-07T00:52:07.228Z",
       "updatedAt": "2026-12-07T00:52:07.228Z"
+    },
+    {
+      "id": "1945",
+      "studentNo": "30620",
+      "name": "장하윤",
+      "title": "여명: 1919–1945 (경성 비밀결사 기록)",
+      "description": "어둠이 깊을수록 새벽은 가까워진다 — 대한독립 비밀공작 시뮬레이션",
+      "category": "건강",
+      "file": "1945.html",
+      "driveId": "1qE1ZBHBhJ6Hbv7CwPzqhoRmEi0cGm2bG",
+      "sourceName": "30620 장하윤 - 30620 ID.html",
+      "hash": "4a720e4d2fe4d087",
+      "size": 114335,
+      "addedAt": "2026-12-07T01:12:00.086Z",
+      "updatedAt": "2026-12-07T01:12:00.086Z"
     },
     {
       "id": "30620",
