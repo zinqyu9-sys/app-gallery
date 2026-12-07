@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30603">(function(){try{var P="app:30603:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이모지 + 포스터 조각 퀴즈 배틀! 🎬🔥</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                        display: ['"Black Han Sans"', 'sans-serif'],
+                        jua: ['"Jua"', 'sans-serif'],
+                    },
+                    colors: {
+                        arena: {
+                            bg: '#080716',
+                            panel: '#121029',
+                            card: '#1a173b',
+                            gold: '#ffd60a',
+                            cyan: '#00f5d4',
+                            coral: '#ff2a6d',
+                            purple: '#7b2cbf'
+                        }
+                    },
+                    animation: {
+                        'pop-in': 'popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+                        'shake': 'shake 0.45s cubic-bezier(.36,.07,.19,.97) both',
+                        'float': 'float 3s ease-in-out infinite',
+                        'rank-up': 'rankUp 0.6s ease-out forwards',
+                        'pulse-fast': 'pulse 1.2s infinite',
+                    },
+                    keyframes: {
+                        popIn: {
+                            '0%': { transform: 'scale(0.88)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        },
+                        shake: {
+                            '10%, 90%': { transform: 'translate3d(-3px, 0, 0)' },
+                            '20%, 80%': { transform: 'translate3d(5px, 0, 0)' },
+                            '30%, 50%, 70%': { transform: 'translate3d(-7px, 0, 0)' },
+                            '40%, 60%': { transform: 'translate3d(7px, 0, 0)' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        rankUp: {
+                            '0%': { backgroundColor: 'rgba(0, 245, 212, 0.4)', transform: 'scale(1.03)' },
+                            '100%': { backgroundColor: 'rgba(255, 214, 10, 0.15)', transform: 'scale(1)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #080716;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(123, 44, 191, 0.22), transparent 35%),
+                radial-gradient(circle at 85% 80%, rgba(0, 245, 212, 0.14), transparent 35%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        .neon-gold {
+            text-shadow: 0 0 14px rgba(255, 214, 10, 0.65), 0 3px 0 #92400e;
+        }
+
+        .neon-cyan {
+            text-shadow: 0 0 12px rgba(0, 245, 212, 0.65);
+        }
+
+        .btn-3d {
+            transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.55);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.55);
+        }
+
+        /* 포스터 확대 뷰포트 스타일 */
+        .poster-viewport {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 3 / 4;
+            background: #0d0b21;
+        }
+
+        .poster-svg-wrapper {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-origin: center center;
+        }
+
+        /* 돋보기 스캔 라인 장식 */
+        .scanner-grid {
+            background-image: 
+                linear-gradient(to right, rgba(0, 245, 212, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 245, 212, 0.08) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 60;
+        }
+    </style>
+</head>
+<body class="flex flex-col justify-between antialiased">
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- 상단 배틀 아레나 헤더 -->
+    <header class="w-full py-2.5 px-4 bg-black/50 border-b border-white/10 backdrop-blur-md sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <span class="text-xl sm:text-2xl">🎬</span>
+                <span class="font-display text-base sm:text-xl text-arena-gold tracking-wide">EMOJI + POSTER BATTLE</span>
+                <span class="hidden md:inline-block px-2.5 py-0.5 rounded-full bg-arena-cyan/15 border border-arena-cyan/40 text-arena-cyan font-jua text-xs">
+                    2025~2026 최신작 아레나
+                </span>
+            </div>
+            <div class="flex items-center gap-3">
+                <button id="sound-toggle" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-jua flex items-center gap-1.5 cursor-pointer transition-colors" title="효과음 켜기/끄기">
+                    <span id="sound-icon">🔊</span>
+                    <span id="sound-label" class="hidden sm:inline">효과음 ON</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 컨텐츠 래퍼 -->
+    <main class="flex-grow flex items-center justify-center p-3 sm:p-5 md:p-6">
+        <div class="w-full max-w-6xl mx-auto">
+
+            <!-- ================= 1. 인트로 & 닉네임 입장 화면 ================= -->
+            <section id="intro-screen" class="max-w-2xl mx-auto text-center space-y-6 py-4 animate-pop-in">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-arena-coral/20 border border-arena-coral text-arena-coral font-jua text-sm sm:text-base shadow-lg">
+                    <span>🔥 실시간 7인 배틀 로얄 · 2025~2026 인기 영화 총출동</span>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="text-5xl sm:text-7xl animate-float inline-block">🔍🎞️🍿</div>
+                    <h1 class="font-display text-4xl sm:text-6xl text-arena-gold neon-gold leading-tight">
+                        이모지 + 포스터 조각<br>퀴즈 배틀!
+                    </h1>
+                    <p class="font-jua text-slate-300 text-base sm:text-xl max-w-lg mx-auto leading-relaxed">
+                        <span class="text-arena-cyan">4개의 이모지</span>와 <span class="text-arena-gold">확대된 포스터 조각</span>을 보고<br>
+                        6명의 영화 고수 라이벌을 제치고 <span class="text-arena-coral">1위 챔피언</span>에 오르세요!
+                    </p>
+                </div>
+
+                <!-- 플레이어 참가 등록 카드 -->
+                <div class="bg-arena-panel/95 border-2 border-purple-500/40 rounded-3xl p-5 sm:p-7 shadow-2xl space-y-5 text-left">
+                    <div>
+                        <label for="player-name-input" class="block font-jua text-arena-cyan text-base sm:text-lg mb-2">
+                            🏷️ 배틀 닉네임 입력
+                        </label>
+                        <input id="player-name-input" type="text" maxlength="10" value="도전자" placeholder="닉네임을 입력하세요 (최대 10자)" class="w-full px-4 py-3.5 rounded-2xl bg-slate-950 border-2 border-white/20 focus:border-arena-gold focus:outline-none text-white font-jua text-lg sm:text-xl">
+                    </div>
+
+                    <!-- 출전 라이벌 미리보기 -->
+                    <div class="bg-black/40 rounded-2xl p-4 border border-white/10 space-y-2.5">
+                        <div class="flex items-center justify-between text-xs sm:text-sm font-jua text-slate-400">
+                            <span>⚔️ 오늘의 배틀 상대 (AI 라이벌 6명)</span>
+                            <span class="text-arena-gold">총 10라운드 진행</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 text-xs sm:text-sm font-jua">
+                            <span class="px-2.5 py-1 rounded-lg bg-white/10 text-amber-300">🍿 팝콘마스터</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/10 text-cyan-300">👑 시네마킹</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/10 text-orange-300">🦊 닉주디팬</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/10 text-emerald-300">⚔️ 탄지로</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/10 text-yellow-200">🤠 우디보안관</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/10 text-pink-300">🐹 치이카와덕후</span>
+                        </div>
+                    </div>
+
+                    <!-- 게임 규칙 요약 -->
+                    <div class="grid grid-cols-3 gap-2 text-center font-jua text-xs sm:text-sm pt-1">
+                        <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
+                            <div class="text-lg mb-0.5">🔍</div>
+                            <div class="text-slate-200">시야 넓히기</div>
+                            <div class="text-[11px] text-slate-400">줌아웃 시 -30점</div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
+                            <div class="text-lg mb-0.5">⚡</div>
+                            <div class="text-slate-200">스피드 정답</div>
+                            <div class="text-[11px] text-slate-400">빠를수록 고득점</div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
+                            <div class="text-lg mb-0.5">⌨️</div>
+                            <div class="text-slate-200">단축키 지원</div>
+                            <div class="text-[11px] text-slate-400">숫자 1~4번 키</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="start-btn" type="button" class="btn-3d w-full sm:w-auto px-12 py-4 rounded-2xl bg-gradient-to-r from-arena-gold via-amber-300 to-arena-gold text-slate-950 font-display text-2xl sm:text-3xl tracking-wide hover:brightness-105 cursor-pointer">
+                    배틀 아레나 입장! 🚀
+                </button>
+            </section>
+
+            <!-- ================= 2. 메인 퀴즈 + 실시간 랭킹 배틀 화면 ================= -->
+            <section id="game-screen" class="hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
+
+                    <!-- [좌측 8컬럼] 퀴즈 & 포스터 조각 메인 아레나 -->
+                    <div class="lg:col-span-8 space-y-4">
+                        
+                        <!-- 상단 라운드 / 타이머 / 콤보 바 -->
+                        <div class="bg-arena-panel border-2 border-white/15 rounded-2xl p-3.5 sm:px-5 space-y-2.5 shadow-xl">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2.5 sm:gap-3">
+                                    <span class="px-3 py-1 rounded-xl bg-purple-900/90 border border-purple-400/40 font-jua text-sm sm:text-base text-arena-cyan">
+                                        ROUND <span id="round-now" class="text-white text-lg">1</span>/<span id="round-total">10</span>
+                                    </span>
+                                    <span id="combo-badge" class="hidden px-2.5 py-1 rounded-xl bg-gradient-to-r from-arena-coral to-orange-500 text-white font-display text-xs sm:text-sm animate-bounce">
+                                        🔥 <span id="combo-num">2</span> COMBO
+                                    </span>
+                                </div>
+
+                                <div class="flex items-center gap-3">
+                                    <div class="text-right">
+                                        <span class="text-[11px] text-slate-400 font-jua mr-1.5">내 순위</span>
+                                        <span id="my-top-rank" class="font-display text-xl sm:text-2xl text-arena-cyan">7위</span>
+                                    </div>
+                                    <div class="h-6 w-px bg-white/15"></div>
+                                    <div class="text-right">
+                                        <span class="text-[11px] text-slate-400 font-jua mr-1.5">내 점수</span>
+                                        <span id="my-top-score" class="font-display text-xl sm:text-2xl text-arena-gold">0</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 15초 제한시간 타이머 게이지 -->
+                            <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden border border-white/10">
+                                <div id="timer-bar" class="h-full bg-gradient-to-r from-arena-cyan via-arena-gold to-arena-coral transition-all duration-100 ease-linear" style="width: 100%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- 하이브리드 힌트 스테이지 (좌: 포스터 조각 확대 / 우: 이모지 힌트 + 줌 컨트롤) -->
+                        <div id="stage-card" class="bg-arena-card/95 border-2 border-purple-500/40 rounded-3xl p-4 sm:p-6 shadow-2xl">
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-6 items-center">
+                                
+                                <!-- 포스터 확대 창 (5컬럼) -->
+                                <div class="sm:col-span-5 flex flex-col items-center">
+                                    <div class="w-full max-w-[230px] sm:max-w-none poster-viewport rounded-2xl border-4 border-arena-gold/80 shadow-[0_0_25px_rgba(255,214,10,0.25)]">
+                                        <!-- SVG 포스터가 렌더링되는 줌 컨테이너 -->
+                                        <div id="poster-zoom-target" class="poster-svg-wrapper"></div>
+                                        
+                                        <!-- 확대 배율 뱃지 -->
+                                        <div id="zoom-level-badge" class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-black/80 border border-arena-cyan/50 text-arena-cyan font-jua text-xs backdrop-blur-sm">
+                                            🔍 확대 320%
+                                        </div>
+
+                                        <!-- 정답 공개 시 전체 포스터 배너 -->
+                                        <div id="poster-revealed-badge" class="hidden absolute bottom-2.5 inset-x-2.5 py-1 px-2 rounded-lg bg-arena-gold text-slate-950 font-display text-center text-xs sm:text-sm shadow-lg">
+                                            ✨ FULL POSTER UNLOCKED
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 이모지 힌트 & 시야 넓히기 컨트롤 (7컬럼) -->
+                                <div class="sm:col-span-7 flex flex-col justify-between space-y-4 text-center sm:text-left">
+                                    <div class="space-y-2">
+                                        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                                            <span id="movie-tag-year" class="px-3 py-0.5 rounded-full bg-arena-cyan/15 border border-arena-cyan/40 text-arena-cyan font-jua text-xs sm:text-sm">
+                                                2025년 화제작
+                                            </span>
+                                            <span id="movie-tag-genre" class="px-3 py-0.5 rounded-full bg-pink-500/15 border border-pink-400/40 text-pink-300 font-jua text-xs sm:text-sm">
+                                                애니메이션
+                                            </span>
+                                        </div>
+                                        <h2 class="font-jua text-slate-300 text-sm sm:text-base">
+                                            이모지와 포스터 조각이 가리키는 영화는?
+                                        </h2>
+                                    </div>
+
+                                    <!-- 4개 이모지 박스 -->
+                                    <div class="scanner-grid bg-slate-950/90 border-2 border-white/15 rounded-2xl py-4 px-3 text-center shadow-inner">
+                                        <div id="emoji-clue" class="text-4xl sm:text-5xl tracking-widest drop-shadow-md">
+                                            🦊 🐰 🐍 🏙️
+                                        </div>
+                                    </div>
+
+                                    <!-- 포스터 시야 넓히기(줌아웃) 버튼 & 한줄 힌트 -->
+                                    <div class="space-y-2.5">
+                                        <div class="flex flex-col sm:flex-row gap-2">
+                                            <button id="zoom-out-btn" type="button" class="btn-3d flex-1 py-2.5 px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 border border-indigo-300/40 text-white font-jua text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer">
+                                                <span>🔭</span>
+                                                <span id="zoom-btn-text">포스터 시야 넓히기 (-30점)</span>
+                                            </button>
+                                            <button id="story-hint-btn" type="button" class="btn-3d py-2.5 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/15 text-amber-300 font-jua text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer">
+                                                <span>💡</span>
+                                                <span>줄거리 힌트 (-20점)</span>
+                                            </button>
+                                        </div>
+                                        <p id="story-hint-text" class="hidden bg-black/50 border border-amber-400/30 rounded-xl p-2.5 font-jua text-xs sm:text-sm text-amber-200 animate-pop-in">
+                                            힌트 내용이 여기에 표시됩니다.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4지선다 객관식 선지 영역 (1~4번) -->
+                        <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <!-- JS로 4개 선지 버튼 생성 -->
+                        </div>
+
+                        <!-- 정답/오답 피드백 및 다음 라운드 버튼 -->
+                        <div id="round-feedback" class="hidden rounded-2xl p-4 sm:p-5 border-2 flex flex-col sm:flex-row items-center justify-between gap-4 animate-pop-in shadow-2xl">
+                            <div class="flex items-center gap-3 text-center sm:text-left">
+                                <span id="fb-emoji" class="text-3xl sm:text-4xl">🎉</span>
+                                <div>
+                                    <h3 id="fb-title" class="font-display text-xl sm:text-2xl">정답입니다! (+145점)</h3>
+                                    <p id="fb-subtitle" class="font-jua text-xs sm:text-sm text-slate-200 mt-0.5">영화 한줄 설명</p>
+                                </div>
+                            </div>
+                            <button id="next-round-btn" type="button" class="btn-3d w-full sm:w-auto px-6 py-3 rounded-xl bg-arena-gold text-slate-950 font-display text-lg shrink-0 cursor-pointer">
+                                다음 배틀 ▶
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- [우측 4컬럼] 실시간 랭킹 배틀 보드 (Leaderboard Battle) -->
+                    <aside class="lg:col-span-4 bg-arena-panel/95 border-2 border-arena-cyan/30 rounded-3xl p-4 sm:p-5 shadow-2xl space-y-3.5">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xl">🏆</span>
+                                <h2 class="font-display text-lg sm:text-xl text-arena-cyan tracking-wide">실시간 배틀 순위</h2>
+                            </div>
+                            <span class="px-2 py-0.5 rounded-md bg-arena-coral/20 text-arena-coral font-jua text-xs animate-pulse-fast">
+                                LIVE
+                            </span>
+                        </div>
+
+                        <!-- 7명 참가자 순위 리스트 -->
+                        <ul id="leaderboard-list" class="space-y-2">
+                            <!-- JS로 실시간 정렬 렌더링 -->
+                        </ul>
+
+                        <div class="pt-2 border-t border-white/10 text-center font-jua text-xs text-slate-400">
+                            💡 라이벌들도 매 라운드 문제를 풀며 점수를 획득합니다!
+                        </div>
+                    </aside>
+
+                </div>
+            </section>
+
+            <!-- ================= 3. 최종 시상대 & 배틀 결과 화면 ================= -->
+            <section id="result-screen" class="hidden max-w-3xl mx-auto space-y-6 py-2 animate-pop-in">
+                
+                <!-- 최종 결과 메인 카드 -->
+                <div class="bg-arena-panel border-4 border-arena-gold rounded-3xl p-6 sm:p-8 shadow-[0_0_45px_rgba(255,214,10,0.22)] text-center space-y-6">
+                    <div class="inline-block px-4 py-1 rounded-full bg-arena-gold/20 border border-arena-gold text-arena-gold font-jua text-sm">
+                        🎬 FINAL BATTLE CHAMPIONSHIP
+                    </div>
+
+                    <div class="space-y-2">
+                        <div id="final-medal" class="text-6xl sm:text-7xl animate-float inline-block">🏆</div>
+                        <h2 id="final-rank-headline" class="font-display text-3xl sm:text-5xl text-arena-gold neon-gold">
+                            최종 1위! 시네마 챔피언!
+                        </h2>
+                        <p id="final-rank-desc" class="font-jua text-slate-300 text-sm sm:text-base max-w-md mx-auto">
+                            압도적인 눈썰미와 스피드로 모든 라이벌을 제압했습니다!
+                        </p>
+                    </div>
+
+                    <!-- 1·2·3위 시상대 (Podium) -->
+                    <div id="podium-container" class="grid grid-cols-3 gap-2 sm:gap-4 items-end pt-4 pb-2 max-w-lg mx-auto">
+                        <!-- JS로 2위 - 1위 - 3위 시상대 생성 -->
+                    </div>
+
+                    <!-- 내 스탯 요약 -->
+                    <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+                        <div class="bg-slate-950/80 border border-white/10 rounded-2xl p-3">
+                            <div class="text-xs text-slate-400 font-jua">내 최종 점수</div>
+                            <div id="res-score" class="font-display text-2xl sm:text-3xl text-arena-gold mt-1">1,120</div>
+                        </div>
+                        <div class="bg-slate-950/80 border border-white/10 rounded-2xl p-3">
+                            <div class="text-xs text-slate-400 font-jua">정답 개수</div>
+                            <div id="res-correct" class="font-display text-2xl sm:text-3xl text-arena-cyan mt-1">9 / 10</div>
+                        </div>
+                        <div class="bg-slate-950/80 border border-white/10 rounded-2xl p-3">
+                            <div class="text-xs text-slate-400 font-jua">최대 콤보</div>
+                            <div id="res-combo" class="font-display text-2xl sm:text-3xl text-arena-coral mt-1">6 COMBO</div>
+                        </div>
+                    </div>
+
+                    <!-- 전체 7인 최종 순위표 -->
+                    <div class="text-left space-y-2.5 pt-2 border-t border-white/10">
+                        <h3 class="font-jua text-sm sm:text-base text-arena-cyan">📊 전체 배틀 최종 순위표</h3>
+                        <ul id="final-leaderboard" class="space-y-1.5">
+                            <!-- JS 렌더링 -->
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 하단 재도전 & 결과 공유 버튼 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <button id="restart-btn" type="button" class="btn-3d py-4 px-6 rounded-2xl bg-purple-600 hover:bg-purple-500 text-white font-display text-xl flex items-center justify-center gap-2 cursor-pointer">
+                        <span>🔄</span>
+                        <span>새 배틀 시작하기</span>
+                    </button>
+                    <button id="share-btn" type="button" class="btn-3d py-4 px-6 rounded-2xl bg-arena-gold hover:brightness-105 text-slate-950 font-display text-xl flex items-center justify-center gap-2 cursor-pointer">
+                        <span>📋</span>
+                        <span>순위 결과 복사해서 자랑하기</span>
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- 순위 역전 & 알림 토스트 -->
+    <div id="battle-toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4 w-[92%] max-w-md">
+        <div class="bg-slate-950/95 border-2 border-arena-cyan text-white px-5 py-3.5 rounded-2xl shadow-[0_0_25px_rgba(0,245,212,0.45)] flex items-center justify-center gap-3 font-jua text-sm sm:text-base text-center">
+            <span id="toast-icon" class="text-2xl">🔥</span>
+            <span id="toast-text">3위 돌파! 시네마킹 추월!</span>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * 1. 최신 인기 영화 14편 데이터 + 고퀄리티 커스텀 SVG 포스터 아트 + 크롭 포커스 좌표
+         */
+        const MOVIES_DATA = [
+            {
+                id: 'zootopia2',
+                title: '주토피아 2',
+                year: '2025년 화제작',
+                genre: '디즈니 애니',
+                emojis: '🦊 🐰 🐍 🏙️',
+                hint: '경찰 콤비 주디와 닉이 정체불명의 파충류 게리를 추적하는 미스터리 어드벤처!',
+                distractors: ['주토피아', '배드 가이즈 2', '씽 2게더', '마이펫의 이중생활 2'],
+                cropFocus: { x: 52, y: 42 },
+                svg: `
+                    <svg viewBox="0 0 300 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="zooSky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#0ea5e9"/>
+                                <stop offset="60%" stop-color="#38bdf8"/>
+                                <stop offset="100%" stop-color="#fde047"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="300" height="400" fill="url(#zooSky)"/>
+                        <!-- 도시 스카이라인 -->
+                        <rect x="15" y="130" width="45" height="200" rx="4" fill="#0369a1" opacity="0.7"/>
+                        <rect x="70" y="90" width="55" height="240" rx="6" fill="#0284c7" opacity="0.8"/>
+                        <rect x="180" y="105" width="50" height="225" rx="6" fill="#0284c7" opacity="0.75"/>
+                        <rect x="240" y="140" width="45" height="190" rx="4" fill="#0369a1" opacity="0.7"/>
+                        <!-- 야자수 실루엣 -->
+                        <circle cx="40" cy="240" r="32" fill="#16a34a"/>
+                        <circle cx="265" cy="235" r="35" fill="#15803d"/>
+                        <!-- 뱀(게리) 꼬리 실루엣 -->
+                        <path d="M220 290 Q260 240 230 190 Q200 150 245 125" stroke="#10b981" stroke-width="18" fill="none" stroke-linecap="round"/>
+                        <circle cx="248" cy="122" r="11" fill="#059669"/>
+                        <circle cx="251" cy="119" r="3" fill="#fef08a"/>
+                        <!-- 닉(여우) 실루엣 -->
+                        <polygon points="75,210 60,150 100,190" fill="#ea580c"/>
+                        <polygon points="135,210 150,150 110,190" fill="#ea580c"/>
+                        <circle cx="105" cy="230" r="42" fill="#f97316"/>
+                        <ellipse cx="105" cy="244" rx="28" ry="20" fill="#fed7aa"/>
+                        <circle cx="92" cy="222" r="5" fill="#1e293b"/>
+                        <circle cx="118" cy="222" r="5" fill="#1e293b"/>
+                        <ellipse cx="105" cy="236" rx="7" ry="5" fill="#1e293b"/>
+                        <!-- 주디(토끼) 긴 귀와 얼굴 -->
+                        <ellipse cx="178" cy="145" rx="13" ry="52" transform="rotate(-12 178 145)" fill="#94a3b8"/>
+                        <ellipse cx="178" cy="145" rx="6" ry="40" transform="rotate(-12 178 145)" fill="#f472b6"/>
+                        <ellipse cx="212" cy="145" rx="13" ry="52" transform="rotate(12 212 145)" fill="#94a3b8"/>
+                        <ellipse cx="212" cy="145" rx="6" ry="40" transform="rotate(12 212 145)" fill="#f472b6"/>
+                        <circle cx="195" cy="235" r="36" fill="#cbd5e1"/>
+                        <circle cx="183" cy="228" r="6" fill="#7c3aed"/>
+                        <circle cx="207" cy="228" r="6" fill="#7c3aed"/>
+                        <polygon points="190,240 200,240 195,246" fill="#f43f5e"/>
+                        <!-- 경찰 배지 -->
+                        <polygon points="150,295 162,302 158,316 142,316 138,302" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+                        <!-- 하단 타이틀 바 -->
+                        <rect x="20" y="335" width="260" height="46" rx="12" fill="#0f172a" opacity="0.9"/>
+                        <text x="150" y="365" text-anchor="middle" fill="#facc15" font-family="Black Han Sans, sans-serif" font-size="26">ZOOTOPIA 2</text>
+                    </svg>
+                `
+            },
+            {
+                id: 'chiikawa',
+                title: '극장판 치이카와: 인어 섬의 비밀',
+                year: '2026년 화제의 극장판',
+                genre: '인기 캐릭터 애니',
+                emojis: '🐹 🧜‍♀️ 🏝️ ✨',
+                hint: '치이카와, 하치와레, 우사기가 수상한 초대장을 받고 인어가 사는 남쪽 섬으로 떠난다!',
+                distractors: ['극장판 스미코구라시', '극장판 포켓몬스터', '극장판 짱구는 못말려', '극장판 산리오 캐릭터즈'],
+                cropFocus: { x: 48, y: 46 },
+                svg: `
+                    <svg viewBox="0 0 300 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="islandSea" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#bae6fd"/>
+                                <stop offset="55%" stop-color="#38bdf8"/>
+                                <stop offset="100%" stop-color="#2dd4bf"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="300" height="400" fill="url(#islandSea)"/>
+                        <!-- 반짝이는 햇살과 별 -->
+                        <circle cx="245" cy="65" r="28" fill="#fef08a"/>
+                        <path d="M50 70 L55 85 L70 90 L55 95 L50 110 L45 95 L30 90 L45 85 Z" fill="#ffffff"/>
+                        <path d="M210 130 L213 140 L223 143 L213 146 L210 156 L207 146 L197 143 L207 140 Z" fill="#fef08a"/>
+                        <!-- 모래섬 & 인어 꼬리 -->
+                        <ellipse cx="150" cy="340" rx="170" ry="75" fill="#fde68a"/>
+                        <path d="M215 265 Q255 245 265 215 Q240 215 235 230 Q220 210 205 225 Z" fill="#f472b6"/>
+                        <!-- 하치와레 (파란 귀 고양이) -->
+                        <polygon points="62,185 52,148 85,172" fill="#38bdf8"/>
+                        <polygon points="118,185 128,148 95,172" fill="#38bdf8"/>
+                        <circle cx="90" cy="205" r="36" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                        <path d="M58 190 Q90 175 122 190 L115 173 L65 173 Z" fill="#38bdf8"/>
+                        <circle cx="78" cy="204" r="4" fill="#1e293b"/>
+                        <circle cx="102" cy="204" r="4" fill="#1e293b"/>
+                        <!-- 치이카와 (하얀 햄스터) -->
+                        <circle cx="128" cy="195" r="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                        <circle cx="182" cy="195" r="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                        <circle cx="155" cy="228" r="42" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                        <circle cx="141" cy="223" r="4.5" fill="#1e293b"/>
+                        <circle cx="169" cy="223" r="4.5" fill="#1e293b"/>
+                        <ellipse cx="133" cy="233" rx="6" ry="3.5" fill="#fda4af"/>
+                        <ellipse cx="177" cy="233" rx="6" ry="3.5" fill="#fda4af"/>
+                        <path d="M148 235 Q155 242 162 235" stroke="#1e293b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                        <!-- 우사기 (노란 토끼 귀) -->
+                        <ellipse cx="205" cy="145" rx="9" ry="36" fill="#fef08a" stroke="#eab308" stroke-width="2"/>
+                        <ellipse cx="231" cy="145" rx="9" ry="36" fill="#fef08a" stroke="#eab308" stroke-width="2"/>
+                        <circle cx="218" cy="205" r="35" fill="#fef08a" stroke="#eab308" stroke-width="2"/>
+                        <circle cx="206" cy="202" r="4" fill="#1e293b"/>
+                        <circle cx="230" cy="202" r="4" fill="#1e293b"/>
+                        <!-- 하단 타이틀 -->
+                        <rect x="25" y="335" width="250" height="44" rx="22" fill="#ec4899"/>
+                        <text x="150" y="363" text-anchor="middle" fill="#ffffff" font-family="Jua, sans-serif" font-size="21">치이카와: 인어 섬의 비밀</text>
+                    </svg>
+                `
+            },
+            {
+                id: 'toystory5',
+                title: '토이 스토리 5',
+                year: '2026년 개봉 최신작',
+                genre: '픽사 애니메이션',
+                emojis: '🤠 🚀 📱 🧸',
+                hint: '우디와 버즈, 장난감 친구들이 아이들의 마음을 빼앗은 최첨단 스마트 태블릿과 맞붙는다!',
+                distractors: ['토이 스토리 4', '버즈 라이트이어', '주먹왕 랄프 2', '몬스터 대학교'],
+                cropFocus: { x: 50, y: 45 },
+                svg: `
+                    <svg viewBox="0 0 300 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <!-- 앤디 방 구름 벽지 -->
+                        <rect width="300" height="400" fill="#38bdf8"/>
+                        <g fill="#ffffff" opacity="0.85">
+                            <circle cx="55" cy="65" r="18"/><circle cx="75" cy="65" r="22"/><circle cx="95" cy="65" r="16"/>
+                            <circle cx="210" cy="95" r="18"/><circle cx="230" cy="95" r="22"/><circle cx="250" cy="95" r="16"/>
+                            <circle cx="45" cy="210" r="16"/><circle cx="65" cy="210" r="20"/><circle cx="85" cy="210" r="15"/>
+                        </g>
+                        <!-- 스마트 태블릿 (새로운 라이벌) -->
+                        <rect x="165" y="135" width="105" height="145" rx="14" fill="#1e293b" stroke="#94a3b8" stroke-width="4"/>
+                        <rect x="174" y="147" width="87" height="118" rx="6" fill="#06b6d4"/>
+                        <circle cx="202" cy="195" r="9" fill="#ffffff"/>
+                        <circle cx="233" cy="195" r="9" fill="#ffffff"/>
+                        <circle cx="202" cy="195" r="4" fill="#0f172a"/>
+                        <circle cx="233" cy="195" r="4" fill="#0f172a"/>
+                        <path d="M202 222 Q217 235 233 222" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        <!-- 우디 카우보이 모자 & 체크셔츠 -->
+                        <ellipse cx="95" cy="158" rx="62" ry="18" fill="#92400e"/>
+                        <path d="M58 158 Q95 105 132 158 Z" fill="#b45309"/>
+                        <rect x="58" y="146" width="74" height="8" fill="#fef08a"/>
+                        <circle cx="95" cy="192" r="34" fill="#fed7aa"/>
+                        <rect x="55" y="226" width="80" height="85" rx="14" fill="#facc15"/>
+                        <path d="M55 245 H135 M55 268 H135 M78 226 V310 M112 226 V310" stroke="#ef4444" stroke-width="3"/>
+                        <!-- 보안관 별 배지 -->
+                        <polygon points="75,242 79,250 88,251 81,257 83,266 75,261 67,266 69,257 62,251 71,250" fill="#fde047" stroke="#ca8a04" stroke-width="1.5"/>
+                        <!-- 버즈 녹색/보라 우주복 힌트 -->
+                        <rect x="115" y="265" width="75" height="55" rx="16" fill="#ffffff" stroke="#22c55e" stroke-width="5"/>
+                        <circle cx="140" cy="288" r="7" fill="#ef4444"/>
+                        <circle cx="162" cy="288" r="7" fill="#3b82f6"/>
+                        <!-- 타이틀 -->
+                        <rect x="28" y="332" width="244" height="48" rx="12" fill="#dc2626" stroke="#facc15" stroke-width="3"/>
+                        <text x="150" y="364" text-anchor="middle" fill="#facc15" font-family="Black Han Sans, sans-serif" font-size="28">TOY STORY 5</text>
+                    </svg>
+                `
+            },
+            {
+                id: 'mariogalaxy',
+                title: '슈퍼 마리오 갤럭시',
+                year: '2026년 인기 애니메이션',
+                genre: '어드벤처 애니',
+                emojis: '🍄 ⭐ 🪐 👑',
+                hint: '버섯 왕국을 넘어 광활한 우주의 별들을 여행하며 로젤리나와 함께 쿠파에 맞서는 마리오!',
+                distractors: ['슈퍼 마리오 브라더스', '수퍼 소닉 3', '라쳇 앤 클랭크', '갤럭시 가디언즈'],
+                cropFocus: { x: 46, y: 40 },
+                svg: `
+                    <svg viewBox="0 0 300 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="galaxyBg" cx="50%" cy="40%" r="70%">
+                                <stop offset="0%" stop-color="#312e81"/>
+                                <stop offset="60%" stop-color="#1e1b4b"/>
+                                <stop offset="100%" stop-color="#090d16"/>
+                            </radialGradient>
+                        </defs>
+                        <rect width="300" height="400" fill="url(#galaxyBg)"/>
+                        <!-- 은하수 별빛 -->
+                        <circle cx="45" cy="55" r="3" fill="#ffffff"/><circle cx="255" cy="70" r="4" fill="#fde047"/>
+                        <circle cx="80" cy="140" r="2.5" fill="#38bdf8"/><circle cx="230" cy="165" r="3" fill="#ffffff"/>
+                        <!-- 토성 모양 행성 -->
+                        <circle cx="235" cy="110" r="28" fill="#38bdf8"/>
+                        <ellipse cx="235" cy="110" rx="52" ry="12" transform="rotate(-20 235 110)" fill="none" stroke="#fde047" stroke-width="5"/>
+                        <!-- 슈퍼스타 (치코) -->
+                        <polygon points="75,90 85,112 110,115 92,132 97,156 75,144 53,156 58,132 40,115 65,112" fill="#facc15" stroke="#fef08a" stroke-width="2"/>
+                        <ellipse cx="69" cy="122" rx="3" ry="6" fill="#0f172a"/>
+                        <ellipse cx="81" cy="122" rx="3" ry="6" fill="#0f172a"/>
+                        <!-- 마리오 빨간 모자 & 콧수염 -->
+                        <path d="M85 215 Q150 155 215 215 Z" fill="#ef4444"/>
+                        <ellipse cx="155" cy="218" rx="70" ry="14" fill="#b91c1c"/>
+                        <circle cx="150" cy="192" r="16" fill="#ffffff"/>
+                        <text x="150" y="199" text-anchor="middle" fill="#ef4444" font-family="Black Han Sans, sans-serif" font-size="20">M</text>
+                        <circle cx="150" cy="248" r="42" fill="#fed7aa"/>
+                        <circle cx="150" cy="252" r="14" fill="#fb923c"/>
+                        <!-- 특징적인 콧수염 -->
+                        <path d="M115 266 Q132 282 150 268 Q168 282 185 266 Q168 260 150 263 Q132 260 115 266 Z" fill="#451a03"/>
+                        <!-- 타이틀 -->
+                        <rect x="20" y="330" width="260" height="48" rx="14" fill="#1d4ed8" stroke="#facc15" stroke-width="3"/>
+                        <text x="150" y="361" text-anchor="middle" fill="#ffffff" font-family="Black Han Sans, sans-serif" font-size="22">SUPER MARIO GALAXY</text>
+                    </svg>
+                `
+            },
+            {
+                id: 'spiderman_bnd',
+                title: '스파이더맨: 브랜드 뉴 데이',
+                year: '2026년 블록버스터',
+                genre: '마블 히어로 액션',
+                emojis: '🕷️ 🕸️ 🗽 🎒',
+                hint: '모두의 기억에서 잊혀진 피터 파커가 뉴욕에서 완전히 새로운 시작을 맞이하는 마블 영화!',
+                distractors: ['스파이더맨: 노 웨이 홈', '스파이더맨: 비욘드 더 유니버스', '베놈: 라스트 댄스', '어벤져스: 둠스데이'],
+                cropFocus: { x: 50, y: 45 },
+                svg: `
+                    <svg viewBox="0 0 300 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="nySunset" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#1e1b4b"/>
+                                <stop offset="50%" stop-color="#be123c"/>
+                                <stop offset="100%" stop-color="#f97316"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="300" height="400" fill="url(#nySunset)"/>
+                        <!-- 뉴욕 빌딩 & 거미줄 -->
+                        <rect x="15" y="120" width="55" height="280" fill="#0f172a"/>
+                        <rect x="230" y="100" width="55" height="300" fill="#0f172a"/>
+                        <path d="M0 0 L150 180 M300 0 L150 180 M150 0 V180 M40 60 Q150 110 260 60 M70 115 Q150 150 230 115" stroke="#ffffff" stroke-width="2" opacity="0.45" fill="none"/>
+                        <!-- 스파이더맨 마스크 -->
+                        <ellipse cx="150" cy="205" rx="68" ry="86" fill="#dc2626" stroke="#7f1d1d" stroke-width="4"/>
+                        <!-- 마스크 거미줄 패턴 -->
+                        <path d="M150 120 V290 M85 205 H215 M100 145 L200 265 M200 145 L100 265" stroke="#450a0a" stroke-width="2" opacity="0.5"/>
+                        <ellipse cx="150" cy="205" rx="45" ry="58" fill="none" stroke="#450a0a" stroke-width="2" opacity="0.5"/>
+                        <!-- 상징적인 흰색 눈 렌즈 -->
+                        <path d="M98 195 Q122 172 142 205 Q120 222 98 195 Z" fill="#ffffff" stroke="#0f172a" stroke-width="6"/>
+                        <path d="M202 195 Q178 172 158 205 Q180 222 202 195 Z" fill="#ffffff" stroke="#0f172a" stroke-width="6"/>
+                        <!-- 타이틀 -->
+                        <rect x="20" y="330" width="260" height="48" rx="10" fill="#090d16" stroke="#ef4444" stroke-width="2.5"/>
+                        <text x="150" y="360" text-anchor="middle" fill="#ffffff" font-family="Black Han Sans, sans-serif" font-size="21">SPIDER-MAN: BRAND NEW DAY</text>
+                    </svg>
+                `
+            },
+            {
+                id: 'demonslayer',
+                title: '극장판 귀멸의 칼날: 무한성편',
+                year: '2025년 메가히트작',
+                genre: '판타지 액션 애니',
+                emojis: '⚔️ 🌊 🏯 👹',
+                hint: '탄지로와 귀살대 주들이 끝없이 뒤틀린 거대 무한성으로 떨어져 펼치는 최종 결전!',
+                distractors: ['극장판 주술회전 0', '극장판 귀멸의 칼날: 무한열차편', '극장판 체인소 맨: 레제편', '나 혼자만 레벨업 극장판'],
+                cropFocus: { x: 50, y: 48 },
+                svg: `
+                    <svg viewBox="0 0 300 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="300" height="400" fill="#1c1917"/>
+                        <!-- 무한성 뒤틀린 목조 건축 격자 -->
+                        <g stroke="#92400e" stroke-width="4" opacity="0.65">
+                            <rect x="20" y="25" width="110" height="80" transform="rotate(-12 75 65)" fill="#451a03"/>
+                            <rect x="165" y="40" width="115" height="90" transform="rotate(15 220 85)" fill="#451a03"/>
+                            <rect x="30" y="210" width="100" height="95" transform="rotate(18 80 250)" fill="#451a03"/>
+                            <rect x="170" y="200" width="110" height="95" transform="rotate(-15 225 245)" fill="#451a03"/>
+                        </g>
+                        <!-- 탄지로 초록/검정 체크무늬 하오리 패턴 -->
+                        <g transform="translate(85, 130)">
+                            <rect x="0" y="0" width="130" height="140" rx="14" fill="#10b981" stroke="#064e3b" stroke-width="4"/>
+                            <rect x="0" y="0" width="32" height="35" fill="#090d16"/>
+                            <rect x="65" y="0" width="32" height="35" fill="#090d16"/>
+                            <rect x="32" y="35" width="33" height="35" fill="#090d16"/>
+                            <rect x="97" y="35" width="33" height="35" fill="#090d16"/>
+                            <rect x="0" y="70" width="32" height="35" fill="#090d16"/>
+                            <rect x="65" y="70" width="32" height="35" fill="#090d16"/>
+                            <rect x="32" y="105" width="33" height="35" fill="#090d16"/>
+                            <rect x="97" y="105" width="33" height="35" fill="#090d16"/>
+                        </g>
+                        <!-- 일륜도 & 물의 호흡 파도 -->
+                        <line x1="45" y1="295" x2="255" y2="95" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/>
+                        <path d="M55 265 Q120 180 180 210 Q230 235 260 145" stroke="#38bdf8" stroke-width="10" fill="none" stroke-linecap="round"/>
+                        <!-- 타이틀 -->
+                        <rect x="20" y="332" width="260" height="46" rx="10" fill="#7f1d1d" stroke="#f59e0b" stroke-width="2"/>
+                        <text x="150" y="362" text-anchor="middle" fill="#fef3c7" font-family="Black Han Sans, sans-serif" font-size="22">귀멸의 칼날: 무한성편</text>
+                    </svg>
+                `
+            },
+            {
+                id: 'insideout2',
+                title: '인사이드 아웃 2',
+                year: '2024~2025 천만 흥행작',
+                genre: '픽사 애니메이션',
+                emojis: '😊 😭 😡 😰',
+                hint: '사춘기에 접어든 라일리의 머릿속에 주황색 "불안이" 등 새로운 감정들이 찾아왔다!',
+                distractors: ['인사이드 아웃', '엘리멘탈', '소울', '루카'],
+                cropFocus: { x: 50, y: 45 },
+                svg: `
+                    <svg viewBox="0 0 300 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="300" height="400" fill="#1e1b4b"/>
+                        <!-- 기억 구슬들 (Core Memories) -->
+                        <circle cx="65" cy="80" r="26" fill="#facc15" opacity="0.9"/>
+                        <circle cx="150" cy="60" r="26" fill="#3b82f6" opacity="0.9"/>
+                        <circle cx="235" cy="85" r="26" fill="#ef4444" opacity="0.9"/>
+                        <circle cx="55" cy="265" r="24" fill="#22c55e" opacity="0.85"/>
+                        <circle cx="245" cy="260" r="24" fill="#a855f7" opacity="0.85"/>
+                        <!-- 중앙 주황색 '불안이(Anxiety)' 실루엣 -->
+                        <path d="M120 140 L110 95 L135 130 L150 85 L165 130 L190 95 L180 140" stroke="#f97316" stroke-width="8" fill="none" stroke-linecap="round"/>
+                        <ellipse cx="150" cy="195" rx="46" ry="54" fill="#f97316"/>
+                        <!-- 커다란 눈과 지그재그 입 -->
+                        <circle cx="132" cy="182" r="16" fill="#ffffff"/>
+                        <circle cx="168" cy="182" r="16" fill="#ffffff"/>
+                        <circle cx="134" cy="182" r="6" fill="#0f172a"/>
+                        <circle cx="166" cy="182" r="6" fill="#0f172a"/>
+                        <path d="M122 218 L135 212 L150 220 L165 212 L178 218" stroke="#7c2d12" stroke-width="5" fill="none" stroke-linecap="round"/>
+                        <!-- 타이틀 -->
+                        <rect x="25" y="330" width="250" height="48" rx="14" fill="#f97316"/>
+                        <text x="150" y="362" text-anchor="middle" fill="#ffffff" font-family="Black Han Sans, sans-serif" font-size="26">INSIDE OUT 2</text>
+                    </svg>
+                `
+            },
+            {
+                id: 'kingandman',
+                title: '왕과 사는 남자',
+                year: '2026년 천만 한국영화',
+                genre: '사극 드라마',
+                emojis: '👑 🌲 🍚 🤝',
+                hint: '유배지로 쫓겨난 어린 왕 단종과 그를 지키려는 촌장의 뜨거운 우정을 그린 2026년 천만 영화!',
+                distractors: ['광해, 왕이 된 남자', '올빼미', '관상', '전, 란'],
+                cropFocus: { x: 50, y: 45 },
+                svg: `
+                    <svg viewBox="0 0 300 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="joseonMist" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#0f766e"/>
+                                <stop offset="60%" stop-color="#115e59"/>
+                                <stop offset="100%" stop-color="#042f2e"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="300" height="400" fill="url(#joseonMist)"/>
+                        <!-- 영월 청령포 소나무와 보름달 -->
+                        <circle cx="220" cy="85" r="36" fill="#fef3c7" opacity="0.9"/>
+                        <polygon points="45,260 75,150 105,260" fill="#064e3b"/>
+                        <polygon points="210,270 245,160 280,270" fill="#064e3b"/>
+                        <!-- 익선관 (왕의 모자) -->
+                        <rect x="112" y="135" width="76" height="45" rx="10" fill="#1e293b"/>
+                        <rect x="122" y="118" width="56" height="25" rx="8" fill="#0f172a"/>
+                        <ellipse cx="102" cy="155" rx="14" ry="8" fill="#1e293b"/>
+                        <ellipse cx="198" cy="155" rx="14" ry="8" fill="#1e293b"/>
+                        <!-- 붉은 곤룡포와 황금 용보 -->
+                        <path d="M85 215 Q150 190 215 215 L230 315 H70 Z" fill="#b91c1c"/>
+                        <circle cx="150" cy="255" r="28" fill="#facc15" stroke="#92400e" stroke-width="3"/>
+                        <circle cx="150" cy="255" r="16" fill="none" stroke="#b91c1c" stroke-width="3" stroke-dasharray="6 4"/>
+                        <!-- 타이틀 -->
+                        <rect x="25" y="332" width="250" height="46" rx="10" fill="#090d16" stroke="#facc15" stroke-width="2"/>
+                        <text x="150" y="362" text-anchor="middle" fill="#fef08a" font-family="Black Han Sans, sans-serif" font-size="25">왕과 사는 남자</text>
+                    </svg>
+                `
+            },
+            {
+                id: 'avatar3',
+                title: '아바타: 불과 재',
+                year: '2025년 말 초대작',
+                genre: 'SF 판타지 블록버스터',
+                emojis: '🌋 🔥 🔵 🏹',
+                hint: '판도라 행성의 화산 지대에 사는 호전적인 "재의 부족" 나비족과 설리 가족의 대격돌!',
+                distractors: ['아바타: 물의 길', '듄: 파트 2', '혹성탈출: 새로운 시대', '트랜스포머 ONE'],
+                cropFocus: { x: 50, y: 45 },
+                svg: `
+                    <svg viewBox="0 0 300 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="fireAsh" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#450a0a"/>
+                                <stop offset="50%" stop-color="#dc2626"/>
+                                <stop offset="100%" stop-color="#f97316"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="300" height="400" fill="url(#fireAsh)"/>
+                        <!-- 화산 분화구 -->
+                        <polygon points="20,330 150,120 280,330" fill="#1c1917"/>
+                        <path d="M125 160 L150 120 L175 160 L160 185 L140 185 Z" fill="#facc15"/>
+                        <!-- 나비족 파란 얼굴 실루엣 & 노란 눈 -->
+                        <ellipse cx="150" cy="215" rx="48" ry="62" fill="#0284c7" opacity="0.92"/>
+                        <polygon points="104,195 85,175 106,215" fill="#0369a1"/>
+                        <polygon points="196,195 215,175 194,215" fill="#0369a1"/>
+                        <ellipse cx="132" cy="205" rx="11" ry="7" fill="#facc15"/>
+                        <ellipse cx="168" cy="205" rx="11" ry="7" fill="#facc15"/>
+                        <circle cx="132" cy="205" r="4" fill="#090d16"/>
+                        <circle cx="168" cy="205" r="4" fill="#090d16"/>
+                        <!-- 불꽃 불티 -->
+                        <circle cx="70" cy="110" r="4" fill="#fde047"/><circle cx="230" cy="95" r="5" fill="#fde047"/>
+                        <circle cx="95" cy="275" r="4" fill="#fed7aa"/><circle cx="215" cy="260" r="5" fill="#fde047"/>
+                        <!-- 타이틀 -->
+                        <rect x="25" y="332" width="250" height="46" rx="10" fill="#090d16" stroke="#f97316" stroke-width="2.5"/>
+                        <text x="150" y="362" text-anchor="middle" fill="#38bdf8" font-family="Black Han Sans, sans-serif" font-size="24">AVATAR: FIRE AND ASH</text>
+                    </svg>
+                `
+            },
+            {
+                id: 'shinchan_yokai',
+                title: '극장판 짱구는 못말려',
+                year: '어린이 최애 극장판',
+                genre: '코믹 어드벤처 애니',
+                emojis: '🖍️ 👻 🏖️ 🍉',
+                hint: '떡잎마을 방범대와 흰둥이가 신비로운 섬과 요괴, 공룡들과 펼치는 엉뚱발랄 대소동!',
+                distractors: ['극장판 도라에몽', '극장판 명탐정 코난', '극장판 포켓몬스터', '아기공룡 둘리 극장판'],
+                cropFocus: { x: 48, y: 46 },
+                svg: `
+                    <svg viewBox="0 0 300 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="300" height="400" fill="#fde047"/>
+                        <!-- 빨간 티셔츠 & 노란 반바지 컬러 블록 -->
+                        <rect x="45" y="190" width="210" height="90" rx="20" fill="#ef4444"/>
+                        <rect x="65" y="275" width="170" height="55" rx="12" fill="#facc15" stroke="#ca8a04" stroke-width="3"/>
+                        <!-- 짱구 감자머리 & 송충이 눈썹 -->
+                        <path d="M95 145 Q90 95 150 95 Q210 95 200 135 Q225 145 215 175 Q205 198 150 198 Q95 198 95 145 Z" fill="#fed7aa"/>
+                        <path d="M95 142 Q100 95 150 95 Q195 95 202 128 Q165 112 125 125 Z" fill="#0f172a"/>
+                        <!-- 굵은 눈썹과 동그란 눈 -->
+                        <path d="M115 135 Q130 124 145 135" stroke="#0f172a" stroke-width="9" fill="none" stroke-linecap="round"/>
+                        <path d="M158 135 Q173 124 188 135" stroke="#0f172a" stroke-width="9" fill="none" stroke-linecap="round"/>
+                        <circle cx="132" cy="153" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+                        <circle cx="132" cy="153" r="4" fill="#0f172a"/>
+                        <circle cx="172" cy="153" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+                        <circle cx="172" cy="153" r="4" fill="#0f172a"/>
+                        <!-- 흰둥이 (솜사탕 실루엣) -->
+                        <circle cx="235" cy="255" r="28" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+                        <circle cx="226" cy="250" r="3" fill="#0f172a"/>
+                        <circle cx="242" cy="250" r="3" fill="#0f172a"/>
+                        <!-- 타이틀 -->
+                        <rect x="22" y="334" width="256" height="46" rx="12" fill="#ef4444"/>
+                        <text x="150" y="364" text-anchor="middle" fill="#ffffff" font-family="Jua, sans-serif" font-size="23">극장판 짱구는 못말려</text>
+                    </svg>
+                `
+            },
+            {
+                id: 'minions_monsters',
+                title: '미니언즈 & 몬스터즈',
+                year: '2026년 개봉 코미디',
+                genre: '일루미네이션 애니',
+                emojis: '🍌 👓 👾 🎬',
+                hint: '바나나를 사랑하는 노란 사고뭉치 미니언즈가 할리우드 괴수 영화 촬영장을 쑥대밭으로 만든다!',
+                distractors: ['슈퍼배드 4', '미니언즈 2', '몬스터 호텔 4', '마이펫의 이중생활'],
+                cropFocus: { x: 50, y: 42 },
+                svg: `
+                    <svg viewBox="0 0 300 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="300" height="400" fill="#7c3aed"/>
+                        <!-- 클래퍼보드 & 괴수 발톱 -->
+                        <rect x="35" y="45" width="75" height="60" rx="8" fill="#0f172a" stroke="#ffffff" stroke-width="3"/>
+                        <path d="M35 62 H110" stroke="#ffffff" stroke-width="4"/>
+                        <!-- 미니언 노란 몸통 -->
+                        <rect x="85" y="95" width="130" height="215" rx="65" fill="#facc15"/>
+                        <!-- 멜빵 청바지 -->
+                        <path d="M85 225 H215 V255 Q215 310 150 310 Q85 310 85 255 Z" fill="#2563eb"/>
+                        <line x1="88" y1="210" x2="120" y2="235" stroke="#1d4ed8" stroke-width="14"/>
+                        <line x1="212" y1="210" x2="180" y2="235" stroke="#1d4ed8" stroke-width="14"/>
+                        <!-- 고글 밴드 & 고글 렌즈 -->
+                        <rect x="83" y="146" width="134" height="18" fill="#1e293b"/>
+                        <circle cx="125" cy="155" r="26" fill="#94a3b8" stroke="#475569" stroke-width="5"/>
+                        <circle cx="175" cy="155" r="26" fill="#94a3b8" stroke="#475569" stroke-width="5"/>
+                        <circle cx="125" cy="155" r="18" fill="#ffffff"/>
+                        <circle cx="175" cy="155" r="18" fill="#ffffff"/>
+                        <circle cx="128" cy="155" r="7" fill="#78350f"/>
+                        <circle cx="172" cy="155" r="7" fill="#78350f"/>
+                        <!-- 타이틀 -->
+                        <rect x="20" y="332" width="260" height="46" rx="12" fill="#facc15"/>
+                        <text x="150" y="362" text-anchor="middle" fill="#1e1b4b" font-family="Black Han Sans, sans-serif" font-size="22">MINIONS &amp; MONSTERS</text>
+                    </svg>
+                `
+            },
+            {
+                id: 'chainsawman_reze',
+                title: '극장판 체인소 맨: 레제편',
+                year: '2025년 화제의 극장판',
+                genre: '다크 판타지 액션',
+                emojis: '🪚 💣 ☔ ❤️',
+                hint: '비를 피하다 카페에서 만난 소녀 레제와 덴지의 운명적이고 폭발적인 만남!',
+                distractors: ['극장판 귀멸의 칼날: 무한성편', '극장판 주술회전', '극장판 진격의 거인', '블리치 천년혈전'],
+                cropFocus: { x: 50, y: 45 },
+                svg: `
+                    <svg viewBox="0 0 300 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="300" height="400" fill="#18181b"/>
+                        <!-- 빗줄기 -->
+                        <g stroke="#38bdf8" stroke-width="2" opacity="0.45">
+                            <line x1="45" y1="30" x2="35" y2="85"/><line x1="115" y1="20" x2="105" y2="75"/>
+                            <line x1="235" y1="35" x2="225" y2="90"/><line x1="265" y1="120" x2="255" y2="175"/>
+                        </g>
+                        <!-- 포치타(주황색 전기톱 강아지) 실루엣 -->
+                        <rect x="85" y="165" width="130" height="95" rx="42" fill="#f97316"/>
+                        <!-- 이마의 은색 전기톱 날 -->
+                        <polygon points="135,168 143,85 157,85 165,168" fill="#cbd5e1" stroke="#64748b" stroke-width="3"/>
+                        <path d="M135 140 L127 135 M137 115 L129 110 M165 140 L173 135 M163 115 L171 110" stroke="#e2e8f0" stroke-width="4"/>
+                        <!-- 검은 시동 손잡이 & 꼬리 당김줄 -->
+                        <path d="M115 165 V140 H185 V165" stroke="#090d16" stroke-width="8" fill="none" stroke-linecap="round"/>
+                        <circle cx="122" cy="205" r="8" fill="#ffffff"/>
+                        <circle cx="122" cy="205" r="4" fill="#090d16"/>
+                        <circle cx="178" cy="205" r="8" fill="#ffffff"/>
+                        <circle cx="178" cy="205" r="4" fill="#090d16"/>
+                        <!-- 폭탄 핀 & 하트 -->
+                        <circle cx="230" cy="255" r="14" fill="none" stroke="#ef4444" stroke-width="4"/>
+                        <!-- 타이틀 -->
+                        <rect x="20" y="332" width="260" height="46" rx="10" fill="#dc2626"/>
+                        <text x="150" y="362" text-anchor="middle" fill="#ffffff" font-family="Black Han Sans, sans-serif" font-size="22">CHAINSAW MAN: REZE</text>
+                    </svg>
+                `
+            },
+            {
+                id: 'aang_airbender',
+                title: '아앙: 라스트 에어벤더',
+                year: '2026년 개봉 어드벤처',
+                genre: '판타지 액션 애니',
+                emojis: '💨 🌊 🪨 🔥',
+                hint: '물·흙·불·공기 4대 원소를 다루는 마지막 공기 유목민 아바타 아앙의 장대한 모험!',
+                distractors: ['아바타: 불과 재', '드래곤 길들이기 실사판', '쿵푸팬더 4', '라야와 마지막 드래곤'],
+                cropFocus: { x: 50, y: 44 },
+                svg: `
+                    <svg viewBox="0 0 300 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="300" height="400" fill="#0c4a6e"/>
+                        <!-- 4대 원소 오라 링 -->
+                        <circle cx="150" cy="195" r="105" fill="none" stroke="#38bdf8" stroke-width="5" stroke-dasharray="28 14"/>
+                        <circle cx="150" cy="195" r="88" fill="none" stroke="#f97316" stroke-width="4" stroke-dasharray="18 16"/>
+                        <!-- 아앙의 민머리 & 빛나는 하늘색 화살표 문신 -->
+                        <circle cx="150" cy="200" r="56" fill="#fed7aa"/>
+                        <path d="M136 144 H164 V178 H176 L150 202 L124 178 H136 Z" fill="#00f5d4" stroke="#0284c7" stroke-width="2"/>
+                        <!-- 빛나는 아바타 상태 눈 -->
+                        <ellipse cx="128" cy="212" rx="10" ry="6" fill="#ffffff"/>
+                        <ellipse cx="172" cy="212" rx="10" ry="6" fill="#ffffff"/>
+                        <!-- 노란색/주황색 승려복 -->
+                        <path d="M88 265 Q150 245 212 265 L225 325 H75 Z" fill="#f59e0b"/>
+                        <path d="M110 255 L195 315" stroke="#dc2626" stroke-width="18"/>
+                        <!-- 타이틀 -->
+                        <rect x="20" y="332" width="260" height="46" rx="12" fill="#0f172a" stroke="#00f5d4" stroke-width="2.5"/>
+                        <text x="150" y="362" text-anchor="middle" fill="#38bdf8" font-family="Black Han Sans, sans-serif" font-size="22">AANG: LAST AIRBENDER</text>
+                    </svg>
+                `
+            },
+            {
+                id: 'angrybirds3',
+                title: '앵그리 버드 3',
+                year: '2026년 개봉 코믹 애니',
+                genre: '게임 원작 애니',
+                emojis: '🐦 🐷 🥚 💥',
+                hint: '화나면 못 말리는 빨간 새 레드와 초록 돼지들의 좌충우돌 새총 대격돌 3번째 이야기!',
+                distractors: ['앵그리 버드 2', '슈퍼 마리오 갤럭시', '수퍼 소닉 3', '마인크래프트 무비'],
+                cropFocus: { x: 50, y: 45 },
+                svg: `
+                    <svg viewBox="0 0 300 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="300" height="400" fill="#38bdf8"/>
+                        <!-- 초록 잔디 언덕 -->
+                        <ellipse cx="150" cy="360" rx="190" ry="85" fill="#22c55e"/>
+                        <!-- 레드 (빨간 새) 깃털 & 몸통 -->
+                        <ellipse cx="135" cy="118" rx="12" ry="26" transform="rotate(-25 135 118)" fill="#dc2626"/>
+                        <ellipse cx="162" cy="115" rx="12" ry="28" transform="rotate(15 162 115)" fill="#ef4444"/>
+                        <circle cx="150" cy="205" r="74" fill="#ef4444"/>
+                        <ellipse cx="150" cy="245" rx="46" ry="30" fill="#fed7aa"/>
+                        <!-- 화난 V자 굵은 눈썹 -->
+                        <path d="M98 175 L146 196 L154 196 L202 175 L196 162 L150 182 L104 162 Z" fill="#0f172a"/>
+                        <circle cx="128" cy="204" r="14" fill="#ffffff"/>
+                        <circle cx="172" cy="204" r="14" fill="#ffffff"/>
+                        <circle cx="131" cy="204" r="5" fill="#0f172a"/>
+                        <circle cx="169" cy="204" r="5" fill="#0f172a"/>
+                        <!-- 노란 부리 -->
+                        <polygon points="150,206 125,226 175,226" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+                        <polygon points="150,242 130,226 170,226" fill="#eab308"/>
+                        <!-- 타이틀 -->
+                        <rect x="25" y="332" width="250" height="46" rx="14" fill="#dc2626" stroke="#facc15" stroke-width="3"/>
+                        <text x="150" y="363" text-anchor="middle" fill="#ffffff" font-family="Black Han Sans, sans-serif" font-size="25">ANGRY BIRDS 3</text>
+                    </svg>
+                `
+            }
+        ];
+
+        /**
+         * 2. AI 배틀 라이벌 6명 프로필
+         */
+        const AI_RIVALS_TEMPLATE = [
+            { id: 'ai1', name: '팝콘마스터', avatar: '🍿', skill: 0.78, isUser: false },
+            { id: 'ai2', name: '시네마킹', avatar: '👑', skill: 0.85, isUser: false },
+            { id: 'ai3', name: '닉주디팬', avatar: '🦊', skill: 0.68, isUser: false },
+            { id: 'ai4', name: '탄지로', avatar: '⚔️', skill: 0.74, isUser: false },
+            { id: 'ai5', name: '우디보안관', avatar: '🤠', skill: 0.62, isUser: false },
+            { id: 'ai6', name: '치이카와덕후', avatar: '🐹', skill: 0.70, isUser: false }
+        ];
+
+        // --- 게임 상태 변수 ---
+        const TOTAL_ROUNDS = 10;
+        const ROUND_TIME_SEC = 15;
+        const ZOOM_LEVELS = [3.2, 2.0, 1.35]; // 초기 320% -> 1단계 200% -> 2단계 135%
+
+        let quizQueue = [];
+        let currentRound = 0;
+        let players = [];
+        let playerScore = 0;
+        let prevPlayerRank = 7;
+        let combo = 0;
+        let maxCombo = 0;
+        let correctTotal = 0;
+
+        let zoomStep = 0;
+        let storyHintUsed = false;
+        let roundResolved = false;
+        let timeLeft = ROUND_TIME_SEC;
+        let timerId = null;
+        let soundEnabled = true;
+
+        // --- 웹 오디오 API 효과음 합성기 ---
+        const AudioFX = {
+            ctx: null,
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContext) this.ctx = new AudioContext();
+                }
+            },
+            playTone(freq, type, duration, delay = 0, vol = 0.12) {
+                if (!soundEnabled) return;
+                this.init();
+                if (!this.ctx) return;
+
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+
+                gain.gain.setValueAtTime(vol, this.ctx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(this.ctx.currentTime + delay);
+                osc.stop(this.ctx.currentTime + delay + duration);
+            },
+            click() { this.playTone(520, 'sine', 0.08, 0, 0.08); },
+            zoom() { this.playTone(420, 'triangle', 0.12, 0, 0.1); this.playTone(320, 'triangle', 0.15, 0.08, 0.1); },
+            correct() {
+                this.playTone(523.25, 'triangle', 0.14, 0, 0.14);
+                this.playTone(659.25, 'triangle', 0.14, 0.09, 0.14);
+                this.playTone(783.99, 'triangle', 0.25, 0.18, 0.16);
+            },
+            wrong() {
+                this.playTone(220, 'sawtooth', 0.18, 0, 0.12);
+                this.playTone(175, 'sawtooth', 0.28, 0.14, 0.12);
+            },
+            rankUp() {
+                this.playTone(587.33, 'sine', 0.12, 0.05, 0.14);
+                this.playTone(880, 'sine', 0.25, 0.15, 0.16);
+            }
+        };
+
+        // --- DOM 요소 참조 ---
+        const introScreen = document.getElementById('intro-screen');
+        const gameScreen = document.getElementById('game-screen');
+        const resultScreen = document.getElementById('result-screen');
+
+        const playerNameInput = document.getElementById('player-name-input');
+        const startBtn = document.getElementById('start-btn');
+        const soundToggle = document.getElementById('sound-toggle');
+        const soundIcon = document.getElementById('sound-icon');
+        const soundLabel = document.getElementById('sound-label');
+
+        const roundNowEl = document.getElementById('round-now');
+        const roundTotalEl = document.getElementById('round-total');
+        const comboBadge = document.getElementById('combo-badge');
+        const comboNumEl = document.getElementById('combo-num');
+        const myTopRankEl = document.getElementById('my-top-rank');
+        const myTopScoreEl = document.getElementById('my-top-score');
+        const timerBar = document.getElementById('timer-bar');
+
+        const stageCard = document.getElementById('stage-card');
+        const posterZoomTarget = document.getElementById('poster-zoom-target');
+        const zoomLevelBadge = document.getElementById('zoom-level-badge');
+        const posterRevealedBadge = document.getElementById('poster-revealed-badge');
+        const movieTagYear = document.getElementById('movie-tag-year');
+        const movieTagGenre = document.getElementById('movie-tag-genre');
+        const emojiClue = document.getElementById('emoji-clue');
+
+        const zoomOutBtn = document.getElementById('zoom-out-btn');
+        const zoomBtnText = document.getElementById('zoom-btn-text');
+        const storyHintBtn = document.getElementById('story-hint-btn');
+        const storyHintText = document.getElementById('story-hint-text');
+
+        const optionsGrid = document.getElementById('options-grid');
+        const roundFeedback = document.getElementById('round-feedback');
+        const fbEmoji = document.getElementById('fb-emoji');
+        const fbTitle = document.getElementById('fb-title');
+        const fbSubtitle = document.getElementById('fb-subtitle');
+        const nextRoundBtn = document.getElementById('next-round-btn');
+
+        const leaderboardList = document.getElementById('leaderboard-list');
+        const battleToast = document.getElementById('battle-toast');
+        const toastIcon = document.getElementById('toast-icon');
+        const toastText = document.getElementById('toast-text');
+
+        // --- 유틸리티 ---
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        let toastTimer = null;
+        function showBattleToast(icon, message) {
+            toastIcon.textContent = icon;
+            toastText.textContent = message;
+            battleToast.classList.remove('opacity-0', 'translate-y-4');
+            battleToast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                battleToast.classList.remove('opacity-100', 'translate-y-0');
+                battleToast.classList.add('opacity-0', 'translate-y-4');
+            }, 2800);
+        }
+
+        // 효과음 토글
+        soundToggle.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
+            soundLabel.textContent = soundEnabled ? '효과음 ON' : '효과음 OFF';
+            if (soundEnabled) AudioFX.click();
+        });
+
+        // --- 1. 배틀 시작 ---
+        function startBattle() {
+            AudioFX.click();
+            const rawName = playerNameInput.value.trim() || '도전자';
+
+            // 참가자 7명 초기화
+            players = [
+                { id: 'user', name: rawName, avatar: '😎', score: 0, delta: 0, isUser: true },
+                ...AI_RIVALS_TEMPLATE.map(ai => ({ ...ai, score: 0, delta: 0 }))
+            ];
+
+            quizQueue = shuffle(MOVIES_DATA).slice(0, TOTAL_ROUNDS);
+            currentRound = 0;
+            playerScore = 0;
+            prevPlayerRank = 7;
+            combo = 0;
+            maxCombo = 0;
+            correctTotal = 0;
+
+            roundTotalEl.textContent = TOTAL_ROUNDS;
+            myTopScoreEl.textContent = '0';
+            myTopRankEl.textContent = '7위';
+            comboBadge.classList.add('hidden');
+
+            introScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            gameScreen.classList.remove('hidden');
+
+            renderLeaderboard(false);
+            loadRound();
+        }
+
+        // --- 2. 라운드 출제 ---
+        function loadRound() {
+            roundResolved = false;
+            zoomStep = 0;
+            storyHintUsed = false;
+            clearInterval(timerId);
+
+            const movie = quizQueue[currentRound];
+            roundNowEl.textContent = currentRound + 1;
+
+            // 카드 애니메이션 초기화
+            stageCard.classList.remove('animate-shake', 'border-arena-cyan', 'border-arena-coral');
+            stageCard.classList.add('border-purple-500/40');
+
+            // 포스터 SVG 삽입 및 초기 확대(320%) 적용
+            posterZoomTarget.innerHTML = movie.svg;
+            applyPosterZoom(ZOOM_LEVELS[0], movie.cropFocus);
+            zoomLevelBadge.textContent = `🔍 확대 ${Math.round(ZOOM_LEVELS[0] * 100)}%`;
+            zoomLevelBadge.classList.remove('hidden');
+            posterRevealedBadge.classList.add('hidden');
+
+            // 메타 정보 & 이모지 세팅
+            movieTagYear.textContent = movie.year;
+            movieTagGenre.textContent = movie.genre;
+            emojiClue.textContent = movie.emojis;
+
+            // 힌트 버튼 초기화
+            zoomOutBtn.disabled = false;
+            zoomOutBtn.classList.remove('opacity-50');
+            zoomBtnText.textContent = '포스터 시야 넓히기 (-30점)';
+
+            storyHintBtn.disabled = false;
+            storyHintBtn.classList.remove('opacity-50');
+            storyHintText.classList.add('hidden');
+            storyHintText.textContent = `💡 ${movie.hint}`;
+
+            roundFeedback.classList.add('hidden');
+
+            // 4지선다 선지 생성
+            renderOptions(movie);
+
+            // 타이머 시작
+            startTimer();
+        }
+
+        // --- 포스터 확대/줌아웃 제어 ---
+        function applyPosterZoom(scale, focus) {
+            if (scale <= 1) {
+                posterZoomTarget.style.transformOrigin = '50% 50%';
+                posterZoomTarget.style.transform = 'scale(1)';
+            } else {
+                posterZoomTarget.style.transformOrigin = `${focus.x}% ${focus.y}%`;
+                posterZoomTarget.style.transform = `scale(${scale})`;
+            }
+        }
+
+        zoomOutBtn.addEventListener('click', () => {
+            if (roundResolved || zoomStep >= ZOOM_LEVELS.length - 1) return;
+            AudioFX.zoom();
+
+            zoomStep++;
+            const movie = quizQueue[currentRound];
+            const newScale = ZOOM_LEVELS[zoomStep];
+            applyPosterZoom(newScale, movie.cropFocus);
+            zoomLevelBadge.textContent = `🔍 확대 ${Math.round(newScale * 100)}%`;
+
+            // 점수 차감 (최소 0점 유지)
+            playerScore = Math.max(0, playerScore - 30);
+            updateUserScoreInPlayers(playerScore, -30);
+            renderLeaderboard(false);
+
+            if (zoomStep >= ZOOM_LEVELS.length - 1) {
+                zoomOutBtn.disabled = true;
+                zoomOutBtn.classList.add('opacity-50');
+                zoomBtnText.textContent = '최대 시야 확보 완료';
+            } else {
+                zoomBtnText.textContent = '한 번 더 시야 넓히기 (-30점)';
+            }
+        });
+
+        storyHintBtn.addEventListener('click', () => {
+            if (roundResolved || storyHintUsed) return;
+            AudioFX.click();
+            storyHintUsed = true;
+            storyHintBtn.disabled = true;
+            storyHintBtn.classList.add('opacity-50');
+            storyHintText.classList.remove('hidden');
+
+            playerScore = Math.max(0, playerScore - 20);
+            updateUserScoreInPlayers(playerScore, -20);
+            renderLeaderboard(false);
+        });
+
+        // --- 4지선다 선지 렌더링 ---
+        function renderOptions(movie) {
+            const wrongChoices = shuffle(movie.distractors).slice(0, 3);
+            const allChoices = shuffle([
+                { title: movie.title, isCorrect: true },
+                ...wrongChoices.map(t => ({ title: t, isCorrect: false }))
+            ]);
+
+            optionsGrid.innerHTML = allChoices.map((opt, idx) => `
+                <button type="button" data-correct="${opt.isCorrect}" data-title="${opt.title}" class="option-btn btn-3d group flex items-center gap-3 p-4 rounded-2xl bg-arena-panel hover:bg-indigo-900/90 border-2 border-white/15 hover:border-arena-cyan text-left transition-all cursor-pointer">
+                    <span class="w-8 h-8 rounded-xl bg-white/10 group-hover:bg-arena-cyan group-hover:text-slate-950 font-display text-base flex items-center justify-center shrink-0 transition-colors">
+                        ${idx + 1}
+                    </span>
+                    <span class="font-jua text-base sm:text-lg text-white leading-snug break-keep">
+                        ${opt.title}
+                    </span>
+                </button>
+            `).join('');
+
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const isCorrect = btn.dataset.correct === 'true';
+                    resolveRound(isCorrect, btn.dataset.title);
+                });
+            });
+        }
+
+        // 키보드 1~4번 단축키 지원
+        document.addEventListener('keydown', (e) => {
+            if (gameScreen.classList.contains('hidden')) return;
+
+            if (!roundResolved && ['1', '2', '3', '4'].includes(e.key)) {
+                const idx = Number(e.key) - 1;
+                const btns = document.querySelectorAll('.option-btn');
+                if (btns[idx]) btns[idx].click();
+            } else if (roundResolved && (e.key === 'Enter' || e.key === ' ')) {
+                e.preventDefault();
+                nextRoundBtn.click();
+            }
+        });
+
+        // --- 타이머 ---
+        function startTimer() {
+            timeLeft = ROUND_TIME_SEC;
+            timerBar.style.width = '100%';
+
+            timerId = setInterval(() => {
+                if (roundResolved) {
+                    clearInterval(timerId);
+                    return;
+                }
+                timeLeft -= 0.1;
+                const pct = Math.max(0, (timeLeft / ROUND_TIME_SEC) * 100);
+                timerBar.style.width = `${pct}%`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerId);
+                    resolveRound(false, '시간 초과');
+                }
+            }, 100);
+        }
+
+        // --- 라운드 결과 판정 & AI 라이벌 점수 시뮬레이션 ---
+        function resolveRound(isCorrect, pickedTitle) {
+            if (roundResolved) return;
+            roundResolved = true;
+            clearInterval(timerId);
+
+            const movie = quizQueue[currentRound];
+
+            // 포스터 전체 100% 줌아웃 공개!
+            applyPosterZoom(1, movie.cropFocus);
+            zoomLevelBadge.classList.add('hidden');
+            posterRevealedBadge.classList.remove('hidden');
+
+            // 힌트 버튼 비활성화
+            zoomOutBtn.disabled = true;
+            storyHintBtn.disabled = true;
+
+            // 선지 버튼 하이라이트
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.disabled = true;
+                const btnCorrect = btn.dataset.correct === 'true';
+                if (btnCorrect) {
+                    btn.classList.remove('bg-arena-panel', 'border-white/15');
+                    btn.classList.add('bg-emerald-600/90', 'border-arena-cyan', 'ring-4', 'ring-arena-cyan/30');
+                } else if (btn.dataset.title === pickedTitle && !isCorrect) {
+                    btn.classList.remove('bg-arena-panel', 'border-white/15');
+                    btn.classList.add('bg-rose-700/90', 'border-arena-coral');
+                } else {
+                    btn.classList.add('opacity-40');
+                }
+            });
+
+            // 1) 플레이어 점수 계산
+            let gained = 0;
+            if (isCorrect) {
+                AudioFX.correct();
+                correctTotal++;
+                combo++;
+                if (combo > maxCombo) maxCombo = combo;
+
+                const speedBonus = Math.round(timeLeft * 4);
+                const comboBonus = (combo - 1) * 15;
+                gained = 100 + speedBonus + comboBonus;
+                playerScore += gained;
+
+                if (combo >= 2) {
+                    comboNumEl.textContent = combo;
+                    comboBadge.classList.remove('hidden');
+                }
+
+                stageCard.classList.remove('border-purple-500/40');
+                stageCard.classList.add('border-arena-cyan');
+                launchConfetti();
+
+                roundFeedback.className = 'rounded-2xl p-4 sm:p-5 border-2 border-arena-cyan bg-emerald-950/90 flex flex-col sm:flex-row items-center justify-between gap-4 animate-pop-in shadow-2xl';
+                fbEmoji.textContent = combo >= 3 ? '🔥' : '🎉';
+                fbTitle.className = 'font-display text-xl sm:text-2xl text-arena-cyan';
+                fbTitle.textContent = `정답! 《${movie.title}》 (+${gained}점)`;
+                fbSubtitle.textContent = movie.hint;
+            } else {
+                AudioFX.wrong();
+                combo = 0;
+                comboBadge.classList.add('hidden');
+
+                stageCard.classList.remove('border-purple-500/40');
+                stageCard.classList.add('border-arena-coral', 'animate-shake');
+
+                roundFeedback.className = 'rounded-2xl p-4 sm:p-5 border-2 border-arena-coral bg-rose-950/90 flex flex-col sm:flex-row items-center justify-between gap-4 animate-pop-in shadow-2xl';
+                fbEmoji.textContent = '💥';
+                fbTitle.className = 'font-display text-xl sm:text-2xl text-arena-coral';
+                fbTitle.textContent = `아쉽네요! 정답은 《${movie.title}》`;
+                fbSubtitle.textContent = movie.hint;
+            }
+
+            // 2) AI 라이벌 6명 점수 시뮬레이션
+            players.forEach(p => {
+                if (p.isUser) {
+                    p.score = playerScore;
+                    p.delta = gained;
+                } else {
+                    const aiHit = Math.random() < p.skill;
+                    if (aiHit) {
+                        const aiGain = 95 + Math.floor(Math.random() * 48);
+                        p.score += aiGain;
+                        p.delta = aiGain;
+                    } else {
+                        p.delta = 0;
+                    }
+                }
+            });
+
+            // 3) 랭킹 보드 업데이트 및 순위 역전 알림 체크
+            renderLeaderboard(true);
+
+            // 다음 버튼 텍스트
+            nextRoundBtn.textContent = (currentRound === TOTAL_ROUNDS - 1) ? '최종 시상대 보기 🏆' : '다음 배틀 ▶';
+            roundFeedback.classList.remove('hidden');
+        }
+
+        function updateUserScoreInPlayers(newScore, delta) {
+            const userObj = players.find(p => p.isUser);
+            if (userObj) {
+                userObj.score = newScore;
+                userObj.delta = delta;
+            }
+        }
+
+        // --- 실시간 랭킹 배틀 보드 렌더링 ---
+        function renderLeaderboard(checkOvertake) {
+            // 점수 내림차순 정렬 (동점일 경우 플레이어 우선)
+            const sorted = [...players].sort((a, b) => {
+                if (b.score !== a.score) return b.score - a.score;
+                return a.isUser ? -1 : 1;
+            });
+
+            const newUserRank = sorted.findIndex(p => p.isUser) + 1;
+            myTopRankEl.textContent = `${newUserRank}위`;
+            myTopScoreEl.textContent = playerScore.toLocaleString();
+
+            // 순위 상승 시 배틀 토스트 연출
+            if (checkOvertake && newUserRank < prevPlayerRank) {
+                AudioFX.rankUp();
+                const overtakenPlayer = sorted[newUserRank]; // 방금 내가 제친 바로 아래 순위 라이벌
+                const rivalName = overtakenPlayer ? overtakenPlayer.name : '라이벌';
+                showBattleToast('🚀', `🔥 ${newUserRank}위 돌파! '${rivalName}' 추월 성공!`);
+            }
+            prevPlayerRank = newUserRank;
+
+            const rankMedals = ['🥇', '🥈', '🥉'];
+
+            leaderboardList.innerHTML = sorted.map((p, idx) => {
+                const rank = idx + 1;
+                const medal = rank <= 3 ? rankMedals[idx] : `${rank}`;
+                const isMe = p.isUser;
+
+                const rowStyle = isMe
+                    ? 'bg-arena-gold/20 border-2 border-arena-gold shadow-[0_0_15px_rgba(255,214,10,0.25)] animate-rank-up'
+                    : 'bg-slate-900/80 border border-white/10';
+
+                const deltaBadge = p.delta > 0
+                    ? `<span class="text-[11px] font-jua text-arena-cyan">+${p.delta}</span>`
+                    : (p.delta < 0 ? `<span class="text-[11px] font-jua text-arena-coral">${p.delta}</span>` : '');
+
+                return `
+                    <li class="flex items-center justify-between px-3 py-2.5 rounded-xl transition-all ${rowStyle}">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-6 text-center font-display text-sm sm:text-base ${rank <= 3 ? 'text-lg' : 'text-slate-400'} shrink-0">
+                                ${medal}
+                            </span>
+                            <span class="text-lg shrink-0">${p.avatar}</span>
+                            <span class="font-jua text-sm sm:text-base truncate ${isMe ? 'text-arena-gold' : 'text-slate-200'}">
+                                ${p.name} ${isMe ? '(나)' : ''}
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            ${deltaBadge}
+                            <span class="font-display text-sm sm:text-base ${isMe ? 'text-white' : 'text-slate-300'}">
+                                ${p.score.toLocaleString()}
+                            </span>
+                        </div>
+                    </li>
+                `;
+            }).join('');
+        }
+
+        // --- 다음 라운드 이동 ---
+        nextRoundBtn.addEventListener('click', () => {
+            AudioFX.click();
+            if (currentRound < TOTAL_ROUNDS - 1) {
+                currentRound++;
+                loadRound();
+            } else {
+                showFinalResults();
+            }
+        });
+
+        // --- 3. 최종 시상대 & 배틀 결과 화면 ---
+        function showFinalResults() {
+            gameScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            const sorted = [...players].sort((a, b) => {
+                if (b.score !== a.score) return b.score - a.score;
+                return a.isUser ? -1 : 1;
+            });
+
+            const finalRank = sorted.findIndex(p => p.isUser) + 1;
+
+            // 순위별 헤드라인 & 메달
+            let medal = '🎖️';
+            let headline = `최종 ${finalRank}위! 영화 배틀 도전자`;
+            let desc = '끝까지 포기하지 않고 치열한 영화 퀴즈 배틀을 완주했습니다!';
+
+            if (finalRank === 1) {
+                medal = '🏆';
+                headline = '최종 1위! 시네마 그랜드 챔피언!';
+                desc = '이모지와 포스터 조각만으로도 영화를 꿰뚫어 보는 절대 고수! 모든 라이벌을 완벽히 제압했습니다!';
+                launchConfetti();
+            } else if (finalRank === 2) {
+                medal = '🥈';
+                headline = '최종 2위! 실버 시네필 마스터!';
+                desc = '아슬아슬한 점수 차로 시상대 2위에 올랐습니다! 다음 판엔 1위 왕좌를 노려보세요!';
+                launchConfetti();
+            } else if (finalRank === 3) {
+                medal = '🥉';
+                headline = '최종 3위! 브론즈 포디움 입성!';
+                desc = '쟁쟁한 라이벌들을 뚫고 영광의 TOP 3 시상대에 올랐습니다!';
+            }
+
+            document.getElementById('final-medal').textContent = medal;
+            document.getElementById('final-rank-headline').textContent = headline;
+            document.getElementById('final-rank-desc').textContent = desc;
+
+            document.getElementById('res-score').textContent = playerScore.toLocaleString();
+            document.getElementById('res-correct').textContent = `${correctTotal} / ${TOTAL_ROUNDS}`;
+            document.getElementById('res-combo').textContent = `${maxCombo} COMBO`;
+
+            // 1·2·3위 시상대 (배치 순서: 2위 - 1위 - 3위)
+            const top3Order = [
+                { player: sorted[1], rank: 2, height: 'h-24', color: 'from-slate-300 to-slate-500', icon: '🥈' },
+                { player: sorted[0], rank: 1, height: 'h-32', color: 'from-amber-300 to-amber-500', icon: '🥇' },
+                { player: sorted[2], rank: 3, height: 'h-20', color: 'from-amber-600 to-amber-800', icon: '🥉' }
+            ];
+
+            const podiumContainer = document.getElementById('podium-container');
+            podiumContainer.innerHTML = top3Order.map(item => `
+                <div class="flex flex-col items-center">
+                    <div class="text-2xl sm:text-3xl mb-1">${item.player.avatar}</div>
+                    <div class="font-jua text-xs sm:text-sm truncate max-w-full px-1 ${item.player.isUser ? 'text-arena-gold' : 'text-white'}">
+                        ${item.player.name}
+                    </div>
+                    <div class="font-display text-xs text-slate-300 mb-1.5">${item.player.score.toLocaleString()}점</div>
+                    <div class="w-full ${item.height} rounded-t-2xl bg-gradient-to-b ${item.color} flex flex-col items-center justify-center text-slate-950 shadow-lg border-t-2 border-white/50">
+                        <span class="text-xl sm:text-2xl">${item.icon}</span>
+                        <span class="font-display text-base sm:text-lg">${item.rank}위</span>
+                    </div>
+                </div>
+            `).join('');
+
+            // 전체 7인 순위 리스트
+            const finalLeaderboard = document.getElementById('final-leaderboard');
+            finalLeaderboard.innerHTML = sorted.map((p, i) => `
+                <li class="flex items-center justify-between px-3.5 py-2 rounded-xl ${p.isUser ? 'bg-arena-gold/20 border border-arena-gold text-arena-gold' : 'bg-slate-950/70 border border-white/10 text-slate-300'} text-xs sm:text-sm font-jua">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-5 font-display">${i + 1}위</span>
+                        <span>${p.avatar}</span>
+                        <span>${p.name} ${p.isUser ? '(나)' : ''}</span>
+                    </div>
+                    <span class="font-display">${p.score.toLocaleString()}점</span>
+                </li>
+            `).join('');
+        }
+
+        // --- 결과 복사 공유 ---
+        document.getElementById('share-btn').addEventListener('click', () => {
+            AudioFX.click();
+            const headline = document.getElementById('final-rank-headline').textContent;
+            const shareMsg = `🎬 [이모지 + 포스터 조각 퀴즈 배틀] 결과!\n\n` +
+                             `🏆 ${headline}\n` +
+                             `✨ 최종 점수: ${playerScore.toLocaleString()}점 (정답 ${correctTotal}/${TOTAL_ROUNDS})\n` +
+                             `🔥 최대 콤보: ${maxCombo} COMBO\n\n` +
+                             `확대된 포스터 조각이랑 이모지만 보고 영화 맞출 수 있어? 😎🍿`;
+
+            const ta = document.createElement('textarea');
+            ta.value = shareMsg;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+
+            try {
+                document.execCommand('copy');
+                showBattleToast('📋', '배틀 결과가 복사되었습니다! 친구들에게 공유해 보세요!');
+            } catch (err) {
+                showBattleToast('⚠️', '복사에 실패했습니다.');
+            } finally {
+                document.body.removeChild(ta);
+            }
+        });
+
+        startBtn.addEventListener('click', startBattle);
+        document.getElementById('restart-btn').addEventListener('click', () => {
+            AudioFX.click();
+            resultScreen.classList.add('hidden');
+            introScreen.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // --- 컨페티 폭죽 파티클 애니메이션 ---
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function launchConfetti() {
+            const colors = ['#ffd60a', '#00f5d4', '#ff2a6d', '#a855f7', '#ffffff'];
+            for (let i = 0; i < 60; i++) {
+                particles.push({
+                    x: canvas.width * 0.45 + (Math.random() - 0.5) * 220,
+                    y: canvas.height * 0.45,
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: (Math.random() - 1) * 14 - 3,
+                    size: Math.random() * 8 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rot: Math.random() * 360,
+                    vRot: (Math.random() - 0.5) * 12,
+                    alpha: 1
+                });
+            }
+            if (!animId) animateConfetti();
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, idx) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.45;
+                p.rot += p.vRot;
+                p.alpha -= 0.015;
+                if (p.alpha <= 0) {
+                    particles.splice(idx, 1);
+                    return;
+                }
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.rot * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                ctx.restore();
+            });
+            if (particles.length > 0) {
+                animId = requestAnimationFrame(animateConfetti);
+            } else {
+                animId = null;
+            }
+        }
+    </script>
+</body>
+</html>
