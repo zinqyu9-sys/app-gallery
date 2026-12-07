@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30627">(function(){try{var P="app:30627:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>하루 한마디 속담 외우기</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:linear-gradient(135deg,#fff4df,#eaf3ff);font-family:Arial,"Noto Sans KR",sans-serif;color:#293247;padding:22px}
+  .wrap{max-width:760px;margin:0 auto}
+  header{text-align:center;padding:18px 8px 22px}
+  h1{font-size:clamp(25px,5vw,36px);margin:0 0 9px}
+  header p{margin:0;color:#68758b}
+  .tabs{display:flex;gap:10px;margin:8px 0 18px}
+  .tab{flex:1;border:0;border-radius:14px;padding:14px 8px;background:#dfe7f5;color:#34425c;font-size:16px;font-weight:700;cursor:pointer}
+  .tab.active{background:#496fd0;color:white}
+  .panel{background:white;border-radius:22px;padding:22px;box-shadow:0 10px 30px #52617a18}
+  .hidden{display:none}
+  .eyebrow{font-size:13px;color:#78859a;font-weight:700;letter-spacing:.04em}
+  .proverb{font-size:clamp(25px,5vw,34px);font-weight:800;line-height:1.4;margin:12px 0 18px;color:#314f9b}
+  .section{padding:14px 15px;background:#f5f7fc;border-radius:14px;margin:12px 0}
+  .section h3{margin:0 0 7px;font-size:15px;color:#4965a3}
+  .section p{margin:0;line-height:1.65}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+  button.primary,button.secondary{border:0;border-radius:13px;padding:13px 17px;font-size:15px;font-weight:700;cursor:pointer}
+  button.primary{background:#496fd0;color:white;flex:1}
+  button.secondary{background:#edf1fa;color:#40516f}
+  .memory{margin-top:16px;border:1px dashed #b7c5e5;padding:14px;border-radius:14px}
+  .memory summary{font-weight:700;cursor:pointer;color:#4965a3}
+  .memory p{line-height:1.6;margin-bottom:0}
+  textarea{width:100%;min-height:110px;border:1px solid #cbd5e5;border-radius:13px;padding:13px;font:inherit;resize:vertical}
+  label{display:block;font-weight:700;margin:0 0 9px}
+  .hint{font-size:13px;color:#778399;line-height:1.6}
+  .result-title{font-size:20px;font-weight:800;color:#314f9b;margin:18px 0 8px}
+  footer{text-align:center;color:#8490a3;font-size:12px;padding:18px 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>📖 하루 한마디, 속담 외우기</h1>
+  <p>매일 속담 하나를 배우고, 고민에 어울리는 속담도 찾아봐요.</p>
+</header>
+
+<nav class="tabs" aria-label="모드 선택">
+  <button class="tab active" id="generalTab" type="button">🌱 일반 모드</button>
+  <button class="tab" id="worryTab" type="button">💬 고민 모드</button>
+</nav>
+
+<main>
+<section class="panel" id="generalPanel">
+  <div class="eyebrow">오늘의 속담</div>
+  <div class="proverb" id="dailyProverb"></div>
+  <div class="section"><h3>뜻</h3><p id="dailyMeaning"></p></div>
+  <div class="section"><h3>유래</h3><p id="dailyOrigin"></p></div>
+  <div class="actions">
+    <button class="primary" id="nextDaily" type="button">다른 속담 보기</button>
+    <button class="secondary" id="reveal" type="button">뜻 가리고 외우기</button>
+  </div>
+  <details class="memory">
+    <summary>🧠 외웠는지 확인하기</summary>
+    <p id="quizText">속담을 소리 내어 읽고 뜻을 떠올려 보세요. 뜻을 다시 보려면 위의 속담을 확인하세요.</p>
+  </details>
+</section>
+
+<section class="panel hidden" id="worryPanel">
+  <label for="worry">어떤 고민이 있나요?</label>
+  <textarea id="worry" placeholder="예: 친구와 오해가 생겼어요. / 시험 준비가 걱정돼요."></textarea>
+  <p class="hint">고민을 짧게 적으면 관련된 속담을 골라 뜻과 유래를 알려줄게요.</p>
+  <button class="primary" id="findAdvice" type="button" style="width:100%;margin-top:10px">나에게 맞는 속담 찾기</button>
+  <div id="worryResult" class="hidden">
+    <div class="result-title" id="matchedProverb"></div>
+    <div class="section"><h3>이 속담을 고른 이유</h3><p id="matchedReason"></p></div>
+    <div class="section"><h3>뜻</h3><p id="matchedMeaning"></p></div>
+    <div class="section"><h3>유래</h3><p id="matchedOrigin"></p></div>
+    <p class="hint">속담은 생각해 볼 수 있는 조언이에요. 모든 고민에 정답이 있는 것은 아니니, 필요하면 믿을 만한 사람과도 이야기해 보세요.</p>
+  </div>
+</section>
+</main>
+<footer>속담의 유래는 널리 전해지는 설명을 정리했으며, 정확한 최초 출전이 확인되지 않은 경우 그 점을 표시했어요.</footer>
+</div>
+<script>
+const sayings = [
+ {p:"가는 말이 고와야 오는 말이 곱다",m:"내가 다른 사람에게 좋게 말해야 상대방도 나에게 좋게 말한다는 뜻이에요.",o:"말을 주고받는 상황에서 생긴 전통 속담이에요. 말투와 태도가 상대의 반응에 영향을 준다는 생활의 지혜를 담고 있어요."},
+ {p:"티끌 모아 태산",m:"아주 작은 것이라도 꾸준히 모으면 큰 것이 된다는 뜻이에요.",o:"작은 티끌이 모여 큰 산이 된다는 비유에서 비롯된 속담이에요. 저축이나 노력처럼 조금씩 쌓이는 일에 자주 쓰여요."},
+ {p:"백지장도 맞들면 낫다",m:"쉬운 일이라도 여럿이 힘을 합하면 더 쉽고 수월하다는 뜻이에요.",o:"가벼운 종이 한 장도 함께 들면 더 낫다는 일상적인 경험을 바탕으로 전해진 속담이에요."},
+ {p:"천 리 길도 한 걸음부터",m:"아무리 큰 목표라도 작은 시작부터 해야 이룰 수 있다는 뜻이에요.",o:"먼 길도 첫걸음을 내디뎌야 갈 수 있다는 비유예요. 오래전부터 큰일을 시작하는 마음가짐을 일러 주는 말로 쓰였어요."},
+ {p:"원숭이도 나무에서 떨어진다",m:"아무리 능숙한 사람도 때로는 실수할 수 있다는 뜻이에요.",o:"나무를 잘 타는 원숭이도 실수할 수 있다는 모습에서 나온 비유적인 속담이에요."},
+ {p:"고생 끝에 낙이 온다",m:"어려운 일을 참고 견디면 좋은 결과나 즐거운 날이 올 수 있다는 뜻이에요.",o:"힘든 시기가 지나면 편안하고 즐거운 때가 온다는 삶의 경험을 담아 전해진 속담이에요."},
+ {p:"돌다리도 두들겨 보고 건너라",m:"확실해 보이는 일도 조심해서 확인한 뒤 행동하라는 뜻이에요.",o:"튼튼해 보이는 돌다리도 두드려 안전을 살핀 뒤 건너라는 생활 속 경험에서 나온 말이에요."},
+ {p:"세 살 버릇 여든까지 간다",m:"어릴 때 생긴 습관은 나이가 들어서도 쉽게 고쳐지지 않는다는 뜻이에요.",o:"어릴 때부터 좋은 습관을 들이는 것이 중요하다는 옛사람들의 경험과 가르침이 담겨 있어요."},
+ {p:"등잔 밑이 어둡다",m:"가까이에 있는 일을 오히려 잘 알아차리지 못할 때가 있다는 뜻이에요.",o:"등잔 바로 아래가 등불 때문에 오히려 어둡게 보일 수 있다는 모습에서 나온 비유예요."},
+ {p:"웃는 얼굴에 침 못 뱉는다",m:"상대가 부드럽고 친절하게 대하면 함부로 대하기 어렵다는 뜻이에요.",o:"웃으며 친절하게 대하는 사람에게는 모질게 행동하기 어렵다는 사람 사이의 경험을 담은 속담이에요."},
+ {p:"급할수록 돌아가라",m:"마음이 급할 때일수록 차분하게 생각하고 신중하게 행동해야 한다는 뜻이에요.",o:"서두르다 일을 그르치기보다 조금 돌아가더라도 차근차근 하는 편이 낫다는 생활의 지혜에서 나온 말이에요."},
+ {p:"말 한마디에 천 냥 빚도 갚는다",m:"말을 지혜롭고 정중하게 하면 어려운 문제도 잘 풀 수 있다는 뜻이에요.",o:"아주 큰 빚도 말 한마디를 잘하면 해결할 수 있다는 과장된 표현으로, 말의 힘과 중요성을 강조해요."}
+];
+
+let current = 0;
+let meaningVisible = true;
+const $ = id => document.getElementById(id);
+function showDaily(){
+ const s = sayings[current];
+ $("dailyProverb").textContent = s.p;
+ $("dailyMeaning").textContent = meaningVisible ? s.m : "뜻을 먼저 떠올려 보세요!";
+ $("dailyOrigin").textContent = s.o;
+ $("reveal").textContent = meaningVisible ? "뜻 가리고 외우기" : "뜻 다시 보기";
+}
+function selectMode(mode){
+ const general = mode === "general";
+ $("generalPanel").classList.toggle("hidden",!general);
+ $("worryPanel").classList.toggle("hidden",general);
+ $("generalTab").classList.toggle("active",general);
+ $("worryTab").classList.toggle("active",!general);
+}
+$("generalTab").addEventListener("click",()=>selectMode("general"));
+$("worryTab").addEventListener("click",()=>selectMode("worry"));
+$("nextDaily").addEventListener("click",()=>{
+ current = (current + 1) % sayings.length;
+ meaningVisible = true;
+ showDaily();
+});
+$("reveal").addEventListener("click",()=>{meaningVisible=!meaningVisible;showDaily();});
+
+const adviceRules = [
+ {keys:["친구","싸움","다툼","오해","말","사과","갈등"],idx:0,reason:"친구와의 관계에서는 서로 어떤 말투로 이야기하는지가 중요해요. 먼저 차분하고 부드럽게 말해 보세요."},
+ {keys:["공부","시험","숙제","성적","목표","공부하기","연습"],idx:3,reason:"큰 목표도 작은 단계로 나누어 시작하면 부담이 줄어요. 오늘 할 수 있는 한 가지부터 해 보세요."},
+ {keys:["귀찮","습관","미루","정리","늦잠","시간"],idx:7,reason:"작은 습관부터 조금씩 바꾸면 도움이 될 수 있어요. 한 번에 완벽하게 바꾸려고 하지 않아도 괜찮아요."},
+ {keys:["걱정","불안","실수","실패","긴장","두려"],idx:4,reason:"잘하는 사람도 실수할 수 있어요. 실수를 자신을 탓하는 이유로 삼기보다 다음에 배울 점을 찾아보세요."},
+ {keys:["급해","시간이 없어","서두","바쁘","결정"],idx:10,reason:"마음이 급할수록 잠깐 멈추고 할 일을 차근차근 정리해 보세요."},
+ {keys:["저축","돈","용돈","모으"],idx:1,reason:"큰돈이 아니어도 조금씩 꾸준히 모으는 습관이 도움이 돼요."},
+ {keys:["혼자","힘들","도움","팀","함께"],idx:2,reason:"모든 일을 혼자 해결할 필요는 없어요. 믿을 만한 사람에게 도움을 요청해 보세요."},
+ {keys:["확인","깜빡","실수했","준비물"],idx:6,reason:"중요한 일은 한 번 더 확인하는 습관을 들이면 실수를 줄일 수 있어요."}
+];
+$("findAdvice").addEventListener("click",()=>{
+ const input = $("worry").value.trim();
+ if(!input){$("worry").focus();$("worry").placeholder="고민을 한 문장으로 적어 주세요.";return;}
+ const rule = adviceRules.find(r=>r.keys.some(k=>input.includes(k)));
+ const idx = rule ? rule.idx : 5;
+ const s = sayings[idx];
+ $("matchedProverb").textContent = "“" + s.p + "”";
+ $("matchedReason").textContent = rule ? rule.reason : "어떤 고민인지에 따라 여러 속담이 어울릴 수 있어요. 이 속담은 힘든 일이 있어도 시간이 지나며 상황이 나아질 수 있다는 희망을 전해요. 지금 할 수 있는 작은 일부터 해 보세요.";
+ $("matchedMeaning").textContent = s.m;
+ $("matchedOrigin").textContent = s.o;
+ $("worryResult").classList.remove("hidden");
+});
+showDaily();
+</script>
+</body>
+</html>

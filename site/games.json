@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T01:19:26.444Z",
+  "updatedAt": "2026-12-07T01:21:58.242Z",
   "games": [
     {
       "id": "21214",
@@ -615,6 +615,21 @@
       "size": 33614,
       "addedAt": "2026-12-07T01:02:36.597Z",
       "updatedAt": "2026-12-07T01:02:36.597Z"
+    },
+    {
+      "id": "30627",
+      "studentNo": "30627",
+      "name": "최지안",
+      "title": "하루 한마디 속담 외우기",
+      "description": "매일 속담 하나를 배우고, 고민에 어울리는 속담도 찾아봐요.",
+      "category": "계산·도구",
+      "file": "30627.html",
+      "driveId": "1VisQa61ZBnpLFEbtQIruJoLSOwDUYzIu",
+      "sourceName": "30627최지안 - 30627 ID.html",
+      "hash": "9c36cacb96d6c7fc",
+      "size": 11275,
+      "addedAt": "2026-12-07T01:21:58.242Z",
+      "updatedAt": "2026-12-07T01:21:58.242Z"
     },
     {
       "id": "30628",
