@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30520">(function(){try{var P="app:30520:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>음식 알레르기 확인 프로그램</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 14px; font-family: Arial, "Noto Sans KR", sans-serif;
+    background: #f3f7fb; color: #263445;
+  }
+  .app {
+    max-width: 720px; margin: auto; background: white; padding: 28px;
+    border-radius: 20px; box-shadow: 0 8px 28px rgba(30,60,90,.09);
+  }
+  h1 { margin: 0 0 8px; color: #245b86; font-size: 27px; }
+  .intro { color: #637487; line-height: 1.6; margin-bottom: 24px; }
+  h2 { font-size: 18px; margin: 24px 0 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(135px,1fr)); gap: 10px; }
+  label.choice {
+    display: flex; align-items: center; gap: 8px; padding: 11px;
+    border: 1px solid #d9e3ec; border-radius: 11px; background: #fbfdff;
+  }
+  input[type=checkbox] { accent-color: #287db5; width: 17px; height: 17px; }
+  textarea {
+    width: 100%; min-height: 125px; resize: vertical; padding: 14px;
+    border: 1px solid #cbd8e4; border-radius: 12px; font: inherit; line-height: 1.6;
+  }
+  button {
+    margin-top: 16px; width: 100%; padding: 14px; border: 0; border-radius: 12px;
+    background: #287db5; color: white; font-size: 17px; font-weight: bold; cursor: pointer;
+  }
+  button:hover { background: #1e6798; }
+  #result { display: none; margin-top: 20px; padding: 18px; border-radius: 12px; line-height: 1.7; }
+  .danger { background: #fff0ef; border: 1px solid #f2c2bd; }
+  .safe { background: #edf8f1; border: 1px solid #b9dfc6; }
+  .warn { background: #fff8e7; border: 1px solid #ead69c; }
+  .small { font-size: 13px; color: #657487; line-height: 1.6; }
+  .tag { display:inline-block; margin:3px; padding:4px 9px; background:#ffe0dd; border-radius:20px; }
+</style>
+</head>
+<body>
+<main class="app">
+  <h1>🥗 음식 알레르기 확인</h1>
+  <p class="intro">나에게 해당하는 알레르기 식품을 선택하고 음식의 원재료를 입력하면, 관련 성분이 있는지 간단히 확인할 수 있어요.</p>
+
+  <h2>1. 나의 알레르기 식품 선택</h2>
+  <div class="grid" id="allergenList">
+    <label class="choice"><input type="checkbox" value="우유"> 우유</label>
+    <label class="choice"><input type="checkbox" value="달걀"> 달걀</label>
+    <label class="choice"><input type="checkbox" value="땅콩"> 땅콩</label>
+    <label class="choice"><input type="checkbox" value="대두"> 대두</label>
+    <label class="choice"><input type="checkbox" value="밀"> 밀</label>
+    <label class="choice"><input type="checkbox" value="메밀"> 메밀</label>
+    <label class="choice"><input type="checkbox" value="새우"> 새우</label>
+    <label class="choice"><input type="checkbox" value="게"> 게</label>
+    <label class="choice"><input type="checkbox" value="고등어"> 고등어</label>
+    <label class="choice"><input type="checkbox" value="돼지고기"> 돼지고기</label>
+    <label class="choice"><input type="checkbox" value="복숭아"> 복숭아</label>
+    <label class="choice"><input type="checkbox" value="토마토"> 토마토</label>
+    <label class="choice"><input type="checkbox" value="호두"> 호두</label>
+    <label class="choice"><input type="checkbox" value="잣"> 잣</label>
+    <label class="choice"><input type="checkbox" value="오징어"> 오징어</label>
+    <label class="choice"><input type="checkbox" value="조개류"> 조개류</label>
+    <label class="choice"><input type="checkbox" value="닭고기"> 닭고기</label>
+    <label class="choice"><input type="checkbox" value="쇠고기"> 쇠고기</label>
+  </div>
+
+  <h2>2. 음식의 원재료명 입력</h2>
+  <textarea id="ingredients" placeholder="예: 밀가루, 설탕, 우유, 달걀, 식물성유지 ..."></textarea>
+  <button onclick="checkFood()">알레르기 성분 확인하기</button>
+  <section id="result" aria-live="polite"></section>
+
+  <p class="small" style="margin-top:22px">
+    ※ 이 프로그램은 입력한 글자에서 알레르기 관련 단어를 찾는 학습용 도구입니다.
+    실제 알레르기 안전성을 보장하지 않으며, 원재료명·알레르기 표시와 교차오염 가능성을 반드시 확인하세요.
+    심한 알레르기가 있다면 보호자나 의료진의 안내를 따르세요.
+  </p>
+</main>
+<script>
+const keywords = {
+  "우유": ["우유", "유청", "카제인", "버터", "치즈", "크림", "분유"],
+  "달걀": ["달걀", "계란", "난백", "난황", "마요네즈"],
+  "땅콩": ["땅콩", "피넛"],
+  "대두": ["대두", "콩", "두유", "간장", "된장", "두부", "레시틴"],
+  "밀": ["밀", "밀가루", "소맥", "빵가루"],
+  "메밀": ["메밀"],
+  "새우": ["새우"],
+  "게": ["게", "꽃게", "게살"],
+  "고등어": ["고등어"],
+  "돼지고기": ["돼지고기", "돈육", "베이컨", "햄"],
+  "복숭아": ["복숭아"],
+  "토마토": ["토마토"],
+  "호두": ["호두"],
+  "잣": ["잣"],
+  "오징어": ["오징어"],
+  "조개류": ["조개", "굴", "전복", "홍합", "바지락", "가리비"],
+  "닭고기": ["닭고기", "계육"],
+  "쇠고기": ["쇠고기", "소고기", "우육"]
+};
+
+function checkFood() {
+  const selected = [...document.querySelectorAll('#allergenList input:checked')].map(x => x.value);
+  const text = document.getElementById('ingredients').value.trim().toLowerCase();
+  const result = document.getElementById('result');
+  result.style.display = 'block';
+
+  if (selected.length === 0) {
+    result.className = 'warn';
+    result.innerHTML = '<strong>먼저 알레르기 식품을 하나 이상 선택해 주세요.</strong>';
+    return;
+  }
+  if (!text) {
+    result.className = 'warn';
+    result.innerHTML = '<strong>음식의 원재료명을 입력해 주세요.</strong>';
+    return;
+  }
+
+  const found = selected.filter(item =>
+    keywords[item].some(word => text.includes(word.toLowerCase()))
+  );
+
+  if (found.length) {
+    result.className = 'danger';
+    result.innerHTML = '<strong>⚠️ 선택한 알레르기 관련 단어가 발견되었어요.</strong><br>' +
+      found.map(x => `<span class="tag">${x}</span>`).join('') +
+      '<br>이 음식은 먹기 전에 반드시 제품 표시를 확인하고 보호자에게 알려 주세요.';
+  } else {
+    result.className = 'safe';
+    result.innerHTML = '<strong>입력한 원재료명에서는 선택한 알레르기 단어를 찾지 못했어요.</strong><br>' +
+      '하지만 안전하다는 뜻은 아니에요. 표시 누락, 다른 표현, 제조 과정의 교차오염이 있을 수 있으니 제품 포장지를 꼭 확인하세요.';
+  }
+}
+</script>
+</body>
+</html>
