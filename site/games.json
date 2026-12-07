@@ -1,6 +1,21 @@
 {
-  "updatedAt": "2026-12-07T01:08:25.529Z",
+  "updatedAt": "2026-12-07T01:12:00.086Z",
   "games": [
+    {
+      "id": "1945",
+      "studentNo": "1945",
+      "name": "",
+      "title": "여명: 1919–1945 (경성 비밀결사 기록)",
+      "description": "어둠이 깊을수록 새벽은 가까워진다 — 대한독립 비밀공작 시뮬레이션",
+      "category": "건강",
+      "file": "1945.html",
+      "driveId": "1qE1ZBHBhJ6Hbv7CwPzqhoRmEi0cGm2bG",
+      "sourceName": "30620 장하윤 -1919_1945 - 30620 ID.html",
+      "hash": "4a720e4d2fe4d087",
+      "size": 114335,
+      "addedAt": "2026-12-07T01:12:00.086Z",
+      "updatedAt": "2026-12-07T01:12:00.086Z"
+    },
     {
       "id": "21214",
       "studentNo": "30000",

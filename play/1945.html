@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="1945">(function(){try{var P="app:1945:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>여명: 1919–1945 (경성 비밀결사 기록)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: 고풍스러운 명조체 & 타자기 감성 폰트 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Noto Serif KR"', '"Gowun Batang"', 'serif'],
+                        batang: ['"Gowun Batang"', 'serif'],
+                    },
+                    colors: {
+                        hanji: {
+                            50: '#fbf9f4',
+                            100: '#f5efe2',
+                            200: '#eae0cb',
+                            300: '#d8c7a7',
+                            400: '#bfa77e',
+                            800: '#463b2d',
+                            900: '#2b241b',
+                        },
+                        ink: {
+                            900: '#181614',
+                            800: '#292522',
+                            700: '#423c37',
+                        },
+                        seal: {
+                            red: '#9e2a2b',
+                            dark: '#751c1d',
+                            light: '#c94a4a',
+                        },
+                        taegeuk: {
+                            blue: '#1d4e89',
+                            red: '#9e2a2b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 한지 질감 및 빈티지 문서 CSS */
+        body {
+            background-color: #231f1a;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(255, 248, 231, 0.08) 0%, transparent 70%),
+                repeating-linear-gradient(45deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 2px, transparent 2px, transparent 6px);
+            color: #181614;
+            font-family: 'Noto Serif KR', serif;
+            overflow-x: hidden;
+        }
+
+        .hanji-paper {
+            background-color: #f6f0e3;
+            background-image: 
+                radial-gradient(rgba(160, 140, 105, 0.14) 1px, transparent 0),
+                radial-gradient(rgba(120, 100, 70, 0.09) 1px, transparent 0),
+                linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(226,213,187,0.45) 100%);
+            background-size: 24px 24px, 37px 37px, 100% 100%;
+            background-position: 0 0, 13px 17px, 0 0;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 0 40px rgba(184, 163, 126, 0.25);
+        }
+
+        .hanji-card {
+            background-color: #fbf8f1;
+            border: 1px solid #cbb998;
+            box-shadow: 2px 3px 0px rgba(66, 56, 43, 0.18);
+            transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .hanji-card:hover:not(:disabled) {
+            transform: translateY(-2px);
+            border-color: #751c1d;
+            box-shadow: 4px 5px 0px rgba(117, 28, 29, 0.25);
+        }
+
+        .hanji-card:active:not(:disabled) {
+            transform: translateY(0px);
+            box-shadow: 1px 1px 0px rgba(117, 28, 29, 0.3);
+        }
+
+        /* 붉은 인장(도장) 스타일 */
+        .red-stamp {
+            border: 2.5px solid #9e2a2b;
+            color: #9e2a2b;
+            font-weight: 900;
+            letter-spacing: 0.12em;
+            transform: rotate(-3deg);
+            box-shadow: inset 0 0 0 1px rgba(158, 42, 43, 0.35);
+            text-shadow: 0 0 1px rgba(158, 42, 43, 0.2);
+            user-select: none;
+        }
+
+        .stamp-pop {
+            animation: stampImpact 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes stampImpact {
+            0% { transform: scale(2.2) rotate(-12deg); opacity: 0; }
+            70% { transform: scale(0.95) rotate(-2deg); opacity: 1; }
+            100% { transform: scale(1) rotate(-3deg); opacity: 1; }
+        }
+
+        /* 경계도 위험 펄스 */
+        @keyframes alertPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(158, 42, 43, 0.5); }
+            50% { box-shadow: 0 0 0 6px rgba(158, 42, 43, 0); }
+        }
+        .danger-pulse {
+            animation: alertPulse 1.8s infinite;
+        }
+
+        /* 스크롤바 커스텀 */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #eae0cb;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #9c8867;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6b5b41;
+        }
+
+        /* 이중 테두리 신문 구분선 */
+        .double-rule {
+            border-top: 3px double #292522;
+            border-bottom: 1px solid #292522;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-2 sm:p-4 md:p-6 selection:bg-seal-red selection:text-white">
+
+    <!-- 상단 헤더 & 오디오/도움말 컨트롤 -->
+    <header class="max-w-6xl w-full mx-auto mb-3 flex flex-wrap items-center justify-between gap-2 text-hanji-100 px-1">
+        <div class="flex items-center gap-3">
+            <!-- 태극 심볼 SVG -->
+            <div class="w-9 h-9 rounded-full bg-hanji-100 p-0.5 shadow-md flex items-center justify-center shrink-0 border border-hanji-400">
+                <svg viewBox="0 0 100 100" class="w-full h-full">
+                    <circle cx="50" cy="50" r="48" fill="#fbf9f4" stroke="#181614" stroke-width="2"/>
+                    <path d="M50,2 A48,48 0 0,1 50,98 A24,24 0 0,1 50,50 A24,24 0 0,0 50,2 Z" fill="#9e2a2b"/>
+                    <path d="M50,98 A48,48 0 0,1 50,2 A24,24 0 0,1 50,50 A24,24 0 0,0 50,98 Z" fill="#1d4e89"/>
+                </svg>
+            </div>
+            <div>
+                <div class="flex items-center gap-2">
+                    <h1 class="text-lg sm:text-xl font-black tracking-wider text-hanji-50">여명: 1919–1945</h1>
+                    <span class="text-xs px-2 py-0.5 bg-seal-red text-hanji-50 rounded font-semibold tracking-widest">경성 비밀결사 기록</span>
+                </div>
+                <p class="text-xs text-hanji-300 font-batang hidden sm:block">어둠이 깊을수록 새벽은 가까워진다 — 대한독립 비밀공작 시뮬레이션</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <button id="btn-sound" onclick="toggleSound()" class="px-3 py-1.5 rounded bg-ink-800 hover:bg-ink-700 border border-hanji-400/40 text-xs sm:text-sm text-hanji-100 flex items-center gap-1.5 transition cursor-pointer" title="효과음 켜기/끄기">
+                <span id="sound-icon">🔊</span>
+                <span id="sound-label" class="hidden sm:inline">효과음 켬</span>
+            </button>
+            <button onclick="openModal('modal-guide')" class="px-3 py-1.5 rounded bg-ink-800 hover:bg-ink-700 border border-hanji-400/40 text-xs sm:text-sm text-hanji-100 flex items-center gap-1.5 transition cursor-pointer">
+                <span>📜</span>
+                <span>작전 지침서</span>
+            </button>
+            <button onclick="confirmRestart()" class="px-3 py-1.5 rounded bg-seal-dark hover:bg-seal-red border border-seal-light/40 text-xs sm:text-sm text-hanji-50 flex items-center gap-1.5 transition cursor-pointer">
+                <span>↻</span>
+                <span class="hidden sm:inline">새 역사 쓰기</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 메인 한지 문서 워크스페이스 -->
+    <main class="max-w-6xl w-full mx-auto hanji-paper rounded-lg border-2 border-hanji-800 p-3 sm:p-5 md:p-6 flex-1 flex flex-col gap-4 relative">
+        
+        <!-- 1. 상단 현황판 (Status Bar) -->
+        <section id="status-bar" class="bg-hanji-200/90 border border-hanji-400 rounded-md p-3 shadow-inner">
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+                <!-- 현재 연도 & 진행도 -->
+                <div class="col-span-2 sm:col-span-2 lg:col-span-2 bg-ink-900 text-hanji-50 rounded p-2.5 flex flex-col justify-between border border-ink-700">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-hanji-300 tracking-wider">기미년 이후 시간</span>
+                        <span id="stat-turn" class="text-xs font-mono bg-ink-700 px-1.5 py-0.5 rounded text-hanji-200">제 1년차 / 27년</span>
+                    </div>
+                    <div class="flex items-baseline justify-between mt-1">
+                        <span id="stat-year" class="text-2xl sm:text-3xl font-black tracking-tight text-amber-200">1919년</span>
+                        <span id="stat-era" class="text-xs text-seal-light font-semibold">3·1 운동과 임시정부</span>
+                    </div>
+                    <div class="w-full bg-ink-700 h-1.5 rounded-full mt-2 overflow-hidden">
+                        <div id="year-progress" class="bg-amber-400 h-full transition-all duration-500" style="width: 3.7%"></div>
+                    </div>
+                </div>
+
+                <!-- 남은 행동력 (AP) -->
+                <div class="bg-hanji-50 border border-hanji-400 rounded p-2.5 flex flex-col justify-between">
+                    <span class="text-xs text-ink-700 font-semibold">잔여 행동력 (AP)</span>
+                    <div class="flex items-center justify-between mt-1">
+                        <div id="stat-ap-dots" class="flex gap-1.5">
+                            <span class="w-4 h-4 rounded-full bg-seal-red inline-block"></span>
+                            <span class="w-4 h-4 rounded-full bg-seal-red inline-block"></span>
+                        </div>
+                        <span id="stat-ap-text" class="text-lg font-black text-seal-red">2 / 2</span>
+                    </div>
+                    <span class="text-[11px] text-ink-700 mt-1">연간 비밀 공작 한도</span>
+                </div>
+
+                <!-- 군자금 -->
+                <div class="bg-hanji-50 border border-hanji-400 rounded p-2.5 flex flex-col justify-between">
+                    <span class="text-xs text-ink-700 font-semibold">비밀 군자금</span>
+                    <div class="flex items-baseline justify-between mt-1">
+                        <span id="stat-funds" class="text-xl font-black text-ink-900">120</span>
+                        <span class="text-xs font-bold text-ink-700">원(圓)</span>
+                    </div>
+                    <span id="stat-income" class="text-[11px] text-emerald-800 font-medium mt-1">매년 기본 +0원</span>
+                </div>
+
+                <!-- 동지 수 -->
+                <div class="bg-hanji-50 border border-hanji-400 rounded p-2.5 flex flex-col justify-between">
+                    <span class="text-xs text-ink-700 font-semibold">결사 동지</span>
+                    <div class="flex items-baseline justify-between mt-1">
+                        <span id="stat-comrades" class="text-xl font-black text-taegeuk-blue">12</span>
+                        <span class="text-xs font-bold text-ink-700">명</span>
+                    </div>
+                    <span class="text-[11px] text-ink-700 mt-1">0명 시 조직 와해</span>
+                </div>
+
+                <!-- 민심 -->
+                <div class="bg-hanji-50 border border-hanji-400 rounded p-2.5 flex flex-col justify-between">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs text-ink-700 font-semibold">조선 민심</span>
+                        <span id="stat-morale" class="text-base font-black text-emerald-900">45%</span>
+                    </div>
+                    <div class="w-full bg-hanji-300 h-2 rounded-full my-1.5 overflow-hidden">
+                        <div id="bar-morale" class="bg-emerald-700 h-full transition-all duration-300" style="width: 45%"></div>
+                    </div>
+                    <span class="text-[11px] text-ink-700">모금·거사 기반 (0% 패배)</span>
+                </div>
+
+                <!-- 일제 경계도 -->
+                <div id="alert-box" class="bg-hanji-50 border border-hanji-400 rounded p-2.5 flex flex-col justify-between transition-all">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs text-ink-700 font-semibold">총독부 경계도</span>
+                        <span id="stat-alert" class="text-base font-black text-seal-red">15%</span>
+                    </div>
+                    <div class="w-full bg-hanji-300 h-2 rounded-full my-1.5 overflow-hidden">
+                        <div id="bar-alert" class="bg-seal-red h-full transition-all duration-300" style="width: 15%"></div>
+                    </div>
+                    <span class="text-[11px] text-seal-dark font-medium">100% 도달 시 발각·체포</span>
+                </div>
+            </div>
+
+            <!-- 독립 기여도 & 조직 노선 배너 -->
+            <div class="mt-2.5 pt-2.5 border-t border-hanji-400/70 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-ink-800 text-hanji-50 font-bold text-xs" id="badge-path">노선 미정</span>
+                    <span id="path-bonus-desc" class="text-ink-800 font-batang">조직의 투쟁 노선을 선택하십시오.</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="text-ink-800 font-semibold">누적 독립 기여도:</span>
+                    <span id="stat-contribution" class="text-lg font-black text-taegeuk-blue bg-hanji-50 px-2.5 py-0.5 rounded border border-hanji-400">0 점</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 중앙 작업 공간: 좌측(역사 정세 브리핑 + 활동/거점 탭) / 우측(비밀 결사 일지) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1">
+            
+            <!-- 좌측 메인 패널 (8컬럼) -->
+            <div class="lg:col-span-8 flex flex-col gap-4">
+                
+                <!-- 정세 브리핑 호외 박스 -->
+                <article class="bg-hanji-50 border-2 border-ink-800 rounded-md p-3.5 sm:p-4 relative shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 double-rule">
+                        <div class="flex items-center gap-2">
+                            <span class="bg-ink-900 text-hanji-50 text-xs font-bold px-2 py-0.5 tracking-widest">지하 호외</span>
+                            <h2 id="briefing-title" class="text-base sm:text-lg font-black text-ink-900">1919년, 삼천리에 울려 퍼진 대한독립만세</h2>
+                        </div>
+                        <span id="briefing-tag" class="red-stamp text-xs px-2 py-0.5 rounded-sm">기밀 문서</span>
+                    </div>
+                    <p id="briefing-text" class="text-sm sm:text-[15px] leading-relaxed text-ink-800 font-batang">
+                        파고다 공원에서 터져 나온 만세의 함성이 전국 방방곡곡으로 번졌습니다. 일제의 무단통치 아래 신음하던 겨레가 깨어나고 있으며, 상하이에서는 대한민국 임시정부가 수립되었습니다. 경성 내부에서 비밀결사를 조직해 독립의 불씨를 이어가야 합니다.
+                    </p>
+                    <div id="briefing-modifier" class="mt-2.5 text-xs bg-hanji-200/80 text-ink-900 px-2.5 py-1.5 rounded border-l-4 border-seal-red font-medium">
+                        📌 시대 정세 효과: 전국적 만세 열기로 모금 및 동지 규합 효율이 높습니다.
+                    </div>
+                </article>
+
+                <!-- 탭 전환 & 다음 해로 넘어가기 버튼 -->
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-ink-800 pb-2">
+                    <div class="flex gap-1.5">
+                        <button id="tab-actions" onclick="switchTab('actions')" class="px-3.5 py-2 rounded-t font-bold text-sm bg-ink-900 text-hanji-50 transition cursor-pointer flex items-center gap-1.5">
+                            <span>🗡️</span>
+                            <span>비밀 공작 활동</span>
+                        </button>
+                        <button id="tab-upgrades" onclick="switchTab('upgrades')" class="px-3.5 py-2 rounded-t font-bold text-sm bg-hanji-200 text-ink-800 hover:bg-hanji-300 transition cursor-pointer flex items-center gap-1.5">
+                            <span>🏚️</span>
+                            <span>비밀 거점 구축</span>
+                            <span id="upgrade-count-badge" class="text-xs bg-seal-red text-white px-1.5 py-0.2 rounded-full">0/5</span>
+                        </button>
+                    </div>
+
+                    <button id="btn-next-turn" onclick="advanceTurn()" class="px-4 py-2 rounded bg-seal-red hover:bg-seal-dark text-hanji-50 font-bold text-sm shadow-md flex items-center gap-2 transition cursor-pointer border border-ink-900">
+                        <span id="btn-next-turn-text">다음 해로 진행 (1920년)</span>
+                        <span>➔</span>
+                    </button>
+                </div>
+
+                <!-- 탭 1: 비밀 공작 활동 카드 그리드 -->
+                <div id="panel-actions" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- JS로 6개 활동 카드 렌더링 -->
+                </div>
+
+                <!-- 탭 2: 비밀 거점 구축 그리드 -->
+                <div id="panel-upgrades" class="hidden grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- JS로 5개 거점 업그레이드 렌더링 -->
+                </div>
+
+            </div>
+
+            <!-- 우측 패널: 비밀 결사 일지 (Log) (4컬럼) -->
+            <aside class="lg:col-span-4 bg-hanji-200/75 border border-hanji-400 rounded-md p-3.5 flex flex-col h-[380px] lg:h-auto">
+                <div class="flex items-center justify-between pb-2 mb-2 border-b border-hanji-400">
+                    <h3 class="font-black text-ink-900 text-sm sm:text-base flex items-center gap-1.5">
+                        <span>✒️</span>
+                        <span>경성 비밀결사 비망록</span>
+                    </h3>
+                    <span class="text-[11px] text-ink-700 font-batang">자동 기록됨</span>
+                </div>
+                <div id="log-container" class="flex-1 overflow-y-auto space-y-2.5 pr-1 text-xs sm:text-[13px] font-batang leading-relaxed">
+                    <!-- 일지 항목 동적 삽입 -->
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="max-w-6xl w-full mx-auto mt-3 text-center text-xs text-hanji-300/80 font-batang">
+        순국선열의 숭고한 독립정신을 기리며 — 역사적 사실에 기반한 창작 전략 시뮬레이션
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- 모달 1: 시작 노선 선택 모달 (게임 시작 시 필수 선택) -->
+    <!-- ===================================================================== -->
+    <div id="modal-start" class="fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="hanji-paper max-w-3xl w-full rounded-lg border-2 border-ink-900 p-5 sm:p-7 my-auto shadow-2xl">
+            <div class="text-center border-b-2 border-ink-900 pb-4 mb-5">
+                <div class="inline-block red-stamp text-xs px-3 py-0.5 mb-2">극비 결사 결성문</div>
+                <h2 class="text-2xl sm:text-3xl font-black text-ink-900 tracking-tight">여명: 1919–1945</h2>
+                <p class="text-sm text-ink-700 font-batang mt-1.5">
+                    1919년 경성, 당신은 빼앗긴 주권을 되찾기 위해 비밀결사를 조직했습니다.<br class="hidden sm:inline">
+                    앞으로 27년간 조직을 이끌어갈 <strong class="text-seal-red">투쟁 노선</strong>을 선택하십시오.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 mb-5">
+                <!-- 노선 1: 문화·계몽운동 -->
+                <button onclick="selectPath('enlightenment')" class="hanji-card rounded-md p-4 text-left flex flex-col justify-between cursor-pointer group">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-2xl">📰</span>
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-800 text-white">민심·은밀 특화</span>
+                        </div>
+                        <h3 class="text-lg font-black text-ink-900 group-hover:text-seal-red transition">문화·계몽운동 노선</h3>
+                        <p class="text-xs text-ink-700 font-batang mt-2 leading-relaxed">
+                            야학과 지하 언론, 민족 교육을 통해 겨레의 의식을 일깨우고 장기 항전의 토대를 다집니다.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-2.5 border-t border-hanji-300 text-xs space-y-1">
+                        <div class="text-emerald-900 font-bold">✦ 민심 상승량 +30% 보너스</div>
+                        <div class="text-emerald-900 font-bold">✦ 모든 활동 경계도 증가 -20%</div>
+                        <div class="text-ink-700">• 초기 자원: 자금 120원 / 동지 14명</div>
+                    </div>
+                </button>
+
+                <!-- 노선 2: 비밀결사·의열투쟁 -->
+                <button onclick="selectPath('heroic')" class="hanji-card rounded-md p-4 text-left flex flex-col justify-between cursor-pointer group">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-2xl">💣</span>
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-seal-red text-white">거사·첩보 특화</span>
+                        </div>
+                        <h3 class="text-lg font-black text-ink-900 group-hover:text-seal-red transition">비밀결사·의열투쟁 노선</h3>
+                        <p class="text-xs text-ink-700 font-batang mt-2 leading-relaxed">
+                            일제 수뇌부 타격, 식민 통치 기관 파괴, 밀정 처단 등 과감한 직접 투쟁으로 적의 간담을 서늘하게 합니다.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-2.5 border-t border-hanji-300 text-xs space-y-1">
+                        <div class="text-seal-dark font-bold">✦ 의열 거사 성공률 +15%p</div>
+                        <div class="text-seal-dark font-bold">✦ 거사 및 격문 기여도 +25%</div>
+                        <div class="text-ink-700">• 초기 자원: 자금 100원 / 동지 12명</div>
+                    </div>
+                </button>
+
+                <!-- 노선 3: 임시정부·독립군 연락책 -->
+                <button onclick="selectPath('provisional')" class="hanji-card rounded-md p-4 text-left flex flex-col justify-between cursor-pointer group">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-2xl">✉️</span>
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-taegeuk-blue text-white">군자금·보급 특화</span>
+                        </div>
+                        <h3 class="text-lg font-black text-ink-900 group-hover:text-seal-red transition">임시정부·독립군 연락책</h3>
+                        <p class="text-xs text-ink-700 font-batang mt-2 leading-relaxed">
+                            국내의 비밀 자금줄을 구축하여 상하이 임시정부와 만주·중국의 독립군에 군자금과 정보를 송금합니다.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-2.5 border-t border-hanji-300 text-xs space-y-1">
+                        <div class="text-taegeuk-blue font-bold">✦ 비밀 모금 수입 +30% 보너스</div>
+                        <div class="text-taegeuk-blue font-bold">✦ 군자금 송금 기여도 +35%</div>
+                        <div class="text-ink-700">• 초기 자원: 자금 160원 / 동지 10명</div>
+                    </div>
+                </button>
+            </div>
+
+            <div class="bg-hanji-200/80 rounded p-3 text-xs text-ink-800 font-batang flex flex-wrap items-center justify-between gap-2 border border-hanji-400">
+                <span>🎯 <strong>승리 목표:</strong> 1945년 8월 15일 광복까지 조직을 보존하며 최대한 높은 독립 기여도를 달성하십시오.</span>
+                <span class="text-seal-dark font-bold">⚠️ 경계도 100%, 동지 0명, 민심 0% 시 패배</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 모달 2: 역사적 사건 및 돌발 딜레마 모달 -->
+    <!-- ===================================================================== -->
+    <div id="modal-event" class="hidden fixed inset-0 bg-black/75 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="hanji-paper max-w-xl w-full rounded-lg border-2 border-ink-900 p-5 sm:p-6 my-auto shadow-2xl">
+            <div class="flex items-center justify-between border-b-2 border-ink-900 pb-3 mb-4">
+                <div>
+                    <span id="event-type-badge" class="text-xs font-bold px-2 py-0.5 rounded bg-seal-red text-white">역사적 분기점</span>
+                    <h3 id="event-title" class="text-xl font-black text-ink-900 mt-1">사건 제목</h3>
+                </div>
+                <span id="event-year-stamp" class="red-stamp text-sm px-2.5 py-1">1920년</span>
+            </div>
+
+            <p id="event-desc" class="text-sm sm:text-[15px] leading-relaxed text-ink-800 font-batang mb-5 bg-hanji-50 p-3.5 rounded border border-hanji-300">
+                사건 설명 내용이 표시됩니다.
+            </p>
+
+            <div id="event-choices" class="space-y-2.5">
+                <!-- 선택지 버튼 동적 생성 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 모달 3: 결말 및 독립운동 공적조서 모달 -->
+    <!-- ===================================================================== -->
+    <div id="modal-ending" class="hidden fixed inset-0 bg-black/85 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="hanji-paper max-w-2xl w-full rounded-lg border-4 border-double border-ink-900 p-5 sm:p-7 my-auto shadow-2xl">
+            <div class="text-center border-b-2 border-ink-900 pb-4 mb-4 relative">
+                <div id="ending-stamp" class="inline-block red-stamp text-sm sm:text-base px-4 py-1 mb-2 stamp-pop">대한독립 만세</div>
+                <h2 id="ending-title" class="text-2xl sm:text-3xl font-black text-ink-900">1945년 8월 15일, 마침내 밝아온 여명</h2>
+                <p id="ending-rank" class="text-base sm:text-lg font-bold text-taegeuk-blue mt-1">건국훈장 대한민국장 추서 등급</p>
+            </div>
+
+            <p id="ending-narrative" class="text-sm sm:text-[15px] leading-relaxed text-ink-800 font-batang mb-4 bg-hanji-50 p-3.5 rounded border border-hanji-300">
+                결말 서사 텍스트
+            </p>
+
+            <!-- 최종 통계 요약 -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4 text-center">
+                <div class="bg-hanji-200 p-2 rounded border border-hanji-400">
+                    <div class="text-[11px] text-ink-700">도달 연도</div>
+                    <div id="end-stat-year" class="text-base font-black text-ink-900">1945년</div>
+                </div>
+                <div class="bg-hanji-200 p-2 rounded border border-hanji-400">
+                    <div class="text-[11px] text-ink-700">독립 기여도</div>
+                    <div id="end-stat-contrib" class="text-base font-black text-taegeuk-blue">0점</div>
+                </div>
+                <div class="bg-hanji-200 p-2 rounded border border-hanji-400">
+                    <div class="text-[11px] text-ink-700">최종 민심</div>
+                    <div id="end-stat-morale" class="text-base font-black text-emerald-900">0%</div>
+                </div>
+                <div class="bg-hanji-200 p-2 rounded border border-hanji-400">
+                    <div class="text-[11px] text-ink-700">생존 동지</div>
+                    <div id="end-stat-comrades" class="text-base font-black text-ink-900">0명</div>
+                </div>
+            </div>
+
+            <!-- 독립운동 공적조서 (플레이 연대기 요약) -->
+            <div class="mb-5">
+                <h4 class="font-black text-sm text-ink-900 mb-1.5 flex items-center gap-1.5">
+                    <span>📜</span>
+                    <span>독립운동 공적조서 (주요 투쟁 기록)</span>
+                </h4>
+                <div id="ending-chronicle" class="max-h-40 overflow-y-auto bg-hanji-50 border border-hanji-400 rounded p-3 text-xs font-batang space-y-1.5 text-ink-800">
+                    <!-- 주요 행적 기록 리스트 -->
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button onclick="copyChronicle()" class="px-4 py-2.5 rounded bg-ink-800 hover:bg-ink-700 text-hanji-50 font-bold text-sm transition cursor-pointer flex items-center gap-1.5">
+                    <span>📋</span>
+                    <span id="btn-copy-text">공적조서 기록 복사</span>
+                </button>
+                <button onclick="resetGame()" class="px-5 py-2.5 rounded bg-seal-red hover:bg-seal-dark text-hanji-50 font-bold text-sm shadow-md transition cursor-pointer flex items-center gap-1.5">
+                    <span>↻</span>
+                    <span>새로운 항일 투쟁 시작</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 모달 4: 작전 지침서 (도움말) 모달 -->
+    <!-- ===================================================================== -->
+    <div id="modal-guide" class="hidden fixed inset-0 bg-black/75 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="hanji-paper max-w-xl w-full rounded-lg border-2 border-ink-900 p-5 sm:p-6 my-auto shadow-2xl">
+            <div class="flex items-center justify-between border-b-2 border-ink-900 pb-2.5 mb-4">
+                <h3 class="text-xl font-black text-ink-900">📜 경성 비밀결사 작전 지침서</h3>
+                <button onclick="closeModal('modal-guide')" class="text-ink-800 hover:text-seal-red font-black text-xl px-2 cursor-pointer">✕</button>
+            </div>
+            <div class="space-y-3 text-xs sm:text-sm font-batang text-ink-800 leading-relaxed max-h-[65vh] overflow-y-auto pr-1">
+                <div class="bg-hanji-50 p-3 rounded border border-hanji-300">
+                    <h4 class="font-bold text-ink-900 mb-1">1. 시간의 흐름과 행동력 (AP)</h4>
+                    <p>1919년부터 1945년 광복까지 <strong>총 27턴(1턴 = 1년)</strong> 동안 진행됩니다. 매년 <strong>2의 행동력(AP)</strong>이 주어지며, 비밀 공작 활동을 실행할 때마다 1 AP가 소모됩니다. 행동력을 모두 쓰거나 준비가 끝나면 <strong>[다음 해로 진행]</strong>을 누르십시오.</p>
+                </div>
+                <div class="bg-hanji-50 p-3 rounded border border-hanji-300">
+                    <h4 class="font-bold text-ink-900 mb-1">2. 핵심 자원 관리</h4>
+                    <ul class="list-disc pl-4 space-y-1">
+                        <li><strong>비밀 군자금(圓):</strong> 격문 인쇄, 거점 구축, 임시정부 송금에 필수입니다.</li>
+                        <li><strong>결사 동지(명):</strong> 조직의 인원입니다. 의열 거사 실패나 일제 탄압 시 희생될 수 있으며, <strong>0명이 되면 조직이 와해되어 패배</strong>합니다.</li>
+                        <li><strong>조선 민심(%):</strong> 높을수록 비밀 모금 수입과 의열 거사 성공률이 올라갑니다. <strong>0%가 되면 패배</strong>합니다.</li>
+                        <li><strong>총독부 경계도(%):</strong> 활동할수록 상승하며, <strong>100%에 도달하면 아지트가 발각되어 패배</strong>합니다. [위장 사업 및 잠행]으로 경계도를 낮추십시오.</li>
+                    </ul>
+                </div>
+                <div class="bg-hanji-50 p-3 rounded border border-hanji-300">
+                    <h4 class="font-bold text-ink-900 mb-1">3. 비밀 거점 구축</h4>
+                    <p>[비밀 거점 구축] 탭에서 군자금을 투자해 영구적인 아지트 시설을 마련할 수 있습니다. 거점 구축은 행동력(AP)을 소모하지 않으며, 후반부 일제의 극심한 탄압을 버텨내는 핵심 열쇠가 됩니다.</p>
+                </div>
+            </div>
+            <div class="mt-4 text-right">
+                <button onclick="closeModal('modal-guide')" class="px-4 py-2 rounded bg-ink-900 text-hanji-50 text-sm font-bold cursor-pointer">확인</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 모달 5: 새 역사 쓰기 확인 모달 (alert/confirm 대체) -->
+    <!-- ===================================================================== -->
+    <div id="modal-confirm" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
+        <div class="hanji-paper max-w-sm w-full rounded-lg border-2 border-ink-900 p-5 text-center shadow-2xl">
+            <h3 class="text-lg font-black text-ink-900 mb-2">기록을 초기화하시겠습니까?</h3>
+            <p class="text-xs sm:text-sm text-ink-700 font-batang mb-5">현재 진행 중인 경성 비밀결사의 투쟁 기록을 접고 1919년 기미년부터 다시 시작합니다.</p>
+            <div class="flex justify-center gap-3">
+                <button onclick="closeModal('modal-confirm')" class="px-4 py-2 rounded bg-hanji-300 hover:bg-hanji-400 text-ink-900 font-bold text-sm cursor-pointer">취소</button>
+                <button onclick="resetGame()" class="px-4 py-2 rounded bg-seal-red hover:bg-seal-dark text-hanji-50 font-bold text-sm cursor-pointer">다시 시작</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 토스트 알림 메시지 박스 -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-3">
+        <div id="toast-msg" class="bg-ink-900 text-hanji-50 border border-amber-400/60 px-4 py-2.5 rounded shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2">
+            <span>🔔</span>
+            <span id="toast-text">알림 메시지</span>
+        </div>
+    </div>
+
+    <script>
+        /* ============================================================================
+           1. Web Audio API 사운드 시스템 (외부 파일 없이 타자기, 인장, 경고음 합성)
+           ============================================================================ */
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+            document.getElementById('sound-label').textContent = soundEnabled ? '효과음 켬' : '음소거';
+            if (soundEnabled) {
+                initAudio();
+                playSound('click');
+            }
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'click') {
+                    // 타자기 키 클릭음
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(650, now);
+                    osc.frequency.exponentialRampToValueAtTime(140, now + 0.045);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+                    osc.start(now);
+                    osc.stop(now + 0.05);
+                } else if (type === 'stamp') {
+                    // 인장 찍히는 둔탁한 저음
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(150, now);
+                    osc.frequency.exponentialRampToValueAtTime(42, now + 0.16);
+                    gain.gain.setValueAtTime(0.28, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+                    osc.start(now);
+                    osc.stop(now + 0.18);
+                } else if (type === 'alert') {
+                    // 일제 경계/위기 긴장음
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.linearRampToValueAtTime(175, now + 0.25);
+                    gain.gain.setValueAtTime(0.11, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                } else if (type === 'success') {
+                    // 작전 성공 / 거점 구축 맑은 화음
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(440, now);
+                    osc.frequency.setValueAtTime(554.37, now + 0.08);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.26);
+                }
+            } catch (e) {
+                // 오디오 차단 예외 무시
+            }
+        }
+
+        /* ============================================================================
+           2. 게임 데이터 정의 (노선, 연도별 역사 정세, 비밀 활동, 거점 업그레이드, 딜레마)
+           ============================================================================ */
+        const PATHS = {
+            enlightenment: {
+                id: 'enlightenment',
+                name: '문화·계몽운동 노선',
+                bonusDesc: '민심 상승 +30% / 활동 경계도 증가 -20%',
+                initFunds: 120,
+                initComrades: 14,
+                initMorale: 50,
+                initAlert: 10,
+                moraleMult: 1.3,
+                alertMult: 0.8,
+                fundMult: 1.0,
+                remitMult: 1.0,
+                heroicBonus: 0,
+                contribMult: 1.0
+            },
+            heroic: {
+                id: 'heroic',
+                name: '비밀결사·의열투쟁 노선',
+                bonusDesc: '의열 거사 성공률 +15%p / 거사·격문 기여도 +25%',
+                initFunds: 100,
+                initComrades: 12,
+                initMorale: 45,
+                initAlert: 15,
+                moraleMult: 1.0,
+                alertMult: 1.0,
+                fundMult: 1.0,
+                remitMult: 1.0,
+                heroicBonus: 15,
+                contribMult: 1.25
+            },
+            provisional: {
+                id: 'provisional',
+                name: '임시정부·독립군 연락책',
+                bonusDesc: '비밀 모금 수입 +30% / 군자금 송금 기여도 +35%',
+                initFunds: 160,
+                initComrades: 10,
+                initMorale: 45,
+                initAlert: 12,
+                moraleMult: 1.0,
+                alertMult: 1.0,
+                fundMult: 1.3,
+                remitMult: 1.35,
+                heroicBonus: 0,
+                contribMult: 1.0
+            }
+        };
+
+        // 1919 ~ 1945 연도별 시대 정세 및 시대 보정치
+        const TIMELINE = {
+            1919: { era: "3·1 운동과 임시정부", title: "1919년, 삼천리에 울려 퍼진 대한독립만세", text: "파고다 공원에서 시작된 만세운동이 전국을 뒤흔들었고, 상하이에서는 대한민국 임시정부가 수립되었습니다. 경성에서 비밀결사의 첫 깃발을 올릴 때입니다.", modText: "📌 기미년 독립 열기: 모금 효율 +20%, 동지 규합 유리", fundMod: 1.2, alertMod: 1.0 },
+            1920: { era: "청산리·봉오동 대첩", title: "1920년, 북간도에서 전해진 독립군 대승전보", text: "홍범도·김좌진 장군이 이끄는 독립군이 봉오동과 청산리에서 일본군을 대파했습니다. 국내 동포들의 가슴에도 승리의 희망이 타오릅니다.", modText: "📌 독립군 승전보: 민심 자연 상승(+3%), 임시정부 송금 가치 증대", fundMod: 1.1, alertMod: 1.0 },
+            1921: { era: "문화통치의 기만", title: "1921년, 사이토 총독의 이른바 '문화통치'", text: "일제는 헌병경찰제를 보통경찰제로 바꾸며 유화책을 펴는 듯하지만, 실상은 고등계 형사를 대폭 증원해 밀정망을 촘촘히 깔고 있습니다.", modText: "📌 고등계 밀정 감시 강화: 경계도 상승폭 소폭 증가", fundMod: 1.0, alertMod: 1.1 },
+            1922: { era: "물산장려·민립대학", title: "1922년, '내 살림 내 것으로' 민족 자립의 물결", text: "조선인의 경제적 자립과 고등교육을 위한 물산장려운동과 민립대학 기성회 운동이 전국적으로 확산되고 있습니다.", modText: "📌 민족 자본 결집: 비밀 모금 효율 +15%", fundMod: 1.15, alertMod: 1.0 },
+            1923: { era: "의열단 투쟁의 불꽃", title: "1923년, 종로경찰서 폭탄 투척과 의열 투쟁", text: "김상옥 의사의 종로경찰서 투탄 의거와 신채호 선생의 「조선혁명선언」이 경성의 밤을 뒤흔들었습니다. 민중 직접 혁명의 기운이 높아집니다.", modText: "📌 의열 투쟁 고조: 의열 거사 성공률 +5%p", fundMod: 1.0, alertMod: 1.1 },
+            1924: { era: "암흑 속의 조직 재건", title: "1924년, 일제의 탄압 속 비밀결사 지하화", text: "총독부의 집요한 검거 열풍으로 공개 단체가 위축되고 있습니다. 점조직 형태의 철저한 비밀 유지가 생존의 관건입니다.", modText: "📌 점조직 전환기: 위장 사업 및 잠행 효과 증대", fundMod: 1.0, alertMod: 1.1 },
+            1925: { era: "치안유지법 제정", title: "1925년, 악법 '치안유지법' 공포와 대검거", text: "일제가 독립운동과 사회주의 운동을 탄압하기 위해 치안유지법을 제정했습니다. 사상범에 대한 고문과 투옥이 극심해집니다.", modText: "⚠️ 치안유지법 발효: 모든 공작의 경계도 증가 +15%", fundMod: 0.95, alertMod: 1.15 },
+            1926: { era: "6·10 만세운동", title: "1926년, 순종 인산일에 다시 울린 만세 함성", text: "순종 황제의 국장일을 기해 학생들과 비밀결사가 연대하여 6·10 만세운동을 일으켰습니다. 침체되던 국내 전선에 새 활력이 돕니다.", modText: "📌 6·10 만세 연대: 지하 신문·격문 배포 효과 증가", fundMod: 1.0, alertMod: 1.05 },
+            1927: { era: "신간회 창립", title: "1927년, 비타협적 민족유일당 '신간회' 출범", text: "민족주의 진영과 사회주의 진영이 뜻을 모아 최대 규모의 합법·반합법 민족협동전선 신간회를 창립했습니다.", modText: "📌 민족유일당 연대: 야학 및 동지 규합 효율 +25%", fundMod: 1.05, alertMod: 0.95 },
+            1928: { era: "원산 총파업 전야", title: "1928년, 식민지 수탈에 맞선 노동자·농민의 저항", text: "일제의 산미증식계획으로 농촌이 피폐해지고 노동자들의 생존권 투쟁이 격화되고 있습니다. 민중 속으로 깊이 들어가야 합니다.", modText: "📌 기층 민중 연대: 야학 운영 시 민심 보너스", fundMod: 1.0, alertMod: 1.05 },
+            1929: { era: "광주학생항일운동", title: "1929년, 광주에서 시작된 전국 학생 항일투쟁", text: "광주에서 발단된 한·일 학생 충돌이 전국 320여 개 학교가 참여한 3·1 운동 이후 최대 규모의 항일 시위로 번졌습니다.", modText: "📌 청년 학생 궐기: 동지 규합 시 젊은 인재 대거 합류", fundMod: 1.05, alertMod: 1.1 },
+            1930: { era: "대공황과 식민지 수탈", title: "1930년, 세계 대공황의 여파와 궁핍해지는 조선", text: "세계 대공황의 타격을 조선 민중에게 전가하는 일제의 수탈로 민생이 도탄에 빠졌습니다. 모금 여건이 갈수록 팍팍해집니다.", modText: "⚠️ 경제 공황 여파: 비밀 모금 수입 -15%", fundMod: 0.85, alertMod: 1.1 },
+            1931: { era: "만주사변과 한인애국단", title: "1931년, 일제의 만주 침략과 김구 주석의 한인애국단", text: "일제가 만주사변을 일으켜 대륙 침략을 본격화했습니다. 상하이에서는 김구 주석이 침체된 임시정부를 돌파하기 위해 한인애국단을 결성했습니다.", modText: "📌 한인애국단 결성: 의열 거사 기여도 +20%", fundMod: 0.9, alertMod: 1.15 },
+            1932: { era: "이봉창·윤봉길 의거", title: "1932년, 도쿄와 상하이 훙커우 공원을 뒤흔든 폭음", text: "이봉창 의사의 일왕 마차 투탄과 윤봉길 의사의 훙커우 공원 의거가 세계를 놀라게 했습니다. 중국 국민당 정부가 임시정부를 적극 지원하기 시작합니다.", modText: "📌 훙커우 의거의 감동: 민심 +5%, 임시정부 송금 가치 상승", fundMod: 1.0, alertMod: 1.2 },
+            1933: { era: "만주 항일유격투쟁", title: "1933년, 혹한의 만주 벌판에서 이어지는 무장 항전", text: "일제의 대토벌 작전 속에서도 만주와 중국 관내의 독립군 부대들은 중국군과 연합하여 치열한 유격전을 전개하고 있습니다.", modText: "📌 독립군 보급 절실: 군자금 송금 시 기여도 보너스", fundMod: 0.9, alertMod: 1.15 },
+            1934: { era: "농촌진흥운동과 사상통제", title: "1934년, 우가키 총독의 회유와 사상 전향 공작", text: "총독부는 농촌진흥운동을 내세워 민심을 기만하는 한편, 투옥된 독립운동가들에게 전향서를 강요하며 조직 내부의 균열을 노립니다.", modText: "⚠️ 사상 통제 강화: 경계도 증가 +15%", fundMod: 0.9, alertMod: 1.15 },
+            1935: { era: "민족혁명당 창당", title: "1935년, 관내 독립운동 세력의 대통합 움직임", text: "난징에서 여러 독립운동 정당이 통합하여 민족혁명당을 결성하는 등 대일 전선 단일화를 위한 노력이 이어지고 있습니다.", modText: "📌 전선 통합 기운: 임시정부·독립군 연락 효율 증가", fundMod: 0.95, alertMod: 1.15 },
+            1936: { era: "병참기지화 정책", title: "1936년, 미나미 총독 부임과 한반도의 병참기지화", text: "신임 미나미 지로 총독은 '내선일체'를 부르짖으며 한반도를 대륙 침략의 병참기지로 개편하고 있습니다. 감시망이 숨 막히게 조여옵니다.", modText: "⚠️ 병참기지화 통제: 모든 활동 경계도 +20%", fundMod: 0.9, alertMod: 1.2 },
+            1937: { era: "중일전쟁과 민족말살통치", title: "1937년, 중일전쟁 발발과 전시 총동원 체제", text: "일제가 중국 본토를 침략하며 '황국신민서사' 암송과 신사참배를 강요합니다. 식민지 조선은 거대한 병영으로 변해가고 있습니다.", modText: "⚠️ 전시 계엄 수준 감시: 경계도 +25%, 모금 수입 -20%", fundMod: 0.8, alertMod: 1.25 },
+            1938: { era: "국가총동원법과 지원병제", title: "1938년, 조선어 교육 폐지와 물자·인력 수탈", text: "학교에서 조선어 수업이 사실상 폐지되고, 육군특별지원병제가 실시되어 조선 청년들이 침략 전쟁의 총알받이로 끌려가기 시작했습니다.", modText: "⚠️ 암흑기의 시작: 민심 유지가 매우 중요해집니다", fundMod: 0.8, alertMod: 1.25 },
+            1939: { era: "공출과 배급제의 고통", title: "1939년, 식량 배급제와 금속 공출의 시작", text: "쌀부터 놋그릇, 수저까지 전쟁 물자로 빼앗기는 공출이 시작되었습니다. 굶주림 속에서도 지하 결사의 명맥을 지켜내야 합니다.", modText: "⚠️ 극심한 물자난: 비밀 모금 효율 -25%", fundMod: 0.75, alertMod: 1.25 },
+            1940: { era: "창씨개명과 한국광복군 창설", title: "1940년, 창씨개명의 치욕과 충칭 한국광복군 창설", text: "일제가 성과 이름마저 빼앗는 창씨개명을 강요하는 가운데, 충칭에서는 대한민국 임시정부의 정규군인 '한국광복군'이 마침내 창설되었습니다!", modText: "📌 한국광복군 창설: 독립군 송금 기여도 대폭 상승!", fundMod: 0.8, alertMod: 1.3 },
+            1941: { era: "태평양전쟁 발발과 대일선전포고", title: "1941년, 진주만 공습과 임시정부의 대일선전포고", text: "일제가 미국을 공격해 태평양전쟁을 일으켰습니다. 임시정부는 즉시 대일선전포고를 발표하고 연합국과 함께 최후의 결전을 준비합니다.", modText: "📌 세계 대전 확전: 패망의 그림자가 일제에 드리웁니다", fundMod: 0.8, alertMod: 1.3 },
+            1942: { era: "조선어학회 사건의 시련", title: "1942년, 우리말을 지키던 학자들마저 투옥되다", text: "일제가 조선어학회 회원들을 치안유지법 위반으로 대거 검거하여 모진 고문을 가하고 있습니다. 말과 글마저 사라질 위기입니다.", modText: "⚠️ 최악의 백색테러: 경계도 증가 +30%", fundMod: 0.75, alertMod: 1.3 },
+            1943: { era: "징병제와 카이로 선언", title: "1943년, 카이로 회담에서 약속된 '한국의 독립'", text: "미·영·중 정상이 카이로 선언을 통해 '적절한 시기에 한국을 독립시킬 것'을 국제적으로 천명했습니다. 일제의 패색이 짙어집니다.", modText: "📌 카이로 선언: 광복의 서광이 비치기 시작했습니다!", fundMod: 0.85, alertMod: 1.25 },
+            1944: { era: "학도병·징용과 국내 진공 준비", title: "1944년, 발악하는 일제와 광복군 국내 정진군 편성", text: "징병과 강제징용, 정신대 동원 등 일제의 최후 발악이 극에 달했습니다. 한편 광복군은 미군 OSS와 합작하여 국내 진공 작전을 준비하고 있습니다.", modText: "📌 결전 전야: 마지막 1년을 버텨내십시오!", fundMod: 0.85, alertMod: 1.3 },
+            1945: { era: "광복의 해, 최후의 1년", title: "1945년, 해방의 여명이 동트기 직전", text: "독일이 항복하고 연합군의 포위망이 일본 본토를 옥죄고 있습니다. 조선총독부는 최후의 발악으로 대대적인 예비 검속을 벌이고 있습니다. 끝까지 살아남아 광복을 맞이하십시오!", modText: "🌅 운명의 1945년: 이 해를 무사히 넘기면 광복을 맞이합니다!", fundMod: 0.9, alertMod: 1.35 }
+        };
+
+        // 6종의 비밀 공작 활동 (각 1 AP 소모)
+        const ACTIONS = [
+            {
+                id: 'fundraise',
+                name: '비밀 모금 및 군자금 확보',
+                icon: '💰',
+                tag: '자금 조달',
+                tagColor: 'bg-amber-800 text-white',
+                desc: '애국지사와 민중의 성금을 은밀히 모읍니다. 현재 민심이 높을수록 더 많은 군자금을 확보합니다.',
+                effectPreview: (s) => {
+                    const est = calcFundraiseAmount(s);
+                    const alertInc = calcAlertGain(s, 8);
+                    return `예상 군자금 +${est}원 | 경계도 +${alertInc}%`;
+                }
+            },
+            {
+                id: 'recruit',
+                name: '야학 운영 및 동지 규합',
+                icon: '🕯️',
+                tag: '조직 확대',
+                tagColor: 'bg-emerald-800 text-white',
+                desc: '야학에서 한글과 역사를 가르치며 청년과 노동자를 의식화하여 새로운 결사 동지로 받아들입니다.',
+                effectPreview: (s) => {
+                    const moraleInc = Math.round(7 * PATHS[s.path].moraleMult);
+                    const alertInc = calcAlertGain(s, 7);
+                    return `동지 +2~4명 | 민심 +${moraleInc}% | 경계도 +${alertInc}%`;
+                }
+            },
+            {
+                id: 'newspaper',
+                name: '지하 신문·격문 배포',
+                icon: '🗞️',
+                tag: '선전·선동',
+                tagColor: 'bg-ink-800 text-white',
+                desc: '일제의 기만을 폭로하는 격문과 지하 신문을 밤사이 경성 시내에 살포합니다. (비용: 35원)',
+                costFunds: 35,
+                effectPreview: (s) => {
+                    const moraleInc = Math.round(11 * PATHS[s.path].moraleMult);
+                    const contribInc = Math.round(45 * (s.path === 'heroic' ? 1.25 : 1.0) * (s.upgrades.printing ? 1.35 : 1.0));
+                    const alertInc = calcAlertGain(s, 13);
+                    return `비용 35원 | 민심 +${moraleInc}% | 기여도 +${contribInc} | 경계도 +${alertInc}%`;
+                }
+            },
+            {
+                id: 'cover',
+                name: '위장 사업 및 잠행',
+                icon: '🎭',
+                tag: '은폐·생존',
+                tagColor: 'bg-stone-700 text-white',
+                desc: '조직 활동을 일시 중지하고 잡화점·상회 등 생업에 종사하는 것처럼 위장하여 고등계 형사의 눈을 따돌립니다.',
+                effectPreview: (s) => {
+                    const alertDrop = s.upgrades.network ? 24 : 18;
+                    return `경계도 -${alertDrop}% | 소액 생계자금 +15원`;
+                }
+            },
+            {
+                id: 'remit',
+                name: '임시정부·독립군 군자금 송금',
+                icon: '✉️',
+                tag: '독립 지원',
+                tagColor: 'bg-taegeuk-blue text-white',
+                desc: '비밀 연락망을 통해 상하이·충칭의 대한민국 임시정부와 독립군 부대에 군자금을 송금합니다. (비용: 70원)',
+                costFunds: 70,
+                effectPreview: (s) => {
+                    const contribInc = Math.round(85 * PATHS[s.path].remitMult * (s.upgrades.smuggle ? 1.25 : 1.0));
+                    const alertInc = calcAlertGain(s, 9);
+                    return `비용 70원 | 기여도 +${contribInc} | 경계도 +${alertInc}%`;
+                }
+            },
+            {
+                id: 'strike',
+                name: '의열 거사 및 첩보 작전',
+                icon: '💣',
+                tag: '직접 투쟁',
+                tagColor: 'bg-seal-red text-white',
+                desc: '악질 친일파·고등계 밀정을 처단하거나 총독부 주요 기관을 타격합니다. 성공 시 막대한 기여도를 얻지만 실패 시 동지를 잃습니다. (비용: 55원)',
+                costFunds: 55,
+                effectPreview: (s) => {
+                    const rate = calcStrikeSuccessRate(s);
+                    const contribInc = Math.round(115 * (s.path === 'heroic' ? 1.25 : 1.0));
+                    return `성공률 ${rate}% | 성공: 기여도 +${contribInc} & 경계도 억제 / 실패: 동지 희생`;
+                }
+            }
+        ];
+
+        // 5종의 비밀 거점 업그레이드 (AP 미소모, 영구 패시브)
+        const UPGRADES = [
+            {
+                id: 'shop',
+                name: '위장 잡화점 및 곡물상',
+                icon: '🏪',
+                cost: 90,
+                desc: '경성 종로 뒷골목에 위장 상회를 열어 안정적인 활동 자금을 조달합니다.',
+                effect: '매년(턴당) 기본 군자금 +25원 자동 획득'
+            },
+            {
+                id: 'printing',
+                name: '지하 등사기 및 비밀 인쇄소',
+                icon: '🖨️',
+                cost: 110,
+                desc: '아지트 지하실에 등사기와 활자를 구비해 대량의 격문을 신속히 인쇄합니다.',
+                effect: '[지하 신문·격문 배포]의 독립 기여도 +35% 증가'
+            },
+            {
+                id: 'network',
+                name: '점조직 비밀 연락망',
+                icon: '🕸️',
+                cost: 120,
+                desc: '동지 간 수직적 점조직과 암호 은어를 도입해 일제 밀정의 추적을 차단합니다.',
+                effect: '모든 활동 경계도 증가 -20% & 잠행 시 경계도 추가 하락'
+            },
+            {
+                id: 'cipher',
+                name: '일제 암호 해독 및 첩보반',
+                icon: '🔍',
+                cost: 135,
+                desc: '총독부 경무국과 헌병대의 통신 암호를 해독해 작전 성공률을 비약적으로 높입니다.',
+                effect: '[의열 거사 및 첩보 작전] 성공률 +18%p 상승'
+            },
+            {
+                id: 'smuggle',
+                name: '압록강 비밀 보급 루트',
+                icon: '🚂',
+                cost: 150,
+                desc: '만주와 중국 관내로 이어지는 철도·선박 비밀 연락선을 개척합니다.',
+                effect: '[임시정부·독립군 군자금 송금] 기여도 +25% & 매년 기여도 +15'
+            }
+        ];
+
+        // 역사적 중요 이벤트 (특정 연도에 확정 발생)
+        const HISTORICAL_EVENTS = {
+            1919: {
+                badge: '1919년 건국 기틀',
+                title: '상하이 대한민국 임시정부 수립 소식',
+                desc: '만주와 상하이에서 활동하던 독립지사들이 모여 대한민국 임시정부를 수립하고 연통제와 교통국을 통해 국내 비밀조직과의 연결을 요청해 왔습니다.',
+                choices: [
+                    {
+                        text: '연통제 비밀 거점을 자처하고 초기 자금을 보낸다 (자금 -40원, 기여도 +70)',
+                        reqFunds: 40,
+                        apply: (s) => {
+                            s.funds -= 40;
+                            s.contribution += 70;
+                            s.alert = clamp(s.alert + 6, 0, 100);
+                            return '상하이 임시정부 연통제 경성 지부로서 첫 연락선을 개통했습니다. (기여도 +70)';
+                        }
+                    },
+                    {
+                        text: '먼저 경성 내부의 조직과 동지 규합에 집중한다 (동지 +3명, 민심 +5%)',
+                        apply: (s) => {
+                            s.comrades += 3;
+                            s.morale = clamp(s.morale + 5, 0, 100);
+                            return '경성 내부의 기반을 먼저 다지며 3명의 청년 동지를 영입했습니다.';
+                        }
+                    }
+                ]
+            },
+            1923: {
+                badge: '1923년 의열 투쟁',
+                title: '김상옥 의사의 종로경찰서 투탄 의거',
+                desc: '의열단원 김상옥 의사가 일제 탄압의 본산인 종로경찰서에 폭탄을 투척한 뒤, 수백 명의 일본 경찰과 홀로 시가전을 벌이며 은신처를 찾고 있습니다.',
+                choices: [
+                    {
+                        text: '위험을 무릅쓰고 아지트에 은신시키고 탈출을 돕는다 (경계도 +18%, 기여도 +95, 민심 +8%)',
+                        apply: (s) => {
+                            s.alert = clamp(s.alert + 18, 0, 100);
+                            s.contribution += 95;
+                            s.morale = clamp(s.morale + 8, 0, 100);
+                            return '의열단 동지를 엄호하며 경성 시민들에게 항일 투쟁의 불굴의 의지를 각인시켰습니다!';
+                        }
+                    },
+                    {
+                        text: '격문을 인쇄해 의거의 정당성을 경성 전역에 알린다 (자금 -30원, 민심 +10%, 기여도 +55)',
+                        reqFunds: 30,
+                        apply: (s) => {
+                            s.funds -= 30;
+                            s.morale = clamp(s.morale + 10, 0, 100);
+                            s.contribution += 55;
+                            s.alert = clamp(s.alert + 8, 0, 100);
+                            return '「조선혁명선언」의 정신과 의거 소식을 밤새 경성 거리에 뿌렸습니다.';
+                        }
+                    }
+                ]
+            },
+            1929: {
+                badge: '1929년 청년 궐기',
+                title: '광주학생항일운동의 경성 확산',
+                desc: '광주에서 시작된 학생들의 만세 시위가 경성 시내 각급 학교로 번지고 있습니다. 수많은 학생들이 동맹휴학과 가두시위를 준비하며 비밀결사의 지도를 요청합니다.',
+                choices: [
+                    {
+                        text: '학생 지도부와 연대하여 대규모 격문과 시위를 조직한다 (동지 +4명, 민심 +12%, 경계도 +16%)',
+                        apply: (s) => {
+                            s.comrades += 4;
+                            s.morale = clamp(s.morale + 12, 0, 100);
+                            s.contribution += 80;
+                            s.alert = clamp(s.alert + 16, 0, 100);
+                            return '수천 명의 경성 학생들이 일제히 거리로 나섰고, 4명의 학생 지도자가 결사에 합류했습니다.';
+                        }
+                    },
+                    {
+                        text: '희생을 줄이기 위해 비밀 독서회 형태로 학생들을 보호·육성한다 (동지 +2명, 기여도 +45, 경계도 +5%)',
+                        apply: (s) => {
+                            s.comrades += 2;
+                            s.contribution += 45;
+                            s.alert = clamp(s.alert + 5, 0, 100);
+                            return '학생들의 희생을 최소화하며 지하 독서회를 통해 장기 항전의 핵심 인재로 길러냈습니다.';
+                        }
+                    }
+                ]
+            },
+            1932: {
+                badge: '1932년 세계를 울린 의거',
+                title: '윤봉길 의사의 상하이 훙커우 공원 의거',
+                desc: '4월 29일, 한인애국단 윤봉길 의사가 일본군 수뇌부 사열식장에 폭탄을 투척해 시라카와 대장 등을 처단했습니다. 침체되었던 독립운동계가 환호하고 있습니다!',
+                choices: [
+                    {
+                        text: '전 조직의 역량을 모아 임시정부에 특별 후원금을 보낸다 (자금 -60원, 기여도 +120)',
+                        reqFunds: 60,
+                        apply: (s) => {
+                            s.funds -= 60;
+                            s.contribution += 120;
+                            s.morale = clamp(s.morale + 8, 0, 100);
+                            return '윤봉길 의거에 호응하여 국내에서 모은 막대한 군자금을 임시정부에 전달했습니다!';
+                        }
+                    },
+                    {
+                        text: '의거 소식을 호외로 발행해 일제의 무적 신화를 깨뜨린다 (민심 +14%, 기여도 +75, 경계도 +12%)',
+                        apply: (s) => {
+                            s.morale = clamp(s.morale + 14, 0, 100);
+                            s.contribution += 75;
+                            s.alert = clamp(s.alert + 12, 0, 100);
+                            return '외신 보도를 번역한 지하 호외가 경성 시민들에게 뜨거운 감격과 희망을 안겼습니다.';
+                        }
+                    }
+                ]
+            },
+            1940: {
+                badge: '1940년 광복군 창설',
+                title: '충칭 한국광복군 창설과 창씨개명 강요',
+                desc: '일제가 성씨마저 빼앗는 창씨개명을 강요하는 치욕의 해, 충칭에서는 대한민국 임시정부의 정규군 한국광복군이 창설되었습니다. 국내 청년들의 광복군 입대 지원이 이어집니다.',
+                choices: [
+                    {
+                        text: '청년 동지들을 만주·중국 전선의 한국광복군으로 파견한다 (동지 -3명, 기여도 +150)',
+                        apply: (s) => {
+                            const sent = Math.min(3, Math.max(1, s.comrades - 1));
+                            s.comrades -= sent;
+                            s.contribution += 150;
+                            return `정예 동지 ${sent}명이 압록강을 건너 충칭 한국광복군에 합류했습니다! (기여도 +150)`;
+                        }
+                    },
+                    {
+                        text: '창씨개명 반대 운동과 지하 선전전을 전개해 민족혼을 지킨다 (민심 +12%, 기여도 +90, 경계도 +14%)',
+                        apply: (s) => {
+                            s.morale = clamp(s.morale + 12, 0, 100);
+                            s.contribution += 90;
+                            s.alert = clamp(s.alert + 14, 0, 100);
+                            return '조상의 성씨를 끝까지 지켜내자는 비밀 격문으로 민족말살정책에 정면으로 맞섰습니다.';
+                        }
+                    }
+                ]
+            },
+            1944: {
+                badge: '1944년 최후 결전 준비',
+                title: '한국광복군 국내 진공 작전(독수리 작전) 연계 지령',
+                desc: '미군 전략첩보국(OSS)과 합작한 한국광복군이 한반도 본토 진공을 준비하며, 경성 내부의 일본군 병력 배치와 군수공장 지도를 확보하라는 극비 지령을 내렸습니다.',
+                choices: [
+                    {
+                        text: '모든 첩보망을 총동원해 경성 군사 기밀 지도를 작성·전송한다 (경계도 +20%, 기여도 +180)',
+                        apply: (s) => {
+                            s.alert = clamp(s.alert + 20, 0, 100);
+                            s.contribution += 180;
+                            return '목숨을 건 정찰 끝에 경성 일대 일본군 사령부와 방공망 지도를 광복군에 전달했습니다!';
+                        }
+                    },
+                    {
+                        text: '광복의 날 치안 유지를 위해 조직을 온전히 보존하며 대기한다 (경계도 -10%, 기여도 +80)',
+                        apply: (s) => {
+                            s.alert = clamp(s.alert - 10, 0, 100);
+                            s.contribution += 80;
+                            return '최후의 순간 일제의 발악에 희생되지 않도록 조직을 은밀히 재정비하며 해방을 대비했습니다.';
+                        }
+                    }
+                ]
+            }
+        };
+
+        // 돌발 비밀 딜레마 풀 (랜덤 발생)
+        const RANDOM_DILEMMAS = [
+            {
+                badge: '긴급 첩보 위기',
+                title: '조직 내부 밀정 잠입 의심',
+                desc: '최근 종로경찰서 고등계 형사들이 우리 아지트 인근을 배회하고 있습니다. 최근 합류한 연락원 중 한 명이 일제에 매수되었다는 첩보가 입수되었습니다.',
+                choices: [
+                    {
+                        text: '즉시 아지트를 이전하고 연락망을 전면 재편한다 (자금 -45원, 경계도 -15%)',
+                        reqFunds: 45,
+                        apply: (s) => {
+                            s.funds -= 45;
+                            s.alert = clamp(s.alert - 15, 0, 100);
+                            return '신속히 아지트를 옮기고 점조직 암호를 교체하여 밀정의 추적망을 완전히 따돌렸습니다.';
+                        }
+                    },
+                    {
+                        text: '역정보를 흘려 밀정을 색출하고 처단한다 (성공 시 경계도 -12% & 기여도 +50 / 실패 시 동지 -2명)',
+                        apply: (s) => {
+                            if (Math.random() < 0.65) {
+                                s.alert = clamp(s.alert - 12, 0, 100);
+                                s.contribution += 50;
+                                return '거짓 거사 일정을 흘려 밀정의 정체를 밝혀내고 비밀리에 처단했습니다!';
+                            } else {
+                                s.comrades = Math.max(0, s.comrades - 2);
+                                s.alert = clamp(s.alert + 10, 0, 100);
+                                return '밀정이 눈치를 채고 도주하면서 고등계 형사들을 이끌고 와 동지 2명이 체포되었습니다.';
+                            }
+                        }
+                    }
+                ]
+            },
+            {
+                badge: '동지 구출 작전',
+                title: '서대문형무소 이송 직전의 동지',
+                desc: '군자금을 운반하던 핵심 동지 한 명이 불심검문에 걸려 경찰서 유치장에 구금되었습니다. 고문이 시작되면 조직의 비밀이 누설될 위험이 큽니다.',
+                choices: [
+                    {
+                        text: '결사대를 투입해 호송 마차를 습격, 동지를 구출한다 (경계도 +18%, 기여도 +65)',
+                        apply: (s) => {
+                            s.alert = clamp(s.alert + 18, 0, 100);
+                            s.contribution += 65;
+                            return '새벽녘 호송로를 기습하여 동지를 무사히 구출해 냈습니다! 일제 경찰이 발칵 뒤집혔습니다.';
+                        }
+                    },
+                    {
+                        text: '친일 경찰 간부에게 거액의 뇌물을 먹여 훈방시킨다 (자금 -65원, 경계도 +4%)',
+                        reqFunds: 65,
+                        apply: (s) => {
+                            s.funds -= 65;
+                            s.alert = clamp(s.alert + 4, 0, 100);
+                            return '탐욕스러운 경찰 간부를 매수하여 단순 경제사범으로 위장, 동지를 무사히 석방시켰습니다.';
+                        }
+                    },
+                    {
+                        text: '조직 전체를 살리기 위해 눈물을 머금고 연락선을 끊는다 (동지 -1명, 민심 -6%, 경계도 -8%)',
+                        apply: (s) => {
+                            s.comrades = Math.max(0, s.comrades - 1);
+                            s.morale = clamp(s.morale - 6, 0, 100);
+                            s.alert = clamp(s.alert - 8, 0, 100);
+                            return '동지는 끝까지 입을 열지 않고 홀로 옥고를 치르며 조직을 지켜냈습니다.';
+                        }
+                    }
+                ]
+            },
+            {
+                badge: '유혹과 신념',
+                title: '총독부 학무국의 회유 공작',
+                desc: '총독부 고위 관리가 은밀히 사람을 보내 "과격한 항일 투쟁을 접고 관변 문화단체에 협력하면 막대한 사업 자금과 신변 안전을 보장하겠다"고 제안해 왔습니다.',
+                choices: [
+                    {
+                        text: '단호히 거절하고 회유 편지를 폭로하는 격문을 뿌린다 (민심 +10%, 기여도 +55, 경계도 +10%)',
+                        apply: (s) => {
+                            s.morale = clamp(s.morale + 10, 0, 100);
+                            s.contribution += 55;
+                            s.alert = clamp(s.alert + 10, 0, 100);
+                            return '일제의 비열한 회유 공작을 만천하에 폭로하여 경성 민중의 존경을 받았습니다.';
+                        }
+                    },
+                    {
+                        text: '겉으로 응하는 척하며 역첩보를 수집하고 자금만 빼돌린다 (자금 +60원, 민심 -8%, 경계도 +6%)',
+                        apply: (s) => {
+                            s.funds += 60;
+                            s.morale = clamp(s.morale - 8, 0, 100);
+                            s.alert = clamp(s.alert + 6, 0, 100);
+                            return '적의 자금을 빼돌려 독립운동 군자금으로 전용했으나, 일각에서 변절 의심을 샀습니다.';
+                        }
+                    }
+                ]
+            },
+            {
+                badge: '민중의 연대',
+                title: '경성 부호의 비밀 군자금 기탁',
+                desc: '낮에는 친일 행세를 하던 경성의 한 대지주가 한밤중에 비밀 연락원을 보내 "이 돈을 상하이 임시정부와 독립군을 위해 써달라"며 거금을 내놓았습니다.',
+                choices: [
+                    {
+                        text: '감사를 표하고 전액을 조직의 비밀 군자금으로 편입한다 (자금 +85원, 기여도 +30)',
+                        apply: (s) => {
+                            s.funds += 85;
+                            s.contribution += 30;
+                            return '익명의 애국 지사가 쾌척한 85원의 군자금이 비밀 금고에 안전하게 입고되었습니다.';
+                        }
+                    },
+                    {
+                        text: '기탁자의 뜻에 따라 즉시 임시정부에 직송한다 (기여도 +95, 경계도 +7%)',
+                        apply: (s) => {
+                            s.contribution += 95;
+                            s.alert = clamp(s.alert + 7, 0, 100);
+                            return '기탁된 거금을 지체 없이 임시정부에 전달하여 독립군의 무장 강화에 크게 기여했습니다.';
+                        }
+                    }
+                ]
+            },
+            {
+                badge: '기근과 수탈',
+                title: '일제의 가혹한 식량 공출과 기아',
+                desc: '일제의 전쟁 물자 공출로 경성 빈민가의 동포들이 굶주림에 쓰러지고 있습니다. 비밀 군자금을 풀어 동포들을 구휼할 것인지 결정해야 합니다.',
+                choices: [
+                    {
+                        text: '군자금을 풀어 비밀리에 쌀과 구호품을 나눈다 (자금 -45원, 민심 +14%, 동지 +2명)',
+                        reqFunds: 45,
+                        apply: (s) => {
+                            s.funds -= 45;
+                            s.morale = clamp(s.morale + 14, 0, 100);
+                            s.comrades += 2;
+                            return '굶주린 동포들에게 식량을 나누어 주자, 감동한 청년들이 스스로 결사에 투신했습니다.';
+                        }
+                    },
+                    {
+                        text: '독립 투쟁을 위해 자금을 아끼되 일제의 수탈을 규탄한다 (민심 -4%, 기여도 +25)',
+                        apply: (s) => {
+                            s.morale = clamp(s.morale - 4, 0, 100);
+                            s.contribution += 25;
+                            return '한정된 군자금을 보존하며 식량 수탈의 부당함을 알리는 선전전을 전개했습니다.';
+                        }
+                    }
+                ]
+            }
+        ];
+
+        /* ============================================================================
+           3. 게임 상태 관리 객체
+           ============================================================================ */
+        let state = {
+            started: false,
+            gameOver: false,
+            path: 'enlightenment',
+            year: 1919,
+            ap: 2,
+            maxAp: 2,
+            funds: 120,
+            comrades: 12,
+            morale: 45,
+            alert: 15,
+            contribution: 0,
+            upgrades: {
+                shop: false,
+                printing: false,
+                network: false,
+                cipher: false,
+                smuggle: false
+            },
+            actionsUsedThisYear: {},
+            chronicle: [], // 공적조서용 핵심 사건 기록
+            currentTab: 'actions'
+        };
+
+        /* ============================================================================
+           4. 계산 유틸리티 함수
+           ============================================================================ */
+        function clamp(val, min, max) {
+            return Math.max(min, Math.min(max, val));
+        }
+
+        function calcFundraiseAmount(s) {
+            const eraMod = TIMELINE[s.year]?.fundMod || 1.0;
+            const pathMod = PATHS[s.path].fundMult;
+            const base = 32 + Math.floor(s.morale * 0.55) + Math.floor(s.comrades * 1.2);
+            return Math.round(base * eraMod * pathMod);
+        }
+
+        function calcAlertGain(s, baseAlert) {
+            const eraMod = TIMELINE[s.year]?.alertMod || 1.0;
+            const pathMod = PATHS[s.path].alertMult;
+            const netMod = s.upgrades.network ? 0.8 : 1.0;
+            return Math.max(2, Math.round(baseAlert * eraMod * pathMod * netMod));
+        }
+
+        function calcStrikeSuccessRate(s) {
+            let rate = 52 + Math.floor(s.morale * 0.22) + Math.min(15, s.comrades);
+            rate += PATHS[s.path].heroicBonus;
+            if (s.upgrades.cipher) rate += 18;
+            if (s.year === 1923 || s.year === 1931) rate += 5;
+            return clamp(rate, 25, 92);
+        }
+
+        function calcPassiveIncome(s) {
+            return s.upgrades.shop ? 25 : 0;
+        }
+
+        /* ============================================================================
+           5. 게임 초기화 및 노선 선택
+           ============================================================================ */
+        function selectPath(pathKey) {
+            initAudio();
+            playSound('stamp');
+
+            const p = PATHS[pathKey];
+            state = {
+                started: true,
+                gameOver: false,
+                path: pathKey,
+                year: 1919,
+                ap: 2,
+                maxAp: 2,
+                funds: p.initFunds,
+                comrades: p.initComrades,
+                morale: p.initMorale,
+                alert: p.initAlert,
+                contribution: 10,
+                upgrades: {
+                    shop: false,
+                    printing: false,
+                    network: false,
+                    cipher: false,
+                    smuggle: false
+                },
+                actionsUsedThisYear: {},
+                chronicle: [
+                    `[1919년] 기미년 만세운동의 물결 속에서 '${p.name}'으로 경성 비밀결사를 창립하다.`
+                ],
+                currentTab: 'actions'
+            };
+
+            document.getElementById('log-container').innerHTML = '';
+            addLog(`1919년, 경성 비밀결사가 결성되었습니다. 선택 노선: [${p.name}]`, 'important');
+            addLog(`초기 군자금 ${p.initFunds}원, 결사 동지 ${p.initComrades}명과 함께 항일 투쟁을 개시합니다.`, 'normal');
+
+            closeModal('modal-start');
+            renderAll();
+
+            // 1919년 첫 역사 이벤트 살짝 지연 후 표시
+            setTimeout(() => {
+                triggerHistoricalEvent(1919);
+            }, 450);
+        }
+
+        function confirmRestart() {
+            playSound('click');
+            openModal('modal-confirm');
+        }
+
+        function resetGame() {
+            playSound('click');
+            closeModal('modal-confirm');
+            closeModal('modal-ending');
+            closeModal('modal-event');
+            openModal('modal-start');
+        }
+
+        /* ============================================================================
+           6. 비밀 공작 활동 실행 (AP 소모)
+           ============================================================================ */
+        function executeAction(actionId) {
+            if (!state.started || state.gameOver) return;
+
+            if (state.ap <= 0) {
+                playSound('alert');
+                showToast('올해의 행동력(AP)을 모두 소진했습니다. [다음 해로 진행]을 누르십시오.');
+                return;
+            }
+
+            const action = ACTIONS.find(a => a.id === actionId);
+            if (!action) return;
+
+            if (action.costFunds && state.funds < action.costFunds) {
+                playSound('alert');
+                showToast(`군자금이 부족합니다. (필요 자금: ${action.costFunds}원)`);
+                return;
+            }
+
+            // 행동력 소모
+            state.ap -= 1;
+            state.actionsUsedThisYear[actionId] = (state.actionsUsedThisYear[actionId] || 0) + 1;
+
+            const pathObj = PATHS[state.path];
+            let logMsg = '';
+            let logType = 'normal';
+
+            if (actionId === 'fundraise') {
+                const gain = calcFundraiseAmount(state);
+                const alertGain = calcAlertGain(state, 8);
+                state.funds += gain;
+                state.alert = clamp(state.alert + alertGain, 0, 100);
+                state.contribution += 10;
+                logMsg = `[비밀 모금] 애국 동포들의 성금 ${gain}원을 확보했습니다. (경계도 +${alertGain}%)`;
+                playSound('success');
+            } 
+            else if (actionId === 'recruit') {
+                const newComrades = Math.floor(Math.random() * 3) + 2; // 2~4명
+                const moraleGain = Math.round(7 * pathObj.moraleMult);
+                const alertGain = calcAlertGain(state, 7);
+                state.comrades += newComrades;
+                state.morale = clamp(state.morale + moraleGain, 0, 100);
+                state.alert = clamp(state.alert + alertGain, 0, 100);
+                state.contribution += 15;
+                logMsg = `[야학 및 규합] 비밀 야학을 통해 ${newComrades}명의 새 동지를 영입하고 민심이 ${moraleGain}% 상승했습니다.`;
+                playSound('success');
+            } 
+            else if (actionId === 'newspaper') {
+                state.funds -= action.costFunds;
+                const moraleGain = Math.round(11 * pathObj.moraleMult);
+                const printMult = state.upgrades.printing ? 1.35 : 1.0;
+                const heroicMult = state.path === 'heroic' ? 1.25 : 1.0;
+                const contribGain = Math.round(45 * printMult * heroicMult);
+                const alertGain = calcAlertGain(state, 13);
+
+                state.morale = clamp(state.morale + moraleGain, 0, 100);
+                state.contribution += contribGain;
+                state.alert = clamp(state.alert + alertGain, 0, 100);
+                logMsg = `[지하 신문 배포] 밤사이 경성 거리에 격문을 살포했습니다! (민심 +${moraleGain}%, 기여도 +${contribGain}, 경계도 +${alertGain}%)`;
+                logType = 'important';
+                playSound('stamp');
+            } 
+            else if (actionId === 'cover') {
+                const alertDrop = state.upgrades.network ? 24 : 18;
+                state.alert = clamp(state.alert - alertDrop, 0, 100);
+                state.funds += 15;
+                logMsg = `[위장 사업·잠행] 생업으로 위장하여 고등계 형사의 감시를 따돌렸습니다. (경계도 -${alertDrop}%, 생계자금 +15원)`;
+                playSound('click');
+            } 
+            else if (actionId === 'remit') {
+                state.funds -= action.costFunds;
+                const smuggleMult = state.upgrades.smuggle ? 1.25 : 1.0;
+                const contribGain = Math.round(85 * pathObj.remitMult * smuggleMult);
+                const alertGain = calcAlertGain(state, 9);
+
+                state.contribution += contribGain;
+                state.alert = clamp(state.alert + alertGain, 0, 100);
+                state.chronicle.push(`[${state.year}년] 비밀 연락망을 통해 임시정부와 독립군에 군자금 70원을 송금하다. (+${contribGain}점)`);
+                logMsg = `[군자금 송금] 압록강 비밀 루트를 통해 임시정부·독립군에 군자금을 전달했습니다! (기여도 +${contribGain})`;
+                logType = 'important';
+                playSound('stamp');
+            } 
+            else if (actionId === 'strike') {
+                state.funds -= action.costFunds;
+                const successRate = calcStrikeSuccessRate(state);
+                const roll = Math.random() * 100;
+
+                if (roll <= successRate) {
+                    const heroicMult = state.path === 'heroic' ? 1.25 : 1.0;
+                    const contribGain = Math.round(115 * heroicMult);
+                    const moraleGain = Math.round(8 * pathObj.moraleMult);
+                    const alertChange = calcAlertGain(state, 6);
+
+                    state.contribution += contribGain;
+                    state.morale = clamp(state.morale + moraleGain, 0, 100);
+                    state.alert = clamp(state.alert + alertChange, 0, 100);
+                    state.chronicle.push(`[${state.year}년] 경성 내 일제 통치기관 및 악질 밀정 처단 의열 거사 성공! (+${contribGain}점)`);
+                    logMsg = `[의열 거사 성공!] 작전이 완벽히 성공하여 적의 간담을 서늘하게 했습니다! (기여도 +${contribGain}, 민심 +${moraleGain}%)`;
+                    logType = 'important';
+                    playSound('stamp');
+                } else {
+                    const lost = Math.min(state.comrades, Math.floor(Math.random() * 2) + 1);
+                    const alertGain = calcAlertGain(state, 18);
+                    state.comrades -= lost;
+                    state.alert = clamp(state.alert + alertGain, 0, 100);
+                    state.contribution += 15; // 실패해도 숭고한 희생 점수 소폭 반영
+                    state.chronicle.push(`[${state.year}년] 의열 거사 도중 일제 경찰과 교전 끝에 동지 ${lost}명이 순국·투옥되다.`);
+                    logMsg = `[의열 거사 실패] 매복한 일본 경찰과 교전 끝에 동지 ${lost}명이 체포·순국했습니다. (경계도 +${alertGain}%)`;
+                    logType = 'danger';
+                    playSound('alert');
+                }
+            }
+
+            addLog(logMsg, logType);
+            renderAll();
+            checkDefeatConditions();
+        }
+
+        /* ============================================================================
+           7. 비밀 거점 구축 (AP 미소모)
+           ============================================================================ */
+        function buyUpgrade(upgradeId) {
+            if (!state.started || state.gameOver) return;
+            const upg = UPGRADES.find(u => u.id === upgradeId);
+            if (!upg || state.upgrades[upgradeId]) return;
+
+            if (state.funds < upg.cost) {
+                playSound('alert');
+                showToast(`거점 구축에 필요한 군자금이 부족합니다. (필요: ${upg.cost}원)`);
+                return;
+            }
+
+            state.funds -= upg.cost;
+            state.upgrades[upgradeId] = true;
+            state.contribution += 35;
+            state.chronicle.push(`[${state.year}년] 비밀 거점 '${upg.name}'을(를) 구축하여 항일 기반을 강화하다.`);
+
+            playSound('stamp');
+            addLog(`[거점 구축] '${upg.name}' 시설을 완비했습니다! (${upg.effect})`, 'important');
+            showToast(`거점 구축 완료: ${upg.name}`);
+            renderAll();
+        }
+
+        /* ============================================================================
+           8. 턴 진행 (다음 해로 넘어가기 & 1945년 광복 판정)
+           ============================================================================ */
+        function advanceTurn() {
+            if (!state.started || state.gameOver) return;
+
+            // 1945년 턴을 마치고 진행 버튼을 누르면 광복 달성!
+            if (state.year >= 1945) {
+                triggerVictory();
+                return;
+            }
+
+            playSound('click');
+            state.year += 1;
+            state.ap = state.maxAp;
+            state.actionsUsedThisYear = {};
+
+            // 연간 패시브 수입 및 거점 효과 적용
+            const passiveFunds = calcPassiveIncome(state);
+            if (passiveFunds > 0) {
+                state.funds += passiveFunds;
+            }
+            if (state.upgrades.smuggle) {
+                state.contribution += 15;
+            }
+
+            // 시대별 자연 변동 (청산리·훙커우 등 호재 연도 민심 소폭 상승)
+            if (state.year === 1920 || state.year === 1932 || state.year === 1943) {
+                state.morale = clamp(state.morale + 3, 0, 100);
+            }
+
+            // 전시체제(1937년 이후) 총독부 기본 감시 압박
+            if (state.year >= 1937) {
+                const passiveAlert = state.upgrades.network ? 2 : 4;
+                state.alert = clamp(state.alert + passiveAlert, 0, 100);
+            }
+
+            const eraInfo = TIMELINE[state.year];
+            addLog(`━━━ ${state.year}년 (${eraInfo.era}) ━━━`, 'year');
+            if (passiveFunds > 0) {
+                addLog(`위장 잡화점 수익으로 군자금 +${passiveFunds}원이 입금되었습니다.`, 'normal');
+            }
+
+            renderAll();
+            if (checkDefeatConditions()) return;
+
+            // 역사적 확정 이벤트 우선 확인, 없으면 42% 확률로 돌발 딜레마 발생
+            if (HISTORICAL_EVENTS[state.year]) {
+                setTimeout(() => triggerHistoricalEvent(state.year), 300);
+            } else if (Math.random() < 0.42) {
+                setTimeout(() => triggerRandomDilemma(), 300);
+            }
+        }
+
+        /* ============================================================================
+           9. 이벤트 및 딜레마 모달 처리
+           ============================================================================ */
+        function triggerHistoricalEvent(year) {
+            const ev = HISTORICAL_EVENTS[year];
+            if (!ev) return;
+            openEventModal(ev.badge, `${year}년`, ev.title, ev.desc, ev.choices);
+        }
+
+        function triggerRandomDilemma() {
+            const idx = Math.floor(Math.random() * RANDOM_DILEMMAS.length);
+            const ev = RANDOM_DILEMMAS[idx];
+            openEventModal(ev.badge, `${state.year}년`, ev.title, ev.desc, ev.choices);
+        }
+
+        function openEventModal(badge, yearText, title, desc, choices) {
+            playSound('alert');
+            document.getElementById('event-type-badge').textContent = badge;
+            document.getElementById('event-year-stamp').textContent = yearText;
+            document.getElementById('event-title').textContent = title;
+            document.getElementById('event-desc').textContent = desc;
+
+            const choicesContainer = document.getElementById('event-choices');
+            choicesContainer.innerHTML = '';
+
+            choices.forEach((choice, i) => {
+                const canAfford = !choice.reqFunds || state.funds >= choice.reqFunds;
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left p-3 rounded border transition flex items-start justify-between gap-2 ${
+                    canAfford 
+                    ? 'hanji-card cursor-pointer hover:bg-hanji-200' 
+                    : 'bg-hanji-200/50 border-hanji-300 opacity-50 cursor-not-allowed'
+                }`;
+                btn.disabled = !canAfford;
+                btn.innerHTML = `
+                    <span class="text-xs sm:text-sm font-bold text-ink-900">▸ ${choice.text}</span>
+                    ${!canAfford ? '<span class="text-[11px] text-seal-red font-bold shrink-0">자금 부족</span>' : ''}
+                `;
+                btn.onclick = () => {
+                    playSound('stamp');
+                    const resultText = choice.apply(state);
+                    state.chronicle.push(`[${state.year}년] ${title} — ${resultText}`);
+                    addLog(`[사건 결단] ${resultText}`, 'important');
+                    closeModal('modal-event');
+                    renderAll();
+                    checkDefeatConditions();
+                };
+                choicesContainer.appendChild(btn);
+            });
+
+            openModal('modal-event');
+        }
+
+        /* ============================================================================
+           10. 승패 판정 및 결말(공적조서) 생성
+           ============================================================================ */
+        function checkDefeatConditions() {
+            if (state.gameOver) return true;
+
+            if (state.alert >= 100) {
+                triggerDefeat(
+                    '총독부 경무국의 급습 — 아지트 발각',
+                    '일제 고등계 형사대와 헌병대가 경성의 비밀 아지트를 급습했습니다. 미처 불태우지 못한 비밀 문서와 명단이 압수되었고, 당신과 동지들은 서대문형무소로 압송되었습니다. 비록 몸은 옥에 갇혔으나, 당신이 뿌린 독립의 씨앗은 훗날의 광복으로 이어졌습니다.'
+                );
+                return true;
+            }
+
+            if (state.comrades <= 0) {
+                triggerDefeat(
+                    '결사 조직 와해 — 홀로 남은 투사',
+                    '연이은 일제의 탄압과 거사 과정에서 함께하던 모든 동지가 순국하거나 투옥되었습니다. 더 이상 비밀결사를 유지할 인원이 남아있지 않아 조직은 해산되었습니다.'
+                );
+                return true;
+            }
+
+            if (state.morale <= 0) {
+                triggerDefeat(
+                    '민심 이반과 고립 — 꺼져버린 불씨',
+                    '일제의 가혹한 수탈과 회유 속에 조선 민중이 희망을 잃고 비밀결사마저 외면하게 되었습니다. 민중의 지지 없는 지하 운동은 더 이상 나아갈 동력을 잃고 흩어졌습니다.'
+                );
+                return true;
+            }
+
+            return false;
+        }
+
+        function triggerDefeat(title, narrative) {
+            state.gameOver = true;
+            playSound('alert');
+
+            document.getElementById('ending-stamp').textContent = '투쟁 중단 · 옥고';
+            document.getElementById('ending-title').textContent = `${state.year}년, ${title}`;
+            document.getElementById('ending-rank').textContent = `누적 독립 기여도 ${state.contribution}점 기록`;
+            document.getElementById('ending-narrative').textContent = narrative;
+
+            fillEndingStats();
+            openModal('modal-ending');
+        }
+
+        function triggerVictory() {
+            state.gameOver = true;
+            playSound('success');
+
+            // 최종 점수 = 독립 기여도 + (민심 * 3) + (생존 동지 * 10)
+            const finalScore = state.contribution + (state.morale * 3) + (state.comrades * 10);
+            let rankTitle = '';
+            let narrative = '';
+
+            if (finalScore >= 1600) {
+                rankTitle = '건국훈장 대한민국장 (1등급) — 민족의 등불이 된 독립운동의 거목';
+                narrative = '1945년 8월 15일 정오, 라디오에서 일왕의 항복 선언이 흘러나왔습니다! 27년의 칠흑 같던 어둠을 뚫고 경성 거리마다 숨겨두었던 태극기가 물결칩니다. 당신의 비밀결사는 임시정부와 국내 민중을 잇는 핵심 중추로서 조국 광복의 결정적 초석을 놓았습니다.';
+            } else if (finalScore >= 1100) {
+                rankTitle = '건국훈장 대통령장 (2등급) — 불굴의 경성 비밀결사 지도자';
+                narrative = '1945년 8월 15일, 마침내 빼앗겼던 빛을 되찾았습니다! 일제의 악랄한 치안유지법과 전시 총동원 체제 속에서도 당신의 결사는 끝까지 꺾이지 않고 저항의 불꽃을 지켜냈습니다. 종로 거리를 가득 메운 만세 함성 속에서 살아남은 동지들이 서로를 부둥켜안고 감격의 눈물을 흘립니다.';
+            } else if (finalScore >= 700) {
+                rankTitle = '건국훈장 독립장 (3등급) — 암흑기를 견뎌낸 불씨의 수호자';
+                narrative = '1945년 8월 15일, 기나긴 인고의 세월 끝에 광복의 아침이 밝았습니다. 비록 숱한 위기와 탄압 속에서도 당신의 조직은 끝까지 살아남아 민족정신의 명맥을 이어냈습니다. 역사는 이름 없이 헌신한 당신과 동지들의 발자취를 영원히 기억할 것입니다.';
+            } else {
+                rankTitle = '건국훈장 애국장 (4등급) — 여명을 맞이한 생존 결사대';
+                narrative = '1945년 8월 15일, 마침내 일제가 패망하고 조선이 해방되었습니다. 일제의 살인적인 감시망을 피해 조직을 보존하는 것만으로도 벅찬 세월이었지만, 끝내 굴복하지 않고 살아남아 광복의 그날을 두 눈으로 맞이했습니다.';
+            }
+
+            state.chronicle.push(`[1945년 8월 15일] 마침내 조국 광복을 맞이하다! (최종 종합 평가 점수: ${finalScore}점)`);
+
+            document.getElementById('ending-stamp').textContent = '대한독립 만세!';
+            document.getElementById('ending-title').textContent = '1945년 8월 15일, 마침내 밝아온 여명';
+            document.getElementById('ending-rank').textContent = rankTitle;
+            document.getElementById('ending-narrative').textContent = narrative;
+
+            fillEndingStats(finalScore);
+            openModal('modal-ending');
+        }
+
+        function fillEndingStats(finalScore = null) {
+            document.getElementById('end-stat-year').textContent = `${state.year}년`;
+            document.getElementById('end-stat-contrib').textContent = finalScore !== null ? `${finalScore}점` : `${state.contribution}점`;
+            document.getElementById('end-stat-morale').textContent = `${state.morale}%`;
+            document.getElementById('end-stat-comrades').textContent = `${state.comrades}명`;
+
+            const listEl = document.getElementById('ending-chronicle');
+            listEl.innerHTML = state.chronicle.map(item => `<div class="border-b border-hanji-300 pb-1">• ${item}</div>`).join('');
+        }
+
+        function copyChronicle() {
+            const rank = document.getElementById('ending-rank').textContent;
+            const title = document.getElementById('ending-title').textContent;
+            const text = `[여명: 1919–1945 경성 비밀결사 공적조서]\n결과: ${title}\n서훈 등급: ${rank}\n노선: ${PATHS[state.path].name}\n도달 연도: ${state.year}년 | 독립 기여도: ${state.contribution}점 | 민심: ${state.morale}% | 동지: ${state.comrades}명\n\n[주요 투쟁 연대기]\n${state.chronicle.join('\n')}`;
+
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                playSound('success');
+                showToast('독립운동 공적조서가 클립보드에 복사되었습니다!');
+            } catch (err) {
+                showToast('복사에 실패했습니다.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        /* ============================================================================
+           11. UI 렌더링 및 보조 함수
+           ============================================================================ */
+        function renderAll() {
+            // 상단 수치 업데이트
+            const turnNum = state.year - 1919 + 1;
+            const progressPct = Math.min(100, Math.round((turnNum / 27) * 100));
+            const eraData = TIMELINE[state.year] || TIMELINE[1919];
+
+            document.getElementById('stat-turn').textContent = `제 ${turnNum}년차 / 27년`;
+            document.getElementById('stat-year').textContent = `${state.year}년`;
+            document.getElementById('stat-era').textContent = eraData.era;
+            document.getElementById('year-progress').style.width = `${progressPct}%`;
+
+            // AP 점 표시
+            const apDots = document.getElementById('stat-ap-dots');
+            apDots.innerHTML = '';
+            for (let i = 0; i < state.maxAp; i++) {
+                const dot = document.createElement('span');
+                dot.className = `w-4 h-4 rounded-full inline-block transition ${i < state.ap ? 'bg-seal-red scale-100' : 'bg-hanji-300 scale-90'}`;
+                apDots.appendChild(dot);
+            }
+            document.getElementById('stat-ap-text').textContent = `${state.ap} / ${state.maxAp}`;
+
+            // 자금, 동지, 민심, 경계도
+            document.getElementById('stat-funds').textContent = state.funds;
+            const passive = calcPassiveIncome(state);
+            document.getElementById('stat-income').textContent = passive > 0 ? `매년 거점 수입 +${passive}원` : '매년 기본 +0원';
+            document.getElementById('stat-comrades').textContent = state.comrades;
+
+            document.getElementById('stat-morale').textContent = `${state.morale}%`;
+            document.getElementById('bar-morale').style.width = `${state.morale}%`;
+
+            document.getElementById('stat-alert').textContent = `${state.alert}%`;
+            document.getElementById('bar-alert').style.width = `${state.alert}%`;
+            const alertBox = document.getElementById('alert-box');
+            if (state.alert >= 75) {
+                alertBox.classList.add('danger-pulse', 'border-seal-red');
+            } else {
+                alertBox.classList.remove('danger-pulse', 'border-seal-red');
+            }
+
+            // 노선 배지 & 기여도
+            const pathObj = PATHS[state.path];
+            document.getElementById('badge-path').textContent = pathObj.name;
+            document.getElementById('path-bonus-desc').textContent = pathObj.bonusDesc;
+            document.getElementById('stat-contribution').textContent = `${state.contribution} 점`;
+
+            // 브리핑 업데이트
+            document.getElementById('briefing-title').textContent = eraData.title;
+            document.getElementById('briefing-text').textContent = eraData.text;
+            document.getElementById('briefing-modifier').textContent = eraData.modText;
+
+            // 다음 해 버튼 텍스트
+            const nextBtnText = document.getElementById('btn-next-turn-text');
+            if (state.year >= 1945) {
+                nextBtnText.textContent = '1945년 8월 15일 광복 맞이하기!';
+            } else {
+                nextBtnText.textContent = `다음 해로 진행 (${state.year + 1}년)`;
+            }
+
+            // 비밀 공작 활동 카드 렌더링
+            const actionsPanel = document.getElementById('panel-actions');
+            actionsPanel.innerHTML = '';
+            ACTIONS.forEach(act => {
+                const noAp = state.ap <= 0;
+                const noFunds = act.costFunds && state.funds < act.costFunds;
+                const disabled = noAp || noFunds;
+
+                const card = document.createElement('button');
+                card.className = `hanji-card rounded-md p-3.5 text-left flex flex-col justify-between ${
+                    disabled ? 'opacity-55 cursor-not-allowed' : 'cursor-pointer'
+                }`;
+                card.disabled = disabled;
+                card.onclick = () => executeAction(act.id);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xl">${act.icon}</span>
+                                <h4 class="font-black text-sm sm:text-[15px] text-ink-900">${act.name}</h4>
+                            </div>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded shrink-0 ${act.tagColor}">${act.tag}</span>
+                        </div>
+                        <p class="text-xs text-ink-700 font-batang leading-relaxed mb-2.5">${act.desc}</p>
+                    </div>
+                    <div class="pt-2 border-t border-hanji-300 flex items-center justify-between text-[11px] font-bold">
+                        <span class="text-ink-900">${act.effectPreview(state)}</span>
+                        <span class="text-seal-red shrink-0 ml-1">1 AP</span>
+                    </div>
+                `;
+                actionsPanel.appendChild(card);
+            });
+
+            // 비밀 거점 업그레이드 렌더링
+            const upgradesPanel = document.getElementById('panel-upgrades');
+            upgradesPanel.innerHTML = '';
+            let builtCount = 0;
+
+            UPGRADES.forEach(upg => {
+                const isBuilt = state.upgrades[upg.id];
+                if (isBuilt) builtCount++;
+                const canAfford = state.funds >= upg.cost;
+
+                const card = document.createElement('div');
+                card.className = `rounded-md p-3.5 border flex flex-col justify-between ${
+                    isBuilt 
+                    ? 'bg-hanji-200/90 border-emerald-800/60' 
+                    : 'bg-hanji-50 border-hanji-400 shadow-xs'
+                }`;
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xl">${upg.icon}</span>
+                                <h4 class="font-black text-sm sm:text-[15px] text-ink-900">${upg.name}</h4>
+                            </div>
+                            ${isBuilt 
+                                ? '<span class="text-xs font-black text-emerald-900 bg-emerald-200/80 px-2 py-0.5 rounded">구축 완료</span>' 
+                                : `<span class="text-xs font-bold text-amber-950 bg-amber-200/80 px-2 py-0.5 rounded">${upg.cost}원</span>`
+                            }
+                        </div>
+                        <p class="text-xs text-ink-700 font-batang leading-relaxed mb-2">${upg.desc}</p>
+                    </div>
+                    <div class="pt-2 border-t border-hanji-300 flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold text-taegeuk-blue">✦ ${upg.effect}</span>
+                        ${!isBuilt ? `
+                            <button onclick="buyUpgrade('${upg.id}')" ${!canAfford ? 'disabled' : ''} class="px-3 py-1 rounded text-xs font-bold shrink-0 transition ${
+                                canAfford 
+                                ? 'bg-ink-900 hover:bg-seal-red text-hanji-50 cursor-pointer' 
+                                : 'bg-hanji-300 text-ink-700 opacity-50 cursor-not-allowed'
+                            }">구축</button>
+                        ` : ''}
+                    </div>
+                `;
+                upgradesPanel.appendChild(card);
+            });
+
+            document.getElementById('upgrade-count-badge').textContent = `${builtCount}/${UPGRADES.length}`;
+        }
+
+        function switchTab(tab) {
+            playSound('click');
+            state.currentTab = tab;
+            const actBtn = document.getElementById('tab-actions');
+            const upgBtn = document.getElementById('tab-upgrades');
+            const actPanel = document.getElementById('panel-actions');
+            const upgPanel = document.getElementById('panel-upgrades');
+
+            if (tab === 'actions') {
+                actBtn.className = 'px-3.5 py-2 rounded-t font-bold text-sm bg-ink-900 text-hanji-50 transition cursor-pointer flex items-center gap-1.5';
+                upgBtn.className = 'px-3.5 py-2 rounded-t font-bold text-sm bg-hanji-200 text-ink-800 hover:bg-hanji-300 transition cursor-pointer flex items-center gap-1.5';
+                actPanel.classList.remove('hidden');
+                upgPanel.classList.add('hidden');
+                upgPanel.classList.remove('grid');
+            } else {
+                upgBtn.className = 'px-3.5 py-2 rounded-t font-bold text-sm bg-ink-900 text-hanji-50 transition cursor-pointer flex items-center gap-1.5';
+                actBtn.className = 'px-3.5 py-2 rounded-t font-bold text-sm bg-hanji-200 text-ink-800 hover:bg-hanji-300 transition cursor-pointer flex items-center gap-1.5';
+                upgPanel.classList.remove('hidden');
+                upgPanel.classList.add('grid');
+                actPanel.classList.add('hidden');
+            }
+        }
+
+        function addLog(text, type = 'normal') {
+            const container = document.getElementById('log-container');
+            const entry = document.createElement('div');
+
+            if (type === 'year') {
+                entry.className = 'text-center font-black text-ink-900 bg-hanji-300/70 py-1 rounded text-xs tracking-wider my-1';
+                entry.textContent = text;
+            } else if (type === 'important') {
+                entry.className = 'p-2 rounded bg-hanji-50 border-l-3 border-taegeuk-blue text-ink-900 font-semibold shadow-2xs';
+                entry.textContent = text;
+            } else if (type === 'danger') {
+                entry.className = 'p-2 rounded bg-red-50/90 border-l-3 border-seal-red text-seal-dark font-bold';
+                entry.textContent = text;
+            } else {
+                entry.className = 'p-1.5 border-b border-hanji-300/70 text-ink-800';
+                entry.textContent = text;
+            }
+
+            container.insertBefore(entry, container.firstChild);
+        }
+
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-text').textContent = msg;
+            box.classList.remove('opacity-0', 'translate-y-3');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('opacity-0', 'translate-y-3');
+            }, 2800);
+        }
+
+        // 초기 화면 렌더링
+        window.onload = function() {
+            renderAll();
+        };
+    </script>
+</body>
+</html>
