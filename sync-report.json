@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T01:26:05.053Z",
+  "updatedAt": "2026-12-07T01:32:19.394Z",
   "skipped": [
     {
       "sourceName": "30505김수연 - 30505 ID.html",
@@ -14,6 +14,13 @@
       "reason": "같은 파일을 두 번 올림 (한 번만 게시)",
       "studentNo": "30511",
       "name": "박다엘"
+    },
+    {
+      "sourceName": "30608문규리 - 30608 ID.html",
+      "driveId": "1TAoDk2y441QBCdeekRUKnWkNd-W2jbq3",
+      "reason": "같은 파일을 두 번 올림 (한 번만 게시)",
+      "studentNo": "30608",
+      "name": "문규리"
     },
     {
       "sourceName": "mystery_file - 30608 ID.html",
