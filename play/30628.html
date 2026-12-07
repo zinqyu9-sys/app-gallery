@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30628">(function(){try{var P="app:30628:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>빗물 한 방울 스테이션 | 우리 학교 적정기술</title>
+<style>
+:root{--green:#176b55;--mint:#e9f6ef;--yellow:#ffd66b;--ink:#20312c;--muted:#60736b;--white:#fff}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,"Noto Sans KR",sans-serif;color:var(--ink);background:#f7fbf8;line-height:1.65}
+header{background:linear-gradient(120deg,#145b49,#2b9876);color:white;padding:22px max(6vw,20px) 70px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-weight:900;letter-spacing:.3px}.navlinks a{color:#eafff3;text-decoration:none;margin-left:18px;font-size:.92rem}
+.hero{max-width:1050px;margin:58px auto 0;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+.tag{display:inline-block;background:#ffffff22;border:1px solid #ffffff55;border-radius:30px;padding:5px 13px;font-size:.85rem}
+h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.16;margin:18px 0}
+.hero p{color:#e4fff1;font-size:1.08rem;max-width:590px}
+.button{display:inline-block;background:var(--yellow);color:#3d351d;text-decoration:none;font-weight:800;padding:12px 20px;border-radius:12px;margin-top:12px}
+.illustration{background:#ffffff18;border:1px solid #ffffff44;border-radius:28px;padding:22px;text-align:center}
+.illustration svg{width:100%;max-width:360px;height:auto}
+main{max-width:1050px;margin:auto;padding:0 22px}
+section{padding:62px 0}
+.kicker{color:var(--green);font-weight:900;font-size:.82rem;letter-spacing:1.4px}
+h2{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.25;margin:8px 0 14px}
+.lead{color:var(--muted);max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:25px}
+.card{background:white;border:1px solid #e2eee7;border-radius:18px;padding:22px;box-shadow:0 8px 24px #164d3510}
+.icon{font-size:2rem}.card h3{margin:8px 0}.card p{color:var(--muted);margin:0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.step{background:var(--mint);padding:18px;border-radius:16px}
+.step b{display:block;color:var(--green);font-size:1.2rem}
+.demo{background:#153f35;color:white;border-radius:24px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.demo p{color:#d4eee2}.control{background:#ffffff14;padding:20px;border-radius:16px}
+input[type=range]{width:100%;accent-color:var(--yellow)}
+.result{font-size:2rem;font-weight:900;color:var(--yellow);margin:8px 0}
+.note{font-size:.88rem;color:#c8e1d6}
+.callout{background:#fff5d9;border:1px solid #f5df9e;border-radius:18px;padding:20px;margin-top:22px}
+footer{background:#e9f3ed;text-align:center;padding:28px 20px;color:#557067;font-size:.9rem}
+@media(max-width:760px){.hero{grid-template-columns:1fr;margin-top:35px}.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.demo{grid-template-columns:1fr}.navlinks a{margin-left:10px}}
+</style>
+</head>
+<body>
+<header>
+<nav><div class="logo">💧 빗물 한 방울 스테이션</div><div class="navlinks"><a href="#idea">아이디어</a><a href="#how">작동 원리</a><a href="#impact">효과 계산</a></div></nav>
+<div class="hero">
+<div>
+<span class="tag">중학생을 위한 적정기술 프로젝트</span>
+<h1>비 오는 날의 불편함을<br>학교의 자원으로!</h1>
+<p>우산에서 떨어지는 빗물을 모아 화단에 다시 사용하는 저비용 빗물 수집 우산꽂이, <b>‘빗물 한 방울 스테이션’</b>을 소개합니다.</p>
+<a class="button" href="#idea">아이디어 살펴보기 ↓</a>
+</div>
+<div class="illustration">
+<svg viewBox="0 0 400 300" role="img" aria-label="우산 빗물을 모아 화단에 보내는 우산꽂이 그림">
+<circle cx="325" cy="48" r="25" fill="#ffd66b"/><path d="M325 10v-9M325 95v-9M287 48h-9M372 48h-9M298 21l-7-7M359 82l-7-7" stroke="#ffd66b" stroke-width="5" stroke-linecap="round"/>
+<path d="M65 112 Q120 22 180 112 Q240 22 300 112 Q182 80 65 112Z" fill="#79c8ec" stroke="#e8fbff" stroke-width="4"/>
+<path d="M182 111v95q0 25 20 25" fill="none" stroke="#e8fbff" stroke-width="7" stroke-linecap="round"/>
+<path d="M105 122v73 M180 122v73 M255 122v73" stroke="#79c8ec" stroke-width="3" stroke-dasharray="5 7"/>
+<path d="M80 202h205l-18 62H98Z" fill="#f5c56b" stroke="#fff0c8" stroke-width="4"/>
+<path d="M93 218h180" stroke="#a96e36" stroke-width="4"/>
+<path d="M181 265v19h110" fill="none" stroke="#9adbc1" stroke-width="9" stroke-linecap="round"/>
+<rect x="278" y="267" width="75" height="25" rx="8" fill="#69b98e"/>
+<path d="M294 267q-12-28 0-37q14 12 0 37M319 267q-4-34 13-42q9 20-13 42M336 267q5-24 22-26q2 17-22 26" fill="#9de0a8"/>
+<path d="M118 90l-8 13M245 90l-8 13" stroke="#dff8ff" stroke-width="5" stroke-linecap="round"/>
+<text x="182" y="289" text-anchor="middle" fill="#eafff3" font-size="11">빗물 모으기 → 화단에 재사용</text>
+</svg>
+</div>
+</div>
+</header>
+<main>
+<section id="idea">
+<div class="kicker">01 / THE IDEA</div><h2>어떤 문제를 해결할까요?</h2>
+<p class="lead">비 오는 날 학교 현관에는 우산에서 떨어진 물이 고여 미끄럽고, 우산에 묻은 빗물은 그대로 버려집니다. 이 장치는 두 문제를 한 번에 해결하도록 만든 생활 밀착형 적정기술입니다.</p>
+<div class="grid">
+<div class="card"><div class="icon">☔</div><h3>문제 1. 바닥이 젖어요</h3><p>우산 물기가 현관 바닥에 떨어져 미끄러질 수 있어요.</p></div>
+<div class="card"><div class="icon">💧</div><h3>문제 2. 빗물이 버려져요</h3><p>우산에서 모을 수 있는 물이 배수구로 흘러가요.</p></div>
+<div class="card"><div class="icon">🌱</div><h3>해결! 모아서 다시 써요</h3><p>물받이 통에 모은 빗물을 화단이나 학교 텃밭에 활용해요.</p></div>
+</div>
+</section>
+<section id="how">
+<div class="kicker">02 / HOW IT WORKS</div><h2>작동 원리는 간단해요</h2>
+<p class="lead">전기나 복잡한 기계 없이 중력과 재활용 가능한 재료를 이용합니다.</p>
+<div class="steps">
+<div class="step"><b>STEP 1</b>우산을 물받이 거치대에 꽂아요.</div>
+<div class="step"><b>STEP 2</b>우산 끝에서 떨어지는 물이 아래 받침으로 모여요.</div>
+<div class="step"><b>STEP 3</b>기울어진 바닥을 따라 물통으로 흘러가요.</div>
+<div class="step"><b>STEP 4</b>모인 물은 화단에 주기적으로 사용해요.</div>
+</div>
+<div class="callout"><b>준비 재료 예시</b><br>폐플라스틱 통 또는 큰 물받이, 재사용 우산꽂이, 짧은 배수 호스, 거름망, 뚜껑 있는 물통. 모서리는 안전하게 마감하고 물통은 넘어지지 않게 고정해야 해요.</div>
+</section>
+<section id="impact">
+<div class="kicker">03 / TRY THE CALCULATOR</div><h2>우리 학교는 빗물을 얼마나 모을까?</h2>
+<p class="lead">아래 숫자를 움직여 예상 수집량을 계산해 보세요. 실제 수집량은 우산의 물기, 비의 양, 장치 크기에 따라 달라집니다.</p>
+<div class="demo">
+<div><h3>📊 예상 빗물 수집량</h3><p>우산 1개에서 모이는 물의 양을 가정해 계산하는 간단한 체험이에요.</p><div class="result"><span id="total">2.0</span> L</div><div class="note">하루 동안 모이는 예상 물의 양</div></div>
+<div class="control">
+<label for="umbrellas">하루에 사용하는 우산 수: <b><span id="count">20</span>개</b></label>
+<input id="umbrellas" type="range" min="5" max="100" value="20" step="5">
+<label for="amount">우산 1개에서 모이는 물: <b><span id="per">0.1</span>L</b></label>
+<input id="amount" type="range" min="1" max="5" value="1" step="1">
+<p class="note">※ 학습용 가정값입니다. 실제 측정값이 아니며 절약 효과를 보장하지 않습니다.</p>
+</div>
+</div>
+</section>
+<section>
+<div class="kicker">04 / WHY APPROPRIATE TECHNOLOGY?</div><h2>이것이 적정기술인 이유</h2>
+<div class="grid">
+<div class="card"><div class="icon">💰</div><h3>저렴해요</h3><p>주변에서 구할 수 있는 재료와 재활용품을 활용할 수 있어요.</p></div>
+<div class="card"><div class="icon">🔧</div><h3>고치기 쉬워요</h3><p>구조가 단순해 학교 구성원이 직접 점검하고 관리할 수 있어요.</p></div>
+<div class="card"><div class="icon">🌍</div><h3>환경에 도움이 돼요</h3><p>버려질 빗물을 모아 조경용 물로 다시 사용할 수 있어요.</p></div>
+</div>
+<div class="callout"><b>안전하게 사용하려면!</b><br>모은 빗물은 마시는 물로 사용하지 않아요. 뚜껑을 닫아 벌레가 들어가지 않게 하고, 정기적으로 비우고 청소해요. 물이 고여 바닥이 미끄러워지지 않도록 담당 선생님과 설치 장소를 정해요.</div>
+</section>
+<section>
+<div class="kicker">05 / PROJECT CHALLENGE</div><h2>직접 만들어 보고 개선해 봐요</h2>
+<p class="lead">먼저 작은 모형을 만들어 물을 부어 보고, 물이 새는지·잘 모이는지·넘어지지 않는지 확인해 보세요. 친구들에게 사용해 본 느낌을 물어 개선하면 더 좋은 적정기술이 됩니다.</p>
+</section>
+</main>
+<footer>💧 빗물 한 방울 스테이션 · 작은 아이디어로 학교를 더 안전하고 친환경적으로</footer>
+<script>
+const u=document.getElementById('umbrellas'), a=document.getElementById('amount');
+function update(){const n=Number(u.value), per=Number(a.value)/10;document.getElementById('count').textContent=n;document.getElementById('per').textContent=per.toFixed(1);document.getElementById('total').textContent=(n*per).toFixed(1);}
+u.addEventListener('input',update);a.addEventListener('input',update);update();
+</script>
+</body>
+</html>
