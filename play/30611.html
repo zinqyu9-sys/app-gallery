@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head><script data-gallery-storage="30611">(function(){try{var P="app:30611:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N빵연구소 - 친구들과 간편 정산</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:#202733;background:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;padding:24px 14px}.app{max-width:720px;margin:auto;display:grid;gap:16px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:30px;margin:3px 0}h2,h3,p{margin-top:0}.muted{color:#697586}.panel{background:white;border:1px solid #e3e8ef;border-radius:16px;padding:17px;box-shadow:0 2px 8px #18223008}
+label{font-size:13px;font-weight:650;display:block;margin-bottom:6px}
+input,select{width:100%;min-width:0;padding:11px;border:1px solid #d6dde7;border-radius:10px;background:white;font:inherit}
+input[type=checkbox],input[type=radio]{width:18px;height:18px;accent-color:#4268d5}
+button{border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:650;cursor:pointer}
+.primary{background:#4268d5;color:white}.secondary{background:#eef1f6;color:#283244}.tag{display:inline-block;background:#edf1ff;color:#334e9c;padding:5px 9px;border-radius:20px;font-size:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{min-width:0}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #edf0f4}.row:last-child{border:0}
+.positive{color:#13845c}.negative{color:#c65d35}.smallbtn{font-size:12px;padding:5px 9px}.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.checkgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.checkline{display:flex;align-items:center;gap:8px;font-weight:400}
+.choice{display:flex;gap:18px;flex-wrap:wrap}.choice label{display:flex;align-items:center;gap:7px;font-weight:400}
+.hidden{display:none!important}.status{font-size:13px;color:#697586;margin:8px 0 0}.totalbox{background:#f3f5fa;border-radius:12px;padding:13px}.totalbox strong{font-size:25px}
+@media(max-width:480px){body{padding:16px 10px}.grid2{grid-template-columns:1fr}h1{font-size:26px}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<main class="app" id="sharepay">
+<header><div><div class="muted">친구들과의 돈 계산, 한 번에 끝!</div><h1>N빵연구소 🔬</h1><p class="muted">복잡한 정산을 간단하게</p></div><span class="tag">체험 버전</span></header>
+<section class="panel">
+<h2>① 정산방 만들기</h2>
+<div class="field"><label for="roomName">정산방 이름</label><input id="roomName" placeholder="예: 주말 놀이공원"></div><br>
+<div class="field"><label for="memberNames">참여자 이름 (쉼표로 구분)</label><input id="memberNames" placeholder="예: 민수, 지우, 서연, 현우"></div><br>
+<button id="createRoom" class="primary" style="width:100%">정산방 만들기</button><p id="roomMsg" class="status">정산방을 만들면 지출 내역을 추가할 수 있어요.</p>
+</section>
+<section id="workspace" class="hidden" style="display:grid;gap:16px">
+<div class="panel"><div class="row" style="padding-top:0"><div><div class="muted" style="font-size:12px">현재 정산방</div><h2 id="currentRoom" style="margin:4px 0">-</h2></div><button id="newRoom" class="secondary">새 정산방</button></div><div id="memberChips" class="chips"></div></div>
+<section class="panel">
+<h2>② 지출 등록</h2>
+<div class="grid2"><div class="field"><label for="expenseName">무엇을 결제했나요?</label><input id="expenseName" placeholder="예: 점심 식사"></div><div class="field"><label for="expenseAmount">결제 금액 (원)</label><input id="expenseAmount" type="number" min="1" step="1" placeholder="32000"></div></div><br>
+<label for="payer">결제한 사람</label><select id="payer"></select><br><br>
+<label>비용을 부담할 사람</label><div id="shareChecks" class="checkgrid"></div><br>
+<div class="choice"><label><input type="radio" name="splitMode" value="equal" checked> 균등 분배</label><label><input type="radio" name="splitMode" value="custom"> 직접 금액 입력</label></div>
+<div id="customShares" class="hidden" style="margin-top:12px"><p class="status">각 사람의 부담 금액 합계가 결제 금액과 같아야 합니다.</p><div id="customInputs"></div></div><br>
+<button id="addExpense" class="primary" style="width:100%">+ 지출 내역 추가</button><p id="expenseMsg" class="status" aria-live="polite"></p>
+</section>
+<section class="panel"><div class="row" style="padding-top:0"><h2 style="margin:0">③ 지출 내역</h2><span id="expenseCount" class="tag">0건</span></div><div id="expenseList"><p class="status">아직 등록된 지출이 없어요.</p></div></section>
+<section class="panel"><h2>④ 개인별 정산 결과</h2><p class="status">결제한 금액에서 본인 부담액을 뺀 결과예요.</p><div id="balances"><p class="status">지출을 등록하면 정산 결과가 표시돼요.</p></div><div class="totalbox"><div>총 지출 금액</div><strong id="totalSpent">0원</strong></div></section>
+<section class="panel"><h2>⑤ 최소 송금 안내</h2><p class="status">받을 돈과 보낼 돈을 상계해 송금 횟수를 줄여요.</p><div id="transfers"><p class="status">정산할 금액이 없어요.</p></div><div class="row"><b>송금 완료 현황</b><span id="paidCount" class="tag">0건 완료</span></div><div id="transferProgress"></div><button id="resetPaid" class="secondary" style="width:100%;margin-top:12px">송금 체크 초기화</button></section>
+<section class="panel"><h2>⑥ 친구별 누적 장부</h2><p class="status">현재 열려 있는 체험 세션의 정산방 기록을 합산합니다. 양수는 받을 돈, 음수는 보낼 돈입니다.</p><div id="ledger"><p class="status">기록이 없습니다.</p></div></section>
+<button id="deleteRoom" class="secondary">현재 정산방 삭제</button>
+</section>
+<p class="status">안내: 이 체험 버전은 입력한 정보를 브라우저에 영구 저장하거나 친구와 공유하지 않습니다. 새로고침하거나 화면을 닫으면 데이터가 사라집니다. 실제 송금 기능은 제공하지 않습니다.</p>
+</main>
+<script>
+(()=>{
+const root=document.getElementById('sharepay');if(root.dataset.ready)return;root.dataset.ready='1';
+const $=id=>document.getElementById(id);let rooms=[],active=null;
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const room=()=>rooms.find(r=>r.id===active),members=()=>room()?.members||[];
+function msg(id,s){$(id).textContent=s}
+function create(){
+ const name=$('roomName').value.trim(),ms=[...new Set($('memberNames').value.split(',').map(x=>x.trim()).filter(Boolean))];
+ if(!name||ms.length<2){msg('roomMsg','정산방 이름과 서로 다른 참여자 2명 이상을 입력해 주세요.');return}
+ const r={id:Date.now()+Math.random(),name,members:ms,expenses:[],paid:{}};rooms.push(r);active=r.id;
+ $('workspace').classList.remove('hidden');$('currentRoom').textContent=name;$('roomName').value='';$('memberNames').value='';msg('roomMsg','정산방이 만들어졌어요!');render();
+}
+function options(){
+ $('payer').innerHTML=members().map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join('');
+ $('shareChecks').innerHTML=members().map(m=>`<label class="checkline"><input type="checkbox" class="sharePerson" value="${esc(m)}" checked> ${esc(m)}</label>`).join('');customRows();
+}
+function selected(){return [...root.querySelectorAll('.sharePerson:checked')].map(x=>x.value)}
+function customRows(){
+ const box=$('customInputs');if(!box)return;const old={};box.querySelectorAll('input').forEach(x=>old[x.dataset.person]=x.value);
+ box.innerHTML=selected().map(m=>`<div class="row"><span>${esc(m)}</span><input data-person="${esc(m)}" type="number" min="0" step="1" placeholder="부담 금액" value="${old[m]||''}" aria-label="${esc(m)} 부담 금액" style="max-width:180px"></div>`).join('');
+}
+function calc(){
+ const r=room(),net={};members().forEach(m=>net[m]=0);let total=0;
+ r.expenses.forEach(e=>{total+=e.amount;net[e.payer]+=e.amount;Object.entries(e.shares).forEach(([m,v])=>net[m]-=v)});
+ return {net,total};
+}
+function plan(net){
+ const debtors=Object.entries(net).filter(([,v])=>v<0).map(([name,v])=>({name,amount:-v})).sort((a,b)=>b.amount-a.amount);
+ const creditors=Object.entries(net).filter(([,v])=>v>0).map(([name,v])=>({name,amount:v})).sort((a,b)=>b.amount-a.amount);
+ let i=0,j=0,out=[];while(i<debtors.length&&j<creditors.length){let n=Math.min(debtors[i].amount,creditors[j].amount);n=Math.round(n);if(n>0)out.push({from:debtors[i].name,to:creditors[j].name,amount:n});debtors[i].amount-=n;creditors[j].amount-=n;if(debtors[i].amount===0)i++;if(creditors[j].amount===0)j++}return out;
+}
+function render(){
+ const r=room();if(!r)return;$('workspace').classList.remove('hidden');$('currentRoom').textContent=r.name;
+ $('memberChips').innerHTML=r.members.map(m=>`<span class="tag">${esc(m)}</span>`).join('');options();
+ const {net,total}=calc();$('totalSpent').textContent=won(total);$('expenseCount').textContent=r.expenses.length+'건';
+ $('expenseList').innerHTML=r.expenses.length?r.expenses.map((e,i)=>`<div class="row"><div style="min-width:0"><b>${esc(e.name)}</b><div class="status">${esc(e.payer)} 결제 · 부담: ${Object.keys(e.shares).map(esc).join(', ')}</div></div><div style="text-align:right;flex-shrink:0"><b>${won(e.amount)}</b><br><button class="smallbtn secondary" data-remove="${i}">삭제</button></div></div>`).join(''):'<p class="status">아직 등록된 지출이 없어요.</p>';
+ $('balances').innerHTML=r.members.map(m=>{let v=net[m];return `<div class="row"><b>${esc(m)}</b><b class="${v>0?'positive':v<0?'negative':''}">${v>0?'받을 돈 ':v<0?'보낼 돈 ':'정산 완료 '}${v?won(Math.abs(v)):''}</b></div>`}).join('');
+ const ts=plan(net),key=t=>t.from+'|'+t.to+'|'+t.amount;
+ $('transfers').innerHTML=ts.length?ts.map((t,i)=>`<div class="row"><div><b>${esc(t.from)}</b> <span class="muted">→</span> <b>${esc(t.to)}</b></div><div style="text-align:right;flex-shrink:0"><b>${won(t.amount)}</b><label class="checkline" style="justify-content:flex-end;margin-top:5px"><input type="checkbox" data-paid="${i}" ${r.paid[key(t)]?'checked':''}> <span class="status">송금 완료</span></label></div></div>`).join(''):'<p class="positive">모든 금액이 정산됐어요! 🎉</p>';
+ $('paidCount').textContent=ts.filter(t=>r.paid[key(t)]).length+' / '+ts.length+'건 완료';
+ $('transferProgress').innerHTML=ts.length?`<div style="height:8px;background:#edf0f5;border-radius:10px;overflow:hidden"><div style="height:100%;width:${100*ts.filter(t=>r.paid[key(t)]).length/ts.length}%;background:#4268d5"></div></div>`:'';
+ let ledger={};rooms.forEach(x=>{let n={};x.members.forEach(m=>n[m]=0);x.expenses.forEach(e=>{n[e.payer]+=e.amount;Object.entries(e.shares).forEach(([m,v])=>n[m]-=v)});Object.entries(n).forEach(([m,v])=>ledger[m]=(ledger[m]||0)+v)});
+ $('ledger').innerHTML=Object.keys(ledger).length?Object.entries(ledger).map(([m,v])=>`<div class="row"><span>${esc(m)}</span><b class="${v>0?'positive':v<0?'negative':''}">${v>0?'받을 돈 ':v<0?'보낼 돈 ':'정산 완료 '}${v?won(Math.abs(v)):''}</b></div>`).join(''):'<p class="status">기록이 없습니다.</p>';
+}
+function addExpense(){
+ const r=room(),name=$('expenseName').value.trim(),amount=Number($('expenseAmount').value),payer=$('payer').value,people=selected();
+ if(!name||!Number.isSafeInteger(amount)||amount<=0||!payer||!people.length){msg('expenseMsg','항목, 양의 정수 금액, 결제자, 부담자를 확인해 주세요.');return}
+ let shares={};if(root.querySelector('[name=splitMode]:checked').value==='equal'){let base=Math.floor(amount/people.length),rem=amount%people.length;people.forEach((m,i)=>shares[m]=base+(i<rem?1:0))}
+ else{root.querySelectorAll('#customInputs input').forEach(x=>shares[x.dataset.person]=Number(x.value));if(Object.values(shares).some(v=>!Number.isSafeInteger(v)||v<0)||Object.values(shares).reduce((a,b)=>a+b,0)!==amount){msg('expenseMsg','개별 부담 금액의 합계가 결제 금액과 같아야 해요.');return}}
+ r.expenses.push({name,amount,payer,shares});$('expenseName').value='';$('expenseAmount').value='';msg('expenseMsg','지출 내역을 추가했어요.');render();
+}
+$('createRoom').addEventListener('click',create);
+$('newRoom').addEventListener('click',()=>{active=null;$('workspace').classList.add('hidden');msg('roomMsg','새 정산방 정보를 입력해 주세요.')});
+$('addExpense').addEventListener('click',addExpense);
+root.querySelectorAll('[name=splitMode]').forEach(x=>x.addEventListener('change',()=>{$('customShares').classList.toggle('hidden',root.querySelector('[name=splitMode]:checked').value!=='custom');customRows()}));
+$('shareChecks').addEventListener('change',customRows);
+$('expenseList').addEventListener('click',e=>{let b=e.target.closest('[data-remove]');if(b){room().expenses.splice(Number(b.dataset.remove),1);render()}});
+$('transfers').addEventListener('change',e=>{let b=e.target.closest('[data-paid]');if(!b)return;let r=room(),t=plan(calc().net)[Number(b.dataset.paid)];if(!t)return;r.paid[t.from+'|'+t.to+'|'+t.amount]=b.checked;render()});
+$('resetPaid').addEventListener('click',()=>{room().paid={};render()});
+$('deleteRoom').addEventListener('click',()=>{if(!confirm('이 정산방과 지출 내역을 삭제할까요?'))return;rooms=rooms.filter(r=>r.id!==active);active=null;$('workspace').classList.add('hidden');msg('roomMsg','정산방이 삭제됐어요.')});
+})();
+</script>
+</body>
+</html>
