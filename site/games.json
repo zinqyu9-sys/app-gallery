@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T01:24:27.290Z",
+  "updatedAt": "2026-12-07T01:26:05.053Z",
   "games": [
     {
       "id": "21214",
@@ -482,6 +482,21 @@
       "updatedAt": "2026-12-07T01:24:27.290Z"
     },
     {
+      "id": "30610",
+      "studentNo": "30610",
+      "name": "서채원",
+      "title": "남부대공 꼬시기",
+      "description": "",
+      "category": "계산·도구",
+      "file": "30610.html",
+      "driveId": "18YQxrVzCdkt1NH04yqnZxOSXBKr3VSUR",
+      "sourceName": "30610서채원 - 서다혜.html",
+      "hash": "b3d5b85ed7df2ec2",
+      "size": 667910,
+      "addedAt": "2026-12-07T01:26:05.053Z",
+      "updatedAt": "2026-12-07T01:26:05.053Z"
+    },
+    {
       "id": "30611",
       "studentNo": "30611",
       "name": "성재이",
@@ -630,6 +645,21 @@
       "size": 33614,
       "addedAt": "2026-12-07T01:02:36.597Z",
       "updatedAt": "2026-12-07T01:02:36.597Z"
+    },
+    {
+      "id": "30625",
+      "studentNo": "30625",
+      "name": "최은서",
+      "title": "나와 닮은 디즈니 / 포켓몬 찾기 - AI 캐릭터 매칭",
+      "description": "성격, 외모, 분위기를 입력하면 디즈니·픽사 캐릭터와 포켓몬 중 나와 싱크로율이 가장 높은 TOP 3를 찾아드립니다.",
+      "category": "환경·안전",
+      "file": "30625.html",
+      "driveId": "1TwII57yPgDNjYBLm4F_9Q9F5OamBXJzZ",
+      "sourceName": "30625 최은서  - 30625 ID.html",
+      "hash": "e5ea2d81d1da122f",
+      "size": 23772,
+      "addedAt": "2026-12-07T01:26:05.053Z",
+      "updatedAt": "2026-12-07T01:26:05.053Z"
     },
     {
       "id": "30627",
@@ -1112,5 +1142,16 @@
       "updatedAt": "2026-12-02T04:56:51.918Z"
     }
   ],
-  "rejected": []
+  "rejected": [
+    {
+      "who": "mystery_file.html",
+      "reason": "파일명에서 학번을 찾지 못함",
+      "fix": "파일 이름을 내 학번과 이름으로 저장해서 다시 올려 주세요. 예) 21214홍길동.html"
+    },
+    {
+      "who": "그이를 꼬셔라! — 로판 비주얼 노벨 연애 시뮬레이션.html",
+      "reason": "파일명에서 학번을 찾지 못함",
+      "fix": "파일 이름을 내 학번과 이름으로 저장해서 다시 올려 주세요. 예) 21214홍길동.html"
+    }
+  ]
 }
