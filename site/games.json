@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T00:56:19.021Z",
+  "updatedAt": "2026-12-07T01:02:36.597Z",
   "games": [
     {
       "id": "21214",
@@ -557,6 +557,21 @@
       "updatedAt": "2026-12-01T05:48:21.045Z"
     },
     {
+      "id": "30622",
+      "studentNo": "30622",
+      "name": "정수인",
+      "title": "수행평가 일정 관리 플래너",
+      "description": "과목별 제출기한과 준비물을 달력에서 한눈에 관리하세요",
+      "category": "시간·일정",
+      "file": "30622.html",
+      "driveId": "1u9jS3KKm09ko3MtHEeIgslUXI5pict_z",
+      "sourceName": "30622 정수인 - 정수인.html",
+      "hash": "ec82e7a2b245beaa",
+      "size": 33614,
+      "addedAt": "2026-12-07T01:02:36.597Z",
+      "updatedAt": "2026-12-07T01:02:36.597Z"
+    },
+    {
       "id": "30628",
       "studentNo": "30628",
       "name": "한도희",
@@ -1022,11 +1037,5 @@
       "updatedAt": "2026-12-02T04:56:51.918Z"
     }
   ],
-  "rejected": [
-    {
-      "who": "rainwater_station_site.html",
-      "reason": "파일명에서 학번을 찾지 못함",
-      "fix": "파일 이름을 내 학번과 이름으로 저장해서 다시 올려 주세요. 예) 21214홍길동.html"
-    }
-  ]
+  "rejected": []
 }
