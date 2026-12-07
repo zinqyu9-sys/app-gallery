@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30609-2">(function(){try{var P="app:30609-2:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>사자성어 마스터 퀴즈</title>
+  <style>
+    :root {
+      --primary: #58cc02;
+      --primary-dark: #46a302;
+      --secondary: #1cb0f6;
+      --secondary-dark: #1899d6;
+      --gold: #ffc800;
+      --gold-dark: #e5b400;
+      --danger: #ff4b4b;
+      --danger-dark: #ea2b2b;
+      --bg: #f7f9fa;
+      --card: #ffffff;
+      --text: #3c3c3c;
+      --muted: #777777;
+      --border: #e5e5e5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      border: 2px solid var(--border);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* 상단 헤더 & 게이지 */
+    .top-bar {
+      padding: 18px 24px 12px;
+      border-bottom: 2px solid var(--border);
+      background: #fff;
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+
+    .stage-badge {
+      padding: 5px 12px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      color: #fff;
+      background: var(--secondary);
+    }
+
+    .stage-badge.stage-2 { background: #ce82ff; }
+    .stage-badge.stage-3 { background: #ff9600; }
+
+    .score-box {
+      font-size: 1.1rem;
+      color: var(--gold-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 14px;
+      background: #e5e5e5;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .progress-text {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      min-width: 48px;
+      text-align: right;
+    }
+
+    /* 콤보 배지 */
+    .combo-area {
+      height: 36px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .combo-badge {
+      background: linear-gradient(135deg, #ff9600, #ff4b4b);
+      color: white;
+      font-weight: 900;
+      font-size: 0.95rem;
+      padding: 5px 16px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(255, 75, 75, 0.3);
+      animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: none;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* 화면 공통 */
+    .screen {
+      padding: 28px 24px;
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    /* 시작 화면 */
+    .start-title {
+      text-align: center;
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .start-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .rule-card {
+      background: #f4f8fb;
+      border: 2px solid #dcebf7;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 22px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .rule-card strong {
+      color: var(--secondary-dark);
+    }
+
+    .input-group {
+      margin-bottom: 18px;
+    }
+
+    .input-group label {
+      display: block;
+      font-weight: 800;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .nickname-input {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .nickname-input:focus {
+      border-color: var(--secondary);
+    }
+
+    /* 버튼 스타일 (듀오링고 3D 입체 버튼) */
+    .btn {
+      width: 100%;
+      padding: 15px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: transform 0.1s, filter 0.15s;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 5px 0 var(--primary-dark);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.03);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: #fff;
+      box-shadow: 0 5px 0 var(--secondary-dark);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+      box-shadow: 0 5px 0 var(--danger-dark);
+    }
+
+    /* 퀴즈 화면 */
+    .meaning-box {
+      background: #fffbeb;
+      border: 2px solid #fde68a;
+      border-radius: 16px;
+      padding: 16px 18px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .meaning-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #b45309;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .meaning-text {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #1f2937;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .hanja-slots {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .hanja-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-bottom-width: 5px;
+      border-radius: 16px;
+      padding: 14px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 112px;
+    }
+
+    .hanja-card.blank {
+      background: #eef8ff;
+      border-color: var(--secondary);
+      border-style: dashed;
+      border-bottom-width: 3px;
+    }
+
+    .hanja-card.solved-correct {
+      background: #eaffd9;
+      border-color: var(--primary);
+      border-style: solid;
+      border-bottom-width: 5px;
+    }
+
+    .hanja-card.solved-wrong {
+      background: #ffe5e5;
+      border-color: var(--danger);
+      border-style: solid;
+      border-bottom-width: 5px;
+    }
+
+    .hanja-char {
+      font-size: 2.3rem;
+      font-weight: 900;
+      line-height: 1.2;
+      color: #111;
+    }
+
+    .hanja-card.blank .hanja-char {
+      color: var(--secondary);
+    }
+
+    .hanja-huneum {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+
+    /* 4지선다 보기 */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .option-btn {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-bottom-width: 5px;
+      border-radius: 16px;
+      padding: 18px 12px;
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.12s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: #f4f8fb;
+      border-color: var(--secondary);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      border-bottom-width: 2px;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      background: #eaffd9;
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .option-btn.wrong {
+      background: #ffe5e5;
+      border-color: var(--danger);
+      color: var(--danger-dark);
+    }
+
+    /* 피드백 배너 */
+    .feedback-panel {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 16px;
+      display: none;
+      animation: slideUp 0.25s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(12px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .feedback-panel.correct {
+      background: #d7ffb8;
+      border: 2px solid var(--primary);
+      color: #2b6300;
+    }
+
+    .feedback-panel.wrong {
+      background: #ffdfe0;
+      border: 2px solid var(--danger);
+      color: #9e1414;
+    }
+
+    .feedback-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .feedback-detail {
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .choices-huneum-box {
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* 결과 및 리더보드 화면 */
+    .result-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .rank-announcement {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .final-score {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--gold-dark);
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .leaderboard-card {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 20px;
+      max-height: 270px;
+      overflow-y: auto;
+    }
+
+    .leaderboard-title {
+      font-size: 1rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .lb-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fff;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .lb-row.me {
+      background: #fffbeb;
+      border: 2px solid var(--gold);
+    }
+
+    .lb-rank {
+      width: 34px;
+      font-weight: 900;
+      color: var(--secondary-dark);
+    }
+
+    .lb-name {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .lb-score {
+      font-weight: 900;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- 상단 진행률 & 점수 바 (퀴즈 중 표시) -->
+  <div class="top-bar" id="topBar" style="display: none;">
+    <div class="status-row">
+      <span class="stage-badge" id="stageBadge">1단계 · 초급</span>
+      <div class="score-box">🏆 <span id="currentScore">0</span>점</div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-text" id="progressText">1 / 21</div>
+    </div>
+    <div class="combo-area">
+      <div class="combo-badge" id="comboBadge">🔥 3 COMBO! (+10점)</div>
+    </div>
+  </div>
+
+  <!-- 1. 시작 화면 -->
+  <div class="screen active" id="startScreen">
+    <div class="start-title">🀄 사자성어 마스터</div>
+    <p class="start-sub">1단계부터 지옥의 3단계까지!<br>빈칸에 들어갈 알맞은 한자를 맞혀보세요.</p>
+
+    <div class="rule-card">
+      <div>📌 <strong>단계별 출제:</strong> 1·2·3단계 각 7문제씩 랜덤 출제 (총 21문제)</div>
+      <div>💰 <strong>기본 배점:</strong> 1단계 100점 / 2단계 200점 / 3단계 400점</div>
+      <div>🔥 <strong>콤보 보너스:</strong> 3연속 정답부터 발동! <code>+10 × (콤보-2)</code>점 추가</div>
+    </div>
+
+    <div class="input-group">
+      <label for="nicknameInput">도전자 닉네임</label>
+      <input type="text" id="nicknameInput" class="nickname-input" placeholder="예: 한자왕김철수" maxlength="12" />
+    </div>
+
+    <button class="btn btn-primary" onclick="startGame()">도전 시작하기!</button>
+  </div>
+
+  <!-- 2. 퀴즈 화면 -->
+  <div class="screen" id="quizScreen">
+    <div class="meaning-box">
+      <div class="meaning-label" id="questionNumberLabel">1단계 · 1번 문제</div>
+      <div class="meaning-text" id="meaningText">사자성어 뜻이 여기에 표시됩니다.</div>
+    </div>
+
+    <div class="hanja-slots" id="hanjaSlots"></div>
+
+    <div class="options-grid" id="optionsGrid"></div>
+
+    <div class="feedback-panel" id="feedbackPanel">
+      <div class="feedback-title" id="feedbackTitle">정답입니다!</div>
+      <div class="feedback-detail" id="feedbackDetail"></div>
+      <div class="choices-huneum-box" id="choicesHuneumBox" style="display: none;"></div>
+      <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">다음 문제로</button>
+    </div>
+  </div>
+
+  <!-- 3. 결과 & 리더보드 화면 -->
+  <div class="screen" id="resultScreen">
+    <div class="result-header">
+      <div class="rank-announcement" id="rankAnnouncement">당신은 사자성어 1등이에요!</div>
+      <div class="final-score" id="finalScoreText">0점</div>
+      <div class="stats-row">
+        <span id="correctCountText">정답: 0 / 21</span>
+        <span>·</span>
+        <span id="maxComboText">최대 콤보: 0</span>
+      </div>
+    </div>
+
+    <div class="leaderboard-card">
+      <div class="leaderboard-title">
+        <span>🏅 명예의 전당 (리더보드)</span>
+        <span style="font-size: 0.8rem; color: var(--muted);">누적 순위</span>
+      </div>
+      <div id="leaderboardList"></div>
+    </div>
+
+    <button class="btn btn-secondary" onclick="resetToStart()">다른 닉네임 / 다시 도전하기</button>
+  </div>
+</div>
+
+<script>
+  /**
+   * 1, 2, 3단계 사자성어 데이터베이스
+   * - chars: [한자, 훈음] 4글자
+   * - meaning: 사전적 정의 (유래 제외)
+   * - distractors: 각 자리(0~3)의 정답 한자와 음이 같으면서 기초 한자를 제외한 오답 3개씩 [한자, 훈음]
+   */
+  const IDIOM_DB = {
+    1: [
+      {
+        chars: [["臥", "누울 와"], ["薪", "섶 신"], ["嘗", "맛볼 상"], ["膽", "쓸개 담"]],
+        meaning: "원수를 갚기 위해 온갖 고초를 참고 견딤.",
+        distractors: [
+          [["瓦", "기와 와"], ["渦", "소용돌이 와"], ["訛", "그릇될 와"]],
+          [["伸", "펼 신"], ["紳", "큰띠 신"], ["愼", "삼갈 신"]],
+          [["相", "서로 상"], ["狀", "형상 상"], ["橡", "상수리나무 상"]],
+          [["談", "말씀 담"], ["淡", "맑을 담"], ["痰", "가래 담"]]
+        ]
+      },
+      {
+        chars: [["四", "넉 사"], ["面", "낯 면"], ["楚", "초나라 초"], ["歌", "노래 가"]],
+        meaning: "아무에게도 도움을 받지 못하는 외롭고 곤란한 지경에 빠짐.",
+        distractors: [
+          [["絲", "실 사"], ["詞", "말씀 사"], ["邪", "간사할 사"]],
+          [["綿", "솜 면"], ["免", "면할 면"], ["勉", "힘쓸 면"]],
+          [["初", "처음 초"], ["招", "부를 초"], ["焦", "태울 초"]],
+          [["暇", "겨를 가"], ["假", "거짓 가"], ["架", "시렁 가"]]
+        ]
+      },
+      {
+        chars: [["聞", "들을 문"], ["一", "한 일"], ["知", "알 지"], ["十", "열 십"]],
+        meaning: "한 가지를 들으면 열 가지를 미루어 앎. 매우 총명함을 이르는 말.",
+        distractors: [
+          [["紋", "무늬 문"], ["蚊", "모기 문"], ["紊", "어지러울 문"]],
+          [["逸", "편안할 일"], ["溢", "넘칠 일"], ["佚", "편안할 일"]],
+          [["智", "지혜 지"], ["池", "못 지"], ["誌", "기록할 지"]],
+          [["拾", "주울 십"], ["什", "세간 십"], ["濕", "젖을 십"]]
+        ]
+      },
+      {
+        chars: [["同", "한가지 동"], ["病", "병 병"], ["相", "서로 상"], ["憐", "불쌍히 여길 련"]],
+        meaning: "어려운 처지에 있는 사람끼리 서로 불쌍히 여기고 동정함.",
+        distractors: [
+          [["銅", "구리 동"], ["桐", "오동나무 동"], ["瞳", "눈동자 동"]],
+          [["兵", "병사 병"], ["屏", "병풍 병"], ["竝", "아우를 병"]],
+          [["嘗", "맛볼 상"], ["賞", "상줄 상"], ["詳", "자세할 상"]],
+          [["連", "잇달 련"], ["練", "익힐 련"], ["鍊", "단련할 련"]]
+        ]
+      },
+      {
+        chars: [["愚", "어리석을 우"], ["公", "공변될 공"], ["移", "옮길 이"], ["山", "뫼 산"]],
+        meaning: "남이 보기에는 어리석은 일처럼 보여도 끝까지 밀고 나가면 마침내 큰일을 이룸.",
+        distractors: [
+          [["偶", "짝 우"], ["遇", "만날 우"], ["憂", "근심 우"]],
+          [["功", "공 공"], ["攻", "칠 공"], ["貢", "바칠 공"]],
+          [["異", "다를 이"], ["吏", "관리 이"], ["餌", "미끼 이"]],
+          [["散", "흩을 산"], ["酸", "실 산"], ["算", "셈 산"]]
+        ]
+      },
+      {
+        chars: [["他", "다를 타"], ["山", "뫼 산"], ["之", "갈 지"], ["石", "돌 석"]],
+        meaning: "다른 사람의 하찮은 언행이라도 자신의 덕을 닦는 데 도움이 될 수 있음.",
+        distractors: [
+          [["打", "칠 타"], ["妥", "온당할 타"], ["墮", "떨어질 타"]],
+          [["産", "낳을 산"], ["散", "흩을 산"], ["算", "셈 산"]],
+          [["止", "그칠 지"], ["志", "뜻 지"], ["枝", "가지 지"]],
+          [["釋", "풀 석"], ["碩", "클 석"], ["席", "자리 석"]]
+        ]
+      },
+      {
+        chars: [["刻", "새길 각"], ["舟", "배 주"], ["求", "구할 구"], ["劍", "칼 검"]],
+        meaning: "시대가 변했는데도 융통성 없이 낡은 관습이나 생각만을 고집함.",
+        distractors: [
+          [["覺", "깨달을 각"], ["角", "뿔 각"], ["却", "물리칠 각"]],
+          [["周", "두루 주"], ["株", "그루 주"], ["州", "고을 주"]],
+          [["救", "구원할 구"], ["究", "궁구할 구"], ["球", "공 구"]],
+          [["檢", "검사할 검"], ["儉", "검소할 검"], ["險", "험할 험"]]
+        ]
+      },
+      {
+        chars: [["吾", "나 오"], ["鼻", "코 비"], ["三", "석 삼"], ["尺", "자 척"]],
+        meaning: "내 코가 석 자라는 뜻으로, 내 사정이 급해 남을 돌볼 여유가 전혀 없음.",
+        distractors: [
+          [["誤", "그르칠 오"], ["悟", "깨달을 오"], ["傲", "거만할 오"]],
+          [["非", "아닐 비"], ["悲", "슬플 비"], ["飛", "날 비"]],
+          [["參", "참여할 삼"], ["森", "나무 빽빽할 삼"], ["杉", "삼나무 삼"]],
+          [["斥", "물리칠 척"], ["拓", "넓힐 척"], ["隻", "외짝 척"]]
+        ]
+      },
+      {
+        chars: [["我", "나 아"], ["田", "밭 전"], ["引", "끌 인"], ["水", "물 수"]],
+        meaning: "자기 논에 물 대기라는 뜻으로, 자기에게만 이롭게 되도록 생각하거나 행동함.",
+        distractors: [
+          [["雅", "맑을 아"], ["芽", "싹 아"], ["餓", "주릴 아"]],
+          [["傳", "전할 전"], ["轉", "구를 전"], ["全", "온전할 전"]],
+          [["忍", "참을 인"], ["認", "알 인"], ["仁", "어질 인"]],
+          [["樹", "나무 수"], ["守", "지킬 수"], ["授", "줄 수"]]
+        ]
+      },
+      {
+        chars: [["捲", "말 권"], ["土", "흙 토"], ["重", "거듭 중"], ["來", "올 래"]],
+        meaning: "한 번 실패에 굴하지 않고 힘을 길러 다시 세차게 쳐들어옴.",
+        distractors: [
+          [["卷", "책 권"], ["勸", "권할 권"], ["權", "권세 권"]],
+          [["吐", "토할 토"], ["討", "칠 토"], ["兎", "토끼 토"]],
+          [["中", "가운데 중"], ["衆", "무리 중"], ["仲", "버금 중"]],
+          [["萊", "명아주 래"], ["賴", "의뢰할 래"], ["徠", "올 래"]]
+        ]
+      },
+      {
+        chars: [["門", "문 문"], ["前", "앞 전"], ["成", "이룰 성"], ["市", "저자 시"]],
+        meaning: "찾아오는 손님이 많아 문 앞이 마치 시장처럼 붐빔.",
+        distractors: [
+          [["問", "물을 문"], ["聞", "들을 문"], ["文", "글월 문"]],
+          [["戰", "싸움 전"], ["展", "펼 전"], ["典", "법 전"]],
+          [["誠", "정성 성"], ["城", "재 성"], ["盛", "성할 성"]],
+          [["視", "볼 시"], ["詩", "시 시"], ["始", "비로소 시"]]
+        ]
+      },
+      {
+        chars: [["日", "날 일"], ["就", "나아갈 취"], ["月", "달 월"], ["將", "나아갈 장"]],
+        meaning: "학업이나 실력이 날마다 달마다 끊임없이 자라고 발전함.",
+        distractors: [
+          [["逸", "편안할 일"], ["溢", "넘칠 일"], ["壹", "한 일"]],
+          [["趣", "뜻 취"], ["取", "가질 취"], ["醉", "취할 취"]],
+          [["越", "넘을 월"], ["曰", "가로 왈"], ["粵", "어조사 월"]],
+          [["長", "긴 장"], ["章", "글 장"], ["張", "베풀 장"]]
+        ]
+      },
+      {
+        chars: [["有", "있을 유"], ["備", "갖출 비"], ["無", "없을 무"], ["患", "근심 환"]],
+        meaning: "미리 준비가 되어 있으면 뒤에 근심이나 재앙이 없음.",
+        distractors: [
+          [["由", "말미암을 유"], ["遊", "놀 유"], ["柔", "부드러울 유"]],
+          [["飛", "날 비"], ["悲", "슬플 비"], ["非", "아닐 비"]],
+          [["舞", "춤출 무"], ["武", "굳셀 무"], ["務", "힘쓸 무"]],
+          [["換", "바꿀 환"], ["喚", "부를 환"], ["環", "고리 환"]]
+        ]
+      },
+      {
+        chars: [["言", "말씀 언"], ["中", "가운데 중"], ["有", "있을 유"], ["骨", "뼈 골"]],
+        meaning: "예사로운 말 속에 단단하고 날카로운 속뜻이 들어 있음.",
+        distractors: [
+          [["焉", "어찌 언"], ["諺", "상말 언"], ["堰", "방죽 언"]],
+          [["重", "무거울 중"], ["衆", "무리 중"], ["仲", "버금 중"]],
+          [["友", "벗 우"], ["右", "오른 우"], ["猶", "오히려 유"]],
+          [["滑", "미끄러울 골"], ["汨", "골몰할 골"], ["鶻", "송골매 골"]]
+        ]
+      },
+      {
+        chars: [["同", "같을 동"], ["價", "값 가"], ["紅", "붉을 홍"], ["裳", "치마 상"]],
+        meaning: "같은 값이면 다홍치마라는 뜻으로, 조건이 같다면 더 낫고 보기 좋은 것을 택함.",
+        distractors: [
+          [["動", "움직일 동"], ["凍", "얼 동"], ["洞", "골 동"]],
+          [["可", "옳을 가"], ["加", "더할 가"], ["假", "거짓 가"]],
+          [["洪", "넓을 홍"], ["鴻", "큰기러기 홍"], ["弘", "넓을 홍"]],
+          [["常", "항상 상"], ["賞", "상줄 상"], ["傷", "다칠 상"]]
+        ]
+      },
+      {
+        chars: [["明", "밝을 명"], ["若", "같을 약"], ["觀", "볼 관"], ["火", "불 화"]],
+        meaning: "불을 보듯 뻔하다는 뜻으로, 의심할 여지 없이 아주 명백함.",
+        distractors: [
+          [["鳴", "울 명"], ["命", "목숨 명"], ["銘", "새길 명"]],
+          [["弱", "약할 약"], ["約", "맺을 약"], ["藥", "약 약"]],
+          [["官", "벼슬 관"], ["寬", "너그러울 관"], ["慣", "익숙할 관"]],
+          [["化", "될 화"], ["花", "꽃 화"], ["貨", "재물 화"]]
+        ]
+      },
+      {
+        chars: [["朝", "아침 조"], ["三", "석 삼"], ["暮", "저물 모"], ["四", "넉 사"]],
+        meaning: "눈앞에 보이는 당장의 차이만 알고 결과가 같음을 모르는 어리석음.",
+        distractors: [
+          [["調", "고를 조"], ["助", "도울 조"], ["鳥", "새 조"]],
+          [["參", "참여할 삼"], ["森", "나무 빽빽할 삼"], ["杉", "삼나무 삼"]],
+          [["模", "본뜰 모"], ["募", "모을 모"], ["謀", "꾀할 모"]],
+          [["思", "생각 사"], ["死", "죽을 사"], ["師", "스승 사"]]
+        ]
+      },
+      {
+        chars: [["事", "일 사"], ["必", "반드시 필"], ["歸", "돌아갈 귀"], ["正", "바를 정"]],
+        meaning: "모든 일은 결국 반드시 바른 이치대로 돌아감.",
+        distractors: [
+          [["士", "선비 사"], ["使", "하여금 사"], ["史", "역사 사"]],
+          [["筆", "붓 필"], ["畢", "마칠 필"], ["匹", "짝 필"]],
+          [["貴", "귀할 귀"], ["鬼", "귀신 귀"], ["規", "법 규"]],
+          [["政", "정사 정"], ["定", "정할 정"], ["精", "정할 정"]]
+        ]
+      },
+      {
+        chars: [["結", "맺을 결"], ["者", "놈 자"], ["解", "풀 해"], ["之", "갈 지"]],
+        meaning: "자기가 저지른 일은 자기가 해결해야 함.",
+        distractors: [
+          [["決", "결단할 결"], ["潔", "깨끗할 결"], ["缺", "이지러질 결"]],
+          [["自", "스스로 자"], ["字", "글자 자"], ["資", "재물 자"]],
+          [["害", "해칠 해"], ["海", "바다 해"], ["該", "갖출 해"]],
+          [["知", "알 지"], ["志", "뜻 지"], ["至", "이를 지"]]
+        ]
+      }
+    ],
+
+    2: [
+      {
+        chars: [["欲", "하고자 할 욕"], ["速", "빠를 속"], ["不", "아니 부"], ["達", "통달할 달"]],
+        meaning: "일을 너무 급하게 서두르면 도리어 이루지 못함.",
+        distractors: [
+          [["慾", "욕심 욕"], ["浴", "목욕할 욕"], ["辱", "욕될 욕"]],
+          [["束", "묶을 속"], ["續", "이을 속"], ["俗", "풍속 속"]],
+          [["否", "아닐 부"], ["富", "부유할 부"], ["付", "줄 부"]],
+          [["撻", "매질할 달"], ["獺", "수달 달"], ["怛", "슬플 달"]]
+        ]
+      },
+      {
+        chars: [["塞", "변방 새"], ["翁", "늙은이 옹"], ["之", "갈 지"], ["馬", "말 마"]],
+        meaning: "인생의 길흉화복은 변화가 많아 미리 예측하기 어려움.",
+        distractors: [
+          [["賽", "굿할 새"], ["璽", "옥새 새"], ["새", "새로울 신"]],
+          [["擁", "낄 옹"], ["雍", "화목할 옹"], ["甕", "독 옹"]],
+          [["志", "뜻 지"], ["知", "알 지"], ["止", "그칠 지"]],
+          [["麻", "삼 마"], ["磨", "갈 마"], ["魔", "마귀 마"]]
+        ]
+      },
+      {
+        chars: [["自", "스스로 자"], ["繩", "줄 승"], ["自", "스스로 자"], ["縛", "묶을 박"]],
+        meaning: "자기가 만든 줄로 자기 몸을 묶는다는 뜻으로, 제 꾀에 제가 넘어감.",
+        distractors: [
+          [["資", "재물 자"], ["姿", "모양 자"], ["慈", "사랑 자"]],
+          [["勝", "이길 승"], ["昇", "오를 승"], ["承", "이을 승"]],
+          [["者", "놈 자"], ["煮", "삶을 자"], ["刺", "찌를 자"]],
+          [["迫", "닥칠 박"], ["博", "넓을 박"], ["拍", "칠 박"]]
+        ]
+      },
+      {
+        chars: [["近", "가까울 근"], ["朱", "붉을 주"], ["者", "놈 자"], ["赤", "붉을 적"]],
+        meaning: "붉은빛을 가까이하면 붉게 물든다는 뜻으로, 좋은 환경이나 친구를 사귀면 그 영향을 받음.",
+        distractors: [
+          [["根", "뿌리 근"], ["勤", "부지런할 근"], ["謹", "삼갈 근"]],
+          [["主", "주인 주"], ["住", "살 주"], ["注", "부을 주"]],
+          [["自", "스스로 자"], ["字", "글자 자"], ["資", "재물 자"]],
+          [["積", "쌓을 적"], ["跡", "자취 적"], ["敵", "원수 적"]]
+        ]
+      },
+      {
+        chars: [["以", "써 이"], ["心", "마음 심"], ["傳", "전할 전"], ["心", "마음 심"]],
+        meaning: "말이나 글로 설명하지 않아도 마음과 마음으로 서로 뜻이 통함.",
+        distractors: [
+          [["已", "이미 이"], ["異", "다를 이"], ["移", "옮길 이"]],
+          [["深", "깊을 심"], ["審", "살필 심"], ["甚", "심할 심"]],
+          [["轉", "구를 전"], ["全", "온전할 전"], ["戰", "싸움 전"]],
+          [["尋", "찾을 심"], ["沈", "잠길 심"], ["沁", "스밀 심"]]
+        ]
+      },
+      {
+        chars: [["手", "손 수"], ["不", "아니 불"], ["釋", "놓을 석"], ["卷", "책 권"]],
+        meaning: "손에서 책을 놓지 않는다는 뜻으로, 늘 부지런히 글을 읽고 공부함.",
+        distractors: [
+          [["守", "지킬 수"], ["受", "받을 수"], ["修", "닦을 수"]],
+          [["拂", "떨칠 불"], ["佛", "부처 불"], ["弗", "아닐 불"]],
+          [["石", "돌 석"], ["席", "자리 석"], ["惜", "아낄 석"]],
+          [["勸", "권할 권"], ["權", "권세 권"], ["拳", "주먹 권"]]
+        ]
+      },
+      {
+        chars: [["進", "나아갈 진"], ["退", "물러날 퇴"], ["兩", "두 량"], ["難", "어려울 난"]],
+        meaning: "나아갈 수도 물러설 수도 없는 궁지에 빠짐.",
+        distractors: [
+          [["盡", "다할 진"], ["眞", "참 진"], ["陣", "진칠 진"]],
+          [["堆", "쌓을 퇴"], ["頹", "무너질 퇴"], ["腿", "넓적다리 퇴"]],
+          [["良", "어질 량"], ["量", "헤아릴 량"], ["涼", "서늘할 량"]],
+          [["暖", "따뜻할 난"], ["亂", "어지러울 란"], ["蘭", "난초 란"]]
+        ]
+      },
+      {
+        chars: [["溫", "익힐 온"], ["故", "옛 고"], ["知", "알 지"], ["新", "새 신"]],
+        meaning: "옛것을 익히고 연구하여 그것을 미루어 새것을 앎.",
+        distractors: [
+          [["穩", "평온할 온"], ["瘟", "염병 온"], ["蘊", "쌓을 온"]],
+          [["固", "굳을 고"], ["苦", "쓸 고"], ["孤", "외로울 고"]],
+          [["智", "지혜 지"], ["志", "뜻 지"], ["持", "가질 지"]],
+          [["信", "믿을 신"], ["神", "귀신 신"], ["身", "몸 신"]]
+        ]
+      },
+      {
+        chars: [["敎", "가르칠 교"], ["學", "배울 학"], ["相", "서로 상"], ["長", "자랄 장"]],
+        meaning: "남을 가르치고 배우는 과정을 통해 스승과 제자가 함께 성장함.",
+        distractors: [
+          [["交", "사귈 교"], ["校", "학교 교"], ["巧", "공교할 교"]],
+          [["鶴", "학 학"], ["虐", "모질 학"], ["壑", "골짜기 학"]],
+          [["嘗", "맛볼 상"], ["賞", "상줄 상"], ["詳", "자세할 상"]],
+          [["章", "글 장"], ["張", "베풀 장"], ["場", "마당 장"]]
+        ]
+      },
+      {
+        chars: [["千", "일천 천"], ["載", "해 재"], ["一", "한 일"], ["遇", "만날 우"]],
+        meaning: "천 년에 한 번 만날 수 있을 만큼 좀처럼 얻기 힘든 아주 좋은 기회.",
+        distractors: [
+          [["川", "내 천"], ["淺", "얕을 천"], ["賤", "천할 천"]],
+          [["再", "두 재"], ["災", "재앙 재"], ["才", "재주 재"]],
+          [["逸", "편안할 일"], ["溢", "넘칠 일"], ["壹", "한 일"]],
+          [["愚", "어리석을 우"], ["偶", "짝 우"], ["憂", "근심 우"]]
+        ]
+      },
+      {
+        chars: [["守", "지킬 수"], ["株", "그루터기 주"], ["待", "기다릴 대"], ["兔", "토끼 토"]],
+        meaning: "그루터기를 지키며 토끼가 또 부딪쳐 죽기를 기다린다는 뜻으로, 변통할 줄 모르고 낡은 방식만 고집함.",
+        distractors: [
+          [["手", "손 수"], ["受", "받을 수"], ["修", "닦을 수"]],
+          [["珠", "구슬 주"], ["主", "주인 주"], ["柱", "기둥 주"]],
+          [["對", "대할 대"], ["代", "대신할 대"], ["帶", "띠 대"]],
+          [["土", "흙 토"], ["吐", "토할 토"], ["討", "칠 토"]]
+        ]
+      },
+      {
+        chars: [["羽", "깃 우"], ["化", "될 화"], ["登", "오를 등"], ["仙", "신선 선"]],
+        meaning: "날개가 돋아 신선이 되어 하늘로 올라간다는 뜻으로, 술에 거나하게 취해 기분이 매우 좋음을 비유함.",
+        distractors: [
+          [["雨", "비 우"], ["友", "벗 우"], ["宇", "집 우"]],
+          [["火", "불 화"], ["花", "꽃 화"], ["和", "화할 화"]],
+          [["等", "무리 등"], ["燈", "등불 등"], ["騰", "오를 등"]],
+          [["先", "먼저 선"], ["善", "착할 선"], ["選", "가릴 선"]]
+        ]
+      }
+    ],
+
+    3: [
+      {
+        chars: [["蚊", "모기 문"], ["蚋", "등에 예"], ["負", "질 부"], ["山", "뫼 산"]],
+        meaning: "모기와 등에가 산을 짊어진다는 뜻으로, 제 힘에 벅찬 무거운 책임을 맡음을 이르는 말.",
+        distractors: [
+          [["聞", "들을 문"], ["紋", "무늬 문"], ["紊", "어지러울 문"]],
+          [["銳", "날카로울 예"], ["藝", "재주 예"], ["禮", "예도 예"]],
+          [["富", "부유할 부"], ["付", "줄 부"], ["扶", "도울 부"]],
+          [["散", "흩을 산"], ["酸", "실 산"], ["算", "셈 산"]]
+        ]
+      },
+      {
+        chars: [["刖", "발꿈치 벨 월"], ["趾", "발 지"], ["適", "맞출 적"], ["屨", "신 구"]],
+        meaning: "발을 깎아 신발에 맞춘다는 뜻으로, 주객이 전도되어 본말을 그르치는 어리석음을 비유함.",
+        distractors: [
+          [["越", "넘을 월"], ["曰", "가로 왈"], ["粵", "어조사 월"]],
+          [["止", "그칠 지"], ["指", "가리킬 지"], ["枝", "가지 지"]],
+          [["敵", "원수 적"], ["積", "쌓을 적"], ["摘", "딸 적"]],
+          [["具", "갖출 구"], ["俱", "함께 구"], ["懼", "두려워할 구"]]
+        ]
+      },
+      {
+        chars: [["羝", "숫양 저"], ["羊", "양 양"], ["觸", "부딪칠 촉"], ["藩", "울타리 번"]],
+        meaning: "숫양이 울타리를 들이받다 뿔이 걸렸다는 뜻으로, 이러지도 저러지도 못하는 진퇴양난의 처지.",
+        distractors: [
+          [["低", "낮을 저"], ["底", "밑 저"], ["抵", "막을 저"]],
+          [["陽", "볕 양"], ["養", "기를 양"], ["揚", "날릴 양"]],
+          [["燭", "촛불 촉"], ["促", "재촉할 촉"], ["囑", "부탁할 촉"]],
+          [["番", "차례 번"], ["繁", "번성할 번"], ["翻", "뒤집힐 번"]]
+        ]
+      },
+      {
+        chars: [["鞠", "굽힐 국"], ["躬", "몸 궁"], ["盡", "다할 진"], ["瘁", "수고로울 췌"]],
+        meaning: "몸을 굽혀 정성을 다하고 온 힘을 기울여 수고함. 나라나 공적인 일에 목숨을 바쳐 헌신함.",
+        distractors: [
+          [["局", "판 국"], ["國", "나라 국"], ["菊", "국화 국"]],
+          [["窮", "다할 궁"], ["宮", "집 궁"], ["弓", "활 궁"]],
+          [["進", "나아갈 진"], ["盡", "다할 진"], ["珍", "보배 진"]],
+          [["萃", "모일 췌"], ["悴", "파리할 췌"], ["翠", "비취 췌"]]
+        ]
+      },
+      {
+        chars: [["加", "더할 가"], ["膝", "무릎 슬"], ["墜", "떨어뜨릴 추"], ["淵", "못 연"]],
+        meaning: "좋아하면 무릎 위에 앉히고 미워하면 깊은 못에 빠뜨린다는 뜻으로, 애증이 극단적이고 변덕스러움.",
+        distractors: [
+          [["假", "거짓 가"], ["嘉", "아름다울 가"], ["架", "시렁 가"]],
+          [["瑟", "거문고 슬"], ["蝨", "이 슬"], ["悲", "슬플 비"]],
+          [["追", "쫓을 추"], ["推", "밀 추"], ["抽", "뽑을 추"]],
+          [["緣", "인연 연"], ["煙", "연기 연"], ["沿", "물따라갈 연"]]
+        ]
+      },
+      {
+        chars: [["飽", "배부를 포"], ["飫", "물릴 어"], ["烹", "삶을 팽"], ["宰", "재상 재"]],
+        meaning: "배부르게 먹고 물릴 지경이 되어 요리사를 삶아 죽인다는 뜻으로, 은혜를 입고도 배신함을 비유함.",
+        distractors: [
+          [["抱", "안을 포"], ["捕", "잡을 포"], ["砲", "대포 포"]],
+          [["於", "어조사 어"], ["漁", "고기잡을 어"], ["御", "거느릴 어"]],
+          [["膨", "부풀 팽"], ["澎", "물결소리 팽"], ["彭", "성씨 팽"]],
+          [["災", "재앙 재"], ["載", "실을 재"], ["裁", "마를 재"]]
+        ]
+      },
+      {
+        chars: [["家", "집 가"], ["鷄", "닭 계"], ["野", "들 야"], ["雉", "꿩 치"]],
+        meaning: "집 닭은 천대하고 들 꿩을 귀히 여긴다는 뜻으로, 가까운 좋은 것을 무시하고 낯선 새것만 좋아함.",
+        distractors: [
+          [["價", "값 가"], ["假", "거짓 가"], ["街", "거리 가"]],
+          [["溪", "시내 계"], ["契", "맺을 계"], ["繼", "이을 계"]],
+          [["也", "어조사 야"], ["夜", "밤 야"], ["冶", "불릴 야"]],
+          [["稚", "어릴 치"], ["治", "다스릴 치"], ["恥", "부끄러울 치"]]
+        ]
+      },
+      {
+        chars: [["刻", "새길 각"], ["鵠", "고니 곡"], ["類", "같을 류"], ["鶩", "집오리 목"]],
+        meaning: "고니를 새기려다 실패해 집오리와 비슷하게 되었다는 뜻으로, 호걸을 흉내 내다 도리어 경박해짐.",
+        distractors: [
+          [["覺", "깨달을 각"], ["角", "뿔 각"], ["却", "물리칠 각"]],
+          [["谷", "골 곡"], ["哭", "울 곡"], ["穀", "곡식 곡"]],
+          [["流", "흐를 류"], ["留", "머무를 류"], ["柳", "버들 류"]],
+          [["牧", "칠 목"], ["睦", "화목할 목"], ["沐", "머리감을 목"]]
+        ]
+      },
+      {
+        chars: [["井", "우물 정"], ["中", "가운데 중"], ["之", "갈 지"], ["蛙", "개구리 와"]],
+        meaning: "우물 안 개구리라는 뜻으로, 식견이 좁아 넓은 세상의 형편을 전혀 모름.",
+        distractors: [
+          [["正", "바를 정"], ["靜", "고요할 정"], ["精", "정할 정"]],
+          [["重", "무거울 중"], ["衆", "무리 중"], ["仲", "버금 중"]],
+          [["止", "그칠 지"], ["志", "뜻 지"], ["枝", "가지 지"]],
+          [["臥", "누울 와"], ["瓦", "기와 와"], ["渦", "소용돌이 와"]]
+        ]
+      },
+      {
+        chars: [["簡", "가릴 간"], ["髮", "터럭 발"], ["而", "말 이을 이"], ["櫛", "빗즐 길(즐)"]],
+        meaning: "머리카락을 한 올씩 가려서 빗질한다는 뜻으로, 사소한 일에 너무 세밀하게 신경 써서 큰일을 그르침.",
+        distractors: [
+          [["間", "사이 간"], ["看", "볼 간"], ["幹", "줄기 간"]],
+          [["發", "필 발"], ["拔", "뽑을 발"], ["跋", "밟을 발"]],
+          [["耳", "귀 이"], ["以", "써 이"], ["異", "다를 이"]],
+          [["節", "마디 절"], ["質", "바탕 질"], ["疾", "병 질"]]
+        ]
+      },
+      {
+        chars: [["切", "끊을 절"], ["磋", "갈 차"], ["琢", "쪼을 탁"], ["磨", "갈 마"]],
+        meaning: "옥이나 돌을 갈고 닦듯이 학문이나 덕행을 끊임없이 갈고닦아 정진함.",
+        distractors: [
+          [["節", "마디 절"], ["絶", "끊을 절"], ["折", "꺾을 절"]],
+          [["差", "어긋날 차"], ["次", "버금 차"], ["借", "빌릴 차"]],
+          [["濁", "흐릴 탁"], ["託", "부탁할 탁"], ["卓", "높을 탁"]],
+          [["麻", "삼 마"], ["馬", "말 마"], ["魔", "마귀 마"]]
+        ]
+      },
+      {
+        chars: [["窮", "다할 궁"], ["鼠", "쥐 서"], ["莫", "말 막"], ["追", "쫓을 추"]],
+        meaning: "궁지에 몰린 쥐는 쫓지 말라는 뜻으로, 막다른 골목에 몰린 약자도 필사적으로 대들면 위험함.",
+        distractors: [
+          [["躬", "몸 궁"], ["宮", "집 궁"], ["弓", "활 궁"]],
+          [["書", "글 서"], ["序", "차례 서"], ["徐", "천천히 서"]],
+          [["膜", "꺼풀 막"], ["幕", "장막 막"], ["漠", "아득할 막"]],
+          [["推", "밀 추"], ["墜", "떨어질 추"], ["抽", "뽑을 추"]]
+        ]
+      },
+      {
+        chars: [["泣", "울 읍"], ["斬", "벨 참"], ["馬", "말 마"], ["謖", "일어날 속"]],
+        meaning: "울면서 마속의 목을 베었다는 뜻으로, 공정한 법 집행을 위해 사사로운 정을 끊음.",
+        distractors: [
+          [["邑", "고을 읍"], ["揖", "읍할 읍"], ["吸", "마실 흡"]],
+          [["慙", "부끄러울 참"], ["慘", "참혹할 참"], ["站", "우두커니 설 참"]],
+          [["磨", "갈 마"], ["麻", "삼 마"], ["魔", "마귀 마"]],
+          [["速", "빠를 속"], ["束", "묶을 속"], ["續", "이을 속"]]
+        ]
+      },
+      {
+        chars: [["桀", "걸왕 걸"], ["犬", "개 견"], ["吠", "짖을 폐"], ["堯", "요임금 요"]],
+        meaning: "폭군 걸왕의 개가 성군 요임금을 보고 짖는다는 뜻으로, 주인의 악행을 깨닫지 못하고 무조건 충성함.",
+        distractors: [
+          [["傑", "뛰어날 걸"], ["乞", "빌 걸"], ["掛", "걸 괘"]],
+          [["見", "볼 견"], ["堅", "굳을 견"], ["肩", "어깨 견"]],
+          [["廢", "폐할 폐"], ["閉", "닫을 폐"], ["弊", "폐단 폐"]],
+          [["要", "구할 요"], ["搖", "흔들 요"], ["謠", "노래 요"]]
+        ]
+      }
+    ]
+  };
+
+  // Web Audio API 간단한 효과음
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  function playTone(type) {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if (type === 'correct') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523.25, now); // C5
+      osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      osc.start(now);
+      osc.stop(now + 0.25);
+    } else if (type === 'wrong') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.linearRampToValueAtTime(150, now + 0.25);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      osc.start(now);
+      osc.stop(now + 0.28);
+    } else if (type === 'clear') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.1);
+      osc.frequency.setValueAtTime(783.99, now + 0.2);
+      osc.frequency.setValueAtTime(1046.5, now + 0.3);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+      osc.start(now);
+      osc.stop(now + 0.55);
+    }
+  }
+
+  // 배열 셔플 유틸
+  function shuffle(array) {
+    const arr = [...array];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  // 게임 상태 변수
+  let playerName = "";
+  let quizQueue = [];
+  let currentIdx = 0;
+  let score = 0;
+  let combo = 0;
+  let maxCombo = 0;
+  let correctCount = 0;
+
+  const STORAGE_KEY = "sajaseongeo_leaderboard_v1";
+
+  function showScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+    document.getElementById(screenId).classList.add('active');
+  }
+
+  function startGame() {
+    const input = document.getElementById('nicknameInput').value.trim();
+    if (!input) {
+      alert("도전자 닉네임을 먼저 입력해 주세요!");
+      document.getElementById('nicknameInput').focus();
+      return;
+    }
+
+    playerName = input;
+    score = 0;
+    combo = 0;
+    maxCombo = 0;
+    correctCount = 0;
+    currentIdx = 0;
+
+    // 각 단계별 중복 없이 7문제씩 추출 + 랜덤 괄호 위치 설정
+    quizQueue = [];
+    [1, 2, 3].forEach(stage => {
+      const picked = shuffle(IDIOM_DB[stage]).slice(0, 7);
+      picked.forEach((item, idxInStage) => {
+        const blankIndex = Math.floor(Math.random() * 4); // 0, 1, 2, 3 중 완전 랜덤
+        const correctPair = item.chars[blankIndex];
+        const wrongPairs = item.distractors[blankIndex];
+        const options = shuffle([
+          { char: correctPair[0], huneum: correctPair[1], isCorrect: true },
+          ...wrongPairs.map(w => ({ char: w[0], huneum: w[1], isCorrect: false }))
+        ]);
+
+        quizQueue.push({
+          stage,
+          stageQuestionNum: idxInStage + 1,
+          chars: item.chars,
+          meaning: item.meaning,
+          blankIndex,
+          options
+        });
+      });
+    });
+
+    document.getElementById('topBar').style.display = 'block';
+    updateTopBar();
+    showScreen('quizScreen');
+    renderQuestion();
+  }
+
+  function updateTopBar() {
+    const q = quizQueue[currentIdx];
+    const badge = document.getElementById('stageBadge');
+    badge.className = `stage-badge stage-${q.stage}`;
+    const stageNames = { 1: "1단계 · 기초 (+100점)", 2: "2단계 · 중급 (+200점)", 3: "3단계 · 지옥 (+400점)" };
+    badge.textContent = stageNames[q.stage];
+
+    document.getElementById('currentScore').textContent = score.toLocaleString();
+    document.getElementById('progressText').textContent = `${currentIdx + 1} / ${quizQueue.length}`;
+    document.getElementById('progressFill').style.width = `${((currentIdx) / quizQueue.length) * 100}%`;
+
+    const comboBadge = document.getElementById('comboBadge');
+    if (combo >= 3) {
+      const bonus = 10 * (combo - 2);
+      comboBadge.style.display = 'inline-block';
+      comboBadge.textContent = `🔥 ${combo} COMBO! (+${bonus}점)`;
+    } else {
+      comboBadge.style.display = 'none';
+    }
+  }
+
+  function renderQuestion() {
+    const q = quizQueue[currentIdx];
+    updateTopBar();
+
+    document.getElementById('questionNumberLabel').textContent = `${q.stage}단계 · ${q.stageQuestionNum} / 7번 문제`;
+    document.getElementById('meaningText').textContent = q.meaning;
+
+    // 4글자 한자 카드 렌더링 (빈칸은 ?로, 나머지 3개는 한자+훈음 표시)
+    const slotsEl = document.getElementById('hanjaSlots');
+    slotsEl.innerHTML = '';
+    q.chars.forEach((pair, idx) => {
+      const card = document.createElement('div');
+      if (idx === q.blankIndex) {
+        card.className = 'hanja-card blank';
+        card.id = 'blankSlotCard';
+        card.innerHTML = `<div class="hanja-char">( ? )</div><div class="hanja-huneum">빈칸 한자</div>`;
+      } else {
+        card.className = 'hanja-card';
+        card.innerHTML = `<div class="hanja-char">${pair[0]}</div><div class="hanja-huneum">${pair[1]}</div>`;
+      }
+      slotsEl.appendChild(card);
+    });
+
+    // 보기 4개 렌더링 (한자만 표시, 훈음 숨김)
+    const optionsEl = document.getElementById('optionsGrid');
+    optionsEl.innerHTML = '';
+    q.options.forEach((opt, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.textContent = opt.char;
+      btn.onclick = () => selectAnswer(idx);
+      optionsEl.appendChild(btn);
+    });
+
+    // 피드백 영역 숨김
+    const fb = document.getElementById('feedbackPanel');
+    fb.style.display = 'none';
+    fb.className = 'feedback-panel';
+  }
+
+  function selectAnswer(selectedIndex) {
+    const q = quizQueue[currentIdx];
+    const chosen = q.options[selectedIndex];
+    const correctOpt = q.options.find(o => o.isCorrect);
+    const optionBtns = document.querySelectorAll('.option-btn');
+
+    // 버튼 비활성화 및 색상 표시
+    optionBtns.forEach((btn, idx) => {
+      btn.disabled = true;
+      if (q.options[idx].isCorrect) {
+        btn.classList.add('correct');
+      } else if (idx === selectedIndex) {
+        btn.classList.add('wrong');
+      }
+    });
+
+    // 빈칸 슬롯 채우기
+    const blankCard = document.getElementById('blankSlotCard');
+    blankCard.classList.remove('blank');
+    blankCard.classList.add(chosen.isCorrect ? 'solved-correct' : 'solved-wrong');
+    blankCard.innerHTML = `<div class="hanja-char">${correctOpt.char}</div><div class="hanja-huneum">${correctOpt.huneum}</div>`;
+
+    const fb = document.getElementById('feedbackPanel');
+    const fbTitle = document.getElementById('feedbackTitle');
+    const fbDetail = document.getElementById('feedbackDetail');
+    const choicesBox = document.getElementById('choicesHuneumBox');
+    const nextBtn = document.getElementById('nextBtn');
+
+    const basePoints = { 1: 100, 2: 200, 3: 400 }[q.stage];
+    const fullWord = q.chars.map(c => c[0]).join('');
+    const fullHuneum = q.chars.map(c => `${c[0]}(${c[1]})`).join(' · ');
+
+    if (chosen.isCorrect) {
+      playTone('correct');
+      correctCount++;
+      combo++;
+      if (combo > maxCombo) maxCombo = combo;
+
+      let gained = basePoints;
+      let comboText = "";
+      if (combo >= 3) {
+        const bonus = 10 * (combo - 2);
+        gained += bonus;
+        comboText = ` + ${combo}콤보 보너스(+${bonus}점)`;
+      }
+      score += gained;
+
+      fb.className = 'feedback-panel correct';
+      fbTitle.textContent = `🎉 정답입니다! (+${gained}점${comboText})`;
+      fbDetail.textContent = `완성된 성어: ${fullWord} [${fullHuneum}]`;
+      choicesBox.style.display = 'none';
+      nextBtn.className = 'btn btn-primary';
+    } else {
+      playTone('wrong');
+      combo = 0; // 틀리면 콤보 초기화 (다시 3연속 맞히면 재시작)
+
+      fb.className = 'feedback-panel wrong';
+      fbTitle.textContent = `💥 아쉽네요! 정답은 '${correctOpt.char} (${correctOpt.huneum})'입니다.`;
+      fbDetail.textContent = `완성된 성어: ${fullWord} [${fullHuneum}]`;
+
+      // 틀렸을 때 보기 4개 한자의 훈음 모두 공개
+      const allChoicesDesc = q.options
+        .map(o => `${o.isCorrect ? '✅' : '▫️'} <strong>${o.char}</strong> : ${o.huneum}`)
+        .join(' &nbsp;|&nbsp; ');
+      choicesBox.innerHTML = `<div style="font-weight:800; margin-bottom:4px;">📖 보기 한자 훈·음 풀이</div>${allChoicesDesc}`;
+      choicesBox.style.display = 'block';
+      nextBtn.className = 'btn btn-danger';
+    }
+
+    updateTopBar();
+    document.getElementById('progressFill').style.width = `${((currentIdx + 1) / quizQueue.length) * 100}%`;
+    nextBtn.textContent = currentIdx === quizQueue.length - 1 ? "최종 결과 및 순위 확인하기" : "다음 문제로";
+    fb.style.display = 'block';
+  }
+
+  function nextQuestion() {
+    currentIdx++;
+    if (currentIdx < quizQueue.length) {
+      renderQuestion();
+    } else {
+      finishGame();
+    }
+  }
+
+  function finishGame() {
+    playTone('clear');
+    document.getElementById('topBar').style.display = 'none';
+    showScreen('resultScreen');
+
+    // 로컬 스토리지 리더보드 저장 및 정렬
+    const history = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    const entryId = Date.now();
+    history.push({
+      id: entryId,
+      name: playerName,
+      score: score,
+      correct: correctCount,
+      date: new Date().toLocaleDateString()
+    });
+
+    // 점수 내림차순 정렬 (동점일 경우 먼저 달성한 사람 우선)
+    history.sort((a, b) => b.score - a.score || a.id - b.id);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+
+    const myRank = history.findIndex(item => item.id === entryId) + 1;
+
+    document.getElementById('rankAnnouncement').textContent = `${playerName}님은 사자성어 ${myRank}등이에요!`;
+    document.getElementById('finalScoreText').textContent = `${score.toLocaleString()}점`;
+    document.getElementById('correctCountText').textContent = `정답: ${correctCount} / ${quizQueue.length}`;
+    document.getElementById('maxComboText').textContent = `최대 콤보: ${maxCombo}콤보`;
+
+    const lbList = document.getElementById('leaderboardList');
+    lbList.innerHTML = '';
+    history.forEach((item, index) => {
+      const rank = index + 1;
+      const medal = rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : `${rank}등`;
+      const row = document.createElement('div');
+      row.className = `lb-row ${item.id === entryId ? 'me' : ''}`;
+      row.innerHTML = `
+        <span class="lb-rank">${medal}</span>
+        <span class="lb-name">${escapeHtml(item.name)} ${item.id === entryId ? '(나)' : ''}</span>
+        <span class="lb-score">${item.score.toLocaleString()}점</span>
+      `;
+      lbList.appendChild(row);
+    });
+  }
+
+  function resetToStart() {
+    document.getElementById('nicknameInput').value = '';
+    showScreen('startScreen');
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, m => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+  }
+</script>
+
+</body>
+</html>
