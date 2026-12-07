@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T04:05:55.647Z",
+  "updatedAt": "2026-12-07T00:50:17.770Z",
   "games": [
     {
       "id": "21214",
@@ -420,6 +420,21 @@
       "size": 39805,
       "addedAt": "2026-12-01T23:16:53.382Z",
       "updatedAt": "2026-12-01T23:16:53.382Z"
+    },
+    {
+      "id": "30606",
+      "studentNo": "30606",
+      "name": "김수인",
+      "title": "말랑말랑 슬라임 놀이터",
+      "description": "꾹 누르고, 쭉 늘리고, 톡톡 만져 봐!",
+      "category": "생활 편의",
+      "file": "30606.html",
+      "driveId": "1ctYHVQdq-GulTbgiVb3Koy5DVi_T94PZ",
+      "sourceName": "30606 김수인 - 김수인.html",
+      "hash": "bcd92c8586248278",
+      "size": 19283,
+      "addedAt": "2026-12-07T00:50:17.770Z",
+      "updatedAt": "2026-12-07T00:50:17.770Z"
     },
     {
       "id": "30609",
@@ -962,11 +977,5 @@
       "updatedAt": "2026-12-02T04:56:51.918Z"
     }
   ],
-  "rejected": [
-    {
-      "who": "mini_calculator.html",
-      "reason": "파일명에서 학번을 찾지 못함",
-      "fix": "파일 이름을 내 학번과 이름으로 저장해서 다시 올려 주세요. 예) 21214홍길동.html"
-    }
-  ]
+  "rejected": []
 }

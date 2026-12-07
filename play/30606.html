@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30606">(function(){try{var P="app:30606:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>말랑말랑 슬라임 놀이터</title>
+<style>
+:root{--slime:#42d84e;--slime2:#a5ff55;--board1:#ffffffc9;--board2:#ffffff80;--ink:#51456b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow:hidden;color:var(--ink);font-family:"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;background:radial-gradient(circle at 20% 15%,#fff9d9 0 8%,transparent 28%),linear-gradient(145deg,#f8eaff,#e5f7ff 55%,#fff0e7);display:flex;flex-direction:column;align-items:center}
+header{text-align:center;padding:16px 12px 5px;z-index:2}
+h1{margin:0;font-size:clamp(24px,5vw,36px);letter-spacing:-1.5px}
+header p{margin:6px 0 0;font-size:13px;opacity:.8}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px;z-index:3;max-width:1000px}
+button{border:0;border-radius:18px;padding:9px 12px;cursor:pointer;color:var(--ink);background:#fff;font-weight:700;font-size:13px;box-shadow:0 4px 0 #d9cfe8,0 7px 16px #76669a20}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #d9cfe8}
+button.active{outline:3px solid #fff;box-shadow:0 0 0 4px #aa91d8}
+.stage{position:relative;width:min(1000px,95vw);flex:1;min-height:310px;max-height:650px;margin:7px 0 15px;border-radius:34px;background:linear-gradient(180deg,var(--board1),var(--board2));border:2px solid #ffffffc9;box-shadow:inset 0 0 35px #fff9,0 15px 40px #7d6aa51a;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;user-select:none;transition:background .25s,border-color .25s}
+.hint{position:absolute;top:16px;left:12px;right:12px;text-align:center;font-size:13px;color:#75688d;pointer-events:none;transition:opacity .5s}
+.hint.hide{opacity:0}
+.slime{width:min(62vw,440px);height:min(48vw,310px);min-width:230px;min-height:185px;position:relative;border-radius:48% 52% 43% 57% / 55% 48% 52% 45%;background:radial-gradient(ellipse at 30% 22%,#ffffffb8 0 5%,transparent 24%),radial-gradient(ellipse at 68% 75%,#ffffff35,transparent 38%),linear-gradient(135deg,var(--slime2),var(--slime));box-shadow:inset -15px -20px 28px #344b3438,inset 12px 13px 25px #ffffff8c,0 25px 35px #607d4930;filter:drop-shadow(0 8px 5px #758c5830);transform:rotate(-4deg);transition:background .25s;cursor:grab;isolation:isolate}
+.slime:before{content:"";position:absolute;width:34%;height:20%;left:18%;top:13%;border-radius:50%;background:#ffffff75;filter:blur(7px);transform:rotate(-22deg);pointer-events:none;z-index:3}
+.slime:after{content:"";position:absolute;width:13%;height:9%;right:20%;top:22%;border-radius:50%;background:#ffffff9c;filter:blur(3px);pointer-events:none;z-index:3}
+.slime.squish{animation:squish .42s ease}
+@keyframes squish{0%{transform:scale(1,1) rotate(-4deg)}35%{transform:scale(1.22,.78) rotate(3deg)}65%{transform:scale(.9,1.13) rotate(-2deg)}100%{transform:scale(1,1) rotate(-4deg)}}
+.bubble{position:absolute;border-radius:50%;background:#ffffff80;border:2px solid #ffffffa8;pointer-events:none;animation:pop .7s ease-out forwards;z-index:5}
+@keyframes pop{0%{transform:scale(.2);opacity:0}25%{opacity:1}100%{transform:scale(1.5);opacity:0}}
+/* 동그란 점 대신 별빛/렌즈 플레어 모양의 반짝 아티팩트 */
+.glint{position:absolute;z-index:4;pointer-events:none;width:22px;height:22px;filter:drop-shadow(0 0 5px #fff6a8);animation:glintPulse 1.8s ease-in-out infinite alternate}
+.glint:before,.glint:after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:linear-gradient(90deg,transparent,#fff 35%,#fff8a8 50%,#fff 65%,transparent);border-radius:100%}
+.glint:before{width:100%;height:3px}
+.glint:after{width:3px;height:100%;background:linear-gradient(180deg,transparent,#fff 35%,#fff8a8 50%,#fff 65%,transparent)}
+.glint i{position:absolute;left:50%;top:50%;width:7px;height:7px;transform:translate(-50%,-50%) rotate(45deg);background:#fffde0;box-shadow:0 0 8px 3px #fff2a8;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+@keyframes glintPulse{from{opacity:.55;transform:scale(.65) rotate(-12deg)}to{opacity:1;transform:scale(1.25) rotate(18deg)}}
+.sparkle{position:absolute;z-index:6;pointer-events:none;font-size:20px;animation:float 1s ease-out forwards}
+@keyframes float{to{transform:translateY(-65px) rotate(35deg) scale(.4);opacity:0}}
+/* 왁스 껍질이 안쪽 슬라임을 감싸는 모습 */
+.wax-shell{position:absolute;inset:-9px;border-radius:46% 54% 44% 56% / 54% 48% 52% 46%;z-index:5;pointer-events:none;
+background:linear-gradient(145deg,var(--wax1,#bceeff),var(--wax2,#62b9ed) 48%,var(--wax3,#277dbb) 78%,var(--wax1,#bceeff));
+box-shadow:inset 8px 9px 15px #fff9,inset -10px -13px 18px #57336b66,0 8px 12px #5a3c6b45;
+border:5px solid var(--wax1,#bceeff);transition:opacity .25s}
+.wax-shell:before{content:"";position:absolute;inset:8px;border-radius:inherit;border:2px dashed #ffffffa8;opacity:.85}
+.wax-shell:after{content:"";position:absolute;left:17%;top:12%;width:30%;height:13%;border-radius:50%;background:#fff9;filter:blur(6px);transform:rotate(-20deg)}
+.wax-shell.cracked{animation:waxBreak .35s ease forwards}
+@keyframes waxBreak{0%{transform:scale(1);opacity:1}45%{transform:scale(1.08) rotate(2deg);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+.wax-piece{position:absolute;z-index:8;width:25px;height:18px;background:linear-gradient(145deg,var(--wax1,#bceeff),var(--wax2,#62b9ed));border:2px solid var(--wax1,#bceeff);box-shadow:inset 2px 2px 4px #fff9,2px 4px 5px #57336b55;pointer-events:none;animation:shardFly .75s ease-out forwards}
+@keyframes shardFly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
+.slime.wax-inner{background:radial-gradient(ellipse at 30% 22%,#ffffffb8 0 5%,transparent 24%),linear-gradient(135deg,var(--slime2),var(--slime));box-shadow:inset -15px -20px 28px #344b3448,inset 12px 13px 25px #ffffff8c,0 25px 35px #607d4930}
+.pinbar{position:fixed;right:14px;bottom:14px;z-index:20}.pinbar button{font-size:15px;padding:12px 18px;background:#fff5c9;box-shadow:0 4px 0 #e3c86c,0 7px 16px #76669a20}.pinbar button.active{background:#caffd2;box-shadow:0 0 0 4px #78c98a}.stage.pinned{outline:3px dashed #8dcf9b;outline-offset:-9px}
+.slime.wax-inner .wax-shell{display:block}
+.footer{padding:0 10px 14px;font-size:12px;opacity:.65;text-align:center}
+.panel{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:center}
+.panel label{font-size:13px;font-weight:700}
+input[type=color]{width:34px;height:30px;border:0;background:transparent;padding:0;cursor:pointer}
+@media(max-height:650px){header{padding-top:7px}.stage{min-height:250px}.toolbar{padding:6px;gap:6px}button{padding:7px 9px}}
+</style>
+</head>
+<body>
+<header><h1>🫧 말랑말랑 슬라임 놀이터</h1><p>꾹 누르고, 쭉 늘리고, 톡톡 만져 봐!</p></header>
+<div class="toolbar">
+<button class="color active" data-a="#a5ff55" data-b="#42d84e">🍏 메론</button>
+<button class="color" data-a="#ff9bcf" data-b="#ed2789">🍓 딸기</button>
+<button class="color" data-a="#75eaff" data-b="#079bdc">🫐 소다</button>
+<button class="color" data-a="#c4a0ff" data-b="#783be0">🍇 포도</button>
+<button class="color" data-a="#fff36b" data-b="#ffb900">🍋 레몬</button>
+<button class="color" data-a="#ffad75" data-b="#f05a27">🍊 오렌지</button>
+<button class="color" data-a="#ff7777" data-b="#df202e">🍒 체리</button>
+<button class="color" data-a="#c9f36b" data-b="#76b82b">🥝 키위</button>
+<button class="color" data-a="#ffb3a5" data-b="#fa6b59">🍑 복숭아</button>
+<button class="color" data-a="#d9f2ff" data-b="#4d9df5">🧊 블루베리</button>
+<button id="wax">🧊 왁뿌 슬라임</button>
+<button id="glitter">✨ 반짝이</button>
+<button id="reset">↻ 처음으로</button>
+</div>
+<div class="toolbar panel">
+<label for="boardColor">🎨 만지는 판 색깔</label><input id="boardColor" type="color" value="#fffdfd">
+<button class="boardPreset" data-color="#fffdfd">☁️ 우유</button>
+<button class="boardPreset" data-color="#dff4ff">🩵 하늘</button>
+<button class="boardPreset" data-color="#ffe2ef">🩷 딸기우유</button>
+<button class="boardPreset" data-color="#e9e0ff">💜 라벤더</button>
+<button class="boardPreset" data-color="#dff6d8">💚 민트</button>
+</div>
+<main class="stage" id="stage">
+<div class="hint" id="hint">슬라임을 손가락이나 마우스로 꾹 누르고 움직여 보세요!</div>
+<div class="slime" id="slime" role="button" aria-label="말랑말랑 슬라임"></div>
+</main>
+<div class="pinbar"><button id="pinBtn" aria-pressed="false">📌 슬라임 고정시키기</button></div>
+<div class="footer">마우스와 터치 모두 가능해요 · 왁뿌 슬라임을 누르면 왁스가 콰작 부서져요!</div>
+<script>
+const stage=document.getElementById('stage'),slime=document.getElementById('slime'),hint=document.getElementById('hint');
+let dragging=false,startX=0,startY=0,offsetX=0,offsetY=0,lastPop=0,hintTimer=null,audioCtx=null,waxIntact=false;
+let currentFruit=null,pinned=false,stretchX=1,stretchY=1,pointerStartScaleX=1,pointerStartScaleY=1,waxJustBroken=false;
+function sound(type='squish'){
+ try{
+  audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  const now=audioCtx.currentTime;
+  const master=audioCtx.createGain();master.gain.value=1.55;
+  const compressor=audioCtx.createDynamicsCompressor();
+  compressor.threshold.value=-18;compressor.knee.value=18;compressor.ratio.value=4;
+  compressor.attack.value=.003;compressor.release.value=.18;
+  master.connect(compressor);compressor.connect(audioCtx.destination);
+  const noiseBurst=(when,duration,volume,low,high,kind='bandpass')=>{
+   const len=Math.max(1,Math.floor(audioCtx.sampleRate*duration));
+   const buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate),data=buf.getChannelData(0);
+   for(let i=0;i<len;i++)data[i]=(Math.random()*2-1)*Math.pow(1-i/len,1.35);
+   const src=audioCtx.createBufferSource(),filter=audioCtx.createBiquadFilter(),gain=audioCtx.createGain();
+   src.buffer=buf;filter.type=kind;filter.frequency.value=high;filter.Q.value=.7;
+   gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(volume,when+.008);
+   gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
+   src.connect(filter);filter.connect(gain);gain.connect(master);src.start(when);
+  };
+  const tone=(when,f1,f2,duration,volume,wave='sine')=>{
+   const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();
+   osc.type=wave;osc.frequency.setValueAtTime(f1,when);osc.frequency.exponentialRampToValueAtTime(f2,when+duration);
+   filter.type='lowpass';filter.frequency.value=850;
+   gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(volume,when+.018);
+   gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
+   osc.connect(filter);filter.connect(gain);gain.connect(master);osc.start(when);osc.stop(when+duration+.01);
+  };
+  if(type==='crack'){
+   // 왁스가 깨지는 짧은 바삭한 균열음 + 조각이 튀는 작은 파편음
+   noiseBurst(now,.20,.42,0,2600,'highpass');
+   for(let k=0;k<11;k++)noiseBurst(now+k*.014,.045,.20+Math.random()*.12,0,900+Math.random()*3200,'bandpass');
+   tone(now,185,38,.24,.28,'triangle');
+   tone(now+.035,720,190,.10,.09,'triangle');
+   return;
+  }
+  // 슬라임을 누를 때: 묵직한 물컹함 + 점성 있는 늘어짐 + 작은 기포 팝
+  const wax=type==='wax';
+  noiseBurst(now,.30,wax?.30:.34,0,wax?1900:1250,'lowpass');
+  noiseBurst(now+.035,.19,wax?.20:.16,0,wax?3300:2100,'bandpass');
+  tone(now,wax?165:138,wax?38:31,.34,wax?.31:.34,'sine');
+  tone(now+.035,wax?310:255,wax?88:72,.23,.11,'triangle');
+  for(let j=0;j<3;j++){
+   const t=now+.09+j*.075;
+   tone(t,520+Math.random()*260,145+Math.random()*55,.085,.10,'sine');
+   noiseBurst(t,.055,.08,0,1900,'bandpass');
+  }
+ }catch(e){}
+}
+function squish(type='squish'){slime.classList.remove('squish');void slime.offsetWidth;slime.classList.add('squish');sound(type)}
+function hideHint(){if(!hint.classList.contains('hide')){clearTimeout(hintTimer);hintTimer=setTimeout(()=>hint.classList.add('hide'),5000)}}
+function bubble(x,y){const b=document.createElement('i');b.className='bubble';const s=12+Math.random()*25;b.style.width=s+'px';b.style.height=s+'px';b.style.left=x+'px';b.style.top=y+'px';stage.appendChild(b);setTimeout(()=>b.remove(),750)}
+function sparkle(x,y){const s=document.createElement('span');s.className='sparkle';s.textContent=['✧','✦','✨','⋆'][Math.floor(Math.random()*4)];s.style.left=x+'px';s.style.top=y+'px';stage.appendChild(s);setTimeout(()=>s.remove(),1000)}
+function breakWax(){
+ if(!waxIntact)return;waxIntact=false;waxJustBroken=true;const shell=slime.querySelector('.wax-shell');if(!shell)return;
+ const sr=shell.getBoundingClientRect(),tr=stage.getBoundingClientRect();
+ shell.classList.add('cracked');sound('crack');
+ for(let i=0;i<14;i++){
+  const piece=document.createElement('i');piece.className='wax-piece';
+  piece.style.left=(sr.left-tr.left+sr.width*.5-12)+'px';piece.style.top=(sr.top-tr.top+sr.height*.5-9)+'px';
+  piece.style.setProperty('--dx',(Math.cos(i*Math.PI*2/14)*(55+Math.random()*75))+'px');
+  piece.style.setProperty('--dy',(Math.sin(i*Math.PI*2/14)*(45+Math.random()*65))+'px');
+  piece.style.setProperty('--rot',(Math.random()*300-150)+'deg');stage.appendChild(piece);setTimeout(()=>piece.remove(),800);
+ }
+ setTimeout(()=>{shell.remove();slime.classList.remove('wax-inner');squish('wax')},250);
+}
+slime.addEventListener('pointerdown',e=>{
+ hideHint();const wasWax=waxIntact;if(wasWax)breakWax();
+ dragging=true;slime.setPointerCapture(e.pointerId);startX=e.clientX;startY=e.clientY;pointerStartScaleX=stretchX;pointerStartScaleY=stretchY;slime.style.cursor=pinned?'ew-resize':'grabbing';
+ if(!wasWax)squish('squish');const r=stage.getBoundingClientRect();bubble(e.clientX-r.left,e.clientY-r.top);
+});
+slime.addEventListener('pointermove',e=>{
+ if(!dragging)return;const dx=e.clientX-startX,dy=e.clientY-startY;const r=stage.getBoundingClientRect();
+ if(pinned){
+  const maxSX=Math.max(1,(r.width-34)/slime.offsetWidth),maxSY=Math.max(1,(r.height-34)/slime.offsetHeight);
+  stretchX=Math.min(maxSX,Math.max(1,pointerStartScaleX+Math.abs(dx)/(slime.offsetWidth*.55)));
+  stretchY=Math.min(maxSY,Math.max(1,pointerStartScaleY+Math.abs(dy)/(slime.offsetHeight*.55)));
+  slime.style.scale=stretchX+' '+stretchY;
+ }else{offsetX=dx;offsetY=dy;const maxX=(r.width-slime.offsetWidth)/2-12,maxY=(r.height-slime.offsetHeight)/2-12;slime.style.translate=Math.max(-maxX,Math.min(maxX,dx))+'px '+Math.max(-maxY,Math.min(maxY,dy))+'px';}
+ if(Date.now()-lastPop>110){bubble(e.clientX-r.left,e.clientY-r.top);lastPop=Date.now()}
+});
+function release(){if(!dragging)return;dragging=false;slime.style.cursor='grab'}
+slime.addEventListener('pointerup',release);slime.addEventListener('pointercancel',release);
+slime.addEventListener('click',e=>{hideHint();if(waxIntact){breakWax();return}if(waxJustBroken){waxJustBroken=false;return}const r=stage.getBoundingClientRect();bubble(e.clientX-r.left,e.clientY-r.top)});
+document.querySelectorAll('.color').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.color').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ slime.classList.remove('wax-inner');const old=slime.querySelector('.wax-shell');if(old)old.remove();waxIntact=false;
+ currentFruit={a:btn.dataset.a,b:btn.dataset.b};slime.style.setProperty('--slime2',btn.dataset.a);slime.style.setProperty('--slime',btn.dataset.b);squish();
+}));
+document.getElementById('wax').addEventListener('click',()=>{
+ document.querySelectorAll('button').forEach(b=>b.classList.remove('active'));document.getElementById('wax').classList.add('active');
+ slime.classList.add('wax-inner');const waxColor=currentFruit||{a:'#8deaff',b:'#168bdc'};slime.style.setProperty('--slime2',waxColor.a);slime.style.setProperty('--slime',waxColor.b);
+ const lighten=(hex,amt)=>{const n=parseInt(hex.slice(1),16),r=Math.min(255,((n>>16)&255)+amt),g=Math.min(255,((n>>8)&255)+amt),b=Math.min(255,(n&255)+amt);return '#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('')};
+ const darken=(hex,amt)=>{const n=parseInt(hex.slice(1),16),r=Math.max(0,((n>>16)&255)-amt),g=Math.max(0,((n>>8)&255)-amt),b=Math.max(0,(n&255)-amt);return '#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('')};
+ slime.style.setProperty('--wax1',lighten(waxColor.a,20));slime.style.setProperty('--wax2',waxColor.b);slime.style.setProperty('--wax3',darken(waxColor.b,35));
+ const old=slime.querySelector('.wax-shell');if(old)old.remove();const shell=document.createElement('div');shell.className='wax-shell';slime.appendChild(shell);waxIntact=true;squish('wax');
+});
+document.getElementById('glitter').addEventListener('click',()=>{
+ for(let i=0;i<9;i++){const g=document.createElement('span');g.className='glint';g.style.left=(Math.random()*88+6)+'%';g.style.top=(Math.random()*84+8)+'%';g.style.transform='scale('+(0.55+Math.random()*.9)+')';const core=document.createElement('i');g.appendChild(core);slime.appendChild(g)}
+ const r=slime.getBoundingClientRect(),t=stage.getBoundingClientRect();for(let i=0;i<7;i++)sparkle(r.left-t.left+Math.random()*r.width,r.top-t.top+Math.random()*r.height);squish();
+});
+const board=document.getElementById('boardColor');
+function setBoard(hex){const c=hex;stage.style.background=`linear-gradient(180deg, ${c}f2, ${c}b8)`;stage.style.borderColor=c+'dd';board.value=c}
+board.addEventListener('input',()=>setBoard(board.value));
+document.querySelectorAll('.boardPreset').forEach(b=>b.addEventListener('click',()=>setBoard(b.dataset.color)));
+document.getElementById('pinBtn').addEventListener('click',()=>{pinned=!pinned;const b=document.getElementById('pinBtn');b.classList.toggle('active',pinned);b.textContent=pinned?'📍 고정 해제':'📌 슬라임 고정시키기';b.setAttribute('aria-pressed',String(pinned));stage.classList.toggle('pinned',pinned);slime.style.cursor=pinned?'ew-resize':'grab';if(pinned){offsetX=offsetY=0;slime.style.translate='0px 0px';}});
+document.getElementById('reset').addEventListener('click',()=>{
+ offsetX=offsetY=0;slime.style.translate='0px 0px';stretchX=stretchY=1;slime.style.scale='1 1';pinned=false;currentFruit=null;document.getElementById('pinBtn').classList.remove('active');document.getElementById('pinBtn').textContent='📌 슬라임 고정시키기';document.getElementById('pinBtn').setAttribute('aria-pressed','false');stage.classList.remove('pinned');slime.classList.remove('wax-inner');const shell=slime.querySelector('.wax-shell');if(shell)shell.remove();waxIntact=false;
+ slime.style.setProperty('--slime2','#a5ff55');slime.style.setProperty('--slime','#42d84e');slime.style.setProperty('--wax1','#bceeff');slime.style.setProperty('--wax2','#62b9ed');slime.style.setProperty('--wax3','#277dbb');slime.querySelectorAll('.glint').forEach(d=>d.remove());
+ document.querySelectorAll('button').forEach(b=>b.classList.remove('active'));document.querySelector('.color').classList.add('active');
+ hint.classList.remove('hide');clearTimeout(hintTimer);squish();
+});
+</script>
+</body>
+</html>
