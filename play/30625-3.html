@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30625-3">(function(){try{var P="app:30625-3:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>진흙 돼지 목욕</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #3a8ee6;
+      touch-action: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    #canvas-container {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .top-btn {
+      position: fixed;
+      top: 16px;
+      height: 36px;
+      border-radius: 9999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.92);
+      color: #1f2937;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, background 0.15s ease;
+      z-index: 10;
+    }
+    .top-btn:hover {
+      background: #ffffff;
+    }
+    .top-btn:active {
+      transform: scale(0.94);
+    }
+    #resetBtn {
+      left: 16px;
+      padding: 0 14px;
+      gap: 4px;
+    }
+    #soundBtn {
+      right: 16px;
+      width: 36px;
+      padding: 0;
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <button id="resetBtn" class="top-btn" title="다시 진흙 묻히기">↺ 다시 묻히기</button>
+  <button id="soundBtn" class="top-btn" title="소리 켜기/끄기">🔇</button>
+  <div id="canvas-container"></div>
+
+  <script>
+    // Web Audio API 고압 세척기 물소리 & 돼지 꿀꿀 소리
+    let audioCtx = null;
+    let soundOn = false;
+    let sprayGain = null;
+    let lastOink = 0;
+
+    function initAudio() {
+      if (audioCtx) return;
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+      const bufferSize = audioCtx.sampleRate * 2;
+      const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        output[i] = Math.random() * 2 - 1;
+      }
+      const whiteNoise = audioCtx.createBufferSource();
+      whiteNoise.buffer = noiseBuffer;
+      whiteNoise.loop = true;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = 1800;
+      filter.Q.value = 0.7;
+
+      sprayGain = audioCtx.createGain();
+      sprayGain.gain.value = 0;
+
+      whiteNoise.connect(filter);
+      filter.connect(sprayGain);
+      sprayGain.connect(audioCtx.destination);
+      whiteNoise.start(0);
+    }
+
+    function setSpraySound(active) {
+      if (!audioCtx || !sprayGain) return;
+      const target = (soundOn && active) ? 0.16 : 0;
+      sprayGain.gain.setTargetAtTime(target, audioCtx.currentTime, 0.04);
+    }
+
+    function playOink() {
+      if (!soundOn || !audioCtx) return;
+      const now = Date.now();
+      if (now - lastOink < 900) return;
+      lastOink = now;
+
+      const t = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(165, t);
+      osc.frequency.linearRampToValueAtTime(235, t + 0.08);
+      osc.frequency.linearRampToValueAtTime(145, t + 0.2);
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 650;
+
+      gain.gain.setValueAtTime(0.09, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(t);
+      osc.stop(t + 0.22);
+    }
+
+    const soundBtn = document.getElementById('soundBtn');
+    soundBtn.addEventListener('click', () => {
+      initAudio();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      soundOn = !soundOn;
+      soundBtn.textContent = soundOn ? '🔊' : '🔇';
+      if (!soundOn) setSpraySound(false);
+    });
+
+    // Three.js 씬 설정
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+
+    // 윈도우 XP 초원(Bliss) 스타일 360도 파노라마 스카이돔 텍스처 생성
+    function createBlissSkyTexture() {
+      const c = document.createElement('canvas');
+      c.width = 2048;
+      c.height = 1024;
+      const ctx = c.getContext('2d');
+
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, 620);
+      skyGrad.addColorStop(0, '#1e6bd6');
+      skyGrad.addColorStop(0.55, '#4da3ff');
+      skyGrad.addColorStop(1, '#a9d8ff');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, 2048, 1024);
+
+      function drawCloud(cx, cy, scale) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(scale, scale * 0.55);
+        const puffs = [
+          [0, 0, 75], [-65, 12, 55], [70, 14, 58],
+          [-115, 26, 42], [120, 28, 40], [-30, -25, 52], [35, -20, 50]
+        ];
+        puffs.forEach(([px, py, r]) => {
+          const g = ctx.createRadialGradient(px, py - r * 0.2, r * 0.1, px, py, r);
+          g.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
+          g.addColorStop(0.7, 'rgba(245, 250, 255, 0.85)');
+          g.addColorStop(1, 'rgba(235, 245, 255, 0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(px, py, r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.restore();
+      }
+
+      drawCloud(360, 220, 1.3);
+      drawCloud(920, 185, 1.65);
+      drawCloud(1350, 240, 1.2);
+      drawCloud(1780, 195, 1.45);
+      drawCloud(640, 310, 0.9);
+      drawCloud(1520, 320, 0.85);
+
+      const backHillGrad = ctx.createLinearGradient(0, 480, 0, 720);
+      backHillGrad.addColorStop(0, '#58a832');
+      backHillGrad.addColorStop(1, '#3d821e');
+      ctx.fillStyle = backHillGrad;
+      ctx.beginPath();
+      ctx.moveTo(0, 560);
+      ctx.bezierCurveTo(450, 470, 820, 610, 1250, 520);
+      ctx.bezierCurveTo(1620, 445, 1880, 570, 2048, 560);
+      ctx.lineTo(2048, 1024);
+      ctx.lineTo(0, 1024);
+      ctx.closePath();
+      ctx.fill();
+
+      const frontHillGrad = ctx.createLinearGradient(0, 510, 0, 920);
+      frontHillGrad.addColorStop(0, '#78c83c');
+      frontHillGrad.addColorStop(0.45, '#5bb028');
+      frontHillGrad.addColorStop(1, '#3e8a18');
+      ctx.fillStyle = frontHillGrad;
+      ctx.beginPath();
+      ctx.moveTo(0, 610);
+      ctx.bezierCurveTo(380, 660, 760, 495, 1180, 565);
+      ctx.bezierCurveTo(1560, 630, 1820, 520, 2048, 610);
+      ctx.lineTo(2048, 1024);
+      ctx.lineTo(0, 1024);
+      ctx.closePath();
+      ctx.fill();
+
+      return new THREE.CanvasTexture(c);
+    }
+
+    const skyDome = new THREE.Mesh(
+      new THREE.SphereGeometry(45, 36, 24),
+      new THREE.MeshBasicMaterial({ map: createBlissSkyTexture(), side: THREE.BackSide })
+    );
+    skyDome.rotation.y = -Math.PI * 0.55;
+    scene.add(skyDome);
+
+    // 3D 초록 잔디 언덕 바닥
+    const groundGeo = new THREE.SphereGeometry(28, 48, 32, 0, Math.PI * 2, 0, Math.PI * 0.45);
+    const groundMat = new THREE.MeshStandardMaterial({
+      color: 0x62b82e,
+      roughness: 0.88,
+      metalness: 0.02
+    });
+    const groundHill = new THREE.Mesh(groundGeo, groundMat);
+    groundHill.position.set(0, -28.82, -2);
+    groundHill.receiveShadow = true;
+    scene.add(groundHill);
+
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 120);
+    camera.position.set(0, 1.35, 5.4);
+    camera.lookAt(0, 0.1, 0);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
+
+    // 조명
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0x4d9922, 1.0);
+    hemiLight.position.set(0, 10, 0);
+    scene.add(hemiLight);
+
+    const dirLight = new THREE.DirectionalLight(0xfffbeb, 0.9);
+    dirLight.position.set(4, 8, 5);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.width = 1024;
+    dirLight.shadow.mapSize.height = 1024;
+    scene.add(dirLight);
+
+    // 바닥 그림자용 평면
+    const shadowPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(16, 16),
+      new THREE.ShadowMaterial({ opacity: 0.24 })
+    );
+    shadowPlane.rotation.x = -Math.PI / 2;
+    shadowPlane.position.y = -0.81;
+    shadowPlane.receiveShadow = true;
+    scene.add(shadowPlane);
+
+    // 동적 진흙 텍스처 캔버스 생성
+    const texCanvas = document.createElement('canvas');
+    texCanvas.width = 512;
+    texCanvas.height = 512;
+    const tCtx = texCanvas.getContext('2d');
+    const pigTexture = new THREE.CanvasTexture(texCanvas);
+
+    function paintFullMud() {
+      tCtx.fillStyle = '#f6c3c6';
+      tCtx.fillRect(0, 0, 512, 512);
+
+      tCtx.fillStyle = 'rgba(72, 46, 26, 0.82)';
+      tCtx.fillRect(0, 0, 512, 512);
+
+      for (let i = 0; i < 850; i++) {
+        const x = Math.random() * 512;
+        const y = Math.random() * 512;
+        const r = 16 + Math.random() * 38;
+        const shade = Math.floor(32 + Math.random() * 38);
+        tCtx.fillStyle = `rgba(${shade + 22}, ${shade + 7}, ${Math.max(10, shade - 12)}, ${0.78 + Math.random() * 0.22})`;
+        tCtx.beginPath();
+        tCtx.arc(x, y, r, 0, Math.PI * 2);
+        tCtx.fill();
+      }
+
+      for (let i = 0; i < 600; i++) {
+        const x = Math.random() * 512;
+        const y = Math.random() * 512;
+        const r = 4 + Math.random() * 12;
+        tCtx.fillStyle = Math.random() > 0.35 ? 'rgba(42, 25, 13, 0.88)' : 'rgba(105, 72, 42, 0.75)';
+        tCtx.beginPath();
+        tCtx.arc(x, y, r, 0, Math.PI * 2);
+        tCtx.fill();
+      }
+
+      pigTexture.needsUpdate = true;
+    }
+
+    paintFullMud();
+
+    function washTextureAt(uv) {
+      if (!uv) return;
+      const cx = uv.x * 512;
+      const cy = (1 - uv.y) * 512;
+      const grad = tCtx.createRadialGradient(cx, cy, 4, cx, cy, 34);
+      grad.addColorStop(0, 'rgba(246, 195, 198, 0.98)');
+      grad.addColorStop(0.68, 'rgba(246, 195, 198, 0.75)');
+      grad.addColorStop(1, 'rgba(246, 195, 198, 0)');
+      tCtx.fillStyle = grad;
+      tCtx.beginPath();
+      tCtx.arc(cx, cy, 34, 0, Math.PI * 2);
+      tCtx.fill();
+      pigTexture.needsUpdate = true;
+    }
+
+    // 3D 돼지 모델 조립
+    const pigGroup = new THREE.Group();
+    scene.add(pigGroup);
+
+    const pigMat = new THREE.MeshStandardMaterial({
+      map: pigTexture,
+      roughness: 0.74,
+      metalness: 0.02
+    });
+    const hoofMat = new THREE.MeshStandardMaterial({ color: 0x292524, roughness: 0.8 });
+    const nostrilMat = new THREE.MeshStandardMaterial({ color: 0x70383c, roughness: 0.8 });
+
+    const washTargets = [];
+
+    // 몸통
+    const torsoGeo = new THREE.SphereGeometry(0.76, 36, 28);
+    torsoGeo.scale(1.55, 0.96, 0.95);
+    const torso = new THREE.Mesh(torsoGeo, pigMat);
+    torso.castShadow = true;
+    torso.receiveShadow = true;
+    pigGroup.add(torso);
+    washTargets.push(torso);
+
+    // 머리
+    const headGeo = new THREE.SphereGeometry(0.56, 32, 24);
+    headGeo.scale(1.12, 0.96, 0.94);
+    const head = new THREE.Mesh(headGeo, pigMat);
+    head.position.set(1.08, 0.14, 0);
+    head.castShadow = true;
+    pigGroup.add(head);
+    washTargets.push(head);
+
+    // 주둥이
+    const snoutGeo = new THREE.CylinderGeometry(0.24, 0.28, 0.36, 24);
+    snoutGeo.rotateZ(-Math.PI / 2);
+    const snout = new THREE.Mesh(snoutGeo, pigMat);
+    snout.position.set(1.62, 0.05, 0);
+    snout.castShadow = true;
+    pigGroup.add(snout);
+    washTargets.push(snout);
+
+    // 콧구멍
+    [-0.08, 0.08].forEach(zOff => {
+      const nostril = new THREE.Mesh(new THREE.SphereGeometry(0.042, 12, 12), nostrilMat);
+      nostril.scale.set(0.4, 1.3, 0.9);
+      nostril.position.set(1.80, 0.06, zOff);
+      pigGroup.add(nostril);
+    });
+
+    // 초롱초롱한 큰 눈
+    const scleraMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.15 });
+    const pupilMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.1 });
+    const glintMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+
+    [-0.36, 0.36].forEach(zOff => {
+      const eyeGroup = new THREE.Group();
+      eyeGroup.position.set(1.38, 0.27, zOff);
+
+      const sclera = new THREE.Mesh(new THREE.SphereGeometry(0.095, 20, 20), scleraMat);
+      eyeGroup.add(sclera);
+
+      const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.064, 18, 18), pupilMat);
+      pupil.position.set(0.042, 0.005, zOff > 0 ? 0.025 : -0.025);
+      eyeGroup.add(pupil);
+
+      const glint = new THREE.Mesh(new THREE.SphereGeometry(0.022, 12, 12), glintMat);
+      glint.position.set(0.092, 0.032, zOff > 0 ? 0.045 : -0.045);
+      eyeGroup.add(glint);
+
+      pigGroup.add(eyeGroup);
+    });
+
+    // 귀
+    const ears = [];
+    [-0.28, 0.28].forEach((zOff, idx) => {
+      const earGeo = new THREE.ConeGeometry(0.18, 0.42, 16);
+      earGeo.scale(0.45, 1, 1.1);
+      const ear = new THREE.Mesh(earGeo, pigMat);
+      ear.position.set(1.05, 0.64, zOff);
+      ear.rotation.z = -0.55;
+      ear.rotation.x = idx === 0 ? -0.35 : 0.35;
+      ear.castShadow = true;
+      pigGroup.add(ear);
+      washTargets.push(ear);
+      ears.push(ear);
+    });
+
+    // 다리 4개 + 발굽
+    const legPositions = [
+      [0.65, -0.56, 0.34],
+      [0.65, -0.56, -0.34],
+      [-0.68, -0.56, 0.34],
+      [-0.68, -0.56, -0.34]
+    ];
+    legPositions.forEach(([lx, ly, lz]) => {
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.10, 0.46, 18), pigMat);
+      leg.position.set(lx, ly, lz);
+      leg.castShadow = true;
+      pigGroup.add(leg);
+      washTargets.push(leg);
+
+      const hoof = new THREE.Mesh(new THREE.CylinderGeometry(0.102, 0.11, 0.11, 18), hoofMat);
+      hoof.position.set(lx, ly - 0.22, lz);
+      pigGroup.add(hoof);
+    });
+
+    // 꼬리
+    const tailCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-1.14, 0.16, 0),
+      new THREE.Vector3(-1.28, 0.24, 0.05),
+      new THREE.Vector3(-1.32, 0.14, -0.05),
+      new THREE.Vector3(-1.42, 0.22, 0.02)
+    ]);
+    const tail = new THREE.Mesh(new THREE.TubeGeometry(tailCurve, 16, 0.028, 8, false), pigMat);
+    pigGroup.add(tail);
+
+    // 우측 하단 고압 세척기 건(노즐) 모델
+    const washerGroup = new THREE.Group();
+    scene.add(washerGroup);
+
+    const greenBody = new THREE.Mesh(
+      new THREE.BoxGeometry(0.24, 0.55, 0.32),
+      new THREE.MeshStandardMaterial({ color: 0x2e7d32, roughness: 0.45 })
+    );
+    greenBody.position.set(0, -0.35, 0.2);
+    greenBody.rotation.x = -0.35;
+    washerGroup.add(greenBody);
+
+    const lance = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.038, 0.045, 0.85, 16),
+      new THREE.MeshStandardMaterial({ color: 0xe5e7eb, metalness: 0.75, roughness: 0.25 })
+    );
+    lance.rotation.x = Math.PI / 2;
+    lance.position.set(0, 0, -0.32);
+    washerGroup.add(lance);
+
+    const brassTip = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.058, 0.058, 0.14, 16),
+      new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.65, roughness: 0.3 })
+    );
+    brassTip.rotation.x = Math.PI / 2;
+    brassTip.position.set(0, 0, -0.78);
+    washerGroup.add(brassTip);
+
+    washerGroup.position.set(1.55, -0.95, 2.55);
+
+    // 훨씬 두껍고 시원한 입체 물줄기 빔 (외곽 수류 + 중간 수류 + 중심 고압 코어)
+    const streamGroup = new THREE.Group();
+    streamGroup.visible = false;
+    scene.add(streamGroup);
+
+    const outerStreamGeo = new THREE.CylinderGeometry(0.056, 0.098, 1, 20, 1, true);
+    outerStreamGeo.translate(0, 0.5, 0);
+    outerStreamGeo.rotateX(Math.PI / 2);
+    const outerStreamMat = new THREE.MeshBasicMaterial({
+      color: 0x7dd3fc,
+      transparent: true,
+      opacity: 0.44,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    });
+    const outerStream = new THREE.Mesh(outerStreamGeo, outerStreamMat);
+    streamGroup.add(outerStream);
+
+    const midStreamGeo = new THREE.CylinderGeometry(0.036, 0.064, 1, 16, 1, true);
+    midStreamGeo.translate(0, 0.5, 0);
+    midStreamGeo.rotateX(Math.PI / 2);
+    const midStreamMat = new THREE.MeshBasicMaterial({
+      color: 0xe0f2fe,
+      transparent: true,
+      opacity: 0.65,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    });
+    const midStream = new THREE.Mesh(midStreamGeo, midStreamMat);
+    streamGroup.add(midStream);
+
+    const coreStreamGeo = new THREE.CylinderGeometry(0.022, 0.042, 1, 14);
+    coreStreamGeo.translate(0, 0.5, 0);
+    coreStreamGeo.rotateX(Math.PI / 2);
+    const coreStreamMat = new THREE.MeshBasicMaterial({
+      color: 0xffffff,
+      transparent: true,
+      opacity: 0.94,
+      depthWrite: false
+    });
+    const coreStream = new THREE.Mesh(coreStreamGeo, coreStreamMat);
+    streamGroup.add(coreStream);
+
+    // 물방울 & 충돌 물보라 파티클 (두꺼운 물줄기에 맞춰 풍성하게)
+    const splashParticles = [];
+    const dropGeo = new THREE.SphereGeometry(0.036, 8, 8);
+    const dropMat = new THREE.MeshBasicMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.9 });
+
+    function spawnWaterStreamFX(startPos, hitPoint, isHittingPig) {
+      for (let k = 0; k < 2; k++) {
+        const drop = new THREE.Mesh(dropGeo, dropMat);
+        drop.position.copy(startPos).add(new THREE.Vector3(
+          (Math.random() - 0.5) * 0.05,
+          (Math.random() - 0.5) * 0.05,
+          (Math.random() - 0.5) * 0.05
+        ));
+        const dir = new THREE.Vector3().subVectors(hitPoint, startPos).normalize();
+        const speed = 0.28 + Math.random() * 0.14;
+        drop.userData = {
+          vel: dir.multiplyScalar(speed).add(new THREE.Vector3(
+            (Math.random() - 0.5) * 0.024,
+            (Math.random() - 0.5) * 0.024,
+            (Math.random() - 0.5) * 0.024
+          )),
+          life: 16,
+          gravity: 0.002
+        };
+        scene.add(drop);
+        splashParticles.push(drop);
+      }
+
+      if (isHittingPig) {
+        for (let i = 0; i < 6; i++) {
+          const splash = new THREE.Mesh(dropGeo, dropMat);
+          splash.position.copy(hitPoint);
+          splash.scale.setScalar(0.8 + Math.random() * 0.9);
+          splash.userData = {
+            vel: new THREE.Vector3(
+              (Math.random() - 0.5) * 0.14,
+              0.04 + Math.random() * 0.12,
+              (Math.random() - 0.5) * 0.14
+            ),
+            life: 18 + Math.floor(Math.random() * 8),
+            gravity: 0.006
+          };
+          scene.add(splash);
+          splashParticles.push(splash);
+        }
+      }
+    }
+
+    // 레이캐스터 및 포인터 인터랙션
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2(0, 0);
+    const aimPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+    let isSpraying = false;
+    let isRotatingPig = false;
+    let prevPointerX = 0;
+    let targetPigRotY = 0;
+
+    function updatePointer(e) {
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      pointer.x = (clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(clientY / window.innerHeight) * 2 + 1;
+    }
+
+    function performWash() {
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(washTargets, false);
+
+      const tipWorldPos = new THREE.Vector3(0, 0, -0.85);
+      brassTip.localToWorld(tipWorldPos);
+
+      let targetPoint = new THREE.Vector3();
+      let isHittingPig = false;
+
+      if (hits.length > 0) {
+        const hit = hits[0];
+        targetPoint.copy(hit.point);
+        isHittingPig = true;
+        washTextureAt(hit.uv);
+        playOink();
+      } else {
+        raycaster.ray.intersectPlane(aimPlane, targetPoint);
+      }
+
+      washerGroup.lookAt(targetPoint);
+
+      const dist = tipWorldPos.distanceTo(targetPoint);
+      const pulse = 0.9 + Math.sin(performance.now() * 0.045) * 0.2;
+      streamGroup.visible = true;
+      streamGroup.position.copy(tipWorldPos);
+      streamGroup.lookAt(targetPoint);
+      outerStream.scale.set(pulse, pulse, dist);
+      midStream.scale.set(pulse, pulse, dist);
+      coreStream.scale.set(pulse, pulse, dist);
+
+      spawnWaterStreamFX(tipWorldPos, targetPoint, isHittingPig);
+    }
+
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      initAudio();
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      updatePointer(e);
+
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(washTargets, false);
+
+      if (hits.length > 0) {
+        isSpraying = true;
+        setSpraySound(true);
+        performWash();
+      } else {
+        isRotatingPig = true;
+        prevPointerX = e.clientX;
+      }
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      updatePointer(e);
+      if (isSpraying) {
+        performWash();
+      } else if (isRotatingPig) {
+        const deltaX = e.clientX - prevPointerX;
+        prevPointerX = e.clientX;
+        targetPigRotY += deltaX * 0.012;
+      } else {
+        raycaster.setFromCamera(pointer, camera);
+        const aimPt = new THREE.Vector3();
+        raycaster.ray.intersectPlane(aimPlane, aimPt);
+        washerGroup.lookAt(aimPt);
+      }
+    });
+
+    window.addEventListener('pointerup', () => {
+      isSpraying = false;
+      isRotatingPig = false;
+      streamGroup.visible = false;
+      setSpraySound(false);
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      paintFullMud();
+      initAudio();
+      playOink();
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // 애니메이션 루프
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      pigGroup.rotation.y += (targetPigRotY - pigGroup.rotation.y) * 0.12;
+      pigGroup.position.y = Math.sin(t * 2.2) * 0.015;
+      ears[0].rotation.z = -0.55 + Math.sin(t * 3.1) * 0.05;
+      ears[1].rotation.z = -0.55 + Math.cos(t * 2.8) * 0.05;
+      tail.rotation.x = Math.sin(t * 5) * 0.12;
+
+      if (isSpraying) {
+        performWash();
+      }
+
+      for (let i = splashParticles.length - 1; i >= 0; i--) {
+        const p = splashParticles[i];
+        p.position.add(p.userData.vel);
+        p.userData.vel.y -= p.userData.gravity;
+        p.userData.life--;
+        p.scale.multiplyScalar(0.95);
+        if (p.userData.life <= 0) {
+          scene.remove(p);
+          splashParticles.splice(i, 1);
+        }
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+  </script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T01:37:18.970Z",
+  "updatedAt": "2026-12-07T02:02:16.391Z",
   "games": [
     {
       "id": "21214",
@@ -572,6 +572,21 @@
       "updatedAt": "2026-12-01T05:34:26.261Z"
     },
     {
+      "id": "30615",
+      "studentNo": "30615",
+      "name": "오연아",
+      "title": "그이를 꼬셔라! — 로판 비주얼 노벨",
+      "description": "100 연인 성사 · 500 결혼 엔딩",
+      "category": "환경·안전",
+      "file": "30615.html",
+      "driveId": "1ubuCw6XoRQusVxOQx0w3_i4e6oJLZ_7a",
+      "sourceName": "30615 오연아 - 30615 ID.html",
+      "hash": "2ded3489c381ec48",
+      "size": 81467,
+      "addedAt": "2026-12-07T02:02:16.391Z",
+      "updatedAt": "2026-12-07T02:02:16.391Z"
+    },
+    {
       "id": "30618",
       "studentNo": "30618",
       "name": "이윤지",
@@ -690,6 +705,21 @@
       "size": 42559,
       "addedAt": "2026-12-07T01:36:43.038Z",
       "updatedAt": "2026-12-07T01:36:43.038Z"
+    },
+    {
+      "id": "30625-3",
+      "studentNo": "30625",
+      "name": "최은서",
+      "title": "진흙 돼지 목욕",
+      "description": "",
+      "category": "계산·도구",
+      "file": "30625-3.html",
+      "driveId": "19iFwDtjGGy3tykFN34g2Xox5kilAjGjf",
+      "sourceName": "30625 최은서 - 30625 ID.html",
+      "hash": "04e52236c9e0336c",
+      "size": 23102,
+      "addedAt": "2026-12-07T02:02:16.391Z",
+      "updatedAt": "2026-12-07T02:02:16.391Z"
     },
     {
       "id": "30627",
@@ -1172,21 +1202,5 @@
       "updatedAt": "2026-12-02T04:56:51.918Z"
     }
   ],
-  "rejected": [
-    {
-      "who": "mud_pig_wash-v3.html",
-      "reason": "파일명에서 학번을 찾지 못함",
-      "fix": "파일 이름을 내 학번과 이름으로 저장해서 다시 올려 주세요. 예) 21214홍길동.html"
-    },
-    {
-      "who": "mystery_file.html",
-      "reason": "파일명에서 학번을 찾지 못함",
-      "fix": "파일 이름을 내 학번과 이름으로 저장해서 다시 올려 주세요. 예) 21214홍길동.html"
-    },
-    {
-      "who": "그이를 꼬셔라! — 로판 비주얼 노벨 연애 시뮬레이션.html",
-      "reason": "파일명에서 학번을 찾지 못함",
-      "fix": "파일 이름을 내 학번과 이름으로 저장해서 다시 올려 주세요. 예) 21214홍길동.html"
-    }
-  ]
+  "rejected": []
 }
