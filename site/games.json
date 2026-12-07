@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T00:50:17.770Z",
+  "updatedAt": "2026-12-07T00:52:07.228Z",
   "games": [
     {
       "id": "21214",
@@ -510,6 +510,21 @@
       "size": 8862,
       "addedAt": "2026-12-01T05:42:25.095Z",
       "updatedAt": "2026-12-01T05:42:25.095Z"
+    },
+    {
+      "id": "30619",
+      "studentNo": "30619",
+      "name": "이효림",
+      "title": "날씨별 옷차림 추천",
+      "description": "날씨와 대기질을 자동으로 확인해 오늘 입기 좋은 옷과 준비물을 알려줘요.",
+      "category": "생활 편의",
+      "file": "30619.html",
+      "driveId": "1g1ZpxJ2U9eBxaqjEsvmIdEruZ_2H7O91",
+      "sourceName": "30619 이효림 - 30619 ID.html",
+      "hash": "4a9fa7a4cf404204",
+      "size": 13118,
+      "addedAt": "2026-12-07T00:52:07.228Z",
+      "updatedAt": "2026-12-07T00:52:07.228Z"
     },
     {
       "id": "30621",

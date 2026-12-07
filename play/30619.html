@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ko">
+<head><script data-gallery-storage="30619">(function(){try{var P="app:30619:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>날씨별 옷차림 추천</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:#183047;background:#f3f7fa}
+*{box-sizing:border-box}body{margin:0;padding:20px}.wrap{max-width:760px;margin:auto}
+header{padding:22px;border-radius:20px;background:linear-gradient(135deg,#dceeff,#f2f8ff)}
+h1{margin:0 0 8px;font-size:1.55rem}p{line-height:1.55}.muted{color:#526779;font-size:.9rem}
+.panel{background:white;border:1px solid #dce5ed;border-radius:18px;padding:18px;margin-top:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,select{font:inherit;border:1px solid #b9c9d7;border-radius:11px;padding:11px 13px;background:white;color:#183047;min-height:44px}
+button.primary{background:#1769aa;color:white;border-color:#1769aa;font-weight:700}
+button:focus,select:focus{outline:3px solid #9bcfff;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.metric{padding:13px;border-radius:13px;background:#f2f7fb}.metric b{display:block;font-size:1.25rem;margin-top:4px}
+.big{font-size:1.25rem;font-weight:750}.tag{display:inline-block;background:#eaf4fc;padding:6px 10px;border-radius:30px;margin:3px;font-size:.9rem}
+.notice{background:#fff8e7;border:1px solid #f1dfae;padding:12px;border-radius:12px}
+.good{color:#167347}.bad{color:#b34225}
+ul{padding-left:22px;line-height:1.7}.hide{display:none}
+@media(max-width:420px){body{padding:12px}.panel{padding:14px}}
+</style>
+</head>
+<body><main class="wrap">
+<header><h1>🌤️ 날씨별 옷차림 추천</h1><p>날씨와 대기질을 자동으로 확인해 오늘 입기 좋은 옷과 준비물을 알려줘요.</p></header>
+<section class="panel">
+ <div class="row"><button class="primary" id="gps">📍 현재 위치로 날씨 가져오기</button><label for="city">또는 지역 선택</label>
+ <select id="city"><option value="36.3518848,127.3762063,대전 둔산동" selected>대전 둔산동</option><option value="36.6424,127.4890,청주">청주시</option><option value="37.5665,126.9780,서울">서울</option><option value="35.1796,129.0756,부산">부산</option><option value="35.8714,128.6014,대구">대구</option><option value="37.4563,126.7052,인천">인천</option><option value="35.1595,126.8526,광주">광주</option><option value="36.3504,127.3845,대전">대전</option><option value="33.4996,126.5312,제주">제주</option></select>
+ <button id="load">선택 지역 조회</button></div>
+ <p class="muted" id="status" aria-live="polite">지역을 선택하거나 현재 위치 버튼을 눌러 주세요. 위치 정보는 버튼을 눌렀을 때만 요청돼요.</p>
+</section>
+<section class="panel hide" id="weather">
+ <div class="row" style="justify-content:space-between"><h2 id="place">오늘의 날씨</h2><span class="muted" id="updated"></span></div>
+ <div class="grid">
+  <div class="metric">기온<b id="temp">-</b></div><div class="metric">체감온도<b id="feels">-</b></div>
+  <div class="metric">바람<b id="wind">-</b></div><div class="metric">습도<b id="humidity">-</b></div>
+  <div class="metric">강수확률<b id="rainprob">-</b></div><div class="metric">강수량<b id="rain">-</b></div>
+  <div class="metric">미세먼지(PM10)<b id="pm10">-</b></div><div class="metric">초미세먼지(PM2.5)<b id="pm25">-</b></div>
+ </div>
+</section>
+<section class="panel hide" id="advice" aria-live="polite">
+ <h2>👕 오늘의 옷차림</h2><div class="big" id="clothes"></div><p id="reason"></p>
+ <h3>🎒 외출 준비물</h3><div id="items"></div>
+ <h3>⚠️ 날씨별 행동 안내</h3><ul id="actionTips"></ul>
+ <h3>🌿 대기질 안내</h3><p id="airnote"></p>
+</section>
+<section class="panel">
+ <h3>ℹ️ 이용 안내</h3><p class="muted">날씨·대기질 수치는 Open-Meteo의 실시간 예보 및 대기질 자료를 사용합니다. 이는 둔산동 좌표에 대한 모델 기반 자료로, 인근 관측소의 실측값과 다를 수 있습니다. 미세먼지 등급은 정부 안내 기준(PM10: 0~30 좋음, 31~80 보통, 81~150 나쁨, 151 이상 매우 나쁨 / PM2.5: 0~15 좋음, 16~35 보통, 36~75 나쁨, 76 이상 매우 나쁨)을 적용합니다. 두 항목 중 더 높은 등급을 종합 대기질로 판단합니다.</p><p class="muted">옷차림 온도 구간과 바람 대응은 일반적인 생활 참고용 규칙이며 공식 기상특보 기준은 아닙니다. 기온뿐 아니라 제공되는 체감온도, 풍속, 습도, 강수 가능성을 함께 반영합니다.</p><p class="muted">자료 기준: <a href="https://www.safekorea.go.kr/safekorea-kor/acts/nacts/action-guide.do?category=fineDust&menuSn=4" target="_blank" rel="noopener">국민안전24 미세먼지 행동요령</a> · <a href="https://www.weather.go.kr/w/resources/jsp/life/jisu_data_table.html" target="_blank" rel="noopener">기상청 생활기상지수</a> · <a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener">Open-Meteo 날씨 자료 안내</a> · <a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener">Open-Meteo 대기질 자료 안내</a></p>
+ <p class="muted">현재 위치 기능은 브라우저의 위치 권한 허용이 필요합니다. 권한을 허용하지 않아도 지역 선택으로 조회할 수 있어요.</p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function grade(v,kind){if(v==null)return '자료 없음';let cuts=kind==='10'?[30,80,150]:[15,35,75];return v<=cuts[0]?'좋음':v<=cuts[1]?'보통':v<=cuts[2]?'나쁨':'매우 나쁨'}
+function outfit(d){
+ const feels=d.apparent_temperature ?? d.temperature_2m;
+ const wind=d.wind_speed_10m ?? 0;
+ const rh=d.relative_humidity_2m ?? 0;
+ const pop=d.precipitation_probability ?? 0;
+ const rain=d.precipitation ?? 0;
+ let clothes,why;
+
+ if(feels>=28){clothes='통풍이 잘되는 반팔 티셔츠와 가벼운 하의';why='더운 날씨예요. 땀이 잘 마르는 시원한 옷을 추천해요.'}
+ else if(feels>=23){clothes='반팔 또는 얇은 셔츠와 긴바지';why='따뜻한 날씨예요. 실내 냉방에 대비해 얇은 겉옷을 챙겨도 좋아요.'}
+ else if(feels>=20){clothes='긴팔 티셔츠와 면바지';why='활동하기 좋은 기온이에요.'}
+ else if(feels>=17){clothes='긴팔 티셔츠와 가디건 또는 얇은 재킷';why='선선하므로 가벼운 겉옷이 있으면 좋아요.'}
+ else if(feels>=12){clothes='맨투맨이나 니트와 재킷';why='쌀쌀하므로 겹쳐 입는 것을 추천해요.'}
+ else if(feels>=5){clothes='따뜻한 니트와 코트';why='추운 날씨예요. 보온에 신경 써 주세요.'}
+ else {clothes='두꺼운 패딩과 니트, 방한용품';why='매우 추워요. 여러 겹 따뜻하게 입으세요.'}
+
+ const a=grade(d.pm10,'10'), b=grade(d.pm2_5,'25');
+ const levels=['좋음','보통','나쁨','매우 나쁨'];
+ const known=[a,b].filter(x=>levels.includes(x));
+ const overall=known.length ? levels[Math.max(...known.map(x=>levels.indexOf(x)))] : '자료 없음';
+ const items=[], tips=[];
+
+ if(feels<12) tips.push('기온이 낮아요. 따뜻한 외투를 입고 목도리나 장갑도 챙기세요.');
+ else if(feels<17) tips.push('쌀쌀해요. 얇은 겉옷이나 가디건을 챙기세요.');
+
+ if(wind>=8){
+   items.push('두꺼운 바람막이 또는 방풍 겉옷');
+   tips.push('바람이 강하게 불어요. 바람을 막아 주는 겉옷을 입고 모자 등이 날아가지 않도록 주의하세요.');
+ } else if(wind>=5){
+   items.push('가벼운 바람막이');
+   tips.push('바람이 다소 강해요. 얇은 겉옷을 걸치면 체감 추위를 줄일 수 있어요.');
+ } else {
+   tips.push('바람은 비교적 약해요. 기온에 맞춰 옷을 입으면 돼요.');
+ }
+
+ if(pop>=60 || rain>0.5){
+   items.push('우산');
+   tips.push('비가 오거나 올 가능성이 높아요. 외출할 때 우산을 챙기고, 필요하면 방수 신발이나 우비를 준비하세요.');
+ } else if(pop>=30){
+   items.push('접이식 우산');
+   tips.push('비가 내릴 가능성이 있어요. 작은 우산을 가방에 넣어 두세요.');
+ } else {
+   tips.push('현재 예보상 비 가능성은 낮아요. 그래도 외출 전 최신 예보를 확인하세요.');
+ }
+
+ if(['나쁨','매우 나쁨'].includes(overall)){
+   items.push('보건용 마스크');
+   tips.push('미세먼지 또는 초미세먼지 농도가 나쁨 이상이에요. 외출할 때 보건용 마스크를 착용하고, 장시간 야외활동은 줄이세요.');
+ } else if(overall==='보통'){
+   tips.push('대기질은 보통 수준이에요. 호흡기가 민감하다면 마스크 착용을 고려하고 대기질 변화를 확인하세요.');
+ } else if(overall==='좋음'){
+   tips.push('대기질은 좋음 수준이에요. 평소처럼 활동해도 괜찮지만 개인 건강 상태를 살펴주세요.');
+ } else {
+   tips.push('대기질 정보가 없어 마스크 필요 여부를 판단하기 어려워요. 외출 전 대기질을 별도로 확인하세요.');
+ }
+
+ if(rh>=80){tips.push('습도가 높아요. 땀이 잘 마르는 통기성 좋은 옷을 입으세요.');}
+ if(rh<=30){items.push('립밤');tips.push('공기가 건조할 수 있어요. 물을 충분히 마시고 피부와 입술 보습에 신경 쓰세요.');}
+ if(!items.length)items.push('편안한 신발');
+
+ let air=`미세먼지 ${a}, 초미세먼지 ${b}. 종합 대기질: ${overall}. `;
+ if(['나쁨','매우 나쁨'].includes(overall)){
+   air+='외출 시 보건용 마스크를 착용하고 장시간 야외활동을 줄이는 것이 좋아요.';
+ } else if(overall==='자료 없음'){
+   air+='대기질 자료가 제공되지 않아 별도 확인이 필요해요.';
+ } else {
+   air+='대기질은 현재 '+overall+' 수준이에요.';
+ }
+
+ $('clothes').textContent=clothes;
+ $('reason').textContent=why;
+ $('items').innerHTML=items.map(x=>`<span class="tag">🎒 ${x}</span>`).join('');
+ $('actionTips').innerHTML=tips.map(x=>`<li>${x}</li>`).join('');
+ $('airnote').textContent=air;
+}
+async function getData(lat,lon,name){
+ $('status').textContent='날씨와 대기질 정보를 가져오는 중이에요…';$('weather').classList.add('hide');$('advice').classList.add('hide');
+ try{
+ const wurl=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,showers,snowfall,weather_code,wind_speed_10m&wind_speed_unit=ms&hourly=precipitation_probability&forecast_days=1&timezone=Asia%2FSeoul`;
+ const aurl=`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=pm10,pm2_5&timezone=Asia%2FSeoul`;
+ const [wr,ar]=await Promise.all([fetch(wurl),fetch(aurl)]);
+ if(!wr.ok||!ar.ok)throw new Error('자료 제공 서버에 연결하지 못했어요.');
+ const [wd,ad]=await Promise.all([wr.json(),ar.json()]);
+ const c=wd.current,ac=ad.current||{};
+ const now=new Date();const hour=now.getHours();const probs=wd.hourly?.precipitation_probability||[];const idx=wd.hourly?.time?.findIndex(x=>x.slice(11,13)===String(hour).padStart(2,'0'))??-1;
+ const data={...c,precipitation_probability:idx>=0?probs[idx]:null,pm10:ac.pm10,pm2_5:ac.pm2_5};
+ $('place').textContent='📍 '+name+' 현재 날씨';$('updated').textContent='자료 시각 '+(c.time||'');
+ $('temp').textContent=Math.round(c.temperature_2m)+'℃';$('feels').textContent=Math.round(c.apparent_temperature)+'℃';$('wind').textContent=c.wind_speed_10m+' m/s';$('humidity').textContent=c.relative_humidity_2m+'%';$('rainprob').textContent=data.precipitation_probability==null?'자료 없음':data.precipitation_probability+'%';$('rain').textContent=(c.precipitation??0)+' mm';$('pm10').textContent=ac.pm10==null?'자료 없음':ac.pm10+' ㎍/㎥ · '+grade(ac.pm10,'10');$('pm25').textContent=ac.pm2_5==null?'자료 없음':ac.pm2_5+' ㎍/㎥ · '+grade(ac.pm2_5,'25');
+ outfit(data);$('weather').classList.remove('hide');$('advice').classList.remove('hide');$('status').textContent='조회 완료! 데이터 제공 시각과 실제 날씨는 차이가 있을 수 있어요.';
+ }catch(e){$('status').textContent='정보를 가져오지 못했어요. 인터넷 연결을 확인하고 다시 시도하거나 지역 선택으로 조회해 주세요. ('+e.message+')'}
+}
+$('load').addEventListener('click',()=>{let [lat,lon,name]=$('city').value.split(',');getData(lat,lon,name)});
+$('gps').addEventListener('click',()=>{if(!navigator.geolocation){$('status').textContent='이 브라우저에서는 위치 기능을 사용할 수 없어요. 지역을 선택해 주세요.';return}
+ $('status').textContent='위치 권한을 확인하고 있어요…';navigator.geolocation.getCurrentPosition(pos=>getData(pos.coords.latitude,pos.coords.longitude,'현재 위치'),err=>{$('status').textContent='위치 정보를 사용할 수 없어요. 권한을 허용하거나 지역을 선택해 주세요.'},{timeout:10000,maximumAge:300000})});
+$('load').click();
+</script>
+</body></html>
