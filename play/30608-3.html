@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30608-3">(function(){try{var P="app:30608-3:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#101b27">
+<title>시간의 골목 | 3D 역사 탐험</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap');
+:root{--bg:#101b27;--panel:rgba(16,27,39,.92);--line:rgba(232,220,196,.18);--cream:#eee5d2;--muted:#b7b4aa;--gold:#d7b779;--teal:#8bb8ad;--red:#c97868}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--cream);font-family:'Noto Sans KR',sans-serif}button{font:inherit;color:inherit;border:0;cursor:pointer}button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#scene{position:fixed;inset:0;background:linear-gradient(#81909a,#c4b9a5 55%,#5b5b50)}
+#scene canvas{display:block;width:100%;height:100%}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 38%,rgba(7,13,19,.48) 100%);z-index:1}
+.topbar{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:17px 22px;background:linear-gradient(180deg,rgba(8,15,23,.82),transparent)}
+.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:38px;height:38px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-family:'Gowun Batang';font-size:22px;transform:rotate(45deg)}.brand-mark span{transform:rotate(-45deg)}.brand-title{font-family:'Gowun Batang';font-size:19px;letter-spacing:.08em}.brand-sub{font-size:9px;letter-spacing:.2em;color:var(--muted);margin-top:2px}
+.top-actions{display:flex;gap:8px}.ghost-btn,.pill-btn{background:rgba(15,25,36,.72);border:1px solid var(--line);padding:9px 13px;border-radius:3px;font-size:12px;backdrop-filter:blur(10px)}.ghost-btn:hover,.pill-btn:hover{border-color:var(--gold);color:var(--gold)}
+.hud-left{position:fixed;z-index:4;top:92px;left:22px;width:245px;pointer-events:none}.chapter{font-size:10px;letter-spacing:.22em;color:var(--gold);font-weight:700}.location{font-family:'Gowun Batang';font-size:25px;margin:7px 0 4px}.date{font-size:11px;color:var(--muted)}.progress-wrap{margin-top:17px;background:rgba(12,20,28,.55);padding:12px;border:1px solid var(--line);backdrop-filter:blur(8px)}.progress-head{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}.progress-track{height:3px;background:rgba(255,255,255,.15);margin-top:9px}.progress-fill{height:100%;width:0;background:var(--gold);transition:width .3s}
+.objective{position:fixed;z-index:4;left:22px;bottom:24px;width:245px;background:rgba(12,21,30,.82);border:1px solid var(--line);padding:14px 15px;backdrop-filter:blur(12px)}.objective-label{font-size:9px;letter-spacing:.2em;color:var(--gold)}.objective strong{display:block;font-family:'Gowun Batang';font-size:15px;font-weight:400;margin:7px 0 4px}.objective p{font-size:11px;line-height:1.65;color:var(--muted);margin:0}
+.crosshair{position:fixed;z-index:3;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);pointer-events:none;opacity:.8}.crosshair:before,.crosshair:after{content:"";position:absolute;background:rgba(255,244,220,.8)}.crosshair:before{width:1px;height:18px;left:8px}.crosshair:after{height:1px;width:18px;top:8px}
+.interact-hint{position:fixed;z-index:5;left:50%;top:calc(50% + 27px);transform:translateX(-50%);background:rgba(9,16,23,.85);border:1px solid var(--line);padding:8px 13px;font-size:11px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}.interact-hint.show{opacity:1}
+.bottom-center{position:fixed;z-index:4;bottom:23px;left:50%;transform:translateX(-50%);display:flex;gap:8px}.tool-btn{width:48px;height:48px;background:rgba(13,22,31,.86);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;backdrop-filter:blur(10px);font-size:17px}.tool-btn small{font-size:8px;color:var(--muted)}.tool-btn:hover{border-color:var(--gold);color:var(--gold)}
+.right-rail{position:fixed;z-index:4;right:20px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px}.rail-btn{width:44px;height:44px;background:rgba(13,22,31,.8);border:1px solid var(--line);font-size:16px;position:relative}.rail-btn:hover{border-color:var(--gold);color:var(--gold)}.rail-btn span{position:absolute;right:53px;top:50%;transform:translateY(-50%);white-space:nowrap;background:rgba(10,18,26,.9);padding:6px 9px;font-size:10px;color:var(--cream);opacity:0;pointer-events:none}.rail-btn:hover span{opacity:1}
+.overlay{position:fixed;z-index:10;inset:0;background:rgba(5,10,15,.72);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(7px)}.overlay.open{display:flex}.modal{width:min(680px,100%);max-height:min(82vh,760px);overflow:auto;background:#172532;border:1px solid rgba(215,183,121,.42);box-shadow:0 24px 90px #0008;position:relative}.modal-head{padding:23px 26px 17px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start}.eyebrow{font-size:9px;letter-spacing:.22em;color:var(--gold);font-weight:700}.modal h2{font-family:'Gowun Batang';font-size:25px;font-weight:400;margin:7px 0 0}.close{background:transparent;color:var(--muted);font-size:22px;padding:0 4px}.modal-body{padding:23px 26px 27px;line-height:1.8;font-size:13px;color:#d6d2c7}.modal-body p{margin:0 0 13px}.fact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:17px}.fact{border:1px solid var(--line);padding:12px;background:rgba(255,255,255,.025)}.fact small{display:block;color:var(--gold);font-size:9px;letter-spacing:.1em;margin-bottom:4px}.fact strong{font-size:12px;font-weight:500}.action-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.primary{background:var(--gold);color:#17212a;padding:11px 16px;font-size:11px;font-weight:700}.secondary{background:transparent;border:1px solid var(--line);padding:10px 15px;font-size:11px}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.era-card{border:1px solid var(--line);padding:15px;background:rgba(255,255,255,.025);text-align:left;min-height:145px}.era-card.active{border-color:var(--gold);background:rgba(215,183,121,.1)}.era-card b{display:block;font-family:'Gowun Batang';font-size:17px;margin:8px 0}.era-card small{color:var(--muted);font-size:10px;line-height:1.6}
+.quiz-option{display:block;width:100%;text-align:left;padding:12px 14px;margin:8px 0;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:12px}.quiz-option:hover{border-color:var(--gold)}.quiz-option.correct{border-color:var(--teal);background:rgba(139,184,173,.12)}.quiz-option.wrong{border-color:var(--red);background:rgba(201,120,104,.12)}.feedback{margin-top:12px;padding:12px;background:rgba(255,255,255,.04);font-size:12px;display:none}.feedback.show{display:block}
+.toast{position:fixed;z-index:20;left:50%;top:84px;transform:translateX(-50%);background:rgba(12,22,31,.94);border:1px solid var(--gold);padding:10px 16px;font-size:11px;opacity:0;transition:opacity .25s;pointer-events:none}.toast.show{opacity:1}
+.start-screen{position:fixed;z-index:15;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,rgba(9,17,25,.96),rgba(9,17,25,.65)),url('https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1800&q=80') center/cover}.start-card{width:min(580px,calc(100% - 36px));padding:36px;border:1px solid rgba(215,183,121,.4);background:rgba(15,27,38,.82);backdrop-filter:blur(14px)}.start-kicker{color:var(--gold);font-size:10px;letter-spacing:.25em}.start-card h1{font-family:'Gowun Batang';font-size:clamp(32px,6vw,53px);font-weight:400;line-height:1.25;margin:14px 0}.start-card h1 em{font-style:normal;color:var(--gold)}.start-card p{color:#c2c0b8;font-size:12px;line-height:1.9;max-width:440px}.start-meta{display:flex;gap:18px;margin:22px 0;color:var(--muted);font-size:10px}.start-btn{padding:14px 22px;background:var(--gold);color:#17212a;font-weight:800;font-size:12px;letter-spacing:.08em}.disclaimer{font-size:9px!important;color:#aaa69c!important;margin-top:17px}
+#mobileControls{display:none;position:fixed;z-index:6;left:18px;bottom:22px;width:128px;height:128px;touch-action:none}.joy-base{position:absolute;inset:0;border:1px solid #ffffff55;border-radius:50%;background:#101b2766}.joy-knob{position:absolute;width:48px;height:48px;left:40px;top:40px;border-radius:50%;background:#d7b779aa;border:1px solid #f0ddb5}
+#lookArea{display:none;position:fixed;z-index:2;right:0;bottom:0;width:58%;height:48%;touch-action:none}
+.mobile-interact{display:none;position:fixed;z-index:7;right:22px;bottom:35px;width:58px;height:58px;border-radius:50%;background:rgba(215,183,121,.9);color:#18232b;font-size:11px;font-weight:800}
+@media(max-width:700px){.topbar{padding:12px}.brand-title{font-size:15px}.brand-sub{font-size:8px}.top-actions .ghost-btn{padding:8px 9px;font-size:10px}.hud-left{top:76px;left:12px;width:185px}.location{font-size:20px}.progress-wrap{padding:9px}.objective{left:12px;bottom:14px;width:190px;padding:10px}.objective p{font-size:10px}.bottom-center{bottom:13px;left:auto;right:12px;transform:none;gap:5px}.tool-btn{width:40px;height:43px;font-size:15px}.tool-btn small{font-size:7px}.right-rail{right:10px;top:42%;gap:5px}.rail-btn{width:37px;height:37px}.rail-btn span{display:none}.crosshair{display:none}.interact-hint{top:auto;bottom:96px}.start-card{padding:25px}.timeline{grid-template-columns:1fr}.era-card{min-height:unset}.fact-grid{grid-template-columns:1fr}.modal-head{padding:18px}.modal-body{padding:18px}.mobile-interact{display:block}#mobileControls{display:block}#lookArea{display:block}.bottom-center{bottom:14px;left:50%;right:auto;transform:translateX(-50%)}.objective{bottom:74px}.right-rail{top:48%}}
+@media(max-width:390px){.brand-sub{display:none}.bottom-center{gap:3px}.tool-btn{width:35px}.hud-left{width:160px}.objective{width:170px}}
+</style>
+</head>
+<body>
+<div id="scene"></div><div class="vignette"></div>
+<header class="topbar">
+ <div class="brand"><div class="brand-mark"><span>時</span></div><div><div class="brand-title">시간의 골목</div><div class="brand-sub">A WALK THROUGH HISTORY</div></div></div>
+ <div class="top-actions"><button class="ghost-btn" id="helpBtn">조작 안내</button><button class="ghost-btn" id="menuBtn">Ⅱ 메뉴</button></div>
+</header>
+<section class="hud-left"><div class="chapter" id="chapter">CHAPTER 01 · COLONIAL PERIOD</div><div class="location" id="locationName">경성의 거리</div><div class="date" id="dateLabel">1920년대 · 경성</div><div class="progress-wrap"><div class="progress-head"><span>탐험 기록</span><span id="progressText">0 / 5</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div></section>
+<div class="crosshair"></div><div class="interact-hint" id="interactHint">E 또는 클릭 · 조사하기</div>
+<aside class="objective"><div class="objective-label">CURRENT MISSION</div><strong id="objectiveTitle">거리의 흔적을 찾아라</strong><p id="objectiveText">주변의 역사적 장소와 유물을 조사해 경성의 하루를 기록하세요.</p></aside>
+<nav class="right-rail">
+ <button class="rail-btn" id="timelineBtn">◷<span>시대 이동</span></button>
+ <button class="rail-btn" id="journalBtn">▤<span>탐험 기록</span></button>
+ <button class="rail-btn" id="quizBtn">✧<span>역사 퀴즈</span></button>
+ <button class="rail-btn" id="compareBtn">⇄<span>과거와 현재</span></button>
+</nav>
+<div class="bottom-center">
+ <button class="tool-btn" id="mapBtn">⌖<small>지도</small></button>
+ <button class="tool-btn" id="peopleBtn">♙<small>인물</small></button>
+ <button class="tool-btn" id="artifactBtn">◇<small>유물</small></button>
+ <button class="tool-btn" id="soundBtn">♫<small>소리</small></button>
+</div>
+<div id="mobileControls"><div class="joy-base"></div><div class="joy-knob" id="joyKnob"></div></div><div id="lookArea"></div><button class="mobile-interact" id="mobileInteract">조사</button>
+<div class="toast" id="toast"></div>
+<div class="start-screen" id="startScreen"><div class="start-card">
+ <div class="start-kicker">INTERACTIVE HISTORY EXPERIENCE · 3D</div>
+ <h1>시간의 골목,<br><em>역사를 걷다.</em></h1>
+ <p>1920년대 경성의 거리에서 출발해 근현대 서울의 변화까지. 공간을 직접 탐험하고, 유물을 조사하고, 그 시대를 살았던 사람들의 이야기를 만나보세요.</p>
+ <div class="start-meta"><span>✦ 3개 시대 공간</span><span>✦ 역사 미션</span><span>✦ 유물 조사</span></div>
+ <button class="start-btn" id="startBtn">탐험 시작하기 →</button>
+ <p class="disclaimer">교육용 3D 재구성 콘텐츠입니다. 일부 거리와 인물은 시대적 특징을 바탕으로 구성한 가상 요소이며, 실측 복원 모형이 아닙니다.</p>
+</div></div>
+<div class="overlay" id="modalOverlay"><div class="modal"><div class="modal-head"><div><div class="eyebrow" id="modalEyebrow">ARCHIVE / 01</div><h2 id="modalTitle">역사 기록</h2></div><button class="close" id="closeModal">×</button></div><div class="modal-body" id="modalBody"></div></div></div>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+const $=id=>document.getElementById(id);
+let scene,camera,renderer,clock,raycaster,moveSpeed=.12,yaw=0,pitch=0,locked=false,started=false,currentEra=0,found=new Set(),nearObj=null,showCompare=false,soundOn=false;
+const eras=[
+ {name:'경성의 거리',date:'1920년대 · 경성',chapter:'CHAPTER 01 · COLONIAL PERIOD',sky:0x9ba9ac,ground:0x827b6a,road:0x514f49,mission:'거리의 흔적을 찾아라',desc:'주변의 역사적 장소와 유물을 조사해 경성의 하루를 기록하세요.'},
+ {name:'변화하는 서울',date:'1960~1980년대 · 서울',chapter:'CHAPTER 02 · RAPID TRANSFORMATION',sky:0xaab5b4,ground:0x8c887b,road:0x555956,mission:'도시의 변화를 기록하라',desc:'전차가 사라지고 자동차와 고층 건물이 늘어난 도시의 변화를 살펴보세요.'},
+ {name:'오늘의 서울',date:'현재 · 서울',chapter:'CHAPTER 03 · THE PRESENT',sky:0x9db8c3,ground:0x858c86,road:0x424a50,mission:'과거의 흔적을 찾아라',desc:'오늘날의 도시 속에 남아 있는 역사적 흔적을 찾아보세요.'}
+];
+const data=[
+[
+ {id:'tram',name:'노면전차',type:'교통',pos:[-5,0,-9],title:'경성의 노면전차',body:'전차는 개항 이후 서울의 도시 교통을 바꾸어 놓았습니다. 일제강점기 경성에서는 전차 노선이 도심의 주요 지역을 연결했고, 사람과 물자의 이동 방식에도 큰 영향을 주었습니다. 전차는 근대 도시 경성의 상징 가운데 하나였습니다.',facts:[['관찰 포인트','선로와 전차 정류장'],['역사적 의미','도시 교통과 공간의 변화']]},
+ {id:'hanok',name:'한옥 골목',type:'생활',pos:[7,0,-8],title:'도시 속 한옥 주거지',body:'경성에는 전통 한옥과 새로운 양식의 건물이 함께 존재했습니다. 도시의 모습은 한순간에 바뀐 것이 아니라, 오래된 생활 공간과 새로운 시설이 공존하며 변화했습니다.',facts:[['관찰 포인트','기와지붕과 목재 구조'],['역사적 의미','전통과 근대의 공존']]},
+ {id:'brick',name:'근대식 건물',type:'건축',pos:[-9,0,5],title:'근대식 벽돌 건축',body:'일제강점기 도심에는 관공서와 상업 시설 등 근대식 건축물이 들어섰습니다. 건축 양식의 변화는 당시 권력 구조와 도시 계획, 경제 활동의 변화와도 연결되어 있습니다. 이 공간은 당시 건축의 특징을 참고한 교육용 재구성입니다.',facts:[['관찰 포인트','벽돌 외벽과 큰 창'],['역사적 의미','식민지 도시 공간의 재편']]},
+ {id:'newspaper',name:'신문 가판대',type:'기록',pos:[4,0,5],title:'신문과 정보의 흐름',body:'신문과 인쇄물은 당시 사람들이 국내외 소식과 사회 변화를 접하는 중요한 통로였습니다. 식민지 권력은 언론과 출판을 검열하고 통제했지만, 사람들은 다양한 방식으로 소식을 나누고 생각을 이어 갔습니다.',facts:[['관찰 포인트','신문 묶음과 인쇄물'],['역사적 의미','정보 통제와 여론 형성']]},
+ {id:'school',name:'배움의 공간',type:'교육',pos:[11,0,7],title:'배움과 민족 교육',body:'일제강점기 교육 제도는 식민 통치의 영향을 받았습니다. 그 속에서도 우리말과 역사를 지키고 교육을 이어 가려는 노력이 지속되었습니다. 교육은 지식 습득을 넘어 정체성과 공동체를 지키는 중요한 영역이었습니다.',facts:[['관찰 포인트','교실과 책상'],['역사적 의미','교육 정책과 민족 교육']]}
+],
+[
+ {id:'bus',name:'옛 시내버스',type:'교통',pos:[-5,0,-9],title:'버스와 도시 교통',body:'전후 서울의 교통은 전차와 버스가 함께 운행되던 시기를 거쳐 자동차 중심으로 빠르게 바뀌었습니다. 도시 인구가 늘면서 대중교통의 역할도 커졌습니다.',facts:[['관찰 포인트','버스 정류장'],['역사적 의미','도시 성장과 이동의 변화']]},
+ {id:'market',name:'재래시장',type:'생활',pos:[7,0,-8],title:'시장의 하루',body:'시장은 물건을 사고파는 장소인 동시에 이웃의 소식과 생활문화가 오가는 공간이었습니다. 산업화와 도시화가 진행되는 동안 시장은 도시 서민의 일상과 생계를 보여주는 장소였습니다.',facts:[['관찰 포인트','좌판과 간판'],['역사적 의미','도시 서민의 생활상']]},
+ {id:'factory',name:'공장 건물',type:'산업',pos:[-9,0,5],title:'산업화의 풍경',body:'1960년대 이후 한국 사회는 수출 중심의 산업화를 빠르게 추진했습니다. 공장과 산업 시설은 일자리와 생산을 늘렸지만, 노동 환경과 도시 집중 등 새로운 사회적 과제도 함께 만들었습니다.',facts:[['관찰 포인트','공장 굴뚝과 작업장'],['역사적 의미','산업화와 노동의 변화']]},
+ {id:'radio',name:'라디오 상점',type:'문화',pos:[4,0,5],title:'라디오와 대중문화',body:'라디오는 뉴스와 음악, 드라마를 가정으로 전달하며 대중문화의 확산에 중요한 역할을 했습니다. 전파 매체의 발달은 사람들이 세상과 연결되는 방식을 바꾸었습니다.',facts:[['관찰 포인트','라디오 수신기'],['역사적 의미','대중매체의 확산']]},
+ {id:'apartment',name:'아파트 단지',type:'주거',pos:[11,0,7],title:'아파트와 주거 변화',body:'도시 인구 증가와 주택 수요에 대응하며 아파트가 빠르게 늘어났습니다. 주거 형태의 변화는 가족의 생활 방식과 도시 경관에도 큰 영향을 주었습니다.',facts:[['관찰 포인트','공동주택 구조'],['역사적 의미','도시화와 주거 문화']]}
+],
+[
+ {id:'subway',name:'지하철 출입구',type:'교통',pos:[-5,0,-9],title:'오늘의 대중교통',body:'오늘날 서울은 지하철과 버스 등 촘촘한 대중교통망을 갖추고 있습니다. 과거 전차와 버스 중심의 이동 방식은 대규모 도시 교통 체계로 발전했습니다.',facts:[['관찰 포인트','지하철 출입구'],['역사적 의미','도시 교통망의 발전']]},
+ {id:'hanok',name:'보존 한옥',type:'문화유산',pos:[7,0,-8],title:'남아 있는 전통 공간',body:'오늘날 한옥은 주거 공간이자 문화유산으로 보존·활용되고 있습니다. 오래된 건축과 골목을 지키는 일은 도시의 역사와 장소성을 이어 가는 일입니다.',facts:[['관찰 포인트','기와와 마당'],['역사적 의미','문화유산 보존']]},
+ {id:'museum',name:'역사 전시관',type:'기억',pos:[-9,0,5],title:'기억을 보존하는 박물관',body:'박물관과 기념관은 유물과 기록을 보존하고 역사적 경험을 다음 세대에 전달합니다. 전시 자료를 볼 때는 누가, 언제, 어떤 목적으로 만들었는지도 함께 살펴보는 것이 중요합니다.',facts:[['관찰 포인트','전시물과 설명문'],['역사적 의미','기록과 기억의 계승']]},
+ {id:'crossing',name:'도시의 교차로',type:'도시',pos:[4,0,5],title:'달라진 도시의 풍경',body:'오늘날의 서울은 고층 건물과 도로, 공원과 대중교통이 복합적으로 연결된 대도시입니다. 현재의 풍경을 과거의 사진과 지도에 비추어 보면 도시가 어떻게 변했는지 읽을 수 있습니다.',facts:[['관찰 포인트','건물 높이와 도로'],['역사적 의미','도시 공간의 장기적 변화']]},
+ {id:'archive',name:'디지털 기록관',type:'기록',pos:[11,0,7],title:'디지털 시대의 역사 기록',body:'사진, 영상, 지도와 구술 기록은 과거를 이해하는 중요한 자료입니다. 디지털 기술은 자료를 널리 공유하게 하지만, 출처와 맥락을 확인하는 비판적 읽기도 필요합니다.',facts:[['관찰 포인트','디지털 아카이브 화면'],['역사적 의미','기록의 보존과 활용']]}
+]
+];
+const quizzes=[
+ {q:'1919년 3월 1일에 전국적으로 확산된 역사적 움직임은 무엇일까요?',opts:['물산 장려 운동','3·1 운동','새마을 운동'],a:1,why:'3·1 운동은 1919년 3월 1일 독립을 선언하고 전국과 해외로 확산된 항일 독립운동입니다.'},
+ {q:'일제강점기 경성에서 운행되며 도시 교통에 영향을 준 것은?',opts:['노면전차','고속철도','전기 자동차'],a:0,why:'노면전차는 경성의 주요 교통수단 중 하나로 도시의 이동과 공간 구조에 영향을 주었습니다.'},
+ {q:'1945년 8월 15일 한국 역사에서 중요한 사건은?',opts:['대한제국 수립','광복','6·25 전쟁 발발'],a:1,why:'1945년 8월 15일은 일제의 식민 지배에서 벗어난 광복을 맞은 날입니다.'},
+ {q:'1960년대 이후 한국 사회의 큰 변화로 알맞은 것은?',opts:['산업화와 도시화','농경 사회로의 회귀','전차만을 이용한 교통'],a:0,why:'1960년대 이후 산업화와 도시화가 빠르게 진행되며 일자리와 인구, 주거와 교통이 크게 바뀌었습니다.'}
+];
+function init(){
+ scene=new THREE.Scene();scene.background=new THREE.Color(eras[0].sky);scene.fog=new THREE.Fog(eras[0].sky,25,90);
+ camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,150);camera.position.set(0,1.7,13);
+ renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;$('scene').appendChild(renderer.domElement);
+ clock=new THREE.Clock();raycaster=new THREE.Raycaster();scene.add(new THREE.HemisphereLight(0xe5e1d2,0x5b554b,2));
+ const sun=new THREE.DirectionalLight(0xffe1b0,2.3);sun.position.set(-15,25,10);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+ buildWorld(0);setupEvents();animate();
+}
+function mat(color,rough=.85){return new THREE.MeshStandardMaterial({color,roughness:rough})}
+function box(parent,x,y,z,w,h,d,color,opts={}){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));m.position.set(x,y+h/2,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function cylinder(parent,x,y,z,r1,r2,h,color){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,12),mat(color));m.position.set(x,y+h/2,z);m.castShadow=true;parent.add(m);return m}
+function addTextSign(parent,x,y,z,text,color=0x2c2924){const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d');ctx.fillStyle='#e2d7bf';ctx.fillRect(0,0,512,128);ctx.fillStyle='#282720';ctx.font='bold 46px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,256,64);const tex=new THREE.CanvasTexture(c);const m=new THREE.Mesh(new THREE.PlaneGeometry(2.4,.6),new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide}));m.position.set(x,y,z);parent.add(m);return m}
+function building(x,z,w,h,d,color,style=0,label=''){
+ const g=new THREE.Group();g.position.set(x,0,z);worldGroup.add(g);box(g,0,0,0,w,h,d,color);
+ if(style===0){for(let i=0;i<Math.floor(w/1.1);i++){for(let j=0;j<Math.floor((h-1)/1.3);j++){box(g,-w/2+.55+i*1.1,1+j*1.3,d/2+.015,.42,.72,.05,0x39464b)}}box(g,0,h,0,w+.25,.22,d+.2,0x302e2a)}
+ if(style===1){box(g,0,h+.2,0,w+.5,.35,d+.5,0x302b29);for(let i=-1;i<=1;i++)box(g,i*w/4,h+.38,0,.12,.35,d+.52,0x302b29)}
+ if(style===2){const roof=new THREE.Mesh(new THREE.ConeGeometry(w*.72,.9,4),mat(0x333c39));roof.position.set(0,h+.45,0);roof.rotation.y=Math.PI/4;g.add(roof);box(g,0,h,0,w+.2,.15,d+.2,0x544b3c)}
+ if(label)addTextSign(g,0,Math.min(h-1,3),d/2+.04,label);
+ return g;
+}
+function streetLamp(x,z){cylinder(scene,x,0,z,.07,.1,3.3,0x343a3b);const l=new THREE.PointLight(0xffdca1,.45,8);l.position.set(x,3.2,z);scene.add(l);const glow=new THREE.Mesh(new THREE.SphereGeometry(.18,12,12),new THREE.MeshBasicMaterial({color:0xffdca1}));glow.position.copy(l.position);scene.add(glow)}
+function makeTram(x,z){const g=new THREE.Group();g.position.set(x,0,z);worldGroup.add(g);box(g,0,.25,0,4,1.6,1.8,0x6d766e);box(g,0,1.25,0,3.9,.55,1.75,0x3d514e);for(let i=-1;i<=1;i++)box(g,i*1.1,1.1,.93,.7,.55,.04,0x9caeaa);for(let i of [-1.25,1.25])for(let j of [-.65,.65]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.15,16),mat(0x242729));w.rotation.z=Math.PI/2;w.position.set(i,.22,j);g.add(w)}box(g,0,1.85,0,2.5,.12,1.1,0x4c5552);return g}
+function makeCar(x,z,color=0x8b4737){const g=new THREE.Group();g.position.set(x,0,z);worldGroup.add(g);box(g,0,.35,0,2.3,.7,1.15,color);box(g,0,.9,0,1.25,.65,1.0,0x39474b);for(let i of [-.7,.7])for(let j of [-.62,.62]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,.16,16),mat(0x202326));w.rotation.z=Math.PI/2;w.position.set(i,.28,j);g.add(w)}return g}
+function createHotspot(item){const group=new THREE.Group();group.position.set(...item.pos);group.userData.item=item;
+ const ring=new THREE.Mesh(new THREE.RingGeometry(.45,.55,32),new THREE.MeshBasicMaterial({color:0xd7b779,side:THREE.DoubleSide,transparent:true,opacity:.85}));ring.rotation.x=-Math.PI/2;ring.position.y=.08;group.add(ring);
+ const orb=new THREE.Mesh(new THREE.SphereGeometry(.16,16,16),new THREE.MeshBasicMaterial({color:0xf0d49c}));orb.position.y=1.1;group.add(orb);
+ const stem=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.75,8),new THREE.MeshBasicMaterial({color:0xd7b779,transparent:true,opacity:.6}));stem.position.y=.68;group.add(stem);
+ group.userData.interactive=true;scene.add(group);hotspots.push(group);
+}
+let hotspots=[],decor=[];
+function clearWorld(){for(const h of hotspots)scene.remove(h);hotspots=[];for(const d of decor)scene.remove(d);decor=[];while(scene.children.length>2){const o=scene.children[2];scene.remove(o)}}
+function buildWorld(index){
+ currentEra=index;const e=eras[index];scene.background.setHex(e.sky);scene.fog.color.setHex(e.sky);
+ // Keep ambient/sun lights, rebuild only world meshes by tagged group
+ if(worldGroup)scene.remove(worldGroup);worldGroup=new THREE.Group();scene.add(worldGroup);hotspots=[];decor=[];
+ const add=(o)=>{worldGroup.add(o);return o};
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(120,120),mat(e.ground));ground.rotation.x=-Math.PI/2;ground.position.y=-.08;ground.receiveShadow=true;add(ground);
+ // Broad road and stone sidewalks
+ const road=new THREE.Mesh(new THREE.PlaneGeometry(11,90),mat(e.road));road.rotation.x=-Math.PI/2;road.position.set(0,.005,-4);add(road);
+ for(let s of [-1,1]){const walk=new THREE.Mesh(new THREE.PlaneGeometry(4,90),mat(index===0?0xaaa18e:0x9d9d91));walk.rotation.x=-Math.PI/2;walk.position.set(s*7.5,.01,-4);add(walk)}
+ for(let z=-42;z<35;z+=8){const line=box(worldGroup,0,.02,z,.12,.025,3,index===0?0x9c927c:0xc3bba6);line.position.y=.025}
+ if(index===0){
+  building(-13,-14,7,8,6,0x9b8a73,2,'상점');building(14,-17,7,7,6,0xb4a48a,2,'한옥');building(-14,3,8,11,7,0x887c70,0,'관청');building(14,2,8,8,7,0xa28e75,1,'상회');building(-13,21,8,9,7,0x98836d,0,'학교');building(14,22,8,10,7,0x9a8d7a,2,'주택');
+  makeTram(-5,-9);for(let z=-25;z<28;z+=13)streetLamp(-5.8,z);
+  // overhead wires
+  const wireMat=new THREE.LineBasicMaterial({color:0x333a3b});const pts=[new THREE.Vector3(-5,5,-35),new THREE.Vector3(-5,5,30)];add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),wireMat));
+ }else if(index===1){
+  building(-13,-14,8,10,7,0x8d8a7d,0,'상가');building(14,-17,8,12,7,0xa59b89,0,'다방');building(-14,3,8,16,7,0x9b988b,0,'공장');building(14,2,8,13,7,0xa8a18e,0,'시장');building(-13,21,8,15,7,0x9a9a8d,0,'학교');building(14,22,8,17,7,0x9a9d96,0,'아파트');
+  makeCar(-5,-9,0x9b4735);makeCar(5,12,0x4a6574);for(let z=-25;z<28;z+=13)streetLamp(-5.8,z);
+ }else{
+  building(-13,-14,8,18,7,0x9da8aa,0,'문화센터');building(14,-17,8,21,7,0x8d9fa4,0,'도서관');building(-14,3,8,24,7,0x87999f,0,'업무시설');building(14,2,8,20,7,0xaab2ad,0,'전시관');building(-13,21,8,19,7,0x9aa7a8,0,'주거');building(14,22,8,22,7,0x87979b,0,'기록관');
+  makeCar(-5,-9,0x354e62);makeCar(5,12,0x9b9c91);for(let z=-25;z<28;z+=13)streetLamp(-5.8,z);
+ }
+ // Landmark props and trees
+ for(let z=-32;z<32;z+=10){for(let s of [-1,1]){const x=s*10;const trunk=cylinder(worldGroup,x,0,z,.15,.2,2,0x594737);const crown=new THREE.Mesh(new THREE.SphereGeometry(1.15,12,10),mat(index===0?0x53624a:0x536e55));crown.position.set(x,2.7,z);worldGroup.add(crown)}}
+ for(const item of data[index]){const g=new THREE.Group();g.position.set(...item.pos);g.userData.item=item;const ring=new THREE.Mesh(new THREE.RingGeometry(.45,.55,32),new THREE.MeshBasicMaterial({color:0xd7b779,side:THREE.DoubleSide,transparent:true,opacity:.85}));ring.rotation.x=-Math.PI/2;ring.position.y=.08;g.add(ring);const orb=new THREE.Mesh(new THREE.SphereGeometry(.16,16,16),new THREE.MeshBasicMaterial({color:0xf0d49c}));orb.position.y=1.1;g.add(orb);const stem=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.75,8),new THREE.MeshBasicMaterial({color:0xd7b779,transparent:true,opacity:.6}));stem.position.y=.68;g.add(stem);g.userData.interactive=true;add(g);hotspots.push(g)}
+ // Small period-appropriate street details
+ for(let z=-28;z<29;z+=9){const post=cylinder(worldGroup,-5.8,0,z,.07,.09,3,index===0?0x343a3b:0x414849);const lamp=new THREE.Mesh(new THREE.SphereGeometry(.16,10,8),mat(0xe3c995));lamp.position.set(-5.8,3.05,z);worldGroup.add(lamp)}
+ camera.position.set(0,1.7,13);yaw=0;pitch=0;camera.rotation.set(0,0,0);
+ updateHUD();
+}
+let worldGroup=null;
+function updateHUD(){const e=eras[currentEra];$('chapter').textContent=e.chapter;$('locationName').textContent=e.name;$('dateLabel').textContent=e.date;$('objectiveTitle').textContent=e.mission;$('objectiveText').textContent=e.desc;const n=found.size;$('progressText').textContent=n+' / '+(data.flat().length);$('progressFill').style.width=(n/data.flat().length*100)+'%'}
+function showModal(eyebrow,title,html){$('modalEyebrow').textContent=eyebrow;$('modalTitle').textContent=title;$('modalBody').innerHTML=html;$('modalOverlay').classList.add('open');if(document.pointerLockElement)document.exitPointerLock()}
+function closeModal(){$('modalOverlay').classList.remove('open')}
+function inspect(item){if(!item)return;found.add(item.id+'-'+currentEra);updateHUD();const facts=(item.facts||[]).map(f=>`<div class="fact"><small>${f[0]}</small><strong>${f[1]}</strong></div>`).join('');showModal(item.type+' / FIELD NOTES',item.title,`<p>${item.body}</p><div class="fact-grid">${facts}</div><div class="action-row"><button class="primary" id="saveNote">기록에 추가하기 ✓</button><button class="secondary" id="backExplore">탐험 계속</button></div>`);$('saveNote').onclick=()=>{toast('탐험 기록에 저장했어요.');closeModal()};$('backExplore').onclick=closeModal;toast('새로운 역사 기록을 발견했습니다.')}
+function openTimeline(){showModal('TIME ARCHIVE / 시대 선택','어느 시대로 이동할까요?',`<div class="timeline">${eras.map((e,i)=>`<button class="era-card ${i===currentEra?'active':''}" data-era="${i}"><span style="color:var(--gold);font-size:10px">0${i+1} / ERA</span><b>${e.name}</b><small>${e.date}<br>${i===0?'식민지 시기의 경성 풍경':i===1?'산업화와 도시 성장의 시기':'과거의 흔적이 남은 오늘'}</small></button>`).join('')}</div><p style="margin-top:15px;color:var(--muted);font-size:10px">시대 이동은 학습을 위한 대표 장면의 전환입니다. 모든 건축물은 시대적 특징을 참고한 교육용 재구성입니다.</p>`);document.querySelectorAll('[data-era]').forEach(b=>b.onclick=()=>{buildWorld(+b.dataset.era);closeModal();toast(eras[currentEra].date+'로 이동했습니다.')})}
+function openJournal(){const list=[...found].map(k=>{const [id,era]=k.split('-');const item=data[+era].find(x=>x.id===id);return item?`<div class="fact"><small>${eras[+era].date} · ${item.type}</small><strong>${item.title}</strong></div>`:''}).join('');showModal('FIELD JOURNAL / 탐험 노트','내가 발견한 역사',`<p>탐험 중 조사한 장소와 유물이 여기에 기록됩니다.</p>${list?`<div class="fact-grid">${list}</div>`:'<p style="color:var(--muted)">아직 기록이 없습니다. 거리의 빛나는 표식을 조사해 보세요.</p>'}<div class="action-row"><button class="primary" id="journalClose">확인</button></div>`);$('journalClose').onclick=closeModal}
+function openQuiz(){const q=quizzes[Math.floor(Math.random()*quizzes.length)];showModal('HISTORY QUIZ / 생각해 보기','역사 지식 확인',`<p style="font-family:'Gowun Batang';font-size:17px;color:var(--cream)">${q.q}</p><div id="quizOptions">${q.opts.map((o,i)=>`<button class="quiz-option" data-answer="${i}">${['A','B','C'][i]}. ${o}</button>`).join('')}</div><div class="feedback" id="quizFeedback"></div>`);document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-answer]').forEach(x=>x.disabled=true);const ok=+b.dataset.answer===q.a;b.classList.add(ok?'correct':'wrong');if(!ok)document.querySelector(`[data-answer="${q.a}"]`).classList.add('correct');$('quizFeedback').classList.add('show');$('quizFeedback').innerHTML=`<b style="color:${ok?'var(--teal)':'var(--gold)'}">${ok?'정답입니다!':'다시 기억해 보세요.'}</b><br>${q.why}`})}
+function openCompare(){showCompare=!showCompare;const text=currentEra===0?'1920년대 경성의 전차와 한옥, 근대식 건물이 함께 있던 풍경을 오늘날 서울의 대중교통·고층 건물·보존 공간과 비교해 보세요.':currentEra===1?'산업화 시기에는 공장과 시장, 아파트가 늘고 도시 교통이 바뀌었습니다. 오늘날의 고밀도 도시와 비교해 보세요.':'현재의 도시 공간을 과거의 사진·지도와 비교하면 교통, 주거, 건축, 생활의 변화를 발견할 수 있습니다.';showModal('THEN & NOW / 시간의 겹','과거와 현재를 비교하다',`<p>${text}</p><div class="fact-grid"><div class="fact"><small>과거를 읽는 질문</small><strong>무엇이 새로 생기고 사라졌을까?</strong></div><div class="fact"><small>현재를 읽는 질문</small><strong>어떤 흔적이 지금도 남아 있을까?</strong></div><div class="fact"><small>탐구 방법</small><strong>옛 사진·지도·신문과 현재 자료 비교</strong></div><div class="fact"><small>생각해 보기</small><strong>도시의 변화는 누구의 삶을 바꾸었을까?</strong></div></div><div class="action-row"><button class="primary" id="compareClose">탐험으로 돌아가기</button></div>`);$('compareClose').onclick=closeModal}
+function openPeople(){showModal('ORAL HISTORY / 사람들의 이야기','그 시대를 살아간 사람들',`<p>아래 인물은 당시 여러 사람의 삶을 바탕으로 구성한 <b>가상 인물</b>입니다. 실제 인물의 발언이나 증언으로 오해하지 않도록 구분해 주세요.</p><div class="fact-grid"><div class="fact"><small>1920년대 · 가상 인물</small><strong>인쇄소 견습생</strong><p>“신문과 인쇄물을 만들며 세상의 소식을 접합니다. 무엇을 읽고 나눌 수 있는지 늘 살펴야 하지요.”</p></div><div class="fact"><small>1960~80년대 · 가상 인물</small><strong>공장 노동자</strong><p>“도시는 빠르게 커지고 일자리도 늘었지만, 더 나은 노동 환경을 바라는 목소리도 커졌습니다.”</p></div><div class="fact"><small>현재 · 가상 인물</small><strong>도시 기록 연구자</strong><p>“오래된 사진과 지도는 지금의 도시가 어떤 선택을 거쳐 만들어졌는지 알려줍니다.”</p></div></div>`)}
+function openArtifacts(){const all=data.flat();showModal('OBJECT ARCHIVE / 유물 도감','시대별 유물과 생활 자료',`<p>공간에서 표식을 조사하면 해당 시대의 생활 자료가 기록됩니다. 아래 항목을 선택해 관련 주제를 살펴보세요.</p><div class="fact-grid">${all.map(x=>`<div class="fact"><small>${x.type}</small><strong>${x.name}</strong><p style="font-size:10px;color:var(--muted)">${x.title}</p></div>`).join('')}</div>`)}
+function openMap(){showModal('FIELD MAP / 탐험 지도','경성 거리 안내',`<p>현재 공간의 주요 조사 지점입니다. 빛나는 표식을 찾아 가까이 다가간 뒤 E 키 또는 조사 버튼을 누르세요.</p><div class="fact-grid">${data[currentEra].map((x,i)=>`<div class="fact"><small>조사 지점 0${i+1} · ${x.type}</small><strong>${x.name}</strong></div>`).join('')}</div><p style="color:var(--muted);font-size:10px">지도는 실제 축척이 아닌 탐험용 개략 안내입니다.</p>`)}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),2300)}
+function setupEvents(){
+ $('startBtn').onclick=()=>{$('startScreen').style.display='none';started=true;toast('빛나는 표식을 찾아 조사해 보세요.');if(innerWidth>700)renderer.domElement.requestPointerLock?.()};
+ $('closeModal').onclick=closeModal;$('modalOverlay').addEventListener('click',e=>{if(e.target===$('modalOverlay'))closeModal()});
+ $('timelineBtn').onclick=openTimeline;$('journalBtn').onclick=openJournal;$('quizBtn').onclick=openQuiz;$('compareBtn').onclick=openCompare;$('mapBtn').onclick=openMap;$('peopleBtn').onclick=openPeople;$('artifactBtn').onclick=openArtifacts;
+ $('helpBtn').onclick=()=>showModal('HOW TO EXPLORE / 조작 안내','역사 공간을 탐험하는 방법',`<div class="fact-grid"><div class="fact"><small>PC 이동</small><strong>W A S D 또는 방향키</strong></div><div class="fact"><small>PC 시점 회전</small><strong>화면 클릭 후 마우스 이동</strong></div><div class="fact"><small>조사</small><strong>E 키 또는 표식 클릭</strong></div><div class="fact"><small>모바일 이동</small><strong>왼쪽 가상 조이스틱</strong></div><div class="fact"><small>모바일 시점</small><strong>화면 오른쪽을 드래그</strong></div><div class="fact"><small>모바일 조사</small><strong>오른쪽 아래 조사 버튼</strong></div></div><p style="margin-top:14px">팁: 화면 중앙에 표식이 들어오고 가까워지면 조사 안내가 나타납니다. 메뉴를 열면 마우스 시점 고정이 해제됩니다.</p>`);$('menuBtn').onclick=openTimeline;
+ $('soundBtn').onclick=()=>{soundOn=!soundOn;$('soundBtn').innerHTML=(soundOn?'♫':'♪')+'<small>소리</small>';toast(soundOn?'공간 효과음은 다음 업데이트에서 추가할 수 있어요.':'소리 안내를 껐습니다.')};
+ document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE'&&nearObj)inspect(nearObj.userData.item);if(e.code==='Escape')closeModal()});document.addEventListener('keyup',e=>keys[e.code]=false);
+ renderer.domElement.addEventListener('click',e=>{
+  if(!started||$('modalOverlay').classList.contains('open'))return;
+  if(innerWidth>700&&!document.pointerLockElement){renderer.domElement.requestPointerLock?.();return;}
+  const rect=renderer.domElement.getBoundingClientRect();
+  const mouse=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height)*2+1);
+  raycaster.setFromCamera(mouse,camera);
+  const hit=raycaster.intersectObjects(hotspots,true)[0];
+  if(hit){let obj=hit.object;while(obj&&!obj.userData.item)obj=obj.parent;if(obj&&camera.position.distanceTo(obj.position)<10)inspect(obj.userData.item);}
+});
+ document.addEventListener('pointerlockchange',()=>locked=!!document.pointerLockElement);
+ document.addEventListener('mousemove',e=>{if(locked){yaw-=e.movementX*.0022;pitch-=e.movementY*.0022;pitch=Math.max(-1.15,Math.min(1.15,pitch));camera.rotation.set(pitch,yaw,0,'YXZ')}});
+ $('mobileInteract').onclick=()=>{if(nearObj)inspect(nearObj.userData.item);else toast('가까이 다가가 표식을 바라봐 주세요.')};
+ // Mobile joystick
+ const joy=$('mobileControls'),knob=$('joyKnob');let joyOn=false,joyCenter={x:0,y:0};joy.addEventListener('pointerdown',e=>{joyOn=true;joy.setPointerCapture(e.pointerId);const r=joy.getBoundingClientRect();joyCenter={x:r.left+r.width/2,y:r.top+r.height/2};joyMove(e)});joy.addEventListener('pointermove',e=>{if(joyOn)joyMove(e)});joy.addEventListener('pointerup',joyEnd);joy.addEventListener('pointercancel',joyEnd);
+ function joyMove(e){const dx=e.clientX-joyCenter.x,dy=e.clientY-joyCenter.y,len=Math.hypot(dx,dy),scale=Math.min(1,44/(len||1));joyVec={x:dx*scale/44,y:dy*scale/44};knob.style.transform=`translate(${dx*scale}px,${dy*scale}px)`}
+ function joyEnd(){joyOn=false;joyVec={x:0,y:0};knob.style.transform='translate(0,0)'}
+ let lookOn=false,lastLook={x:0,y:0};$('lookArea').addEventListener('pointerdown',e=>{lookOn=true;$('lookArea').setPointerCapture(e.pointerId);lastLook={x:e.clientX,y:e.clientY}});$('lookArea').addEventListener('pointermove',e=>{if(!lookOn)return;const dx=e.clientX-lastLook.x,dy=e.clientY-lastLook.y;lastLook={x:e.clientX,y:e.clientY};yaw-=dx*.005;pitch=Math.max(-1.15,Math.min(1.15,pitch-dy*.005));camera.rotation.set(pitch,yaw,0,'YXZ')});$('lookArea').addEventListener('pointerup',()=>lookOn=false);$('lookArea').addEventListener('pointercancel',()=>lookOn=false);
+ window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2))});
+}
+let keys={},joyVec={x:0,y:0};
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05);if(started&&!$('modalOverlay').classList.contains('open')){const forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-joyVec.y;const side=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+joyVec.x;const v=new THREE.Vector3(side,0,-forward);if(v.lengthSq()>0){v.normalize().applyAxisAngle(new THREE.Vector3(0,1,0),yaw);camera.position.addScaledVector(v,dt*6)}camera.position.x=THREE.MathUtils.clamp(camera.position.x,-18,18);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-36,30);camera.position.y=1.7;
+ raycaster.setFromCamera(new THREE.Vector2(0,0),camera);const hits=raycaster.intersectObjects(hotspots,true);nearObj=null;if(hits.length){let obj=hits[0].object;while(obj&&!obj.userData.item)obj=obj.parent;if(obj&&camera.position.distanceTo(obj.position)<7)nearObj=obj}const hint=$('interactHint');if(nearObj){hint.textContent=(innerWidth>700?'E 키':'조사 버튼')+' · '+nearObj.userData.item.name+' 조사하기';hint.classList.add('show')}else hint.classList.remove('show');
+ // gentle marker animation
+ hotspots.forEach(h=>{if(h.children[1])h.children[1].position.y=1.1+Math.sin(clock.elapsedTime*2+h.position.x)*.08;h.rotation.y=clock.elapsedTime*.25});
+ }renderer.render(scene,camera)}
+init();
+</script>
+</body>
+</html>
