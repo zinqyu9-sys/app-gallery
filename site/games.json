@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T05:24:12.297Z",
+  "updatedAt": "2026-12-08T05:24:45.594Z",
   "games": [
     {
       "id": "21214",
@@ -609,12 +609,15 @@
       "description": "남부대공 꼬시기",
       "category": "계산·도구",
       "file": "30610-3.html",
-      "driveId": "1lI6ZonNUBUh1muzrsintOxI6yHIaKR-r",
-      "sourceName": "30610서다혜.html",
-      "hash": "8fb35ddbfd9e18fd",
-      "size": 52227,
+      "driveId": "18Hbu2exD3s7g6m1UYcMX2L-_IsezaRYd",
+      "sourceName": "30610서채원 - 서다혜.html",
+      "hash": "df4aad66dd16eb02",
+      "size": 35444,
       "addedAt": "2026-12-08T05:24:12.297Z",
-      "updatedAt": "2026-12-08T05:24:12.297Z"
+      "updatedAt": "2026-12-08T05:24:45.594Z",
+      "replaced": [
+        "1lI6ZonNUBUh1muzrsintOxI6yHIaKR-r"
+      ]
     },
     {
       "id": "30611",
