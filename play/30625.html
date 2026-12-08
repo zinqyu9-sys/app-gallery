@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30625">(function(){try{var P="app:30625:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>폐병원 제4병동 - 공포 방탈출 (3개의 방)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+  html, body {
+    background: #030304;
+    color: #d4d4d8;
+    font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    overflow: hidden;
+    height: 100dvh;
+    width: 100vw;
+    position: relative;
+  }
+
+  /* 공포 분위기 연출: 비네팅, 필름 노이즈, 화면 흔들림, 붉은 섬광 */
+  #vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 45;
+    box-shadow: inset 0 0 140px rgba(0, 0, 0, 0.95), inset 0 0 40px rgba(127, 29, 29, 0.25);
+  }
+  #noise-overlay {
+    position: fixed;
+    inset: -50%;
+    width: 200%;
+    height: 200%;
+    pointer-events: none;
+    z-index: 46;
+    opacity: 0.045;
+    background-image: radial-gradient(#fff 1px, transparent 0);
+    background-size: 4px 4px;
+    animation: noiseShift 0.2s steps(2) infinite;
+  }
+  @keyframes noiseShift {
+    0% { transform: translate(0, 0); }
+    50% { transform: translate(-2px, 3px); }
+    100% { transform: translate(3px, -2px); }
+  }
+  #blood-flash {
+    position: fixed;
+    inset: 0;
+    background: rgba(153, 27, 27, 0.45);
+    pointer-events: none;
+    z-index: 80;
+    opacity: 0;
+    transition: opacity 0.15s ease-out;
+  }
+  body.screen-shake {
+    animation: heavyShake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+  }
+  @keyframes heavyShake {
+    10%, 90% { transform: translate3d(-4px, 2px, 0); }
+    20%, 80% { transform: translate3d(6px, -3px, 0); }
+    30%, 50%, 70% { transform: translate3d(-8px, 4px, 0); }
+    40%, 60% { transform: translate3d(8px, -2px, 0); }
+  }
+
+  /* 시작 / 엔딩 오버레이 */
+  #start-screen, #ending-screen {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #14090b 0%, #020203 100%);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+  }
+  #ending-screen { display: none; }
+  .title-glitch {
+    font-size: clamp(2.4rem, 7vw, 4.6rem);
+    font-weight: 900;
+    color: #dc2626;
+    text-shadow: 3px 3px 0px #000, -2px -2px 16px rgba(220, 38, 38, 0.75);
+    letter-spacing: 0.14em;
+    margin-bottom: 18px;
+    animation: flicker 3.2s infinite;
+  }
+  @keyframes flicker {
+    0%, 18%, 20%, 22%, 24%, 53%, 55%, 100% { opacity: 1; }
+    19%, 23%, 54% { opacity: 0.18; }
+  }
+  .subtitle {
+    max-width: 580px;
+    line-height: 1.8;
+    color: #a1a1aa;
+    margin-bottom: 36px;
+    font-size: 1.05rem;
+  }
+  .btn-primary {
+    background: #7f1d1d;
+    color: #fef2f2;
+    border: 1px solid #ef4444;
+    padding: 15px 42px;
+    font-size: 1.15rem;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    border-radius: 4px;
+    box-shadow: 0 0 24px rgba(220, 38, 38, 0.45);
+    transition: all 0.2s;
+  }
+  .btn-primary:hover {
+    background: #991b1b;
+    transform: scale(1.03);
+    box-shadow: 0 0 36px rgba(220, 38, 38, 0.8);
+  }
+
+  /* 상단 HUD */
+  #hud-top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 48px;
+    background: linear-gradient(180deg, rgba(3, 3, 5, 0.95) 0%, rgba(3, 3, 5, 0) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 60;
+    font-size: 0.95rem;
+    pointer-events: none;
+  }
+  .room-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .room-stage {
+    background: #7f1d1d;
+    color: #fecaca;
+    padding: 2px 9px;
+    border-radius: 3px;
+    font-size: 0.78rem;
+    font-weight: bold;
+    border: 1px solid #ef4444;
+  }
+  .room-badge {
+    color: #f87171;
+    font-weight: bold;
+    letter-spacing: 0.06em;
+    text-shadow: 0 2px 6px #000;
+  }
+  .hud-controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    pointer-events: auto;
+  }
+  .hud-btn {
+    background: rgba(24, 24, 27, 0.88);
+    border: 1px solid #3f3f46;
+    color: #d4d4d8;
+    padding: 5px 11px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    backdrop-filter: blur(4px);
+  }
+  .hud-btn:hover { border-color: #ef4444; color: #fff; }
+
+  /* 메인 뷰포트 */
+  #game-viewport {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    overflow: hidden;
+    background: #050507;
+    cursor: crosshair;
+  }
+
+  /* 방 배경 씬 (방 3개 x 좌/정면/우 = 총 9뷰) */
+  .room-scene {
+    position: absolute;
+    inset: 0;
+    display: none;
+  }
+  .room-scene.active { display: block; }
+
+  /* 방 1 테마: 404호 격리 병실 (차가운 녹회색 타일) */
+  .theme-room1 {
+    background: linear-gradient(180deg, #121617 0%, #192021 72%, #0d1011 72%, #060708 100%);
+  }
+  /* 방 2 테마: 지하 수술실 (핏빛 붉은 암부) */
+  .theme-room2 {
+    background: linear-gradient(180deg, #181012 0%, #241518 72%, #120a0c 72%, #070405 100%);
+  }
+  /* 방 3 테마: 영안실 복도 (어두운 콘크리트와 냉동고) */
+  .theme-room3 {
+    background: linear-gradient(180deg, #101218 0%, #171b24 72%, #0c0e13 72%, #050608 100%);
+  }
+
+  .wall-texture {
+    position: absolute;
+    inset: 0 0 28% 0;
+    background-image: 
+      linear-gradient(to right, rgba(0,0,0,0.45) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0,0,0,0.45) 1px, transparent 1px);
+    background-size: 68px 68px;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  .blood-stain {
+    position: absolute;
+    background: radial-gradient(circle, rgba(136, 19, 19, 0.82) 0%, rgba(69, 10, 10, 0) 72%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .blood-handprint {
+    position: absolute;
+    color: rgba(153, 27, 27, 0.55);
+    font-size: 2.2rem;
+    pointer-events: none;
+    filter: blur(0.6px);
+  }
+
+  /* UV 숨겨진 텍스트 */
+  .uv-secret {
+    position: absolute;
+    color: rgba(168, 85, 247, 0);
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    line-height: 1.5;
+  }
+  body.uv-mode .uv-secret {
+    color: #f3e8ff;
+    text-shadow: 0 0 10px #a855f7, 0 0 24px #7e22ce, 0 0 40px #6b21a8;
+  }
+
+  /* 상호작용 오브젝트 */
+  .hotspot {
+    position: absolute;
+    cursor: pointer;
+    transition: filter 0.2s, transform 0.15s;
+  }
+  .hotspot:hover {
+    filter: brightness(1.3);
+  }
+
+  /* 공통 철문 스타일 */
+  .heavy-door {
+    left: 50%;
+    bottom: 28%;
+    transform: translateX(-50%);
+    width: clamp(190px, 18vw, 250px);
+    height: clamp(340px, 46vh, 450px);
+    background: linear-gradient(135deg, #27272a 0%, #141417 100%);
+    border: 7px solid #09090b;
+    box-shadow: inset 0 0 35px #000, 0 10px 30px rgba(0,0,0,0.9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 26px;
+  }
+  .door-window {
+    width: 56%;
+    height: 28%;
+    background: #030304;
+    border: 4px solid #3f3f46;
+    position: relative;
+    overflow: hidden;
+  }
+  .door-bars {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(90deg, transparent, transparent 20px, #27272a 20px, #27272a 26px);
+  }
+  .door-shadow-figure {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 48px;
+    height: 75px;
+    background: radial-gradient(circle, #000 40%, transparent 75%);
+    border-radius: 50% 50% 0 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .door-keypad {
+    margin-top: 15%;
+    width: 62px;
+    height: 78px;
+    background: #09090b;
+    border: 2px solid #52525b;
+    border-radius: 3px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .keypad-led {
+    width: 32px;
+    height: 9px;
+    background: #dc2626;
+    box-shadow: 0 0 8px #ef4444;
+  }
+  .keypad-led.unlocked {
+    background: #16a34a;
+    box-shadow: 0 0 8px #22c55e;
+  }
+  .door-handle {
+    position: absolute;
+    right: 18px;
+    top: 55%;
+    width: 28px;
+    height: 10px;
+    background: #71717a;
+    border-radius: 2px;
+  }
+
+  /* === 방 1 오브젝트 === */
+  #r1-clock {
+    left: 19%;
+    top: 15%;
+    width: clamp(100px, 10vw, 132px);
+    height: clamp(100px, 10vw, 132px);
+    border-radius: 50%;
+    background: #d4d4d8;
+    border: 7px solid #18181b;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.9);
+  }
+  .clock-hand-h {
+    position: absolute;
+    left: 50%;
+    bottom: 50%;
+    width: 5px;
+    height: 28%;
+    background: #18181b;
+    transform-origin: bottom center;
+    transform: translateX(-50%) rotate(270deg); /* 9시 */
+  }
+  .clock-hand-m {
+    position: absolute;
+    left: 50%;
+    bottom: 50%;
+    width: 3px;
+    height: 39%;
+    background: #991b1b;
+    transform-origin: bottom center;
+    transform: translateX(-50%) rotate(252deg); /* 42분 */
+  }
+  #r1-frame {
+    right: 17%;
+    top: 20%;
+    width: clamp(115px, 11vw, 155px);
+    height: clamp(145px, 15vw, 195px);
+    background: #292524;
+    border: 7px solid #44403c;
+    transform: rotate(-8deg);
+    box-shadow: 6px 10px 20px rgba(0,0,0,0.9);
+    padding: 10px;
+  }
+  .frame-art {
+    width: 100%;
+    height: 100%;
+    background: #141210;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #78716c;
+    font-size: 0.85rem;
+    text-align: center;
+    border: 1px solid #57534e;
+  }
+  #r1-desk {
+    left: 50%;
+    bottom: 20%;
+    transform: translateX(-50%);
+    width: clamp(320px, 34vw, 460px);
+    height: clamp(140px, 19vh, 190px);
+    background: #221c18;
+    border-top: 12px solid #3f322b;
+    box-shadow: 0 18px 36px rgba(0,0,0,0.95);
+    display: flex;
+    justify-content: space-between;
+    padding: 16px;
+  }
+  .desk-drawer {
+    width: 44%;
+    height: 54px;
+    background: #171310;
+    border: 2px solid #44362f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #a8a29e;
+    font-size: 0.85rem;
+  }
+  #r1-diary {
+    left: calc(50% - 120px);
+    bottom: calc(20% + clamp(140px, 19vh, 190px));
+    width: 82px;
+    height: 24px;
+    background: #451a1a;
+    border: 1px solid #7f1d1d;
+    border-radius: 2px 6px 6px 2px;
+  }
+  #r1-uv {
+    left: calc(50% + 55px);
+    bottom: calc(20% + clamp(140px, 19vh, 190px));
+    width: 72px;
+    height: 20px;
+    background: linear-gradient(90deg, #3b0764, #6b21a8, #18181b);
+    border-radius: 8px 2px 2px 8px;
+  }
+  #r1-mirror {
+    left: 20%;
+    top: 16%;
+    width: clamp(130px, 13vw, 175px);
+    height: clamp(180px, 24vh, 240px);
+    background: linear-gradient(135deg, #273240 0%, #0b101b 60%, #17202e 100%);
+    border: 6px solid #3f3f46;
+    overflow: hidden;
+  }
+  .mirror-crack {
+    position: absolute;
+    inset: 0;
+    background: 
+      linear-gradient(32deg, transparent 48%, rgba(255,255,255,0.45) 49%, transparent 50%),
+      linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.35) 36%, transparent 37%);
+  }
+  #r1-safe {
+    left: 46%;
+    top: 30%;
+    width: clamp(120px, 12vw, 160px);
+    height: clamp(120px, 12vw, 160px);
+    background: #27272a;
+    border: 6px solid #09090b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .safe-dial {
+    width: 44%;
+    height: 44%;
+    border-radius: 50%;
+    background: #52525b;
+    border: 4px solid #09090b;
+  }
+  #r1-bed {
+    right: 12%;
+    bottom: 20%;
+    width: clamp(290px, 30vw, 410px);
+    height: clamp(125px, 17vh, 170px);
+    background: #1a1715;
+    border-left: 10px solid #52525b;
+    border-right: 10px solid #52525b;
+    border-bottom: 14px solid #27272a;
+  }
+
+  /* === 방 2 오브젝트 (지하 수술실) === */
+  #r2-lamp {
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 90px;
+    border-bottom: 18px solid #3f3f46;
+    border-left: 25px solid transparent;
+    border-right: 25px solid transparent;
+  }
+  #r2-table {
+    left: 50%;
+    bottom: 22%;
+    transform: translateX(-50%);
+    width: clamp(340px, 36vw, 480px);
+    height: clamp(120px, 16vh, 160px);
+    background: linear-gradient(180deg, #3f3f46 0%, #18181b 100%);
+    border-top: 10px solid #71717a;
+    box-shadow: 0 20px 40px #000;
+  }
+  #r2-body-sheet {
+    position: absolute;
+    left: 14%;
+    top: -28px;
+    width: 72%;
+    height: 32px;
+    background: #a1a1aa;
+    border-radius: 40% 45% 5px 5px;
+    box-shadow: inset 0 -4px 10px rgba(127, 29, 29, 0.65);
+  }
+  #r2-tray {
+    right: 18%;
+    bottom: 24%;
+    width: 120px;
+    height: 110px;
+    background: #27272a;
+    border-top: 8px solid #71717a;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 6px;
+    color: #ef4444;
+    font-size: 1.3rem;
+  }
+  #r2-cabinet {
+    left: 22%;
+    bottom: 24%;
+    width: clamp(150px, 15vw, 200px);
+    height: clamp(260px, 36vh, 340px);
+    background: #1e293b;
+    border: 6px solid #0f172a;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 8px;
+  }
+  .cab-glass {
+    background: rgba(15, 23, 42, 0.85);
+    border: 2px solid #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+  }
+  #r2-monitor {
+    right: 22%;
+    top: 26%;
+    width: clamp(150px, 15vw, 200px);
+    height: clamp(110px, 14vh, 145px);
+    background: #09090b;
+    border: 6px solid #27272a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #22c55e;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+  }
+  .ecg-line {
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    animation: pulseText 1.2s infinite;
+  }
+  @keyframes pulseText {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  #r2-chart-board {
+    left: 20%;
+    top: 20%;
+    width: 130px;
+    height: 165px;
+    background: #27272a;
+    border: 4px solid #52525b;
+    padding: 12px;
+    color: #d4d4d8;
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  /* === 방 3 오브젝트 (영안실 복도) === */
+  #r3-morgue-grid {
+    left: 50%;
+    bottom: 26%;
+    transform: translateX(-50%);
+    width: clamp(320px, 34vw, 460px);
+    height: clamp(270px, 38vh, 360px);
+    background: #18181b;
+    border: 8px solid #09090b;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 8px;
+    padding: 10px;
+  }
+  .morgue-drawer {
+    background: #27272a;
+    border: 2px solid #3f3f46;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    color: #a1a1aa;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+  }
+  .morgue-handle {
+    width: 24px;
+    height: 8px;
+    background: #71717a;
+  }
+  #r3-altar {
+    left: 50%;
+    bottom: 22%;
+    transform: translateX(-50%);
+    width: clamp(280px, 28vw, 380px);
+    height: clamp(130px, 18vh, 170px);
+    background: #1c1917;
+    border-top: 10px solid #44403c;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 20px;
+  }
+  .candle-box {
+    font-size: 1.6rem;
+    filter: drop-shadow(0 0 8px #ef4444);
+  }
+  #r3-cross {
+    left: 50%;
+    top: 14%;
+    transform: translateX(-50%) rotate(180deg);
+    font-size: 3.4rem;
+    color: #7f1d1d;
+    text-shadow: 0 4px 12px #000;
+  }
+
+  /* 손전등 어둠 오버레이 */
+  #darkness-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+    background: radial-gradient(
+      circle 170px at var(--mx, 50%) var(--my, 50%),
+      rgba(0, 0, 0, 0.03) 0%,
+      rgba(0, 0, 0, 0.68) 52%,
+      rgba(0, 0, 0, 0.97) 100%
+    );
+    transition: background 0.12s ease;
+  }
+  body.battery-boost #darkness-overlay {
+    background: radial-gradient(
+      circle 265px at var(--mx, 50%) var(--my, 50%),
+      rgba(0, 0, 0, 0.02) 0%,
+      rgba(0, 0, 0, 0.58) 58%,
+      rgba(0, 0, 0, 0.95) 100%
+    );
+  }
+  body.uv-mode #darkness-overlay {
+    background: radial-gradient(
+      circle 210px at var(--mx, 50%) var(--my, 50%),
+      rgba(126, 34, 206, 0.24) 0%,
+      rgba(59, 7, 100, 0.72) 55%,
+      rgba(2, 1, 6, 0.98) 100%
+    );
+  }
+  body.power-outage #darkness-overlay {
+    background: rgba(0, 0, 0, 0.99) !important;
+  }
+
+  /* 좌우 이동 화살표 */
+  .nav-arrow {
+    position: fixed;
+    top: 46%;
+    transform: translateY(-50%);
+    z-index: 30;
+    background: rgba(24, 24, 27, 0.75);
+    border: 1px solid #52525b;
+    color: #e4e4e7;
+    width: 50px;
+    height: 84px;
+    font-size: 1.6rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+  .nav-arrow:hover {
+    background: rgba(127, 29, 29, 0.88);
+    border-color: #ef4444;
+  }
+  #nav-left { left: 14px; }
+  #nav-right { right: 14px; }
+
+  /* 하단 대화창 및 인벤토리 */
+  #bottom-panel {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(6, 6, 9, 0.9);
+    backdrop-filter: blur(6px);
+    border-top: 1px solid rgba(82, 82, 91, 0.6);
+    display: flex;
+    flex-direction: column;
+    z-index: 50;
+  }
+  #dialogue-box {
+    padding: 10px 20px;
+    font-size: 0.96rem;
+    line-height: 1.48;
+    color: #e4e4e7;
+    border-bottom: 1px solid rgba(39, 39, 42, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  #inventory-bar {
+    height: 50px;
+    background: rgba(3, 3, 5, 0.85);
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    gap: 10px;
+    overflow-x: auto;
+  }
+  .inv-label {
+    font-size: 0.8rem;
+    color: #71717a;
+    margin-right: 4px;
+    white-space: nowrap;
+  }
+  .inv-slot {
+    height: 36px;
+    padding: 0 12px;
+    background: #18181b;
+    border: 1px solid #3f3f46;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 0.83rem;
+    color: #d4d4d8;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .inv-slot.selected {
+    border-color: #ef4444;
+    background: #450a0a;
+    color: #fecaca;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.45);
+  }
+  .inv-slot.uv-on {
+    border-color: #a855f7;
+    background: #2e1065;
+    color: #f3e8ff;
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.5);
+  }
+
+  /* 모달 */
+  #modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-card {
+    background: #121216;
+    border: 1px solid #3f3f46;
+    border-radius: 6px;
+    padding: 24px;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 10px 40px #000;
+    text-align: center;
+  }
+  .modal-title {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #f4f4f5;
+    margin-bottom: 14px;
+  }
+  .keypad-display {
+    background: #09090b;
+    border: 1px solid #52525b;
+    color: #ef4444;
+    font-family: 'Courier New', monospace;
+    font-size: 1.8rem;
+    letter-spacing: 0.35em;
+    padding: 10px;
+    margin-bottom: 16px;
+    border-radius: 4px;
+  }
+  .keypad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .key-btn {
+    background: #27272a;
+    border: 1px solid #3f3f46;
+    color: #f4f4f5;
+    padding: 14px 0;
+    font-size: 1.15rem;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .key-btn:active { background: #52525b; }
+  .diary-content {
+    text-align: left;
+    background: #1c1917;
+    border: 1px solid #44403c;
+    padding: 16px;
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: #d6d3d1;
+    margin-bottom: 16px;
+    border-radius: 4px;
+  }
+
+  /* 점프스케어 */
+  #jumpscare-layer {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 900;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .ghost-face {
+    width: 290px;
+    height: 360px;
+    background: radial-gradient(circle at 50% 42%, #f4f4f5 0%, #52525b 50%, #09090b 82%);
+    border-radius: 45% 45% 38% 38%;
+    position: relative;
+    animation: shake 0.06s infinite;
+    box-shadow: 0 0 110px #dc2626;
+  }
+  .ghost-eye {
+    position: absolute;
+    top: 105px;
+    width: 48px;
+    height: 62px;
+    background: #000;
+    border-radius: 50%;
+    box-shadow: inset 0 0 12px #dc2626;
+  }
+  .ghost-eye::after {
+    content: '';
+    position: absolute;
+    top: 26px;
+    left: 20px;
+    width: 6px;
+    height: 6px;
+    background: #ef4444;
+    border-radius: 50%;
+  }
+  .ghost-eye.left { left: 50px; }
+  .ghost-eye.right { right: 50px; }
+  .ghost-mouth {
+    position: absolute;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 78px;
+    height: 115px;
+    background: #000;
+    border-radius: 50%;
+  }
+  @keyframes shake {
+    0% { transform: translate(-8px, 6px) scale(1.18) rotate(-2deg); }
+    50% { transform: translate(8px, -6px) scale(1.25) rotate(2deg); }
+    100% { transform: translate(-5px, -4px) scale(1.18) rotate(-1deg); }
+  }
+</style>
+</head>
+<body>
+
+<div id="vignette"></div>
+<div id="noise-overlay"></div>
+<div id="blood-flash"></div>
+
+<!-- 시작 화면 -->
+<div id="start-screen">
+  <div class="title-glitch">폐병원 제4병동</div>
+  <p class="subtitle">
+    굳게 닫힌 <b>3개의 구역(404호 격리실 → 지하 수술실 → 영안실 복도)</b>을 돌파해야만 바깥 세상으로 나갈 수 있다.<br>
+    어둠 속에서 무언가 당신을 지켜보고 있다. 소리를 켜고 진행하라.
+  </p>
+  <button class="btn-primary" onclick="startGame()">눈을 뜬다 (전체화면 / 사운드 ON)</button>
+</div>
+
+<!-- 엔딩 화면 -->
+<div id="ending-screen">
+  <div class="title-glitch" style="color: #e4e4e7; text-shadow: 0 0 18px rgba(255,255,255,0.6);">생존 탈출</div>
+  <p class="subtitle">
+    마지막 영안실 철문이 굉음을 내며 열리고, 차가운 새벽 안개가 밀려 들어온다.<br>
+    등 뒤의 비명 소리를 뒤로한 채 당신은 폐병원을 빠져나왔다.
+  </p>
+  <button class="btn-primary" onclick="location.reload()">처음부터 다시</button>
+</div>
+
+<!-- 점프스케어 -->
+<div id="jumpscare-layer">
+  <div class="ghost-face">
+    <div class="ghost-eye left"></div>
+    <div class="ghost-eye right"></div>
+    <div class="ghost-mouth"></div>
+  </div>
+</div>
+
+<!-- 상단 HUD -->
+<div id="hud-top">
+  <div class="room-info">
+    <span class="room-stage" id="room-stage">ROOM 1 / 3</span>
+    <span class="room-badge" id="room-title">404호 격리 병실 - 정면</span>
+  </div>
+  <div class="hud-controls">
+    <button class="hud-btn" onclick="toggleFullscreen()" id="fs-btn">⛶ 전체화면</button>
+    <button class="hud-btn" onclick="toggleAudio()" id="audio-btn">🔊 사운드</button>
+    <button class="hud-btn" onclick="showHint()">💡 힌트</button>
+  </div>
+</div>
+
+<!-- 메인 게임 뷰포트 -->
+<div id="game-viewport">
+
+  <!-- ==================== ROOM 1: 404호 격리 병실 ==================== -->
+  <!-- R1-0: 정면 -->
+  <div class="room-scene theme-room1 active" id="r1-0">
+    <div class="wall-texture"></div>
+    <div class="blood-stain" style="left: 12%; top: 52%; width: 170px; height: 110px;"></div>
+    <div class="blood-handprint" style="left: 34%; top: 42%;">🖐️</div>
+    <div class="uv-secret" style="left: 12%; top: 38%; font-size: 1.3rem;">
+      시간은 09:42에 멎었다<br>그녀가 마지막으로 숨을 거둔 시각
+    </div>
+
+    <div class="hotspot" id="r1-clock" onclick="inspectR1Clock()">
+      <div class="clock-hand-h"></div>
+      <div class="clock-hand-m"></div>
+    </div>
+
+    <div class="hotspot heavy-door" id="r1-door" onclick="inspectR1Door()">
+      <div class="door-window">
+        <div class="door-shadow-figure" id="r1-shadow"></div>
+        <div class="door-bars"></div>
+      </div>
+      <div class="door-keypad"><div class="keypad-led" id="r1-led"></div></div>
+      <div class="door-handle"></div>
+    </div>
+
+    <div class="hotspot" id="r1-frame" onclick="inspectR1Frame()">
+      <div class="frame-art">제4병동<br>격리 수칙</div>
+    </div>
+  </div>
+
+  <!-- R1-1: 우측 (책상) -->
+  <div class="room-scene theme-room1" id="r1-1">
+    <div class="wall-texture"></div>
+    <div class="uv-secret" style="left: 40%; top: 22%; font-size: 1.45rem; letter-spacing: 0.14em;">
+      404호 입원일: 04월 15일
+    </div>
+    <div class="hotspot" id="r1-diary" onclick="inspectR1Diary()"></div>
+    <div class="hotspot" id="r1-uv" onclick="pickupUV()"></div>
+    <div id="r1-desk">
+      <div class="hotspot desk-drawer" onclick="inspectR1Drawer(1)">왼쪽 서랍</div>
+      <div class="hotspot desk-drawer" onclick="inspectR1Drawer(2)">오른쪽 서랍</div>
+    </div>
+  </div>
+
+  <!-- R1-2: 좌측 (거울 & 금고 & 침대) -->
+  <div class="room-scene theme-room1" id="r1-2">
+    <div class="wall-texture"></div>
+    <div class="uv-secret" style="right: 18%; top: 24%; font-size: 1.3rem;">
+      뒤돌아보지 마라. 거울 속에 있다.
+    </div>
+    <div class="hotspot" id="r1-mirror" onclick="inspectR1Mirror()">
+      <div class="mirror-crack"></div>
+    </div>
+    <div class="hotspot" id="r1-safe" onclick="inspectR1Safe()">
+      <div class="safe-dial"></div>
+    </div>
+    <div class="hotspot" id="r1-bed" onclick="inspectR1Bed()"></div>
+  </div>
+
+  <!-- ==================== ROOM 2: 지하 수술실 ==================== -->
+  <!-- R2-0: 정면 (수술실 철문) -->
+  <div class="room-scene theme-room2" id="r2-0">
+    <div class="wall-texture"></div>
+    <div class="blood-stain" style="right: 16%; top: 48%; width: 200px; height: 130px;"></div>
+    <div class="uv-secret" style="left: 14%; top: 34%; font-size: 1.3rem;">
+      심박수가 멈추는 순간<br>생체 코드가 드러난다
+    </div>
+
+    <div class="hotspot" id="r2-chart-board" onclick="inspectR2Chart()">
+      <b>[수술 기록지]</b><br><br>
+      집도의: Dr. ████<br>
+      마취제 투여 후<br>
+      환자 심박 급락
+    </div>
+
+    <div class="hotspot heavy-door" id="r2-door" onclick="inspectR2Door()">
+      <div class="door-window"><div class="door-bars"></div></div>
+      <div class="door-keypad"><div class="keypad-led" id="r2-led"></div></div>
+      <div class="door-handle"></div>
+    </div>
+
+    <div class="hotspot" id="r2-monitor" onclick="inspectR2Monitor()">
+      <div style="font-size:0.75rem; color:#ef4444;">ECG MONITOR</div>
+      <div class="ecg-line" id="ecg-text">──/\──/\──</div>
+      <div style="font-size:0.85rem; margin-top:4px;" id="ecg-bpm">BPM: 148</div>
+    </div>
+  </div>
+
+  <!-- R2-1: 우측 (수술대 & 메스 트레이) -->
+  <div class="room-scene theme-room2" id="r2-1">
+    <div class="wall-texture"></div>
+    <div class="blood-stain" style="left: 44%; top: 58%; width: 220px; height: 90px;"></div>
+    <div class="uv-secret" style="left: 38%; top: 20%; font-size: 1.4rem;">
+      배를 갈라 열쇠를 삼켰다
+    </div>
+
+    <div id="r2-lamp"></div>
+    <div class="hotspot" id="r2-table" onclick="inspectR2Table()">
+      <div id="r2-body-sheet"></div>
+    </div>
+    <div class="hotspot" id="r2-tray" onclick="pickupScalpel()">🔪</div>
+  </div>
+
+  <!-- R2-2: 좌측 (약품 캐비닛) -->
+  <div class="room-scene theme-room2" id="r2-2">
+    <div class="wall-texture"></div>
+    <div class="uv-secret" style="right: 22%; top: 28%; font-size: 1.35rem;">
+      극약 보관함 코드: 6613
+    </div>
+    <div class="hotspot" id="r2-cabinet" onclick="inspectR2Cabinet()">
+      <div class="cab-glass">🧪</div>
+      <div class="cab-glass">💉</div>
+      <div class="cab-glass">🦴</div>
+      <div class="cab-glass">📜</div>
+    </div>
+  </div>
+
+  <!-- ==================== ROOM 3: 영안실 복도 ==================== -->
+  <!-- R3-0: 정면 (최종 탈출구) -->
+  <div class="room-scene theme-room3" id="r3-0">
+    <div class="wall-texture"></div>
+    <div class="blood-handprint" style="right: 26%; top: 45%;">🖐️</div>
+    <div class="blood-handprint" style="left: 24%; top: 52%;">🖐️</div>
+    <div class="uv-secret" style="left: 13%; top: 30%; font-size: 1.3rem;">
+      산 자는 나가지 못한다<br>망자의 번호를 바쳐라
+    </div>
+
+    <div class="hotspot heavy-door" id="r3-door" onclick="inspectR3Door()">
+      <div class="door-window"><div class="door-bars"></div></div>
+      <div class="door-keypad"><div class="keypad-led" id="r3-led"></div></div>
+      <div class="door-handle"></div>
+    </div>
+  </div>
+
+  <!-- R3-1: 우측 (시체 안치 냉동고) -->
+  <div class="room-scene theme-room3" id="r3-1">
+    <div class="wall-texture"></div>
+    <div class="uv-secret" style="left: 36%; top: 14%; font-size: 1.35rem;">
+      4번 냉동고 안에서 두드리는 소리가 난다
+    </div>
+    <div id="r3-morgue-grid">
+      <div class="hotspot morgue-drawer" onclick="inspectMorgue(1)"><span>NO.01</span><div class="morgue-handle"></div></div>
+      <div class="hotspot morgue-drawer" onclick="inspectMorgue(2)"><span>NO.02</span><div class="morgue-handle"></div></div>
+      <div class="hotspot morgue-drawer" onclick="inspectMorgue(3)"><span>NO.03</span><div class="morgue-handle"></div></div>
+      <div class="hotspot morgue-drawer" onclick="inspectMorgue(4)"><span>NO.04</span><div class="morgue-handle"></div></div>
+      <div class="hotspot morgue-drawer" onclick="inspectMorgue(5)"><span>NO.05</span><div class="morgue-handle"></div></div>
+      <div class="hotspot morgue-drawer" onclick="inspectMorgue(6)"><span>NO.06</span><div class="morgue-handle"></div></div>
+    </div>
+  </div>
+
+  <!-- R3-2: 좌측 (제단과 거꾸로 된 십자가) -->
+  <div class="room-scene theme-room3" id="r3-2">
+    <div class="wall-texture"></div>
+    <div class="uv-secret" style="right: 18%; top: 24%; font-size: 1.4rem;">
+      최후의 심판: 1304
+    </div>
+    <div class="hotspot" id="r3-cross" onclick="inspectR3Cross()">✝</div>
+    <div class="hotspot" id="r3-altar" onclick="inspectR3Altar()">
+      <div class="candle-box">🕯️</div>
+      <div class="candle-box">💀</div>
+      <div class="candle-box">🕯️</div>
+    </div>
+  </div>
+
+  <!-- 어둠 손전등 오버레이 -->
+  <div id="darkness-overlay"></div>
+
+  <!-- 좌우 화면 전환 버튼 -->
+  <button class="nav-arrow" id="nav-left" onclick="changeView(-1)">◀</button>
+  <button class="nav-arrow" id="nav-right" onclick="changeView(1)">▶</button>
+</div>
+
+<!-- 하단 인터페이스 -->
+<div id="bottom-panel">
+  <div id="dialogue-box">
+    <div id="dialogue-text">차가운 병원 바닥에서 깨어났다. 어둠 속에서 누군가의 거친 숨소리가 들린다...</div>
+  </div>
+  <div id="inventory-bar">
+    <span class="inv-label">소지품:</span>
+    <div id="inventory-slots" style="display:flex; gap:10px;"></div>
+  </div>
+</div>
+
+<!-- 모달 창 -->
+<div id="modal-backdrop" onclick="closeModalOnBg(event)">
+  <div class="modal-card" id="modal-content"></div>
+</div>
+
+<script>
+  // === 게임 상태 (방 3개 구조) ===
+  const state = {
+    room: 1, // 1: 격리병실, 2: 지하수술실, 3: 영안실
+    view: 0, // 0: 정면, 1: 우측, 2: 좌측
+    roomNames: {
+      1: ['404호 격리 병실 - 정면 (철문)', '404호 격리 병실 - 우측 (진료 책상)', '404호 격리 병실 - 좌측 (거울과 금고)'],
+      2: ['지하 수술실 - 정면 (격벽 문)', '지하 수술실 - 우측 (해부 수술대)', '지하 수술실 - 좌측 (약품 캐비닛)'],
+      3: ['영안실 복도 - 정면 (최종 탈출구)', '영안실 복도 - 우측 (시체 냉동고)', '영안실 복도 - 좌측 (붉은 제단)']
+    },
+    inventory: [],
+    selectedItem: null,
+    uvActive: false,
+    flags: {
+      // Room 1
+      gotUV: false,
+      frameMoved: false,
+      drawer1Opened: false,
+      mirrorScared: false,
+      safeUnlocked: false,
+      gotCrowbar: false,
+      r1ShadowSeen: false,
+      // Room 2
+      gotScalpel: false,
+      bodyCut: false,
+      gotCabKey: false,
+      cabOpened: false,
+      ecgChecked: false,
+      // Room 3
+      morgue4Opened: false,
+      gotTalisman: false,
+      altarActivated: false
+    },
+    keypadTarget: null,
+    keypadInput: ''
+  };
+
+  // === 공포 사운드 엔진 (Web Audio API) ===
+  let audioCtx = null;
+  let audioEnabled = true;
+  let droneOsc = null;
+  let ambientTimer = null;
+
+  function initAudio() {
+    if (audioCtx) return;
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AudioContext();
+    startAmbientHorror();
+  }
+
+  function startAmbientHorror() {
+    if (!audioCtx || droneOsc) return;
+    droneOsc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    const filter = audioCtx.createBiquadFilter();
+
+    droneOsc.type = 'sawtooth';
+    droneOsc.frequency.value = 42;
+    filter.type = 'lowpass';
+    filter.frequency.value = 95;
+    gain.gain.value = 0.1;
+
+    droneOsc.connect(filter);
+    filter.connect(gain);
+    gain.connect(audioCtx.destination);
+    droneOsc.start();
+
+    // 랜덤 공포 효과음 (심장박동, 긁는 소리, 발소리)
+    ambientTimer = setInterval(() => {
+      if (!audioEnabled || !audioCtx || audioCtx.state !== 'running') return;
+      const r = Math.random();
+      if (r < 0.35) {
+        // 심장 박동 두근-두근
+        playTone(58, 'sine', 0.14, 0.25);
+        setTimeout(() => playTone(52, 'sine', 0.18, 0.2), 180);
+      } else if (r < 0.6) {
+        // 기괴한 금속 긁는 소리
+        playTone(1450, 'sawtooth', 0.28, 0.04);
+      }
+    }, 5500);
+  }
+
+  function toggleAudio() {
+    audioEnabled = !audioEnabled;
+    const btn = document.getElementById('audio-btn');
+    if (audioEnabled) {
+      btn.textContent = '🔊 사운드';
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    } else {
+      btn.textContent = '🔇 음소거';
+      if (audioCtx && audioCtx.state === 'running') audioCtx.suspend();
+    }
+  }
+
+  function playTone(freq, type, duration, vol = 0.15) {
+    if (!audioCtx || !audioEnabled) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  }
+
+  function playBeep() { playTone(880, 'sine', 0.08, 0.1); }
+  function playError() {
+    playTone(130, 'sawtooth', 0.25, 0.22);
+    setTimeout(() => playTone(98, 'sawtooth', 0.35, 0.22), 140);
+  }
+  function playSuccess() {
+    playTone(440, 'triangle', 0.15, 0.18);
+    setTimeout(() => playTone(554.37, 'triangle', 0.15, 0.18), 120);
+    setTimeout(() => playTone(659.25, 'triangle', 0.35, 0.2), 240);
+  }
+  function playJumpscareSound() {
+    if (!audioCtx || !audioEnabled) return;
+    playTone(85, 'sawtooth', 0.85, 0.55);
+    playTone(680, 'square', 0.65, 0.4);
+    playTone(1320, 'sawtooth', 0.55, 0.35);
+  }
+
+  // === 공포 시각 효과 (점프스케어, 화면 흔들림, 정전 깜빡임) ===
+  function triggerJumpscare(flashRed = true) {
+    const layer = document.getElementById('jumpscare-layer');
+    layer.style.display = 'flex';
+    document.body.classList.add('screen-shake');
+    if (flashRed) {
+      const bf = document.getElementById('blood-flash');
+      bf.style.opacity = '1';
+      setTimeout(() => { bf.style.opacity = '0'; }, 350);
+    }
+    playJumpscareSound();
+    setTimeout(() => {
+      layer.style.display = 'none';
+      document.body.classList.remove('screen-shake');
+    }, 680);
+  }
+
+  function triggerPowerFlicker() {
+    document.body.classList.add('power-outage');
+    playTone(70, 'sawtooth', 0.2, 0.25);
+    setTimeout(() => document.body.classList.remove('power-outage'), 180);
+    setTimeout(() => document.body.classList.add('power-outage'), 320);
+    setTimeout(() => document.body.classList.remove('power-outage'), 520);
+  }
+
+  // === 게임 시작 & 전체화면 & 손전등 추적 ===
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+  document.addEventListener('fullscreenchange', () => {
+    const btn = document.getElementById('fs-btn');
+    if (btn) btn.textContent = document.fullscreenElement ? '🗗 창모드' : '⛶ 전체화면';
+  });
+
+  function startGame() {
+    initAudio();
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    }
+    document.getElementById('start-screen').style.display = 'none';
+    playTone(160, 'sine', 0.5, 0.15);
+  }
+
+  const viewport = document.getElementById('game-viewport');
+  const overlay = document.getElementById('darkness-overlay');
+
+  function updateFlashlight(clientX, clientY) {
+    const rect = viewport.getBoundingClientRect();
+    overlay.style.setProperty('--mx', (clientX - rect.left) + 'px');
+    overlay.style.setProperty('--my', (clientY - rect.top) + 'px');
+  }
+  viewport.addEventListener('mousemove', (e) => updateFlashlight(e.clientX, e.clientY));
+  viewport.addEventListener('touchmove', (e) => {
+    if (e.touches.length > 0) updateFlashlight(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+
+  // === 씬 & 방 전환 ===
+  function updateSceneDisplay() {
+    document.querySelectorAll('.room-scene').forEach(el => el.classList.remove('active'));
+    const activeEl = document.getElementById(`r${state.room}-${state.view}`);
+    if (activeEl) activeEl.classList.add('active');
+
+    document.getElementById('room-stage').textContent = `ROOM ${state.room} / 3`;
+    document.getElementById('room-title').textContent = state.roomNames[state.room][state.view];
+  }
+
+  function changeView(dir) {
+    playTone(150, 'sine', 0.06, 0.06);
+    state.view = (state.view + dir + 3) % 3;
+    updateSceneDisplay();
+
+    // 방 1 정면으로 돌아올 때 철문 창문 뒤 검은 그림자 연출
+    if (state.room === 1 && state.view === 0 && state.flags.gotUV && !state.flags.r1ShadowSeen) {
+      state.flags.r1ShadowSeen = true;
+      const sh = document.getElementById('r1-shadow');
+      sh.style.opacity = '0.95';
+      playTone(95, 'sawtooth', 0.4, 0.25);
+      say('철문 철창 너머로 누군가 당신을 노려보다가 어둠 속으로 사라졌다...!');
+      setTimeout(() => { sh.style.opacity = '0'; }, 1400);
+    }
+  }
+
+  function enterRoom(roomNum) {
+    triggerPowerFlicker();
+    state.room = roomNum;
+    state.view = 0;
+    state.selectedItem = null;
+    renderInventory();
+    updateSceneDisplay();
+  }
+
+  // === 인벤토리 & 메시지 ===
+  function say(text) {
+    document.getElementById('dialogue-text').innerHTML = text;
+  }
+
+  function addItem(id, name, icon) {
+    if (state.inventory.some(i => i.id === id)) return;
+    state.inventory.push({ id, name, icon });
+    playSuccess();
+    renderInventory();
+  }
+
+  function renderInventory() {
+    const container = document.getElementById('inventory-slots');
+    container.innerHTML = '';
+    state.inventory.forEach(item => {
+      const div = document.createElement('div');
+      const isUvOn = (item.id === 'uv' && state.uvActive);
+      const isSelected = (state.selectedItem === item.id);
+      div.className = 'inv-slot' + (isUvOn ? ' uv-on' : (isSelected ? ' selected' : ''));
+      div.innerHTML = `<span>${item.icon}</span><span>${item.name}</span>`;
+      div.onclick = () => selectItem(item.id);
+      container.appendChild(div);
+    });
+  }
+
+  function selectItem(id) {
+    playBeep();
+    if (id === 'uv') {
+      state.uvActive = !state.uvActive;
+      document.body.classList.toggle('uv-mode', state.uvActive);
+      say(state.uvActive
+        ? 'UV 라이트를 켰다. 보랏빛 자외선이 벽면의 혈흔 글씨를 드러낸다.'
+        : 'UV 라이트를 끄고 일반 손전등으로 돌아왔다.');
+      renderInventory();
+      return;
+    }
+    state.selectedItem = state.selectedItem === id ? null : id;
+    renderInventory();
+  }
+
+  // ==================== ROOM 1 상호작용 ====================
+  function inspectR1Clock() {
+    playBeep();
+    say('유리가 산산조각 난 벽시계. 시침은 <b>9</b>, 분침은 <b>42</b>에 멈춰 있다. (09:42)');
+  }
+
+  function inspectR1Frame() {
+    if (!state.flags.frameMoved) {
+      state.flags.frameMoved = true;
+      document.getElementById('r1-frame').style.transform = 'rotate(3deg)';
+      addItem('brass_key', '녹슨 황동 열쇠', '🗝️');
+      say('액자를 젖히자 뒤편에서 <b>녹슨 황동 열쇠</b>가 떨어졌다.');
+    } else {
+      say('액자 뒷면에 <i>"자외선 아래에서만 죽은 자의 말이 보인다"</i>라고 긁혀 있다.');
+    }
+  }
+
+  function pickupUV() {
+    if (state.flags.gotUV) return;
+    state.flags.gotUV = true;
+    document.getElementById('r1-uv').style.display = 'none';
+    addItem('uv', 'UV 라이트 (ON/OFF)', '🔦');
+    say('책상 위에서 특수 <b>UV 라이트</b>를 손에 넣었다. 소지품에서 클릭해 켜고 끌 수 있다.');
+  }
+
+  function inspectR1Diary() {
+    playTone(260, 'sine', 0.1, 0.1);
+    openTextModal('당직 의사의 피 묻은 일기', `
+      <b>10월 14일</b><br>
+      404호 환자가 밤마다 손톱이 빠지도록 벽을 긁는다. 그의 <b>입원 날짜</b>를 벽면 금고 비밀번호로 설정했다.<br><br>
+      <b>10월 16일</b><br>
+      시계가 <b>9시 42분</b>에 멈춘 직후 지하 수술실로 통하는 철문이 잠겼다. 절대 깨진 거울을 들여다보지 마라.
+    `);
+  }
+
+  function inspectR1Drawer(num) {
+    if (num === 1) {
+      if (state.flags.drawer1Opened) {
+        say('이미 열어본 서랍이다.');
+        return;
+      }
+      if (state.selectedItem === 'brass_key') {
+        state.flags.drawer1Opened = true;
+        state.selectedItem = null;
+        addItem('battery', '고출력 배터리', '🔋');
+        document.body.classList.add('battery-boost');
+        say('황동 열쇠로 서랍을 열었다! <b>고출력 배터리</b>를 장착해 손전등 빛이 훨씬 강해졌다.');
+      } else {
+        playError();
+        say('잠겨 있다. 소지품에서 <b>녹슨 황동 열쇠</b>를 선택한 뒤 다시 눌러보자.');
+      }
+    } else {
+      playBeep();
+      say('서랍 안에는 잘린 머리카락 뭉치와 낡은 진료 차트만 들어 있다.');
+    }
+  }
+
+  function inspectR1Mirror() {
+    if (!state.flags.mirrorScared) {
+      state.flags.mirrorScared = true;
+      triggerJumpscare();
+      say('깨진 거울 속에서 피눈물을 흘리는 여자가 튀어나왔다!! 심장이 찢어질 것 같다.');
+    } else {
+      say('다시는 거울을 보고 싶지 않다.');
+    }
+  }
+
+  function inspectR1Bed() {
+    playBeep();
+    say('검붉게 젖은 침대 시트. 누군가 끌려간 손톱 자국이 선명하다.');
+  }
+
+  function inspectR1Safe() {
+    if (state.flags.safeUnlocked) {
+      say('이미 열린 벽면 금고다.');
+      return;
+    }
+    openKeypad('r1_safe', '404호 금고 비밀번호 (4자리)');
+  }
+
+  function inspectR1Door() {
+    openKeypad('r1_door', '지하 수술실 연결 철문 (4자리)');
+  }
+
+  // ==================== ROOM 2 상호작용 (지하 수술실) ====================
+  function inspectR2Chart() {
+    playBeep();
+    say('수술 기록지: <i>"환자가 열쇠를 삼킨 채 사망했다. 배를 절개해 회수해야 한다."</i>');
+  }
+
+  function inspectR2Monitor() {
+    state.flags.ecgChecked = true;
+    playTone(1200, 'sine', 0.4, 0.15);
+    document.getElementById('ecg-text').textContent = '────────────';
+    document.getElementById('ecg-bpm').textContent = 'CODE: 0000 -> 6613';
+    say('갑자기 심전도 모니터가 삐- 소리를 내며 일직선으로 멈췄다! 화면에 숫자 <b>6613</b>이 깜빡인다.');
+  }
+
+  function pickupScalpel() {
+    if (state.flags.gotScalpel) return;
+    state.flags.gotScalpel = true;
+    document.getElementById('r2-tray').textContent = '🩸';
+    addItem('scalpel', '피 묻은 수술용 메스', '🔪');
+    say('트레이 위에서 날카로운 <b>수술용 메스</b>를 집어 들었다.');
+  }
+
+  function inspectR2Table() {
+    if (state.flags.bodyCut) {
+      say('흰 천 아래는 끔찍하게 훼손되어 있다. 다시 보고 싶지 않다.');
+      return;
+    }
+    if (state.selectedItem === 'scalpel') {
+      state.flags.bodyCut = true;
+      state.flags.gotCabKey = true;
+      state.selectedItem = null;
+      triggerJumpscare();
+      addItem('cab_key', '차갑고 미끈거리는 열쇠', '🔑');
+      say('메스로 천 아래 시신의 복부를 가르자 사체가 경련을 일으켰다!! 뱃속에서 <b>캐비닛 열쇠</b>를 꺼냈다.');
+    } else {
+      playError();
+      say('흰 천 아래 부풀어 오른 시신이 놓여 있다. 배 쪽에서 금속 소리가 난다. <b>메스</b>가 필요하다.');
+    }
+  }
+
+  function inspectR2Cabinet() {
+    if (state.flags.cabOpened) {
+      say('이미 열어본 약품 캐비닛이다.');
+      return;
+    }
+    if (state.selectedItem === 'cab_key') {
+      state.flags.cabOpened = true;
+      state.selectedItem = null;
+      addItem('acid', '강산성 용액 병', '🧪');
+      say('캐비닛을 열어 <b>강산성 용액 병</b>을 획득했다. 녹슨 자물쇠를 녹일 수 있을 것 같다.');
+    } else {
+      playError();
+      say('약품 캐비닛이 단단히 잠겨 있다. 열쇠가 필요하다.');
+    }
+  }
+
+  function inspectR2Door() {
+    openKeypad('r2_door', '영안실 격벽 보안 장치 (4자리)');
+  }
+
+  // ==================== ROOM 3 상호작용 (영안실 복도) ====================
+  function inspectMorgue(num) {
+    if (num === 4) {
+      if (state.flags.morgue4Opened) {
+        say('4번 냉동고 문이 열려 있다. 안은 텅 비어 있다... 시체가 어디로 갔지?');
+        return;
+      }
+      state.flags.morgue4Opened = true;
+      state.flags.gotTalisman = true;
+      triggerJumpscare();
+      addItem('talisman', '피로 쓴 봉인 부적', '📜');
+      say('4번 냉동고를 당기자 안에서 창백한 손이 튀어나왔다!! 손아귀에서 <b>봉인 부적</b>을 낚아챘다.');
+    } else {
+      playTone(120, 'sine', 0.15, 0.12);
+      say(`${num}번 안치 냉동고다. 안쪽에서 차가운 냉기만 새어 나온다.`);
+    }
+  }
+
+  function inspectR3Cross() {
+    playTone(90, 'sawtooth', 0.3, 0.18);
+    say('벽에 거꾸로 매달린 붉은 십자가. 아래 제단에서 기괴한 기운이 뿜어져 나온다.');
+  }
+
+  function inspectR3Altar() {
+    if (state.flags.altarActivated) {
+      say('제단의 촛불이 보랏빛으로 타오르고 있다.');
+      return;
+    }
+    if (state.selectedItem === 'talisman') {
+      state.flags.altarActivated = true;
+      state.selectedItem = null;
+      triggerPowerFlicker();
+      playSuccess();
+      say('제단 위에 <b>봉인 부적</b>을 올려놓자 저주가 풀리며 최종 탈출구의 빗장이 열리는 소리가 들렸다!');
+    } else {
+      playError();
+      say('해골과 검은 촛불이 놓인 제단이다. 부적 같은 매개체를 올려놓아야 할 것 같다.');
+    }
+  }
+
+  function inspectR3Door() {
+    openKeypad('r3_door', '폐병원 최종 탈출구 (4자리)');
+  }
+
+  // ==================== 키패드 & 모달 로직 ====================
+  function openTextModal(title, htmlBody) {
+    const modal = document.getElementById('modal-content');
+    modal.innerHTML = `
+      <div class="modal-title">${title}</div>
+      <div class="diary-content">${htmlBody}</div>
+      <button class="btn-primary" style="padding:10px 24px; font-size:0.95rem;" onclick="closeModal()">닫기</button>
+    `;
+    document.getElementById('modal-backdrop').style.display = 'flex';
+  }
+
+  function openKeypad(target, title) {
+    state.keypadTarget = target;
+    state.keypadInput = '';
+    const modal = document.getElementById('modal-content');
+    modal.innerHTML = `
+      <div class="modal-title">${title}</div>
+      <div class="keypad-display" id="kp-display">----</div>
+      <div class="keypad-grid">
+        ${[1,2,3,4,5,6,7,8,9].map(n => `<button class="key-btn" onclick="pressKey('${n}')">${n}</button>`).join('')}
+        <button class="key-btn" style="color:#f87171;" onclick="clearKey()">C</button>
+        <button class="key-btn" onclick="pressKey('0')">0</button>
+        <button class="key-btn" style="color:#4ade80;" onclick="submitKey()">OK</button>
+      </div>
+      <button class="hud-btn" onclick="closeModal()">닫기</button>
+    `;
+    document.getElementById('modal-backdrop').style.display = 'flex';
+  }
+
+  function pressKey(d) {
+    if (state.keypadInput.length >= 4) return;
+    playBeep();
+    state.keypadInput += d;
+    const disp = document.getElementById('kp-display');
+    if (disp) disp.textContent = state.keypadInput.padEnd(4, '-');
+  }
+
+  function clearKey() {
+    playBeep();
+    state.keypadInput = '';
+    const disp = document.getElementById('kp-display');
+    if (disp) disp.textContent = '----';
+  }
+
+  function submitKey() {
+    const code = state.keypadInput;
+    const target = state.keypadTarget;
+
+    if (target === 'r1_safe') {
+      if (code === '0415') {
+        state.flags.safeUnlocked = true;
+        state.flags.gotCrowbar = true;
+        closeModal();
+        addItem('crowbar', '쇠지렛대 (빠루)', '🔧');
+        say('금고가 열리며 묵직한 <b>쇠지렛대</b>를 얻었다! 이제 404호 철문을 비틀어 열 수 있다.');
+      } else {
+        playError(); clearKey();
+        say('틀렸다. UV 라이트로 우측 방 벽면의 <b>입원일</b>을 확인하자.');
+      }
+    } else if (target === 'r1_door') {
+      if (code === '0942') {
+        if (!state.flags.gotCrowbar) {
+          closeModal(); playError();
+          say('잠금은 풀렸지만 문이 녹슬어 열리지 않는다. 금고에서 <b>쇠지렛대</b>를 찾아야 한다!');
+          return;
+        }
+        document.getElementById('r1-led').classList.add('unlocked');
+        playSuccess(); closeModal();
+        say('쇠지렛대로 철문을 비틀어 열었다! 어두운 계단을 내려가 <b>[두 번째 방: 지하 수술실]</b>에 진입했다.');
+        enterRoom(2);
+      } else {
+        playError(); clearKey();
+        say('오류음! 정면 벽시계가 멈춘 시간(09:42)을 입력하자.');
+      }
+    } else if (target === 'r2_door') {
+      if (code === '6613') {
+        if (!state.flags.cabOpened) {
+          closeModal(); playError();
+          say('철문 자물쇠가 부식되어 굳어 있다. 약품 캐비닛에서 <b>강산성 용액</b>을 찾아 녹여야 한다!');
+          return;
+        }
+        document.getElementById('r2-led').classList.add('unlocked');
+        playSuccess(); closeModal();
+        say('강산성 용액으로 자물쇠를 녹이고 문을 열었다! <b>[세 번째 방: 영안실 복도]</b>에 들어섰다.');
+        enterRoom(3);
+      } else {
+        playError(); clearKey();
+        say('오류음! 심전도 모니터나 UV 라이트로 수술실의 코드를 찾아보자.');
+      }
+    } else if (target === 'r3_door') {
+      if (code === '1304') {
+        if (!state.flags.altarActivated) {
+          closeModal(); playError();
+          say('보이지 않는 원혼의 힘이 문을 붙잡고 있다! 냉동고에서 부적을 찾아 <b>제단</b>의 봉인을 풀어야 한다!');
+          return;
+        }
+        document.getElementById('r3-led').classList.add('unlocked');
+        playSuccess(); closeModal();
+        setTimeout(() => {
+          document.getElementById('ending-screen').style.display = 'flex';
+        }, 500);
+      } else {
+        playError(); clearKey();
+        say('오류음! UV 라이트를 켜고 좌측 제단 벽면을 비춰보자.');
+      }
+    }
+  }
+
+  function closeModal() { document.getElementById('modal-backdrop').style.display = 'none'; }
+  function closeModalOnBg(e) { if (e.target.id === 'modal-backdrop') closeModal(); }
+
+  // === 방별 단계적 힌트 ===
+  function showHint() {
+    playBeep();
+    if (state.room === 1) {
+      if (!state.flags.gotUV) say('💡 [방 1] 우측 책상 위의 보라색 UV 라이트를 줍고, 정면 액자 뒤 열쇠로 왼쪽 서랍을 여세요.');
+      else if (!state.flags.gotCrowbar) say('💡 [방 1] UV 라이트를 켜고 우측 벽을 비춰 입원일(0415)을 확인한 뒤, 좌측 금고에 입력하세요.');
+      else say('💡 [방 1] 쇠지렛대를 얻었습니다! 정면 벽시계의 시간(0942)을 철문에 입력하세요.');
+    } else if (state.room === 2) {
+      if (!state.flags.gotScalpel) say('💡 [방 2] 우측 수술대 옆 트레이에서 메스를 주워 시신을 조사하세요.');
+      else if (!state.flags.cabOpened) say('💡 [방 2] 시신에서 얻은 열쇠로 좌측 약품 캐비닛을 열어 강산성 용액을 얻으세요.');
+      else say('💡 [방 2] 강산성 용액을 얻었습니다! 정면 심전도 모니터의 코드(6613)를 철문에 입력하세요.');
+    } else if (state.room === 3) {
+      if (!state.flags.gotTalisman) say('💡 [방 3] 우측 시체 냉동고 중 4번(NO.04) 문을 열어 부적을 획득하세요.');
+      else if (!state.flags.altarActivated) say('💡 [방 3] 소지품에서 부적을 선택한 뒤, 좌측 제단을 클릭해 봉인을 해제하세요.');
+      else say('💡 [방 3] UV 라이트로 좌측 제단 벽면의 코드(1304)를 확인해 정면 최종 탈출구에 입력하세요!');
+    }
+  }
+</script>
+</body>
+</html>
