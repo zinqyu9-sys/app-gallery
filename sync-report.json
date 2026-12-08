@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T05:24:45.594Z",
+  "updatedAt": "2026-12-08T05:25:54.118Z",
   "skipped": [
     {
       "sourceName": "30505김수연 - 30505 ID.html",
@@ -35,6 +35,13 @@
       "reason": "새 버전으로 교체됨 (옛 파일)",
       "studentNo": "30610",
       "name": "서다혜"
+    },
+    {
+      "sourceName": "30610서채원 - 서다혜.html",
+      "driveId": "1oalCMIHOBc0sOqAjpgeCRE7apbLyTNe9",
+      "reason": "같은 파일을 두 번 올림 (한 번만 게시)",
+      "studentNo": "30610",
+      "name": "서채원"
     }
   ]
 }
