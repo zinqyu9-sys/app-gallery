@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T05:21:04.755Z",
+  "updatedAt": "2026-12-08T05:24:12.297Z",
   "games": [
     {
       "id": "21214",
@@ -585,6 +585,36 @@
       "size": 667910,
       "addedAt": "2026-12-07T01:26:05.053Z",
       "updatedAt": "2026-12-07T01:26:05.053Z"
+    },
+    {
+      "id": "30610-2",
+      "studentNo": "30610",
+      "name": "서다혜",
+      "title": "남부대공 꼬시기",
+      "description": "",
+      "category": "계산·도구",
+      "file": "30610-2.html",
+      "driveId": "1Cm-KB77udgeAe-1bgXjpgRc5K-JDK4_G",
+      "sourceName": "30610 서다혜 - 서다혜.html",
+      "hash": "2131fc5021b556c0",
+      "size": 940664,
+      "addedAt": "2026-12-08T05:24:12.297Z",
+      "updatedAt": "2026-12-08T05:24:12.297Z"
+    },
+    {
+      "id": "30610-3",
+      "studentNo": "30610",
+      "name": "서다혜",
+      "title": "남부대공 꼬시기 - 병맛 로판 비주얼 노벨",
+      "description": "남부대공 꼬시기",
+      "category": "계산·도구",
+      "file": "30610-3.html",
+      "driveId": "1lI6ZonNUBUh1muzrsintOxI6yHIaKR-r",
+      "sourceName": "30610서다혜.html",
+      "hash": "8fb35ddbfd9e18fd",
+      "size": 52227,
+      "addedAt": "2026-12-08T05:24:12.297Z",
+      "updatedAt": "2026-12-08T05:24:12.297Z"
     },
     {
       "id": "30611",
@@ -1247,11 +1277,5 @@
       "updatedAt": "2026-12-02T04:56:51.918Z"
     }
   ],
-  "rejected": [
-    {
-      "who": "남부대공_꼬시기_미니게임.html",
-      "reason": "파일명에서 학번을 찾지 못함",
-      "fix": "파일 이름을 내 학번과 이름으로 저장해서 다시 올려 주세요. 예) 21214홍길동.html"
-    }
-  ]
+  "rejected": []
 }
