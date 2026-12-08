@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30608-2">(function(){try{var P="app:30608-2:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f1e9">
+<title>나만의 공간 — My Little Room</title>
+<style>
+:root{--bg:#f5f1e9;--paper:#fffdf8;--ink:#292a30;--muted:#85838a;--line:#e9e3d9;--accent:#6e7f69;--accent2:#d9a58f;--shadow:0 12px 34px rgba(58,48,36,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-rounded,"Noto Sans KR",system-ui,-apple-system,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+.topbar{height:72px;padding:0 clamp(16px,4vw,54px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(255,253,248,.82);position:sticky;top:0;z-index:20;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.5px}.brandmark{width:36px;height:36px;border-radius:12px;background:#dfe6d8;display:grid;place-items:center;font-size:20px}.brand small{display:block;font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:700;margin-top:1px}
+.top-actions{display:flex;gap:8px}.btn{padding:10px 15px;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:700;color:var(--ink);transition:.18s}.btn:hover{transform:translateY(-1px);box-shadow:0 5px 15px #51452b12}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn.soft{background:#edf0e8;border-color:#edf0e8;color:#53634e}.btn.danger{color:#b65f54}
+main{max-width:1450px;margin:auto;padding:28px clamp(14px,3vw,42px) 48px}
+.intro{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:4px 0 22px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--accent);text-transform:uppercase}.intro h1{font-size:clamp(25px,3vw,37px);letter-spacing:-1.5px;margin:7px 0 6px}.intro p{margin:0;color:var(--muted);font-size:14px}.save-status{font-size:12px;color:var(--muted);white-space:nowrap}
+.workspace{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.sidebar{padding:18px;display:flex;flex-direction:column;gap:20px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}.section-head h3{font-size:13px;margin:0;letter-spacing:-.2px}.section-head span{font-size:11px;color:var(--muted)}
+.category{font-size:10px;letter-spacing:1.5px;color:#a09a90;font-weight:850;margin:3px 0 9px}
+.item-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.item{border:1px solid var(--line);border-radius:13px;background:#fff;padding:9px 4px 8px;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:.16s;color:var(--ink)}
+.item:hover{border-color:#aab6a3;background:#f7f8f3;transform:translateY(-2px)}.item .emoji{font-size:27px;line-height:1}.item small{font-size:10px;color:#777;font-weight:700}
+.theme-list{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.swatch{height:38px;border-radius:11px;border:2px solid transparent;position:relative}.swatch.active{border-color:#454740;outline:2px solid white}.swatch span{position:absolute;inset:0;border-radius:8px}
+.control{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}.control label{font-size:11px;color:var(--muted);font-weight:750}.control select,.control input[type=text]{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px;color:var(--ink);outline:none;width:100%}
+.workspace-main{min-width:0}.toolbar{padding:12px 15px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.tool-left,.tool-right{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.tool-label{font-size:11px;color:var(--muted);font-weight:700;margin-right:3px}.mini{width:34px;height:34px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px}.mini:hover,.mini.active{background:#edf0e8;border-color:#c4cebd}.room-wrap{padding:clamp(12px,2vw,24px);background:#f1eee7;border-radius:0 0 20px 20px}
+.room-stage{width:100%;aspect-ratio:1.42;max-height:690px;min-height:340px;position:relative;overflow:hidden;border-radius:13px;background:#f8f3e9;box-shadow:inset 0 0 0 1px #ded6c9;touch-action:pan-y}
+.room-stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#cfc7b833 1px,transparent 1px),linear-gradient(90deg,#cfc7b833 1px,transparent 1px);background-size:5% 5%;opacity:.45;pointer-events:none}
+.floor{position:absolute;inset:0;background:var(--floor,#f8f3e9);transition:background .2s}
+.wall{position:absolute;left:0;right:0;top:0;height:13%;background:var(--wall,#e8e0d4);border-bottom:5px solid #d4cabb}
+.wall:after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:4px;background:#c9bead}
+.window{position:absolute;left:10%;top:2.2%;width:24%;height:9%;background:#d7e7e9;border:5px solid #fffaf1;border-radius:5px;box-shadow:0 0 0 1px #c9c4b9;overflow:hidden}
+.window:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;background:#fffaf1}.window:after{content:"";position:absolute;top:50%;left:0;right:0;height:3px;background:#fffaf1}
+.rug{position:absolute;left:32%;top:39%;width:38%;height:40%;border-radius:50%;background:#dfcbb7;opacity:.58;border:2px dashed #c4aa92;pointer-events:none}
+.room-label{position:absolute;right:13px;top:15%;font-size:10px;letter-spacing:2px;color:#aaa295;font-weight:800;pointer-events:none}
+.furniture{position:absolute;display:grid;place-items:center;cursor:grab;user-select:none;touch-action:none;transform:translate(-50%,-50%);border:2px solid transparent;border-radius:10px;filter:drop-shadow(0 4px 3px #4b40301a);transition:box-shadow .12s}
+.furniture:active{cursor:grabbing}.furniture.selected{border:2px dashed var(--accent);filter:drop-shadow(0 5px 4px #4b40302a)}
+.furniture .glyph{font-size:clamp(26px,4vw,49px);line-height:1;pointer-events:none}.furniture .tag{position:absolute;bottom:-18px;white-space:nowrap;font-size:9px;color:#777;background:#fffdf0d9;border-radius:5px;padding:2px 5px;opacity:0;pointer-events:none}.furniture.selected .tag{opacity:1}
+.empty-hint{position:absolute;left:50%;top:57%;transform:translate(-50%,-50%);text-align:center;color:#9a9286;width:80%;pointer-events:none}.empty-hint b{display:block;font-size:14px;color:#77756e;margin-bottom:5px}.empty-hint span{font-size:11px}
+.stage-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:12px;color:#89857c;font-size:11px}.key{display:inline-block;background:#fff;border:1px solid var(--line);padding:2px 6px;border-radius:5px;color:#777}
+.inspector{margin-top:15px;padding:15px 17px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.inspector-title{font-size:12px;font-weight:800}.inspector-sub{font-size:11px;color:var(--muted);margin-top:3px}.inspector-actions{display:flex;gap:7px;flex-wrap:wrap}.inspector .btn{padding:8px 11px;font-size:12px}
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.info-card{padding:16px 18px}.info-card h3{font-size:13px;margin:0 0 7px}.info-card p{font-size:11px;line-height:1.65;color:var(--muted);margin:0}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#30352f;color:white;padding:11px 17px;border-radius:12px;font-size:12px;z-index:50;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-back{position:fixed;inset:0;background:#26251f77;display:none;place-items:center;padding:18px;z-index:60}.modal-back.open{display:grid}.modal{background:var(--paper);border-radius:20px;padding:23px;max-width:390px;width:100%;box-shadow:0 20px 70px #0003}.modal h2{font-size:19px;margin:0 0 7px}.modal p{font-size:12px;line-height:1.6;color:var(--muted)}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:15px}.sidebar .furn-section{grid-column:1/-1}.bottom-grid{grid-template-columns:1fr}}
+@media(max-width:540px){.topbar{height:62px}.top-actions .btn{padding:8px 10px;font-size:11px}.intro{align-items:start;flex-direction:column}.sidebar{grid-template-columns:1fr}.sidebar .furn-section{grid-column:auto}.item-grid{grid-template-columns:repeat(6,1fr)}.item{min-height:66px}.item .emoji{font-size:23px}.room-stage{min-height:300px;aspect-ratio:1/1.05}.toolbar{align-items:flex-start;flex-direction:column}.inspector{align-items:flex-start}.stage-footer{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brandmark">⌂</div><div>나만의 공간<small>MY LITTLE ROOM</small></div></div>
+  <div class="top-actions"><button class="btn" id="newBtn">새로 꾸미기</button><button class="btn primary" id="saveBtn">저장하기 ↗</button></div>
+</header>
+<main>
+  <section class="intro">
+    <div><div class="eyebrow">YOUR OWN LITTLE WORLD</div><h1>상상하던 방을 만들어봐요.</h1><p>가구를 골라 방에 놓고, 마음에 드는 색으로 나만의 공간을 완성해 보세요.</p></div>
+    <div class="save-status" id="saveStatus">● 자동 저장 준비됨</div>
+  </section>
+  <section class="workspace">
+    <aside class="panel sidebar">
+      <div class="furn-section">
+        <div class="section-head"><h3>가구와 소품</h3><span>눌러서 추가하기</span></div>
+        <div class="category">FURNITURE</div>
+        <div class="item-grid" id="itemGrid"></div>
+      </div>
+      <div>
+        <div class="section-head"><h3>공간의 분위기</h3><span>테마 선택</span></div>
+        <div class="theme-list" id="themeList"></div>
+        <div class="control" style="margin-top:14px"><label for="roomName">공간 이름</label><input id="roomName" type="text" maxlength="20" value="나의 작은 방" placeholder="공간 이름을 입력해 주세요"></div>
+      </div>
+      <div>
+        <div class="section-head"><h3>방 설정</h3></div>
+        <div class="control"><label for="roomSize">방 크기</label><select id="roomSize"><option value="cozy">아늑한 방</option><option value="wide">넓은 방</option><option value="studio">작은 스튜디오</option></select></div>
+        <button class="btn soft" id="randomBtn" style="width:100%">✦ 랜덤 배치</button>
+      </div>
+    </aside>
+    <section class="workspace-main">
+      <div class="panel">
+        <div class="toolbar">
+          <div class="tool-left"><span class="tool-label">편집 도구</span><button class="mini active" id="selectTool" title="선택">↖</button><button class="mini" id="rotateTool" title="회전">↻</button><button class="mini" id="deleteTool" title="삭제">⌫</button></div>
+          <div class="tool-right"><button class="btn" id="undoBtn">↶ 되돌리기</button><button class="btn" id="clearBtn">전체 비우기</button></div>
+        </div>
+        <div class="room-wrap">
+          <div class="room-stage" id="roomStage" aria-label="가구를 배치하는 방">
+            <div class="floor" id="floor"></div><div class="wall" id="wall"></div><div class="window"></div><div class="rug"></div><div class="room-label">MY ROOM · 01</div>
+            <div class="empty-hint" id="emptyHint"><b>여기에 나만의 방을 채워보세요</b><span>왼쪽에서 가구를 선택하거나 드래그해 보세요.</span></div>
+          </div>
+          <div class="stage-footer"><span>가구를 끌어서 원하는 위치에 놓을 수 있어요.</span><span><span class="key">선택</span> 가구 클릭 · <span class="key">회전</span> 도구 또는 버튼</span></div>
+        </div>
+      </div>
+      <div class="panel inspector">
+        <div><div class="inspector-title" id="selectedName">선택된 가구가 없어요</div><div class="inspector-sub" id="selectedHelp">가구를 선택하면 크기와 방향을 조절할 수 있어요.</div></div>
+        <div class="inspector-actions"><button class="btn" id="smallerBtn">－ 크기</button><button class="btn" id="biggerBtn">＋ 크기</button><button class="btn" id="turnBtn">↻ 회전</button><button class="btn danger" id="removeBtn">삭제</button></div>
+      </div>
+    </section>
+  </section>
+  <section class="bottom-grid">
+    <div class="panel info-card"><h3>✦ 나만의 공간 만들기 팁</h3><p>큰 가구부터 배치하고 작은 소품을 더해 보세요. 침대나 소파 주변에 여백을 남기면 더 편안한 공간이 완성돼요. 정답은 없으니 마음껏 실험해 보세요!</p></div>
+    <div class="panel info-card"><h3>⌂ 내 공간은 안전하게 저장돼요</h3><p>이 브라우저에 자동 저장되므로 다시 방문해도 이어서 꾸밀 수 있어요. '저장하기'를 누르면 현재 방을 이미지로 내려받을 수 있습니다.</p></div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<div class="modal-back" id="modalBack"><div class="modal"><h2>새로운 방을 시작할까요?</h2><p>현재 꾸민 공간을 비우고 처음부터 다시 시작합니다. 저장하지 않은 변경 사항은 사라질 수 있어요.</p><div class="modal-actions"><button class="btn" id="cancelNew">취소</button><button class="btn primary" id="confirmNew">새로 시작</button></div></div></div>
+<script>
+const catalog=[
+ {id:'bed',name:'침대',emoji:'🛏️',w:19,h:20},{id:'sofa',name:'소파',emoji:'🛋️',w:20,h:15},{id:'desk',name:'책상',emoji:'🪑',w:15,h:16},{id:'table',name:'테이블',emoji:'🟤',w:13,h:13},{id:'chair',name:'의자',emoji:'💺',w:11,h:12},{id:'shelf',name:'책장',emoji:'📚',w:13,h:19},{id:'lamp',name:'조명',emoji:'💡',w:10,h:13},{id:'plant',name:'화분',emoji:'🪴',w:11,h:13},{id:'mirror',name:'거울',emoji:'🪞',w:10,h:17},{id:'clock',name:'시계',emoji:'🕰️',w:10,h:10},{id:'rug',name:'러그',emoji:'🟠',w:20,h:13},{id:'bear',name:'인형',emoji:'🧸',w:10,h:11}];
+const themes=[{name:'크림',wall:'#e8e0d4',floor:'#f8f3e9',chip:'#eee4d5'},{name:'숲속',wall:'#cbd5c2',floor:'#e7eadf',chip:'#cbd5c2'},{name:'하늘',wall:'#cbdde2',floor:'#e9f0ed',chip:'#cbdde2'},{name:'분홍',wall:'#e8d0cd',floor:'#f5e8e2',chip:'#e8d0cd'},{name:'라벤더',wall:'#d8d0e2',floor:'#eeeaf2',chip:'#d8d0e2'},{name:'바다',wall:'#b9d4d3',floor:'#e3eeea',chip:'#b9d4d3'},{name:'모카',wall:'#cdbba8',floor:'#e9dfd2',chip:'#cdbba8'},{name:'모던',wall:'#c9c9c5',floor:'#e9e8e2',chip:'#c9c9c5'}];
+const stage=document.getElementById('roomStage'),grid=document.getElementById('itemGrid'),themeList=document.getElementById('themeList');
+let objects=[],selected=null,history=[],themeIndex=0,roomSize='cozy',tool='select',drag=null,saveTimer=null;
+const $=id=>document.getElementById(id);
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1900)}
+function snapshot(){history.push(JSON.stringify(objects));if(history.length>30)history.shift()}
+function renderCatalog(){grid.innerHTML='';catalog.forEach(item=>{const b=document.createElement('button');b.className='item';b.innerHTML=`<span class="emoji">${item.emoji}</span><small>${item.name}</small>`;b.onclick=()=>addItem(item.id);grid.appendChild(b)})}
+function renderThemes(){themeList.innerHTML='';themes.forEach((t,i)=>{const b=document.createElement('button');b.className='swatch'+(i===themeIndex?' active':'');b.title=t.name;b.innerHTML=`<span style="background:${t.chip}"></span>`;b.onclick=()=>{themeIndex=i;applyTheme();renderThemes();scheduleSave()};themeList.appendChild(b)})}
+function applyTheme(){const t=themes[themeIndex];stage.style.setProperty('--wall',t.wall);stage.style.setProperty('--floor',t.floor);$('floor').style.background=t.floor}
+function addItem(id){const item=catalog.find(x=>x.id===id);snapshot();const o={uid:Date.now()+Math.random(),id,name:item.name,emoji:item.emoji,x:45+Math.random()*10,y:50+Math.random()*8,w:item.w,h:item.h,rot:0};objects.push(o);selected=o.uid;render();scheduleSave()}
+function render(){stage.querySelectorAll('.furniture').forEach(e=>e.remove());$('emptyHint').style.display=objects.length?'none':'block';objects.forEach(o=>{const el=document.createElement('div');el.className='furniture'+(o.uid===selected?' selected':'');el.dataset.uid=o.uid;el.style.left=o.x+'%';el.style.top=o.y+'%';el.style.width=o.w+'%';el.style.height=o.h+'%';el.style.transform=`translate(-50%,-50%) rotate(${o.rot}deg)`;el.innerHTML=`<span class="glyph">${o.emoji}</span><span class="tag">${o.name}</span>`;el.addEventListener('pointerdown',e=>startDrag(e,o.uid));el.addEventListener('click',e=>{e.stopPropagation();if(tool==='delete'){removeObject(o.uid);return}if(tool==='rotate'){rotateObject(o.uid);return}selected=o.uid;renderInspector();stage.querySelectorAll('.furniture').forEach(n=>n.classList.toggle('selected',Number(n.dataset.uid)===selected))});stage.appendChild(el)});renderInspector()}
+function renderInspector(){const o=objects.find(x=>x.uid===selected);$('selectedName').textContent=o?`${o.emoji} ${o.name}`:'선택된 가구가 없어요';$('selectedHelp').textContent=o?'크기와 방향을 조절하거나 방 안에서 위치를 옮겨보세요.':'가구를 선택하면 크기와 방향을 조절할 수 있어요.';['smallerBtn','biggerBtn','turnBtn','removeBtn'].forEach(id=>$(id).disabled=!o)}
+function startDrag(e,uid){if(tool!=='select')return;e.preventDefault();e.stopPropagation();selected=uid;const o=objects.find(x=>x.uid===uid);const rect=stage.getBoundingClientRect();drag={uid,startX:e.clientX,startY:e.clientY,origX:o.x,origY:o.y,rect};e.currentTarget.setPointerCapture(e.pointerId);renderInspector();stage.querySelectorAll('.furniture').forEach(n=>n.classList.toggle('selected',Number(n.dataset.uid)===uid))}
+stage.addEventListener('pointermove',e=>{if(!drag)return;const o=objects.find(x=>x.uid===drag.uid);o.x=Math.max(5,Math.min(95,drag.origX+(e.clientX-drag.startX)/drag.rect.width*100));o.y=Math.max(16,Math.min(94,drag.origY+(e.clientY-drag.startY)/drag.rect.height*100));const el=stage.querySelector(`[data-uid="${drag.uid}"]`);if(el){el.style.left=o.x+'%';el.style.top=o.y+'%'}scheduleSave()});
+stage.addEventListener('pointerup',()=>{if(drag){drag=null;snapshotCurrent=false;scheduleSave()}});
+stage.addEventListener('click',e=>{if(e.target===stage||e.target.id==='floor'){selected=null;render()}})
+function rotateObject(uid=selected){const o=objects.find(x=>x.uid===uid);if(!o)return;snapshot();o.rot=(o.rot+15)%360;render();scheduleSave()}
+function removeObject(uid=selected){if(!objects.some(x=>x.uid===uid))return;snapshot();objects=objects.filter(o=>o.uid!==uid);selected=null;render();scheduleSave();toast('가구를 삭제했어요')}
+function resizeSelected(delta){const o=objects.find(x=>x.uid===selected);if(!o)return;snapshot();o.w=Math.max(7,Math.min(30,o.w+delta));o.h=Math.max(7,Math.min(30,o.h+delta));render();scheduleSave()}
+$('rotateTool').onclick=()=>{tool='rotate';setToolUI();toast('회전할 가구를 선택하세요')};$('selectTool').onclick=()=>{tool='select';setToolUI()};$('deleteTool').onclick=()=>{tool='delete';setToolUI();toast('삭제할 가구를 선택하세요')};
+function setToolUI(){['selectTool','rotateTool','deleteTool'].forEach((id,i)=>$(id).classList.toggle('active',['select','rotate','delete'][i]===tool))}
+$('turnBtn').onclick=()=>rotateObject();$('removeBtn').onclick=()=>removeObject();$('smallerBtn').onclick=()=>resizeSelected(-2);$('biggerBtn').onclick=()=>resizeSelected(2);
+$('clearBtn').onclick=()=>{if(!objects.length)return;snapshot();objects=[];selected=null;render();scheduleSave();toast('방을 비웠어요')};
+$('undoBtn').onclick=()=>{if(!history.length){toast('되돌릴 내용이 없어요');return}objects=JSON.parse(history.pop());selected=null;render();scheduleSave();toast('이전 상태로 돌아갔어요')};
+$('randomBtn').onclick=()=>{snapshot();objects.forEach(o=>{o.x=12+Math.random()*76;o.y=22+Math.random()*68;o.rot=Math.floor(Math.random()*5)*15});render();scheduleSave();toast('가구를 새롭게 배치했어요')};
+$('roomSize').onchange=e=>{roomSize=e.target.value;const sizes={cozy:'1.42',wide:'1.65',studio:'1.12'};stage.style.aspectRatio=sizes[roomSize];scheduleSave()};
+$('roomName').oninput=()=>scheduleSave();
+function scheduleSave(){ $('saveStatus').textContent='● 저장 중…';clearTimeout(saveTimer);saveTimer=setTimeout(saveLocal,450)}
+function saveLocal(){const data={objects,themeIndex,roomSize,roomName:$('roomName').value};try{localStorage.setItem('myLittleRoomV1',JSON.stringify(data));$('saveStatus').textContent='● 자동 저장 완료'}catch(e){$('saveStatus').textContent='● 저장 공간을 사용할 수 없어요'}}
+function loadLocal(){try{const d=JSON.parse(localStorage.getItem('myLittleRoomV1')||'null');if(!d)return;objects=d.objects||[];themeIndex=d.themeIndex||0;roomSize=d.roomSize||'cozy';$('roomName').value=d.roomName||'나의 작은 방';$('roomSize').value=roomSize;stage.style.aspectRatio={cozy:'1.42',wide:'1.65',studio:'1.12'}[roomSize];}catch(e){}}
+$('saveBtn').onclick=()=>{saveLocal();downloadRoom()};
+function downloadRoom(){
+ const rect=stage.getBoundingClientRect(),scale=2,canvas=document.createElement('canvas');canvas.width=rect.width*scale;canvas.height=rect.height*scale;const c=canvas.getContext('2d');c.scale(scale,scale);
+ const t=themes[themeIndex];c.fillStyle=t.floor;c.fillRect(0,0,rect.width,rect.height);c.fillStyle=t.wall;c.fillRect(0,0,rect.width,rect.height*.13);c.fillStyle='#d4cabb';c.fillRect(0,rect.height*.13-3,rect.width,5);
+ c.fillStyle='#d7e7e9';roundRect(c,rect.width*.1,rect.height*.022,rect.width*.24,rect.height*.09,5);c.fill();c.strokeStyle='#fffaf1';c.lineWidth=5;c.stroke();c.beginPath();c.moveTo(rect.width*.22,rect.height*.022);c.lineTo(rect.width*.22,rect.height*.112);c.moveTo(rect.width*.1,rect.height*.067);c.lineTo(rect.width*.34,rect.height*.067);c.stroke();
+ c.fillStyle='#dfcbb7';c.globalAlpha=.55;c.beginPath();c.ellipse(rect.width*.51,rect.height*.59,rect.width*.19,rect.height*.2,0,0,Math.PI*2);c.fill();c.globalAlpha=1;
+ objects.forEach(o=>{c.save();c.translate(rect.width*o.x/100,rect.height*o.y/100);c.rotate(o.rot*Math.PI/180);c.font=`${Math.min(54,Math.max(28,rect.width*o.w/100*.8))}px sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(o.emoji,0,0);c.restore()});
+ c.fillStyle='#8f887c';c.font='12px sans-serif';c.textAlign='right';c.fillText('MY LITTLE ROOM',rect.width-14,rect.height-13);
+ const a=document.createElement('a');a.download=($('roomName').value.trim()||'나의 작은 방')+'.png';a.href=canvas.toDataURL('image/png');a.click();toast('내 방을 이미지로 저장했어요')}
+function roundRect(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+$('newBtn').onclick=()=>$('modalBack').classList.add('open');$('cancelNew').onclick=()=>$('modalBack').classList.remove('open');$('confirmNew').onclick=()=>{$('modalBack').classList.remove('open');objects=[];selected=null;themeIndex=0;roomSize='cozy';$('roomSize').value='cozy';stage.style.aspectRatio='1.42';$('roomName').value='나의 작은 방';applyTheme();renderThemes();render();history=[];scheduleSave();toast('새로운 방을 준비했어요')};
+renderCatalog();loadLocal();applyTheme();renderThemes();render();$('saveStatus').textContent='● 자동 저장 완료';
+</script>
+</body>
+</html>
