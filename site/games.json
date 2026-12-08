@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T05:32:32.978Z",
+  "updatedAt": "2026-12-08T05:36:17.543Z",
   "games": [
     {
       "id": "21214",
@@ -540,6 +540,21 @@
       "size": 64659,
       "addedAt": "2026-12-08T05:09:32.921Z",
       "updatedAt": "2026-12-08T05:09:32.921Z"
+    },
+    {
+      "id": "30608-5",
+      "studentNo": "30608",
+      "name": "문규리",
+      "title": "제주 4·3 역사 체험 — 1947~1949 3D 시뮬레이션",
+      "description": "3D 그래픽 엔진을 불러오지 못했습니다",
+      "category": "학습",
+      "file": "30608-5.html",
+      "driveId": "1XvjF0FtpZ14KOhgLLdqf7pFECcOod-Ug",
+      "sourceName": "30608문규리 - 30608 ID.html",
+      "hash": "0a1e692282d664af",
+      "size": 114985,
+      "addedAt": "2026-12-08T05:36:17.543Z",
+      "updatedAt": "2026-12-08T05:36:17.543Z"
     },
     {
       "id": "30609",
@@ -1247,5 +1262,11 @@
       "updatedAt": "2026-12-02T04:56:51.918Z"
     }
   ],
-  "rejected": []
+  "rejected": [
+    {
+      "who": "horror_escape_3rooms.html",
+      "reason": "파일명에서 학번을 찾지 못함",
+      "fix": "파일 이름을 내 학번과 이름으로 저장해서 다시 올려 주세요. 예) 21214홍길동.html"
+    }
+  ]
 }

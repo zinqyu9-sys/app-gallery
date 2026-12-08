@@ -1,0 +1,3132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30608-5">(function(){try{var P="app:30608-5:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>제주 4·3 역사 체험 — 1947~1949 3D 시뮬레이션</title>
+  <style>
+    :root {
+      --bg-dark: rgba(14, 17, 20, 0.88);
+      --panel-bg: rgba(20, 24, 28, 0.78);
+      --panel-border: rgba(214, 198, 170, 0.22);
+      --text-main: #efe9dc;
+      --text-muted: #b7aea0;
+      --accent-warm: #c99b5b;
+      --accent-alert: #b84a39;
+      --accent-safe: #5d8a68;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0d1012;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      touch-action: none;
+    }
+
+    #game-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+
+    /* Screen Vignette / Chase / Safe overlays */
+    #atmosphere-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      transition: background 0.6s ease, box-shadow 0.6s ease;
+      box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.35);
+    }
+    #atmosphere-overlay.chase-active {
+      box-shadow: inset 0 0 130px rgba(155, 35, 25, 0.55);
+      animation: pulseAlert 1.5s infinite ease-in-out;
+    }
+    #atmosphere-overlay.cave-active {
+      box-shadow: inset 0 0 150px rgba(5, 7, 10, 0.85);
+    }
+
+    @keyframes pulseAlert {
+      0%, 100% { box-shadow: inset 0 0 115px rgba(155, 35, 25, 0.45); }
+      50% { box-shadow: inset 0 0 165px rgba(185, 42, 30, 0.72); }
+    }
+
+    /* Start Screen */
+    #start-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: radial-gradient(circle at 50% 25%, rgba(36, 42, 46, 0.92), rgba(11, 13, 15, 0.97));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+    }
+
+    .start-card {
+      width: 100%;
+      max-width: 880px;
+      background: var(--bg-dark);
+      border: 1px solid var(--panel-border);
+      border-radius: 14px;
+      padding: 24px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(12px);
+    }
+
+    .start-header {
+      border-bottom: 1px solid var(--panel-border);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .start-kicker {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: var(--accent-warm);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .start-title {
+      font-size: clamp(24px, 3.6vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .start-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .start-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .start-grid {
+        grid-template-columns: 1fr;
+      }
+      .start-card {
+        padding: 18px;
+      }
+    }
+
+    .info-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: var(--text-main);
+    }
+
+    .info-box h3 {
+      font-size: 14px;
+      color: var(--accent-warm);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .info-box p + p {
+      margin-top: 8px;
+    }
+
+    .notice-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-left: 3px solid var(--accent-warm);
+      background: rgba(201, 155, 91, 0.08);
+      font-size: 12.5px;
+      color: #dfd5c3;
+      line-height: 1.5;
+    }
+
+    .controls-list {
+      list-style: none;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .controls-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 3px 0;
+      border-bottom: 1px dashed rgba(255,255,255,0.06);
+    }
+
+    .controls-list li:last-child {
+      border-bottom: none;
+    }
+
+    .key-badge {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 5px;
+      padding: 1px 7px;
+      font-size: 12px;
+      color: #f6efe2;
+      white-space: nowrap;
+    }
+
+    .sound-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    .sound-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      background: rgba(255,255,255,0.06);
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .sound-controls input[type="range"] {
+      width: 95px;
+      accent-color: var(--accent-warm);
+    }
+
+    .start-actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 12px;
+      padding-top: 6px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 11px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.2s ease, opacity 0.2s ease;
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #b88746, #8f642c);
+      color: #fffdf9;
+      border: 1px solid rgba(255, 226, 180, 0.35);
+      padding: 13px 28px;
+      font-size: 15px;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #ca9853, #9e7034);
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #a83c2d, #7c281d);
+      border-color: rgba(255, 180, 170, 0.3);
+      color: #fff;
+    }
+
+    /* In-Game HUD */
+    #hud {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      display: none;
+    }
+
+    .hud-top {
+      position: absolute;
+      top: max(10px, env(safe-area-inset-top));
+      left: max(12px, env(safe-area-inset-left));
+      right: max(12px, env(safe-area-inset-right));
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .mission-panel {
+      pointer-events: auto;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      max-width: min(390px, 52vw);
+      backdrop-filter: blur(8px);
+    }
+
+    .mission-step {
+      font-size: 11px;
+      color: var(--accent-warm);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mission-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .mission-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .hud-top-right {
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 7px;
+    }
+
+    .hud-btn-row {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .hud-chip-btn {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .hud-chip-btn:active {
+      transform: scale(0.96);
+    }
+
+    .status-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 18, 21, 0.72);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .stamina-bar-wrap {
+      width: 68px;
+      height: 6px;
+      background: rgba(255,255,255,0.14);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .stamina-bar {
+      height: 100%;
+      width: 100%;
+      background: #d4ab6a;
+      transition: width 0.1s linear;
+    }
+
+    /* Chase Alert Banner */
+    #chase-banner {
+      position: absolute;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(128, 28, 20, 0.9);
+      border: 1px solid rgba(255, 175, 165, 0.45);
+      color: #fff6f4;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      white-space: nowrap;
+    }
+
+    /* Toast / Notification */
+    #toast-msg {
+      position: absolute;
+      bottom: 132px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(18, 22, 26, 0.9);
+      border: 1px solid var(--panel-border);
+      color: var(--text-main);
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 13px;
+      text-align: center;
+      max-width: min(520px, 86vw);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+      line-height: 1.45;
+    }
+
+    #toast-msg.show {
+      opacity: 1;
+    }
+
+    /* Center Crosshair */
+    #crosshair {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 6px;
+      height: 6px;
+      margin-left: -3px;
+      margin-top: -3px;
+      border-radius: 50%;
+      background: rgba(255, 248, 232, 0.72);
+      box-shadow: 0 0 4px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Bottom Touch / Action Controls */
+    #joystick-zone {
+      position: absolute;
+      left: max(18px, env(safe-area-inset-left));
+      bottom: max(18px, env(safe-area-inset-bottom));
+      width: 134px;
+      height: 134px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+
+    #joystick-thumb {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, rgba(235, 214, 178, 0.88), rgba(168, 128, 76, 0.85));
+      border: 1px solid rgba(255, 245, 225, 0.5);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      transform: translate(0px, 0px);
+      pointer-events: none;
+    }
+
+    /* Right Look Area (subtle guide in corner, plus full right-half drag handled in JS) */
+    #right-look-hint {
+      position: absolute;
+      right: max(18px, env(safe-area-inset-right));
+      bottom: 122px;
+      font-size: 11px;
+      color: rgba(239, 233, 220, 0.55);
+      background: rgba(12, 15, 18, 0.45);
+      padding: 4px 9px;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    #action-buttons {
+      position: absolute;
+      right: max(18px, env(safe-area-inset-right));
+      bottom: max(18px, env(safe-area-inset-bottom));
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      pointer-events: auto;
+    }
+
+    .action-pad {
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background: rgba(22, 27, 32, 0.76);
+      color: var(--text-main);
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      font-family: var(--font-sans);
+    }
+
+    .action-pad:active, .action-pad.active {
+      background: rgba(201, 155, 91, 0.45);
+      border-color: var(--accent-warm);
+      transform: scale(0.95);
+    }
+
+    #sprint-btn {
+      width: 64px;
+      height: 64px;
+      font-size: 12px;
+    }
+
+    #interact-btn {
+      width: 78px;
+      height: 78px;
+      font-size: 13px;
+      border-color: rgba(224, 184, 122, 0.55);
+      background: rgba(45, 36, 24, 0.82);
+    }
+
+    #interact-btn.highlighted {
+      background: rgba(186, 134, 62, 0.88);
+      color: #fffdf8;
+      box-shadow: 0 0 18px rgba(214, 162, 86, 0.55);
+    }
+
+    #flashlight-btn {
+      width: 56px;
+      height: 56px;
+      font-size: 11px;
+    }
+
+    /* Landscape tablet / compact height tuning */
+    @media (max-height: 520px) {
+      #joystick-zone {
+        width: 112px;
+        height: 112px;
+        bottom: 12px;
+        left: 14px;
+      }
+      #joystick-thumb {
+        width: 44px;
+        height: 44px;
+      }
+      #action-buttons {
+        bottom: 12px;
+        right: 14px;
+        gap: 9px;
+      }
+      #interact-btn {
+        width: 68px;
+        height: 68px;
+        font-size: 12px;
+      }
+      #sprint-btn {
+        width: 56px;
+        height: 56px;
+        font-size: 11px;
+      }
+      #flashlight-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 10.5px;
+      }
+      .mission-panel {
+        padding: 7px 11px;
+      }
+      .mission-desc {
+        display: none;
+      }
+    }
+
+    /* Modals (Archive, Pause, Death, Safe Zone Summary) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(8, 10, 12, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+      touch-action: pan-y;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 720px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--bg-dark);
+      border: 1px solid var(--panel-border);
+      border-radius: 13px;
+      padding: 22px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--panel-border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h2 {
+      font-size: 19px;
+      color: var(--accent-warm);
+    }
+
+    .close-x {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--text-main);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .archive-item {
+      border: 1px solid rgba(255,255,255,0.09);
+      background: rgba(255,255,255,0.025);
+      border-radius: 9px;
+      padding: 13px 15px;
+      margin-bottom: 11px;
+    }
+
+    .archive-item.locked {
+      opacity: 0.55;
+    }
+
+    .archive-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .archive-tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(201, 155, 91, 0.18);
+      color: var(--accent-warm);
+    }
+
+    .archive-item p {
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: var(--text-main);
+    }
+
+    .archive-source {
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .death-card {
+      text-align: center;
+      max-width: 520px;
+    }
+
+    .death-title {
+      font-size: 26px;
+      color: #e36857;
+      margin-bottom: 10px;
+    }
+
+    .death-text {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-main);
+      margin-bottom: 18px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* Error banner if CDN fails */
+    #fatal-error {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background: #14171a;
+      color: #f3e8d8;
+      padding: 28px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+  <div id="atmosphere-overlay"></div>
+
+  <div id="fatal-error">
+    <div>
+      <h2>3D 그래픽 엔진을 불러오지 못했습니다</h2>
+      <p style="margin-top:10px; color:#b7aea0; font-size:14px; line-height:1.6;">
+        Three.js 라이브러리를 불러오는 중 네트워크 또는 브라우저 오류가 발생했습니다.<br />
+        인터넷 연결을 확인한 뒤 페이지를 새로고침해 주세요.
+      </p>
+    </div>
+  </div>
+
+  <!-- START SCREEN -->
+  <section id="start-screen" aria-label="시작 화면">
+    <div class="start-card">
+      <div class="start-header">
+        <div>
+          <div class="start-kicker">1947 · 1948 · 1949 JEJU HISTORICAL 3D EXPERIENCE</div>
+          <h1 class="start-title">제주 4·3 역사 체험</h1>
+        </div>
+        <div class="start-subtitle">3D 마을 · 초가집 내부 · 산길과 동굴 · 역사 스토리</div>
+      </div>
+
+      <div class="start-grid">
+        <div class="info-box">
+          <h3>역사적 배경과 체험 안내</h3>
+          <p>
+            1947년 3·1절 발포 사건과 민관 총파업을 거치며 제주도의 긴장은 깊어졌고, 1948년 4월 3일 무장봉기와 진압·토벌 과정이 이어지며 수많은 제주 주민들이 일터와 집을 잃고 산과 동굴로 피신하거나 큰 피해를 겪었습니다.
+          </p>
+          <p>
+            이 체험은 당시 제주 초가집 마을과 돌담길, 산길과 자연 동굴 공간을 걸으며 주민들의 생활 흔적과 긴박했던 역사적 상황을 차분하고 진지하게 이해하도록 구성된 3D 시뮬레이션입니다.
+          </p>
+          <div class="notice-box">
+            <strong>역사적 고증 및 유의 안내:</strong> 마을과 초가집 내부, 산길과 동굴 공간은 실제 제주 환경과 역사적 기록을 바탕으로 재현·구성된 체험 공간입니다. 추격 연출은 당시 주민들이 겪은 불안과 위험을 교육적으로 전달하기 위한 것이며, 폭력 묘사나 현실의 도피 전술을 다루지 않습니다.
+          </div>
+        </div>
+
+        <div class="info-box">
+          <h3>조작 방법 (PC · 태블릿 · 스마트폰)</h3>
+          <ul class="controls-list">
+            <li><span>이동 (걷기)</span><span class="key-badge">WASD / 방향키 / 좌측 조이스틱</span></li>
+            <li><span>시점 회전 (상하좌우)</span><span class="key-badge">마우스 드래그(포인터락) / 우측 화면 드래그</span></li>
+            <li><span>달리기</span><span class="key-badge">Shift / 달리기 버튼</span></li>
+            <li><span>문 열기·조사·대화</span><span class="key-badge">E 또는 Space / 상호작용 버튼</span></li>
+            <li><span>동굴 등불(손전등)</span><span class="key-badge">F / 등불 버튼</span></li>
+            <li><span>역사 자료 / 일시정지</span><span class="key-badge">Tab / Esc / 상단 버튼</span></li>
+          </ul>
+
+          <h3 style="margin-top:12px;">소리 설정</h3>
+          <div class="sound-controls">
+            <label class="sound-toggle">
+              <input type="checkbox" id="opt-sound-enabled" checked />
+              <span>소리 켜기</span>
+            </label>
+            <label class="sound-toggle">
+              <input type="checkbox" id="opt-ambience-enabled" checked />
+              <span>환경음·배경음</span>
+            </label>
+            <label style="display:inline-flex; align-items:center; gap:6px;">
+              <span>음량</span>
+              <input type="range" id="opt-volume" min="0" max="100" value="70" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="start-actions">
+        <button id="btn-start-experience" class="btn btn-primary">체험 시작</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- IN-GAME HUD -->
+  <div id="hud">
+    <div class="hud-top">
+      <div class="mission-panel">
+        <div class="mission-step">
+          <span id="hud-mission-step">미션 1 / 6</span>
+          <span id="hud-location-label">마을 올레길</span>
+        </div>
+        <div id="hud-mission-title" class="mission-title">평화로운 제주 마을과 주민의 일상 살펴보기</div>
+        <div id="hud-mission-desc" class="mission-desc">돌담길을 따라 걸으며 초가집과 주민들에게 다가가 살펴보세요.</div>
+      </div>
+
+      <div class="hud-top-right">
+        <div class="hud-btn-row">
+          <button id="btn-archive" class="hud-chip-btn">📜 역사 자료 (<span id="hud-archive-count">0</span>/6)</button>
+          <button id="btn-pause" class="hud-chip-btn">⏸ 일시정지</button>
+        </div>
+        <div class="status-strip">
+          <span id="hud-time-label">낮 · 10:20</span>
+          <span>|</span>
+          <span>기력</span>
+          <div class="stamina-bar-wrap"><div id="stamina-bar" class="stamina-bar"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="chase-banner">⚠ 추격 상황 발생 — 마을 외곽 및 표시된 안전 구역으로 이동하세요!</div>
+    <div id="crosshair"></div>
+    <div id="toast-msg"></div>
+
+    <!-- Left Virtual Joystick -->
+    <div id="joystick-zone" aria-label="이동 조이스틱">
+      <div id="joystick-thumb"></div>
+    </div>
+
+    <div id="right-look-hint">화면 오른쪽 드래그: 시점 회전</div>
+
+    <!-- Right Action Buttons -->
+    <div id="action-buttons">
+      <button id="flashlight-btn" class="action-pad" title="등불 켜기/끄기">🔦<br/>등불</button>
+      <button id="sprint-btn" class="action-pad" title="달리기">🏃<br/>달리기</button>
+      <button id="interact-btn" class="action-pad" title="상호작용">✋<br/>상호작용</button>
+    </div>
+  </div>
+
+  <!-- ARCHIVE MODAL -->
+  <div id="archive-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="archive-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="archive-modal-title">제주 4·3 역사 기록 및 설명</h2>
+        <button class="close-x" data-close="archive-modal">✕</button>
+      </div>
+      <div id="archive-list"></div>
+      <div class="modal-footer">
+        <button class="btn" data-close="archive-modal">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAUSE MODAL -->
+  <div id="pause-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pause-modal-title">
+    <div class="modal-card" style="max-width:480px;">
+      <div class="modal-header">
+        <h2 id="pause-modal-title">일시정지 및 설정</h2>
+        <button class="close-x" id="btn-resume-x">✕</button>
+      </div>
+      <div class="info-box">
+        <h3>소리 및 시간대 설정</h3>
+        <div class="sound-controls" style="margin-top:6px;">
+          <label class="sound-toggle">
+            <input type="checkbox" id="pause-sound-enabled" checked />
+            <span>소리 켜기</span>
+          </label>
+          <label class="sound-toggle">
+            <input type="checkbox" id="pause-ambience-enabled" checked />
+            <span>환경음·배경음</span>
+          </label>
+          <label style="display:inline-flex; align-items:center; gap:6px;">
+            <span>음량</span>
+            <input type="range" id="pause-volume" min="0" max="100" value="70" />
+          </label>
+        </div>
+        <div style="margin-top:14px; font-size:13px; color:var(--text-muted); line-height:1.55;">
+          • PC에서는 화면을 클릭하면 마우스 포인터 잠금 시점 조작이 활성화됩니다(ESC로 해제).<br />
+          • 태블릿/스마트폰에서는 왼쪽 조이스틱으로 이동하고 오른쪽 화면을 드래그해 둘러보세요.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-restart-from-pause" class="btn">처음부터 다시 시작</button>
+        <button id="btn-resume" class="btn btn-primary">계속하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEATH MODAL -->
+  <div id="death-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="death-modal-title">
+    <div class="modal-card death-card">
+      <h2 id="death-modal-title" class="death-title">잡혔습니다 — 목숨을 잃었습니다</h2>
+      <p id="death-reason" class="death-text">
+        당시 제주 마을과 중산간 일대에서는 계엄과 토벌 과정에서 영문도 모른 채 붙잡혀 희생된 주민들이 많았습니다.
+      </p>
+      <div class="notice-box" style="text-align:left; margin-bottom:14px;">
+        <strong>역사적 맥락:</strong> 1948년 가을 이후 해안선 5km 밖 중산간 지역 통행 금지와 진압 작전이 이어지면서, 피신 중 발각되거나 검문 과정에서 목숨을 잃는 비극이 발생했습니다.
+      </div>
+      <button id="btn-retry-after-death" class="btn btn-danger" style="width:100%; padding:13px;">다시 시작</button>
+    </div>
+  </div>
+
+  <!-- SAFE ZONE / HISTORICAL DISCOVERY MODAL -->
+  <div id="info-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+    <div class="modal-card" style="max-width:580px;">
+      <div class="modal-header">
+        <h2 id="info-modal-title">역사 기록</h2>
+        <button class="close-x" data-close="info-modal">✕</button>
+      </div>
+      <div id="info-modal-body" class="info-box" style="background:transparent; border:none; padding:0;"></div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" data-close="info-modal">탐험 계속하기</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      if (typeof THREE === 'undefined') {
+        document.getElementById('fatal-error').style.display = 'flex';
+        return;
+      }
+
+      // =========================================================================
+      // 1. HISTORICAL DATA & MISSIONS (제주 4·3 역사적 맥락 및 미션)
+      // =========================================================================
+      const HISTORICAL_RECORDS = [
+        {
+          id: 1,
+          tag: '일상과 마을',
+          title: '1940년대 후반 제주 초가마을의 삶',
+          body: '당시 제주 농촌 마을은 현무암을 쌓아 만든 돌담(올레와 밭담)으로 바람을 막고, 억새와 띠로 지붕을 얹은 초가집에 모여 살았습니다. 보리·조·고구마 농사와 물질(해녀 작업)로 생계를 이어가던 평범한 일상의 공간이었습니다.',
+          source: '제주 4·3 사건 진상조사보고서 생활사 맥락 참고'
+        },
+        {
+          id: 2,
+          tag: '생활 흔적',
+          title: '초가집 내부와 전통 살림살이',
+          body: '제주 초가는 마루와 구들·정지(부엌)가 연결된 구조로, 흙바닥과 돗자리, 나무 소반, 물허벅, 옹기 항아리 등이 자리했습니다. 창문 너머로 보이는 돌담과 마당은 가족의 삶의 터전이자 이웃과 정을 나누던 공간이었습니다.',
+          source: '제주 민속 주거 및 생활유물 기록 참고'
+        },
+        {
+          id: 3,
+          tag: '사회적 긴장',
+          title: '1947년 3·1절 발포와 총파업, 그리고 고조된 긴장',
+          body: '해방 이후 미군정기와 분단 정국 속에서 1947년 3월 1일 관덕정 앞 발포 사건과 이에 항의한 3·10 민관 총파업이 일어나면서 섬 전체에 불신과 긴장이 깊어졌습니다. 검문과 단속이 잦아지며 주민들의 불안도 커져 갔습니다.',
+          source: '제주 4·3 사건 진상조사보고서 전개 과정 참고'
+        },
+        {
+          id: 4,
+          tag: '산과 동굴 은신',
+          title: '중산간 산길과 자연 동굴·은신처에서의 피신',
+          body: '1948년 4월 3일 이후 무력 충돌과 진압 작전이 격화되자, 일부 주민들은 마을을 떠나 오름과 숲, 자연 동굴이나 바위틈에 몸을 숨겼습니다. 어둡고 습한 공간에서 물허벅과 낡은 짐 보따리만으로 추위와 두려움을 견뎌야 했습니다.',
+          source: '제주 중산간 피신 및 동굴 은신 기록 참고(공간 구성은 체험용 재현)'
+        },
+        {
+          id: 5,
+          tag: '위기와 피난',
+          title: '토벌·검문 속 공포와 안전 구역으로의 이동',
+          body: '1948년 10월 여순 사건 이후 강경 진압과 해안선 봉쇄령이 내려지면서, 마을과 길목 곳곳에서 경찰이나 군인의 검문·수색이 이루어졌습니다. 주민들은 예고 없는 위협 속에서 안전하다고 여겨지는 구역을 향해 숨을 죽이며 이동했습니다.',
+          source: '제주 4·3 사건 진상조사보고서 진압 과정 참고'
+        },
+        {
+          id: 6,
+          tag: '전개와 변화',
+          title: '오랜 고통 이후 진실 규명과 평화·인권의 기억으로',
+          body: '제주 4·3은 1947년 3월 1일을 기점으로 1948년 4월 3일 봉기와 1954년 9월 한라산 금족 지역 전면 개방에 이르기까지 수많은 인명 피해와 마을 소실(잃어버린 마을)을 남겼습니다. 이후 유족과 시민사회의 노력으로 진상규명과 명예회복, 평화와 인권의 교훈으로 이어지고 있습니다.',
+          source: '제주 4·3 특별법 및 진상조사보고서 종합 요약'
+        }
+      ];
+
+      const MISSIONS = [
+        {
+          step: 1,
+          title: '평화로운 제주 마을과 주민의 일상 살펴보기',
+          desc: '마을 길을 걸으며 초가집과 돌담을 둘러보고 주민 1명 이상과 대화하세요.',
+          recordId: 1
+        },
+        {
+          step: 2,
+          title: '초가집 내부로 들어가 생활 흔적 살펴보기',
+          desc: '초가집 문 앞에서 상호작용하여 문을 열고, 집 안으로 들어가 생활용품을 확인하세요.',
+          recordId: 2
+        },
+        {
+          step: 3,
+          title: '마을 장승·갈림길 표식에서 사회적 긴장 알아보기',
+          desc: '마을 중앙의 역사 안내 표식(장승/석비)에 다가가 당시 제주도의 사회적 상황을 확인하세요.',
+          recordId: 3
+        },
+        {
+          step: 4,
+          title: '산길을 따라 이동해 동굴 은신처 탐험하기',
+          desc: '북쪽 산길과 숲을 지나 동굴 안으로 들어가 주민들의 피신 흔적을 살펴보세요.',
+          recordId: 4
+        },
+        {
+          step: 5,
+          title: '긴박한 추격 상황을 겪고 안전 구역에 도달하기',
+          desc: '추격 경보가 울리면 경찰이나 군인을 피해 표시된 안전 구역(해안 언덕·노인정 돌담터)으로 이동하세요.',
+          recordId: 5
+        },
+        {
+          step: 6,
+          title: '제주 4·3의 전개와 이후 사회 변화 이해하기',
+          desc: '동쪽 위령·기억 석비에 다가가 사건의 전개 과정과 이후 변화에 대한 기록을 확인하세요.',
+          recordId: 6
+        }
+      ];
+
+      // =========================================================================
+      // 2. PROCEDURAL TEXTURES (CanvasTextures for Realistic Jeju Surfaces)
+      // =========================================================================
+      function createBasaltTexture() {
+        const c = document.createElement('canvas');
+        c.width = 256;
+        c.height = 256;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#25272b';
+        ctx.fillRect(0, 0, 256, 256);
+
+        for (let i = 0; i < 1600; i++) {
+          const x = Math.random() * 256;
+          const y = Math.random() * 256;
+          const r = 0.8 + Math.random() * 2.4;
+          const dark = Math.random() > 0.35;
+          ctx.fillStyle = dark ? `rgba(10,11,13,${0.25 + Math.random() * 0.45})` : `rgba(82,86,94,${0.12 + Math.random() * 0.2})`;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(2, 2);
+        return tex;
+      }
+
+      function createThatchTexture() {
+        const c = document.createElement('canvas');
+        c.width = 256;
+        c.height = 256;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#8b6d3b';
+        ctx.fillRect(0, 0, 256, 256);
+
+        for (let y = 0; y < 256; y += 3) {
+          for (let x = 0; x < 256; x += 6) {
+            const tone = Math.random();
+            ctx.strokeStyle = tone < 0.35 ? '#695027' : tone < 0.75 ? '#9c7c45' : '#b49356';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(x + (Math.random() - 0.5) * 4, y);
+            ctx.lineTo(x + (Math.random() - 0.5) * 6, y + 6 + Math.random() * 4);
+            ctx.stroke();
+          }
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(4, 3);
+        return tex;
+      }
+
+      function createTerrainTexture() {
+        const c = document.createElement('canvas');
+        c.width = 512;
+        c.height = 512;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#4e5d38';
+        ctx.fillRect(0, 0, 512, 512);
+
+        for (let i = 0; i < 6500; i++) {
+          const x = Math.random() * 512;
+          const y = Math.random() * 512;
+          const sz = 1 + Math.random() * 4.5;
+          const pick = Math.random();
+          if (pick < 0.42) ctx.fillStyle = 'rgba(65, 82, 42, 0.35)';
+          else if (pick < 0.75) ctx.fillStyle = 'rgba(92, 105, 58, 0.28)';
+          else ctx.fillStyle = 'rgba(78, 66, 52, 0.25)';
+          ctx.fillRect(x, y, sz, sz);
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(28, 28);
+        return tex;
+      }
+
+      function createWoodTexture() {
+        const c = document.createElement('canvas');
+        c.width = 256;
+        c.height = 256;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#5c4129';
+        ctx.fillRect(0, 0, 256, 256);
+        for (let y = 0; y < 256; y += 2) {
+          ctx.fillStyle = y % 6 === 0 ? 'rgba(34, 22, 12, 0.32)' : 'rgba(122, 89, 58, 0.16)';
+          ctx.fillRect(0, y, 256, 1.5);
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        return tex;
+      }
+
+      function createPlasterTexture() {
+        const c = document.createElement('canvas');
+        c.width = 256;
+        c.height = 256;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#c8bca6';
+        ctx.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 2000; i++) {
+          ctx.fillStyle = Math.random() > 0.5 ? 'rgba(155,142,120,0.16)' : 'rgba(245,238,225,0.14)';
+          ctx.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(2, 2);
+        return tex;
+      }
+
+      const TEX = {
+        basalt: createBasaltTexture(),
+        thatch: createThatchTexture(),
+        terrain: createTerrainTexture(),
+        wood: createWoodTexture(),
+        plaster: createPlasterTexture()
+      };
+
+      const MAT = {
+        basalt: new THREE.MeshStandardMaterial({ map: TEX.basalt, roughness: 0.92, metalness: 0.06 }),
+        darkBasalt: new THREE.MeshStandardMaterial({ map: TEX.basalt, color: 0x1a1c1f, roughness: 0.95, metalness: 0.05 }),
+        thatch: new THREE.MeshStandardMaterial({ map: TEX.thatch, roughness: 0.95, metalness: 0.02 }),
+        rope: new THREE.MeshStandardMaterial({ color: 0x7b6338, roughness: 0.9 }),
+        wood: new THREE.MeshStandardMaterial({ map: TEX.wood, roughness: 0.8 }),
+        darkWood: new THREE.MeshStandardMaterial({ map: TEX.wood, color: 0x382617, roughness: 0.85 }),
+        plaster: new THREE.MeshStandardMaterial({ map: TEX.plaster, roughness: 0.88 }),
+        clayPot: new THREE.MeshStandardMaterial({ color: 0x6b4730, roughness: 0.72 }),
+        foliageDark: new THREE.MeshStandardMaterial({ color: 0x2c4727, roughness: 0.85 }),
+        foliageMid: new THREE.MeshStandardMaterial({ color: 0x3d5c32, roughness: 0.82 }),
+        cropGreen: new THREE.MeshStandardMaterial({ color: 0x6d7c3b, roughness: 0.88 }),
+        stoneMarker: new THREE.MeshStandardMaterial({ map: TEX.basalt, color: 0x47494d, roughness: 0.85 }),
+        safeGlow: new THREE.MeshStandardMaterial({ color: 0x67a377, emissive: 0x23472d, roughness: 0.6 })
+      };
+
+      // =========================================================================
+      // 3. PROCEDURAL WEB AUDIO SOUND SYSTEM
+      // =========================================================================
+      class SoundEngine {
+        constructor() {
+          this.ctx = null;
+          this.enabled = true;
+          this.ambienceEnabled = true;
+          this.volume = 0.7;
+          this.noiseBuffer = null;
+          this.ambienceGain = null;
+          this.chasePulseTimer = 0;
+          this.inChase = false;
+        }
+
+        ensureContext() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            this.ctx = new AudioCtx();
+
+            const sampleRate = this.ctx.sampleRate;
+            const length = sampleRate * 2;
+            const buffer = this.ctx.createBuffer(1, length, sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < length; i++) {
+              data[i] = Math.random() * 2 - 1;
+            }
+            this.noiseBuffer = buffer;
+
+            this.ambienceGain = this.ctx.createGain();
+            this.ambienceGain.gain.value = 0.08 * this.volume;
+            this.ambienceGain.connect(this.ctx.destination);
+
+            const windSource = this.ctx.createBufferSource();
+            windSource.buffer = this.noiseBuffer;
+            windSource.loop = true;
+
+            const filter = this.ctx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.value = 340;
+            filter.Q.value = 1.8;
+
+            windSource.connect(filter);
+            filter.connect(this.ambienceGain);
+            windSource.start();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          this.updateSettings();
+        }
+
+        updateSettings() {
+          if (!this.ctx || !this.ambienceGain) return;
+          const active = this.enabled && this.ambienceEnabled;
+          this.ambienceGain.gain.setTargetAtTime(
+            active ? (this.inChase ? 0.14 : 0.075) * this.volume : 0,
+            this.ctx.currentTime,
+            0.15
+          );
+        }
+
+        setChaseMode(active) {
+          this.inChase = active;
+          this.updateSettings();
+        }
+
+        playFootstep(sprinting, isIndoors, isCave) {
+          if (!this.enabled) return;
+          this.ensureContext();
+          if (!this.ctx || !this.noiseBuffer) return;
+
+          const now = this.ctx.currentTime;
+          const src = this.ctx.createBufferSource();
+          src.buffer = this.noiseBuffer;
+
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = isIndoors ? 620 : isCave ? 480 : sprinting ? 980 : 760;
+
+          const gain = this.ctx.createGain();
+          const peak = (sprinting ? 0.18 : 0.11) * this.volume;
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(peak, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          src.start(now, Math.random() * 1.2, 0.1);
+        }
+
+        playDoor(opening) {
+          if (!this.enabled) return;
+          this.ensureContext();
+          if (!this.ctx) return;
+
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(opening ? 95 : 135, now);
+          osc.frequency.linearRampToValueAtTime(opening ? 145 : 85, now + 0.24);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.14 * this.volume, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        }
+
+        playMissionChime() {
+          if (!this.enabled) return;
+          this.ensureContext();
+          if (!this.ctx) return;
+
+          const now = this.ctx.currentTime;
+          const notes = [392.0, 523.25];
+          notes.forEach((freq, idx) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+
+            gain.gain.setValueAtTime(0.001, now + idx * 0.12);
+            gain.gain.linearRampToValueAtTime(0.12 * this.volume, now + idx * 0.12 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.45);
+
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now + idx * 0.12);
+            osc.stop(now + idx * 0.12 + 0.48);
+          });
+        }
+
+        playAlertCue() {
+          if (!this.enabled) return;
+          this.ensureContext();
+          if (!this.ctx) return;
+
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(140, now);
+          osc.frequency.linearRampToValueAtTime(92, now + 0.55);
+
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 320;
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.18 * this.volume, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.62);
+        }
+
+        updateChasePulse(dt) {
+          if (!this.inChase || !this.enabled || !this.ambienceEnabled || !this.ctx) return;
+          this.chasePulseTimer -= dt;
+          if (this.chasePulseTimer <= 0) {
+            this.chasePulseTimer = 0.65;
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(64, now);
+            osc.frequency.exponentialRampToValueAtTime(38, now + 0.24);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.16 * this.volume, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.28);
+          }
+        }
+      }
+
+      const sound = new SoundEngine();
+
+      // =========================================================================
+      // 4. THREE.JS SCENE, TERRAIN, LIGHTING & COLLISION GEOMETRY
+      // =========================================================================
+      const canvas = document.getElementById('game-canvas');
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.05;
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x889ba6);
+      const fog = new THREE.FogExp2(0x889ba6, 0.0095);
+      scene.fog = fog;
+
+      const camera = new THREE.PerspectiveCamera(72, window.innerWidth / window.innerHeight, 0.12, 260);
+      camera.rotation.order = 'YXZ';
+      scene.add(camera);
+
+      // Player flashlight (used in dark cave or toggleable)
+      const playerFlashlight = new THREE.SpotLight(0xffe7bd, 0, 26, Math.PI * 0.28, 0.55, 1.4);
+      playerFlashlight.position.set(0, -0.08, 0);
+      playerFlashlight.target.position.set(0, -0.15, -6);
+      camera.add(playerFlashlight);
+      camera.add(playerFlashlight.target);
+
+      // Lighting rig
+      const hemiLight = new THREE.HemisphereLight(0xb8ccd8, 0x494436, 0.9);
+      scene.add(hemiLight);
+
+      const sunLight = new THREE.DirectionalLight(0xfff1d6, 1.45);
+      sunLight.position.set(45, 65, 35);
+      sunLight.castShadow = true;
+      sunLight.shadow.mapSize.width = 1024;
+      sunLight.shadow.mapSize.height = 1024;
+      sunLight.shadow.camera.near = 5;
+      sunLight.shadow.camera.far = 190;
+      const dShadow = 62;
+      sunLight.shadow.camera.left = -dShadow;
+      sunLight.shadow.camera.right = dShadow;
+      sunLight.shadow.camera.top = dShadow;
+      sunLight.shadow.camera.bottom = -dShadow;
+      sunLight.shadow.bias = -0.0005;
+      scene.add(sunLight);
+
+      // Terrain height function:
+      // Village & southern/central area is gentle; northern/north-western area rises into Oreum & mountain trail;
+      // Cave interior around (x: -44, z: -64) sits inside a rocky hillside.
+      function getTerrainHeight(x, z) {
+        // Keep main village floor relatively flat for natural walking & house foundations
+        const distVillage = Math.hypot(x - 0, z - 8);
+        let h = 0;
+
+        // Gentle rolling hills
+        h += Math.sin(x * 0.045) * Math.cos(z * 0.045) * 0.55;
+
+        // Northern mountain path & Oreum rise (z < -18)
+        if (z < -16) {
+          const t = Math.min(1, (-16 - z) / 52);
+          // Winding trail corridor around x = -18 -> -34 -> -44
+          const trailCenterX = -18 - t * 24 + Math.sin(t * Math.PI * 2) * 5;
+          const distTrail = Math.abs(x - trailCenterX);
+          const trailFactor = Math.max(0, 1 - distTrail / 6.5);
+          const ridgeHeight = Math.pow(t, 1.35) * 14.5;
+          h += ridgeHeight * (1 - trailFactor * 0.52);
+        }
+
+        // Oreum (volcanic cone) on north-east (x: 34, z: -48)
+        const dOreum = Math.hypot(x - 34, z - -48);
+        if (dOreum < 28) {
+          const cone = Math.cos((dOreum / 28) * Math.PI * 0.5);
+          h += Math.pow(cone, 1.6) * 16.5;
+        }
+
+        // Flatten around houses and courtyards slightly
+        if (distVillage < 24) {
+          h *= 0.25;
+        }
+
+        return h;
+      }
+
+      // Build Terrain Mesh
+      const terrainSize = 220;
+      const terrainSegs = 128;
+      const terrainGeo = new THREE.PlaneGeometry(terrainSize, terrainSize, terrainSegs, terrainSegs);
+      terrainGeo.rotateX(-Math.PI / 2);
+      const posAttr = terrainGeo.attributes.position;
+      const colors = new Float32Array(posAttr.count * 3);
+
+      for (let i = 0; i < posAttr.count; i++) {
+        const vx = posAttr.getX(i);
+        const vz = posAttr.getZ(i);
+        const vy = getTerrainHeight(vx, vz);
+        posAttr.setY(i, vy);
+
+        // Subtle vertex tinting: fields, grass, higher slopes
+        const c = new THREE.Color();
+        if (vy > 5.5) c.setHex(0x6e7558);
+        else if (Math.abs(vx - 26) < 11 && vz > 2 && vz < 24) c.setHex(0x887d4b); // field patch
+        else c.setHex(0x7c8c63);
+        colors[i * 3] = c.r;
+        colors[i * 3 + 1] = c.g;
+        colors[i * 3 + 2] = c.b;
+      }
+      terrainGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+      terrainGeo.computeVertexNormals();
+
+      const terrainMat = new THREE.MeshStandardMaterial({
+        map: TEX.terrain,
+        vertexColors: true,
+        roughness: 0.92,
+        metalness: 0.02
+      });
+      const terrainMesh = new THREE.Mesh(terrainGeo, terrainMat);
+      terrainMesh.receiveShadow = true;
+      scene.add(terrainMesh);
+
+      // Sky dome & drifting clouds
+      const skyGeo = new THREE.SphereGeometry(190, 24, 16);
+      const skyMat = new THREE.MeshBasicMaterial({ color: 0x9bb0bd, side: THREE.BackSide, fog: false });
+      const skyDome = new THREE.Mesh(skyGeo, skyMat);
+      scene.add(skyDome);
+
+      const clouds = [];
+      for (let i = 0; i < 16; i++) {
+        const group = new THREE.Group();
+        const puffMat = new THREE.MeshStandardMaterial({ color: 0xf0ece1, roughness: 1, transparent: true, opacity: 0.72 });
+        for (let p = 0; p < 3; p++) {
+          const puff = new THREE.Mesh(new THREE.DodecahedronGeometry(4.5 + p * 1.6, 1), puffMat);
+          puff.position.set((p - 1) * 4.2, Math.sin(p) * 0.8, (p % 2) * 1.5);
+          group.add(puff);
+        }
+        const angle = (i / 16) * Math.PI * 2;
+        const radius = 55 + (i % 4) * 22;
+        group.position.set(Math.cos(angle) * radius, 34 + (i % 3) * 6, Math.sin(angle) * radius);
+        scene.add(group);
+        clouds.push({ group, speed: 0.35 + (i % 3) * 0.15 });
+      }
+
+      // Collision AABB boxes: { minX, maxX, minZ, maxZ, minY, maxY, dynamicDoor }
+      const colliders = [];
+      const doors = []; // { pivot, open, closedAngle, openAngle, hingePos, label, houseId }
+      const interactables = []; // { pos, radius, label, type, data }
+
+      function addCollider(minX, maxX, minZ, maxZ, minY = -20, maxY = 50, extra = {}) {
+        colliders.push({ minX, maxX, minZ, maxZ, minY, maxY, ...extra });
+      }
+
+      // =========================================================================
+      // 5. JEJU STONE WALLS (현무암 돌담), FIELDS, TREES & SAFE ZONES
+      // =========================================================================
+      function buildStoneWallSegment(x1, z1, x2, z2, height = 1.35, thickness = 0.72) {
+        const dx = x2 - x1;
+        const dz = z2 - z1;
+        const len = Math.hypot(dx, dz);
+        if (len < 0.2) return;
+        const midX = (x1 + x2) * 0.5;
+        const midZ = (z1 + z2) * 0.5;
+        const baseY = getTerrainHeight(midX, midZ) - 0.15;
+        const angle = Math.atan2(dx, dz);
+
+        const group = new THREE.Group();
+        group.position.set(midX, baseY, midZ);
+        group.rotation.y = angle;
+
+        // Core stone wall
+        const core = new THREE.Mesh(new THREE.BoxGeometry(thickness, height, len), MAT.basalt);
+        core.position.y = height * 0.5;
+        core.castShadow = true;
+        core.receiveShadow = true;
+        group.add(core);
+
+        // Irregular basalt stones along top & sides for authentic Jeju dol-dam look
+        const count = Math.max(2, Math.floor(len / 1.1));
+        for (let i = 0; i < count; i++) {
+          const t = (i + 0.5) / count - 0.5;
+          const sz = t * len;
+          const stone = new THREE.Mesh(
+            new THREE.DodecahedronGeometry(thickness * (0.52 + Math.random() * 0.18), 0),
+            i % 2 === 0 ? MAT.basalt : MAT.darkBasalt
+          );
+          stone.scale.set(1.05, 0.55 + Math.random() * 0.35, 1.15);
+          stone.position.set((Math.random() - 0.5) * 0.12, height + 0.05, sz);
+          stone.rotation.set(Math.random() * 0.4, Math.random() * Math.PI, Math.random() * 0.4);
+          stone.castShadow = true;
+          group.add(stone);
+        }
+
+        scene.add(group);
+
+        // Add axis-aligned approximation for fast reliable collision
+        const halfW = Math.abs(Math.cos(angle)) * thickness * 0.5 + Math.abs(Math.sin(angle)) * len * 0.5;
+        const halfD = Math.abs(Math.sin(angle)) * thickness * 0.5 + Math.abs(Math.cos(angle)) * len * 0.5;
+        addCollider(midX - halfW, midX + halfW, midZ - halfD, midZ + halfD, baseY, baseY + height + 0.4);
+      }
+
+      // Winding village alley stone walls (leaving clear doorways & walkways)
+      buildStoneWallSegment(-16, 18, -6, 18, 1.35);
+      buildStoneWallSegment(-2, 18, 9, 18, 1.35);
+      buildStoneWallSegment(-16, 18, -16, 2, 1.35);
+      buildStoneWallSegment(-16, -2, -16, -12, 1.35);
+
+      buildStoneWallSegment(12, 18, 22, 18, 1.3);
+      buildStoneWallSegment(22, 18, 22, 4, 1.3);
+      buildStoneWallSegment(13, 2, 22, 2, 1.3);
+
+      // South & West outer village stone walls
+      buildStoneWallSegment(-16, 25, -4, 25, 1.3);
+      buildStoneWallSegment(2, 25, 16, 25, 1.3);
+      buildStoneWallSegment(26, 14, 37, 14, 1.2);
+      buildStoneWallSegment(26, 23, 37, 23, 1.2);
+
+      // Cultivated fields & crops on East side
+      for (let row = 0; row < 4; row++) {
+        for (let col = 0; col < 5; col++) {
+          const fx = 27.5 + col * 1.9;
+          const fz = 4.2 + row * 2.2;
+          const fy = getTerrainHeight(fx, fz);
+          const crop = new THREE.Mesh(
+            new THREE.ConeGeometry(0.45 + Math.random() * 0.2, 0.85 + Math.random() * 0.35, 5),
+            MAT.cropGreen
+          );
+          crop.position.set(fx, fy + 0.4, fz);
+          crop.castShadow = true;
+          scene.add(crop);
+        }
+      }
+
+      // Trees & grass clumps (avoiding trails, houses, and cave path)
+      function isClearSpot(x, z, minClear = 3.2) {
+        if (Math.abs(x) < 3.5 && z > -14 && z < 26) return false; // main village road
+        // Mountain trail path check
+        if (z < -16 && z > -68) {
+          const t = Math.min(1, (-16 - z) / 52);
+          const trailX = -18 - t * 24 + Math.sin(t * Math.PI * 2) * 5;
+          if (Math.abs(x - trailX) < 4.5) return false;
+        }
+        // Cave interior area
+        if (x > -54 && x < -34 && z > -76 && z < -54) return false;
+
+        for (const c of colliders) {
+          const cx = (c.minX + c.maxX) * 0.5;
+          const cz = (c.minZ + c.maxZ) * 0.5;
+          if (Math.hypot(x - cx, z - cz) < minClear) return false;
+        }
+        return true;
+      }
+
+      function addTree(x, z, scale = 1) {
+        const y = getTerrainHeight(x, z);
+        const tree = new THREE.Group();
+        tree.position.set(x, y - 0.1, z);
+
+        const trunk = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.22 * scale, 0.34 * scale, 2.6 * scale, 7),
+          MAT.darkWood
+        );
+        trunk.position.y = 1.3 * scale;
+        trunk.castShadow = true;
+        tree.add(trunk);
+
+        const crown1 = new THREE.Mesh(new THREE.DodecahedronGeometry(1.75 * scale, 1), MAT.foliageDark);
+        crown1.position.y = 3.1 * scale;
+        crown1.castShadow = true;
+        tree.add(crown1);
+
+        const crown2 = new THREE.Mesh(new THREE.DodecahedronGeometry(1.3 * scale, 1), MAT.foliageMid);
+        crown2.position.set(0.55 * scale, 3.8 * scale, 0.35 * scale);
+        crown2.castShadow = true;
+        tree.add(crown2);
+
+        scene.add(tree);
+        addCollider(x - 0.35 * scale, x + 0.35 * scale, z - 0.35 * scale, z + 0.35 * scale, y - 0.5, y + 6);
+      }
+
+      const treeSpots = [
+        [-22, 12, 1.1], [-25, 4, 1.25], [16, -6, 1.15], [24, -12, 1.3],
+        [-10, -24, 1.2], [-27, -26, 1.35], [-13, -38, 1.1], [-31, -42, 1.4],
+        [-48, -45, 1.3], [-24, -55, 1.2], [8, -28, 1.25], [18, -36, 1.35],
+        [-6, 30, 1.15], [14, 30, 1.1]
+      ];
+      treeSpots.forEach(([x, z, s]) => {
+        if (isClearSpot(x, z, 2.2)) addTree(x, z, s);
+      });
+
+      // Safe Zones (추격 이벤트 시 도달하면 안전해지는 구역)
+      const SAFE_ZONES = [
+        { id: 'safe_south_ridge', name: '남쪽 바닷가 돌담 안전 구역', x: 6, z: 32, radius: 6.5 },
+        { id: 'safe_east_yard', name: '동쪽 밭머리 안전 구역', x: 33, z: 18.5, radius: 6.0 },
+        { id: 'safe_cave_depth', name: '깊은 산속 은신처 안전 구역', x: -44, z: -68, radius: 5.5 }
+      ];
+
+      const safeZoneVisuals = [];
+      SAFE_ZONES.forEach((sz) => {
+        const sy = getTerrainHeight(sz.x, sz.z);
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(sz.radius - 0.35, sz.radius, 32),
+          new THREE.MeshBasicMaterial({
+            color: 0x7bc48e,
+            side: THREE.DoubleSide,
+            transparent: true,
+            opacity: 0.25
+          })
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.set(sz.x, sy + 0.08, sz.z);
+        scene.add(ring);
+
+        // Low marker post
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 1.1, 8), MAT.safeGlow);
+        post.position.set(sz.x + sz.radius * 0.7, sy + 0.55, sz.z);
+        scene.add(post);
+
+        safeZoneVisuals.push(ring);
+      });
+
+      // =========================================================================
+      // 6. ENTERABLE JEJU THATCHED HOUSES (초가집) WITH DISTINCT INTERIORS
+      // =========================================================================
+      /**
+       * Builds a detailed enterable Jeju Choga (초가집) with walls, openable hinged door,
+       * window opening, thatched roof with straw tie ropes, warm indoor light, and interior props.
+       * Door faces +Z in local space before rotation.
+       */
+      function buildEnterableChoga(cfg) {
+        const {
+          id,
+          name,
+          x,
+          z,
+          yaw = 0,
+          width = 6.8,
+          depth = 5.4,
+          wallHeight = 2.65,
+          hasPartition = false,
+          interiorType = 'living'
+        } = cfg;
+
+        const baseY = getTerrainHeight(x, z);
+        const house = new THREE.Group();
+        house.position.set(x, baseY, z);
+        house.rotation.y = yaw;
+
+        const wallT = 0.34;
+        const doorW = 1.25;
+        const doorH = 2.05;
+
+        // Stone foundation plinth
+        const plinth = new THREE.Mesh(new THREE.BoxGeometry(width + 0.4, 0.28, depth + 0.4), MAT.basalt);
+        plinth.position.y = 0.14;
+        plinth.receiveShadow = true;
+        house.add(plinth);
+
+        // Floor inside
+        const floor = new THREE.Mesh(new THREE.BoxGeometry(width - 0.1, 0.08, depth - 0.1), MAT.wood);
+        floor.position.y = 0.3;
+        floor.receiveShadow = true;
+        house.add(floor);
+
+        // Helper to place world-space collider from local box
+        function addLocalCollider(lx, lz, lw, ld, lyMin, lyMax) {
+          const localCenter = new THREE.Vector3(lx, 0, lz);
+          localCenter.applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
+          localCenter.add(new THREE.Vector3(x, baseY, z));
+
+          // Rotate extents
+          const cos = Math.abs(Math.cos(yaw));
+          const sin = Math.abs(Math.sin(yaw));
+          const worldW = lw * cos + ld * sin;
+          const worldD = lw * sin + ld * cos;
+
+          addCollider(
+            localCenter.x - worldW * 0.5,
+            localCenter.x + worldW * 0.5,
+            localCenter.z - worldD * 0.5,
+            localCenter.z + worldD * 0.5,
+            baseY + lyMin,
+            baseY + lyMax,
+            { houseId: id }
+          );
+        }
+
+        // Back wall (-Z)
+        const backWall = new THREE.Mesh(new THREE.BoxGeometry(width, wallHeight, wallT), MAT.plaster);
+        backWall.position.set(0, 0.3 + wallHeight * 0.5, -depth * 0.5 + wallT * 0.5);
+        backWall.castShadow = true;
+        backWall.receiveShadow = true;
+        house.add(backWall);
+        addLocalCollider(0, -depth * 0.5 + wallT * 0.5, width, wallT, 0, wallHeight + 0.5);
+
+        // Left wall (-X) with window opening
+        const leftFront = new THREE.Mesh(new THREE.BoxGeometry(wallT, wallHeight, depth * 0.36), MAT.plaster);
+        leftFront.position.set(-width * 0.5 + wallT * 0.5, 0.3 + wallHeight * 0.5, depth * 0.32);
+        leftFront.castShadow = true;
+        house.add(leftFront);
+        addLocalCollider(-width * 0.5 + wallT * 0.5, depth * 0.32, wallT, depth * 0.36, 0, wallHeight + 0.5);
+
+        const leftBack = new THREE.Mesh(new THREE.BoxGeometry(wallT, wallHeight, depth * 0.36), MAT.plaster);
+        leftBack.position.set(-width * 0.5 + wallT * 0.5, 0.3 + wallHeight * 0.5, -depth * 0.32);
+        leftBack.castShadow = true;
+        house.add(leftBack);
+        addLocalCollider(-width * 0.5 + wallT * 0.5, -depth * 0.32, wallT, depth * 0.36, 0, wallHeight + 0.5);
+
+        // Left window sill & lintel
+        const leftSill = new THREE.Mesh(new THREE.BoxGeometry(wallT + 0.08, 0.95, depth * 0.28), MAT.plaster);
+        leftSill.position.set(-width * 0.5 + wallT * 0.5, 0.3 + 0.475, 0);
+        house.add(leftSill);
+        addLocalCollider(-width * 0.5 + wallT * 0.5, 0, wallT, depth * 0.28, 0, 1.3);
+
+        const leftLintel = new THREE.Mesh(new THREE.BoxGeometry(wallT + 0.08, 0.55, depth * 0.28), MAT.plaster);
+        leftLintel.position.set(-width * 0.5 + wallT * 0.5, 0.3 + wallHeight - 0.275, 0);
+        house.add(leftLintel);
+
+        // Right wall (+X)
+        const rightWall = new THREE.Mesh(new THREE.BoxGeometry(wallT, wallHeight, depth), MAT.plaster);
+        rightWall.position.set(width * 0.5 - wallT * 0.5, 0.3 + wallHeight * 0.5, 0);
+        rightWall.castShadow = true;
+        rightWall.receiveShadow = true;
+        house.add(rightWall);
+        addLocalCollider(width * 0.5 - wallT * 0.5, 0, wallT, depth, 0, wallHeight + 0.5);
+
+        // Front wall (+Z) with doorway gap in center
+        const sideFrontW = (width - doorW) * 0.5;
+        const frontLeft = new THREE.Mesh(new THREE.BoxGeometry(sideFrontW, wallHeight, wallT), MAT.plaster);
+        frontLeft.position.set(-(doorW * 0.5 + sideFrontW * 0.5), 0.3 + wallHeight * 0.5, depth * 0.5 - wallT * 0.5);
+        frontLeft.castShadow = true;
+        house.add(frontLeft);
+        addLocalCollider(-(doorW * 0.5 + sideFrontW * 0.5), depth * 0.5 - wallT * 0.5, sideFrontW, wallT, 0, wallHeight + 0.5);
+
+        const frontRight = new THREE.Mesh(new THREE.BoxGeometry(sideFrontW, wallHeight, wallT), MAT.plaster);
+        frontRight.position.set(doorW * 0.5 + sideFrontW * 0.5, 0.3 + wallHeight * 0.5, depth * 0.5 - wallT * 0.5);
+        frontRight.castShadow = true;
+        house.add(frontRight);
+        addLocalCollider(doorW * 0.5 + sideFrontW * 0.5, depth * 0.5 - wallT * 0.5, sideFrontW, wallT, 0, wallHeight + 0.5);
+
+        const topHeaderH = wallHeight - doorH;
+        const frontHeader = new THREE.Mesh(new THREE.BoxGeometry(doorW, topHeaderH, wallT), MAT.plaster);
+        frontHeader.position.set(0, 0.3 + doorH + topHeaderH * 0.5, depth * 0.5 - wallT * 0.5);
+        frontHeader.castShadow = true;
+        house.add(frontHeader);
+
+        // Optional interior room partition
+        if (hasPartition) {
+          const partW = width * 0.55;
+          const partWall = new THREE.Mesh(new THREE.BoxGeometry(partW, wallHeight - 0.15, 0.22), MAT.darkWood);
+          partWall.position.set(-width * 0.18, 0.3 + (wallHeight - 0.15) * 0.5, -0.3);
+          partWall.castShadow = true;
+          house.add(partWall);
+          addLocalCollider(-width * 0.18, -0.3, partW, 0.22, 0, wallHeight);
+        }
+
+        // Openable wooden door hinged on left jamb
+        const doorPivot = new THREE.Group();
+        const hingeLocalX = -doorW * 0.5;
+        const hingeLocalZ = depth * 0.5 - wallT * 0.5;
+        doorPivot.position.set(hingeLocalX, 0.3, hingeLocalZ);
+
+        const doorPanel = new THREE.Mesh(new THREE.BoxGeometry(doorW - 0.08, doorH - 0.04, 0.09), MAT.wood);
+        doorPanel.position.set((doorW - 0.08) * 0.5, (doorH - 0.04) * 0.5, 0);
+        doorPanel.castShadow = true;
+        doorPivot.add(doorPanel);
+
+        // Wooden cross-bars on door
+        const bar1 = new THREE.Mesh(new THREE.BoxGeometry(doorW - 0.16, 0.08, 0.12), MAT.darkWood);
+        bar1.position.set((doorW - 0.08) * 0.5, 0.65, 0);
+        doorPivot.add(bar1);
+        const bar2 = new THREE.Mesh(new THREE.BoxGeometry(doorW - 0.16, 0.08, 0.12), MAT.darkWood);
+        bar2.position.set((doorW - 0.08) * 0.5, 1.45, 0);
+        doorPivot.add(bar2);
+
+        house.add(doorPivot);
+
+        // Thick Jeju thatched roof (초가지붕) with straw binding ropes (새끼줄)
+        const roofBaseY = 0.3 + wallHeight;
+        const roofCone = new THREE.Mesh(
+          new THREE.ConeGeometry(Math.max(width, depth) * 0.76, 2.35, 4),
+          MAT.thatch
+        );
+        roofCone.rotation.y = Math.PI * 0.25;
+        roofCone.scale.set(width / Math.max(width, depth) * 1.12, 1, depth / Math.max(width, depth) * 1.12);
+        roofCone.position.y = roofBaseY + 1.05;
+        roofCone.castShadow = true;
+        roofCone.receiveShadow = true;
+        house.add(roofCone);
+
+        // Straw ropes over roof
+        for (let r = -1; r <= 1; r++) {
+          const rope = new THREE.Mesh(new THREE.TorusGeometry(width * 0.36, 0.035, 6, 18), MAT.rope);
+          rope.position.set(0, roofBaseY + 1.02, r * 1.35);
+          rope.rotation.y = Math.PI * 0.5;
+          rope.scale.set(1.25, 1.05, 1);
+          house.add(rope);
+        }
+
+        // Warm interior lantern light so indoor vs outdoor lighting contrast is clear
+        const indoorLight = new THREE.PointLight(0xffbe6b, 1.45, 9.5, 1.6);
+        indoorLight.position.set(0.4, 2.15, 0);
+        house.add(indoorLight);
+
+        // Interior furniture & Jeju living props (distinct by interiorType)
+        if (interiorType === 'living') {
+          // Low wooden table (소반)
+          const tableTop = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.07, 0.85), MAT.darkWood);
+          tableTop.position.set(1.3, 0.72, -0.8);
+          tableTop.castShadow = true;
+          house.add(tableTop);
+          for (const lx of [-0.48, 0.48]) {
+            for (const lz of [-0.32, 0.32]) {
+              const leg = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.38, 0.06), MAT.darkWood);
+              leg.position.set(1.3 + lx, 0.5, -0.8 + lz);
+              house.add(leg);
+            }
+          }
+          addLocalCollider(1.3, -0.8, 1.2, 0.85, 0.3, 0.85);
+
+          // Clay jars (옹기 항아리)
+          for (let j = 0; j < 2; j++) {
+            const jar = new THREE.Mesh(new THREE.SphereGeometry(0.34, 12, 10), MAT.clayPot);
+            jar.scale.set(1, 1.35, 1);
+            jar.position.set(-1.9 - j * 0.75, 0.72, -1.55);
+            jar.castShadow = true;
+            house.add(jar);
+          }
+        } else if (interiorType === 'kitchen_storage') {
+          // Storage chest & earthenware jars
+          const chest = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.75, 0.75), MAT.wood);
+          chest.position.set(-1.5, 0.68, -1.3);
+          chest.castShadow = true;
+          house.add(chest);
+          addLocalCollider(-1.5, -1.3, 1.5, 0.75, 0.3, 1.15);
+
+          const jar = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.38, 0.85, 12), MAT.clayPot);
+          jar.position.set(1.75, 0.72, 0.95);
+          jar.castShadow = true;
+          house.add(jar);
+        } else {
+          // Elder's room with sleeping mat & wooden shelf
+          const mat = new THREE.Mesh(
+            new THREE.BoxGeometry(1.8, 0.06, 1.2),
+            new THREE.MeshStandardMaterial({ color: 0x8e7c58, roughness: 0.92 })
+          );
+          mat.position.set(1.1, 0.36, -1.1);
+          house.add(mat);
+
+          const shelf = new THREE.Mesh(new THREE.BoxGeometry(0.55, 1.25, 1.4), MAT.darkWood);
+          shelf.position.set(-2.1, 0.92, 0.5);
+          shelf.castShadow = true;
+          house.add(shelf);
+          addLocalCollider(-2.1, 0.5, 0.55, 1.4, 0.3, 1.65);
+        }
+
+        scene.add(house);
+
+        // Compute world door center for interaction
+        const doorWorldPos = new THREE.Vector3(0, 0.5, depth * 0.5 + 0.45);
+        doorWorldPos.applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
+        doorWorldPos.add(new THREE.Vector3(x, baseY, z));
+
+        const doorObj = {
+          id,
+          name,
+          pivot: doorPivot,
+          isOpen: false,
+          targetAngle: 0,
+          openAngle: -Math.PI * 0.52,
+          worldPos: doorWorldPos
+        };
+        doors.push(doorObj);
+
+        interactables.push({
+          pos: doorWorldPos,
+          radius: 2.35,
+          label: `${name} 문 열기/닫기`,
+          type: 'door',
+          data: doorObj
+        });
+
+        // Interior trace inspection point
+        const traceLocal = new THREE.Vector3(0, 0.5, -0.5);
+        traceLocal.applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
+        traceLocal.add(new THREE.Vector3(x, baseY, z));
+
+        interactables.push({
+          pos: traceLocal,
+          radius: 2.2,
+          label: `${name} 살림살이 살펴보기`,
+          type: 'house_trace',
+          data: { id, name }
+        });
+      }
+
+      // Build 3 distinct enterable houses in the village
+      buildEnterableChoga({
+        id: 'house_west',
+        name: '서쪽 초가집',
+        x: -9.5,
+        z: 9.5,
+        yaw: Math.PI * 0.45,
+        width: 6.8,
+        depth: 5.4,
+        hasPartition: false,
+        interiorType: 'living'
+      });
+
+      buildEnterableChoga({
+        id: 'house_east',
+        name: '동쪽 초가집',
+        x: 11.5,
+        z: 10.0,
+        yaw: -Math.PI * 0.48,
+        width: 7.4,
+        depth: 5.6,
+        hasPartition: true,
+        interiorType: 'kitchen_storage'
+      });
+
+      buildEnterableChoga({
+        id: 'house_north',
+        name: '북쪽 안거리 초가집',
+        x: 1.5,
+        z: -8.5,
+        yaw: 0.12,
+        width: 6.6,
+        depth: 5.2,
+        hasPartition: false,
+        interiorType: 'elder'
+      });
+
+      // =========================================================================
+      // 7. CAVE & SHELTER ON MOUNTAIN TRAIL (동굴 및 은신처)
+      // =========================================================================
+      // Cave located at (-44, -64), entrance facing +Z / South-East toward the mountain path
+      const caveOrigin = new THREE.Vector3(-44, getTerrainHeight(-44, -64), -64);
+
+      function buildMountainCave() {
+        const caveGroup = new THREE.Group();
+        caveGroup.position.copy(caveOrigin);
+
+        // Dark rocky cliff surrounding cave entrance and chambers
+        const cliffBlocks = [
+          { x: -3.4, y: 1.8, z: 0, sx: 2.6, sy: 4.2, sz: 5.5 },
+          { x: 3.4, y: 1.8, z: 0, sx: 2.6, sy: 4.2, sz: 5.5 },
+          { x: 0, y: 3.6, z: 0, sx: 6.8, sy: 2.2, sz: 5.2 },
+          { x: -3.2, y: 1.8, z: -5.5, sx: 2.4, sy: 4.0, sz: 6.5 },
+          { x: 3.2, y: 1.8, z: -5.5, sx: 2.4, sy: 4.0, sz: 6.5 },
+          { x: 0, y: 3.5, z: -5.5, sx: 6.6, sy: 1.9, sz: 6.5 },
+          { x: 0, y: 1.8, z: -9.6, sx: 8.8, sy: 4.2, sz: 2.6 }
+        ];
+
+        cliffBlocks.forEach((b) => {
+          const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(1, 1), MAT.darkBasalt);
+          rock.scale.set(b.sx * 0.58, b.sy * 0.58, b.sz * 0.58);
+          rock.position.set(b.x, b.y, b.z);
+          rock.castShadow = true;
+          rock.receiveShadow = true;
+          caveGroup.add(rock);
+
+          addCollider(
+            caveOrigin.x + b.x - b.sx * 0.45,
+            caveOrigin.x + b.x + b.sx * 0.45,
+            caveOrigin.z + b.z - b.sz * 0.45,
+            caveOrigin.z + b.z + b.sz * 0.45,
+            caveOrigin.y - 2,
+            caveOrigin.y + 8
+          );
+        });
+
+        // Cave floor slab
+        const caveFloor = new THREE.Mesh(new THREE.BoxGeometry(7.6, 0.3, 10.5), MAT.darkBasalt);
+        caveFloor.position.set(0, -0.05, -4.4);
+        caveFloor.receiveShadow = true;
+        caveGroup.add(caveFloor);
+
+        // Dim lantern / shelter props inside cave
+        const caveLanternLight = new THREE.PointLight(0xffa84c, 1.35, 11, 1.5);
+        caveLanternLight.position.set(0, 2.2, -5.2);
+        caveGroup.add(caveLanternLight);
+
+        const bundle = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.52, 0.65), MAT.rope);
+        bundle.position.set(-1.4, 0.36, -6.4);
+        bundle.castShadow = true;
+        caveGroup.add(bundle);
+
+        const gourd = new THREE.Mesh(new THREE.SphereGeometry(0.28, 10, 10), MAT.clayPot);
+        gourd.position.set(1.3, 0.38, -5.8);
+        caveGroup.add(gourd);
+
+        scene.add(caveGroup);
+
+        // Interactive trace inside cave
+        interactables.push({
+          pos: new THREE.Vector3(caveOrigin.x, caveOrigin.y + 0.5, caveOrigin.z - 5.6),
+          radius: 3.0,
+          label: '동굴 은신처의 생활 흔적 살펴보기',
+          type: 'cave_trace',
+          data: {}
+        });
+      }
+
+      buildMountainCave();
+
+      // =========================================================================
+      // 8. HISTORICAL MONUMENT MARKERS (역사 표식)
+      // =========================================================================
+      function buildStoneMonument(x, z, title, recordId) {
+        const y = getTerrainHeight(x, z);
+        const g = new THREE.Group();
+        g.position.set(x, y, z);
+
+        const base = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.35, 1.1), MAT.basalt);
+        base.position.y = 0.175;
+        base.castShadow = true;
+        g.add(base);
+
+        const stele = new THREE.Mesh(new THREE.BoxGeometry(0.72, 1.65, 0.36), MAT.stoneMarker);
+        stele.position.y = 1.15;
+        stele.castShadow = true;
+        g.add(stele);
+
+        scene.add(g);
+        addCollider(x - 0.5, x + 0.5, z - 0.45, z + 0.45, y - 0.5, y + 3);
+
+        interactables.push({
+          pos: new THREE.Vector3(x, y + 0.5, z + 0.8),
+          radius: 2.5,
+          label: `${title} 읽기`,
+          type: 'monument',
+          data: { title, recordId }
+        });
+      }
+
+      // Monument 3 (Social tension) near central village crossroads
+      buildStoneMonument(1.2, 6.5, '마을 갈림길 역사 표식(1947~1948)', 3);
+
+      // Monument 6 (Course & aftermath) on eastern hill/overlook
+      buildStoneMonument(29.5, 16.5, '제주 4·3 전개와 이후 변화 기록석', 6);
+
+      // =========================================================================
+      // 9. VILLAGER NPCs & CHASE PURSUER NPC (경찰 또는 군인)
+      // =========================================================================
+      /**
+       * Creates a period-styled human character with plain ordinary face,
+       * distinct hair/hat/clothes, and limb groups for walking animation.
+       */
+      function createHumanCharacter(role) {
+        // role: 'villager_m' | 'villager_f' | 'police' | 'soldier'
+        const root = new THREE.Group();
+
+        const skinMat = new THREE.MeshStandardMaterial({ color: 0xd8b08c, roughness: 0.78 });
+        const hairMat = new THREE.MeshStandardMaterial({ color: 0x1d1a18, roughness: 0.9 });
+
+        let shirtColor = 0x8b8275;
+        let pantsColor = 0x4c4842;
+        if (role === 'villager_f') {
+          shirtColor = 0x9b9589;
+          pantsColor = 0x3f3c38;
+        } else if (role === 'police') {
+          shirtColor = 0x2a313c;
+          pantsColor = 0x222730;
+        } else if (role === 'soldier') {
+          shirtColor = 0x47523a;
+          pantsColor = 0x3b4430;
+        }
+
+        const torsoMat = new THREE.MeshStandardMaterial({ color: shirtColor, roughness: 0.85 });
+        const legMat = new THREE.MeshStandardMaterial({ color: pantsColor, roughness: 0.88 });
+
+        // Torso
+        const torso = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.68, 0.28), torsoMat);
+        torso.position.y = 1.08;
+        torso.castShadow = true;
+        root.add(torso);
+
+        // Head (plain ordinary face)
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.19, 12, 10), skinMat);
+        head.position.y = 1.62;
+        head.castShadow = true;
+        root.add(head);
+
+        // Hair cap
+        const hair = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 10, 0, Math.PI * 2, 0, Math.PI * 0.58), hairMat);
+        hair.position.set(0, 1.65, -0.02);
+        root.add(hair);
+
+        // Period hat for police / soldier
+        if (role === 'police' || role === 'soldier') {
+          const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.22, 0.14, 12), torsoMat);
+          cap.position.y = 1.82;
+          cap.castShadow = true;
+          root.add(cap);
+
+          const brim = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.03, 0.16), torsoMat);
+          brim.position.set(0, 1.77, 0.14);
+          root.add(brim);
+
+          // Rifle slung / held at side (non-violent visual representation)
+          const rifle = new THREE.Mesh(
+            new THREE.BoxGeometry(0.06, 0.08, 1.05),
+            new THREE.MeshStandardMaterial({ color: 0x2c241d, roughness: 0.7 })
+          );
+          rifle.position.set(0.34, 1.05, 0.12);
+          rifle.rotation.x = -0.35;
+          root.add(rifle);
+        }
+
+        // Legs
+        const leftLeg = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.72, 0.2), legMat);
+        leftLeg.position.set(-0.13, 0.36, 0);
+        leftLeg.castShadow = true;
+        root.add(leftLeg);
+
+        const rightLeg = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.72, 0.2), legMat);
+        rightLeg.position.set(0.13, 0.36, 0);
+        rightLeg.castShadow = true;
+        root.add(rightLeg);
+
+        // Arms
+        const leftArm = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.58, 0.16), torsoMat);
+        leftArm.position.set(-0.34, 1.1, 0);
+        leftArm.castShadow = true;
+        root.add(leftArm);
+
+        const rightArm = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.58, 0.16), torsoMat);
+        rightArm.position.set(0.34, 1.1, 0);
+        rightArm.castShadow = true;
+        root.add(rightArm);
+
+        return { root, leftLeg, rightLeg, leftArm, rightArm, walkPhase: Math.random() * 10 };
+      }
+
+      const villagers = [];
+      const villagerConfigs = [
+        {
+          name: '마을 어르신',
+          role: 'villager_m',
+          x: -2.5,
+          z: 13.5,
+          patrol: [[-2.5, 13.5], [3.5, 13.5], [3.5, 9.0], [-2.5, 9.0]],
+          dialogue: '“요즘 올레길 바깥 소식이 심상치 않구먼. 그래도 해 지기 전에 집 안팎부터 잘 챙기게.”'
+        },
+        {
+          name: '동네 주민',
+          role: 'villager_f',
+          x: 6.2,
+          z: 15.0,
+          patrol: [[6.2, 15.0], [8.5, 19.5], [3.0, 20.5]],
+          dialogue: '“밭일 마치고 돌아오는 길인데, 마을 초가집 안에도 들어가 보고 길목도 조심해서 걸어.”'
+        },
+        {
+          name: '청년 주민',
+          role: 'villager_m',
+          x: -11.5,
+          z: 20.5,
+          patrol: [[-11.5, 20.5], [-6.0, 21.5], [-8.5, 15.5]],
+          dialogue: '“북쪽 산길 따라 올라가면 숲과 바위 사이에 동굴 은신처가 있다더군. 길은 험하니 천천히 가.”'
+        }
+      ];
+
+      villagerConfigs.forEach((vc) => {
+        const char = createHumanCharacter(vc.role);
+        const vy = getTerrainHeight(vc.x, vc.z);
+        char.root.position.set(vc.x, vy, vc.z);
+        scene.add(char.root);
+
+        const npc = {
+          ...vc,
+          char,
+          patrolIdx: 0,
+          pauseTimer: 0,
+          dialogueShown: false
+        };
+        villagers.push(npc);
+
+        interactables.push({
+          pos: char.root.position,
+          radius: 2.5,
+          label: `${vc.name}과(와) 이야기하기`,
+          type: 'npc',
+          data: npc
+        });
+      });
+
+      // Pursuer NPC (either police OR soldier per event)
+      let pursuer = null;
+
+      function spawnPursuer(kind, difficultyLevel) {
+        removePursuer();
+        // Spawn far away from safe zones and player
+        const candidates = [
+          new THREE.Vector3(-26, 0, -28),
+          new THREE.Vector3(16, 0, -18),
+          new THREE.Vector3(-18, 0, 22),
+          new THREE.Vector3(24, 0, -4)
+        ];
+        let bestPos = candidates[0];
+        let bestDist = -1;
+        for (const c of candidates) {
+          const d = Math.hypot(c.x - player.pos.x, c.z - player.pos.z);
+          if (d > bestDist) {
+            bestDist = d;
+            bestPos = c;
+          }
+        }
+        bestPos.y = getTerrainHeight(bestPos.x, bestPos.z);
+
+        const char = createHumanCharacter(kind);
+        char.root.position.copy(bestPos);
+        scene.add(char.root);
+
+        // Balanced speed: never impossible, never trivial
+        const baseSpeed = 3.25 + difficultyLevel * 0.32; // ~3.57 to 4.21 m/s (walk is ~4.4, sprint is ~7.4)
+        pursuer = {
+          kind,
+          char,
+          speed: baseSpeed,
+          detectedPlayer: false,
+          active: true
+        };
+      }
+
+      function removePursuer() {
+        if (pursuer && pursuer.char && pursuer.char.root) {
+          scene.remove(pursuer.char.root);
+        }
+        pursuer = null;
+      }
+
+      // =========================================================================
+      // 10. PLAYER STATE, COLLISION & INPUT SYSTEM
+      // =========================================================================
+      const player = {
+        pos: new THREE.Vector3(0, getTerrainHeight(0, 19.5), 19.5),
+        velY: 0,
+        yaw: Math.PI, // Facing north (-Z) toward village center
+        pitch: 0,
+        eyeHeight: 1.65,
+        radius: 0.42,
+        walkSpeed: 4.5,
+        sprintSpeed: 7.4,
+        stamina: 100,
+        isSprinting: false,
+        flashlightOn: false,
+        bobPhase: 0,
+        stepAccum: 0,
+        currentHouseId: null,
+        inCave: false
+      };
+
+      const gameState = {
+        started: false,
+        paused: false,
+        dead: false,
+        missionIndex: 0,
+        unlockedRecords: new Set(),
+        talkedVillagers: new Set(),
+        visitedHouseTraces: new Set(),
+        visitedCaveTrace: false,
+        experiencedChaseAndSafe: false,
+        timeOfDay: 10.3, // hours 0..24
+        chase: {
+          active: false,
+          nextEventTimer: 72, // initial peaceful exploration before first chase
+          difficulty: 1,
+          faction: 'police'
+        }
+      };
+
+      // Keyboard input
+      const keys = {};
+      window.addEventListener('keydown', (e) => {
+        keys[e.code] = true;
+        if (!gameState.started || gameState.dead) return;
+
+        if (e.code === 'KeyE' || e.code === 'Space') {
+          if (!gameState.paused && !anyModalOpen()) {
+            e.preventDefault();
+            triggerInteract();
+          }
+        } else if (e.code === 'KeyF') {
+          if (!gameState.paused && !anyModalOpen()) {
+            toggleFlashlight();
+          }
+        } else if (e.code === 'Tab') {
+          e.preventDefault();
+          toggleModal('archive-modal');
+        } else if (e.code === 'Escape') {
+          if (anyModalOpen()) closeAllModals();
+          else togglePause();
+        }
+      });
+
+      window.addEventListener('keyup', (e) => {
+        keys[e.code] = false;
+      });
+
+      // Virtual Joystick (Left)
+      const joyZone = document.getElementById('joystick-zone');
+      const joyThumb = document.getElementById('joystick-thumb');
+      const joyState = { active: false, pointerId: null, dx: 0, dy: 0, maxR: 42 };
+
+      function updateJoystickThumb(clientX, clientY) {
+        const rect = joyZone.getBoundingClientRect();
+        const cx = rect.left + rect.width * 0.5;
+        const cy = rect.top + rect.height * 0.5;
+        let ox = clientX - cx;
+        let oy = clientY - cy;
+        const dist = Math.hypot(ox, oy);
+        if (dist > joyState.maxR) {
+          ox = (ox / dist) * joyState.maxR;
+          oy = (oy / dist) * joyState.maxR;
+        }
+        joyThumb.style.transform = `translate(${ox}px, ${oy}px)`;
+        joyState.dx = ox / joyState.maxR;
+        joyState.dy = oy / joyState.maxR;
+      }
+
+      function resetJoystick() {
+        joyState.active = false;
+        joyState.pointerId = null;
+        joyState.dx = 0;
+        joyState.dy = 0;
+        joyThumb.style.transform = 'translate(0px, 0px)';
+      }
+
+      joyZone.addEventListener('pointerdown', (e) => {
+        if (!gameState.started || gameState.paused || gameState.dead) return;
+        e.stopPropagation();
+        joyZone.setPointerCapture(e.pointerId);
+        joyState.active = true;
+        joyState.pointerId = e.pointerId;
+        updateJoystickThumb(e.clientX, e.clientY);
+      });
+
+      joyZone.addEventListener('pointermove', (e) => {
+        if (joyState.active && e.pointerId === joyState.pointerId) {
+          updateJoystickThumb(e.clientX, e.clientY);
+        }
+      });
+
+      joyZone.addEventListener('pointerup', (e) => {
+        if (e.pointerId === joyState.pointerId) resetJoystick();
+      });
+      joyZone.addEventListener('pointercancel', (e) => {
+        if (e.pointerId === joyState.pointerId) resetJoystick();
+      });
+
+      // Right-side / Touch Drag & PC Mouse Look
+      const lookState = { active: false, pointerId: null, lastX: 0, lastY: 0 };
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (!gameState.started || gameState.paused || gameState.dead || anyModalOpen()) return;
+        sound.ensureContext();
+
+        // On desktop non-touch mouse, request pointer lock for smooth FPS look if desired,
+        // while also supporting drag directly!
+        if (e.pointerType === 'mouse' && document.pointerLockElement !== canvas && window.innerWidth > 900) {
+          try {
+            canvas.requestPointerLock();
+          } catch (_) {}
+        }
+
+        lookState.active = true;
+        lookState.pointerId = e.pointerId;
+        lookState.lastX = e.clientX;
+        lookState.lastY = e.clientY;
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!gameState.started || gameState.paused || gameState.dead || anyModalOpen()) return;
+
+        if (document.pointerLockElement === canvas) {
+          const sens = 0.0024;
+          player.yaw -= e.movementX * sens;
+          player.pitch = Math.max(-1.35, Math.min(1.35, player.pitch - e.movementY * sens));
+          return;
+        }
+
+        if (lookState.active && e.pointerId === lookState.pointerId) {
+          const dx = e.clientX - lookState.lastX;
+          const dy = e.clientY - lookState.lastY;
+          lookState.lastX = e.clientX;
+          lookState.lastY = e.clientY;
+
+          const sens = e.pointerType === 'touch' ? 0.0052 : 0.0035;
+          player.yaw -= dx * sens;
+          player.pitch = Math.max(-1.35, Math.min(1.35, player.pitch - dy * sens));
+        }
+      });
+
+      window.addEventListener('pointerup', (e) => {
+        if (e.pointerId === lookState.pointerId) {
+          lookState.active = false;
+          lookState.pointerId = null;
+        }
+      });
+
+      // Action buttons (Sprint, Interact, Flashlight)
+      const sprintBtn = document.getElementById('sprint-btn');
+      const interactBtn = document.getElementById('interact-btn');
+      const flashlightBtn = document.getElementById('flashlight-btn');
+
+      let sprintHeld = false;
+      sprintBtn.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        sprintHeld = true;
+        sprintBtn.classList.add('active');
+      });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => {
+        sprintBtn.addEventListener(ev, () => {
+          sprintHeld = false;
+          sprintBtn.classList.remove('active');
+        });
+      });
+
+      interactBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        triggerInteract();
+      });
+
+      flashlightBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleFlashlight();
+      });
+
+      function toggleFlashlight() {
+        player.flashlightOn = !player.flashlightOn;
+        playerFlashlight.intensity = player.flashlightOn ? 3.2 : 0;
+        flashlightBtn.classList.toggle('active', player.flashlightOn);
+        showToast(player.flashlightOn ? '등불을 켰습니다.' : '등불을 껐습니다.');
+      }
+
+      // Collision resolution in XZ plane at player's feet height
+      function resolveXZCollisions(pos, feetY, radius) {
+        for (const c of colliders) {
+          // Check vertical overlap (player feet to head ~1.7m)
+          if (feetY + 1.55 < c.minY || feetY > c.maxY) continue;
+
+          const closestX = Math.max(c.minX, Math.min(pos.x, c.maxX));
+          const closestZ = Math.max(c.minZ, Math.min(pos.z, c.maxZ));
+          const distX = pos.x - closestX;
+          const distZ = pos.z - closestZ;
+          const distSq = distX * distX + distZ * distZ;
+
+          if (distSq < radius * radius) {
+            const dist = Math.sqrt(distSq) || 0.001;
+            const overlap = radius - dist;
+            pos.x += (distX / dist) * overlap;
+            pos.z += (distZ / dist) * overlap;
+          }
+        }
+
+        // Keep inside world boundary
+        const bound = 96;
+        pos.x = Math.max(-bound, Math.min(bound, pos.x));
+        pos.z = Math.max(-bound, Math.min(bound, pos.z));
+      }
+
+      // =========================================================================
+      // 11. MISSIONS, INTERACTION & CHASE LOGIC
+      // =========================================================================
+      const toastEl = document.getElementById('toast-msg');
+      let toastTimer = null;
+      function showToast(msg, duration = 3200) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, duration);
+      }
+
+      function unlockRecord(recordId, showModalPopup = true) {
+        const rec = HISTORICAL_RECORDS.find((r) => r.id === recordId);
+        if (!rec) return;
+        const isNew = !gameState.unlockedRecords.has(recordId);
+        gameState.unlockedRecords.add(recordId);
+        document.getElementById('hud-archive-count').textContent = gameState.unlockedRecords.size;
+        renderArchiveList();
+
+        if (isNew && showModalPopup) {
+          openInfoModal(rec.title, `<p style="line-height:1.68;">${rec.body}</p><div class="archive-source">출처 맥락: ${rec.source}</div>`);
+        }
+      }
+
+      function advanceMissionIf(targetStep) {
+        const current = MISSIONS[gameState.missionIndex];
+        if (!current || current.step !== targetStep) return;
+
+        sound.playMissionChime();
+        unlockRecord(current.recordId, true);
+
+        if (gameState.missionIndex < MISSIONS.length - 1) {
+          gameState.missionIndex += 1;
+          updateMissionHUD();
+        } else {
+          showToast('모든 역사 미션을 완료했습니다. 자유롭게 탐험하거나 역사 자료를 다시 살펴보세요.', 4500);
+        }
+      }
+
+      function updateMissionHUD() {
+        const m = MISSIONS[gameState.missionIndex];
+        document.getElementById('hud-mission-step').textContent = `미션 ${m.step} / ${MISSIONS.length}`;
+        document.getElementById('hud-mission-title').textContent = m.title;
+        document.getElementById('hud-mission-desc').textContent = m.desc;
+      }
+
+      function findNearestInteractable() {
+        let best = null;
+        let bestDist = Infinity;
+        for (const item of interactables) {
+          const d = Math.hypot(player.pos.x - item.pos.x, player.pos.z - item.pos.z);
+          if (d <= item.radius && d < bestDist) {
+            bestDist = d;
+            best = item;
+          }
+        }
+        return best;
+      }
+
+      function triggerInteract() {
+        const target = findNearestInteractable();
+        if (!target) {
+          showToast('주변에 상호작용할 문이나 표식, 주민이 없습니다.', 1800);
+          return;
+        }
+
+        if (target.type === 'door') {
+          const door = target.data;
+          door.isOpen = !door.isOpen;
+          door.targetAngle = door.isOpen ? door.openAngle : 0;
+          sound.playDoor(door.isOpen);
+          showToast(door.isOpen ? `${door.name} 문이 열렸습니다. 안으로 걸어 들어가 보세요.` : `${door.name} 문이 닫혔습니다.`);
+        } else if (target.type === 'npc') {
+          const npc = target.data;
+          gameState.talkedVillagers.add(npc.name);
+          openInfoModal(`${npc.name}의 말`, `<p style="font-size:15px; line-height:1.7;">${npc.dialogue}</p>`);
+          if (gameState.talkedVillagers.size >= 1) {
+            advanceMissionIf(1);
+          }
+        } else if (target.type === 'house_trace') {
+          gameState.visitedHouseTraces.add(target.data.id);
+          advanceMissionIf(2);
+        } else if (target.type === 'cave_trace') {
+          gameState.visitedCaveTrace = true;
+          advanceMissionIf(4);
+        } else if (target.type === 'monument') {
+          unlockRecord(target.data.recordId, true);
+          if (target.data.recordId === 3) advanceMissionIf(3);
+          if (target.data.recordId === 6) advanceMissionIf(6);
+        }
+      }
+
+      // Chase Event System (every 1 to 3 minutes randomly, varying difficulty, police OR soldier)
+      function startChaseEvent() {
+        if (gameState.chase.active || gameState.dead || !gameState.started) return;
+
+        // If player is already inside a safe zone, push slightly or place pursuer far away
+        const faction = Math.random() < 0.5 ? 'police' : 'soldier';
+        const factionKr = faction === 'police' ? '경찰' : '군인';
+        const difficulty = Math.min(4, Math.max(1, Math.floor(Math.random() * 4) + 1));
+
+        gameState.chase.active = true;
+        gameState.chase.faction = faction;
+        gameState.chase.difficulty = difficulty;
+
+        spawnPursuer(faction, difficulty);
+        sound.setChaseMode(true);
+        sound.playAlertCue();
+
+        document.getElementById('atmosphere-overlay').classList.add('chase-active');
+        const banner = document.getElementById('chase-banner');
+        banner.textContent = `⚠ ${factionKr} 추격 상황(난이도 ${difficulty}/4) — 초록색 안전 구역으로 이동하세요!`;
+        banner.style.display = 'block';
+
+        showToast(`${factionKr}의 수색·추격이 시작되었습니다! 안전 구역으로 이동하세요.`, 4000);
+      }
+
+      function endChaseBySafeZone(zoneName) {
+        if (!gameState.chase.active) return;
+        gameState.chase.active = false;
+        removePursuer();
+        sound.setChaseMode(false);
+        sound.playMissionChime();
+
+        document.getElementById('atmosphere-overlay').classList.remove('chase-active');
+        document.getElementById('chase-banner').style.display = 'none';
+
+        // Schedule next random chase between 60s and 180s (1 to 3 minutes)
+        gameState.chase.nextEventTimer = 60 + Math.random() * 120;
+
+        gameState.experiencedChaseAndSafe = true;
+        advanceMissionIf(5);
+
+        const rec = HISTORICAL_RECORDS[4];
+        openInfoModal(
+          `안전 구역 도달 (${zoneName})`,
+          `<p style="margin-bottom:10px;">안전 구역에 도달하여 추격 위기를 넘겼습니다.</p><p style="line-height:1.65;">${rec.body}</p>`
+        );
+      }
+
+      function triggerPlayerCaught() {
+        if (gameState.dead) return;
+        gameState.dead = true;
+        gameState.chase.active = false;
+        removePursuer();
+        sound.setChaseMode(false);
+        sound.playAlertCue();
+
+        document.getElementById('atmosphere-overlay').classList.remove('chase-active');
+        document.getElementById('chase-banner').style.display = 'none';
+
+        if (document.pointerLockElement === canvas) {
+          try { document.exitPointerLock(); } catch (_) {}
+        }
+
+        const who = gameState.chase.faction === 'soldier' ? '군인' : '경찰';
+        document.getElementById('death-reason').textContent =
+          `${who}에게 붙잡혀 죽었습니다. 당시 제주 마을과 중산간 일대에서는 수색과 단속 과정에서 목숨을 잃은 주민들이 많았습니다.`;
+        document.getElementById('death-modal').classList.add('open');
+      }
+
+      // =========================================================================
+      // 12. UI MODALS, PAUSE, RESTART & SOUND SYNC
+      // =========================================================================
+      function anyModalOpen() {
+        return ['archive-modal', 'pause-modal', 'death-modal', 'info-modal'].some((id) =>
+          document.getElementById(id).classList.contains('open')
+        );
+      }
+
+      function closeAllModals() {
+        ['archive-modal', 'pause-modal', 'info-modal'].forEach((id) =>
+          document.getElementById(id).classList.remove('open')
+        );
+      }
+
+      function toggleModal(id) {
+        const el = document.getElementById(id);
+        const willOpen = !el.classList.contains('open');
+        closeAllModals();
+        if (willOpen) el.classList.add('open');
+      }
+
+      function openInfoModal(title, htmlBody) {
+        document.getElementById('info-modal-title').textContent = title;
+        document.getElementById('info-modal-body').innerHTML = htmlBody;
+        document.getElementById('info-modal').classList.add('open');
+      }
+
+      function togglePause() {
+        if (!gameState.started || gameState.dead) return;
+        gameState.paused = !gameState.paused;
+        document.getElementById('pause-modal').classList.toggle('open', gameState.paused);
+        if (gameState.paused && document.pointerLockElement === canvas) {
+          try { document.exitPointerLock(); } catch (_) {}
+        }
+      }
+
+      function renderArchiveList() {
+        const container = document.getElementById('archive-list');
+        container.innerHTML = '';
+        HISTORICAL_RECORDS.forEach((rec) => {
+          const unlocked = gameState.unlockedRecords.has(rec.id);
+          const card = document.createElement('div');
+          card.className = 'archive-item' + (unlocked ? '' : ' locked');
+          card.innerHTML = `
+            <div class="archive-item-head">
+              <strong>${unlocked ? rec.title : '아직 확인하지 않은 기록'}</strong>
+              <span class="archive-tag">${unlocked ? rec.tag : '미확인'}</span>
+            </div>
+            <p>${unlocked ? rec.body : '마을과 초가집, 산길과 동굴, 역사 표식을 탐험하며 미션을 진행하면 기록이 열립니다.'}</p>
+            ${unlocked ? `<div class="archive-source">${rec.source}</div>` : ''}
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      function resetExperience() {
+        gameState.dead = false;
+        gameState.paused = false;
+        gameState.missionIndex = 0;
+        gameState.unlockedRecords.clear();
+        gameState.talkedVillagers.clear();
+        gameState.visitedHouseTraces.clear();
+        gameState.visitedCaveTrace = false;
+        gameState.experiencedChaseAndSafe = false;
+        gameState.chase.active = false;
+        gameState.chase.nextEventTimer = 65 + Math.random() * 95;
+        removePursuer();
+        sound.setChaseMode(false);
+
+        // Close doors
+        doors.forEach((d) => {
+          d.isOpen = false;
+          d.targetAngle = 0;
+        });
+
+        player.pos.set(0, getTerrainHeight(0, 19.5), 19.5);
+        player.velY = 0;
+        player.yaw = Math.PI;
+        player.pitch = 0;
+        player.stamina = 100;
+        player.flashlightOn = false;
+        playerFlashlight.intensity = 0;
+        flashlightBtn.classList.remove('active');
+
+        document.getElementById('atmosphere-overlay').classList.remove('chase-active');
+        document.getElementById('chase-banner').style.display = 'none';
+        document.getElementById('hud-archive-count').textContent = '0';
+        document.getElementById('death-modal').classList.remove('open');
+        closeAllModals();
+        updateMissionHUD();
+        renderArchiveList();
+      }
+
+      // Sync sound checkboxes & volume between start and pause screens
+      const optSound = document.getElementById('opt-sound-enabled');
+      const optAmb = document.getElementById('opt-ambience-enabled');
+      const optVol = document.getElementById('opt-volume');
+      const pauseSound = document.getElementById('pause-sound-enabled');
+      const pauseAmb = document.getElementById('pause-ambience-enabled');
+      const pauseVol = document.getElementById('pause-volume');
+
+      function syncSoundFromUI(source) {
+        const s = source === 'pause' ? pauseSound.checked : optSound.checked;
+        const a = source === 'pause' ? pauseAmb.checked : optAmb.checked;
+        const v = Number(source === 'pause' ? pauseVol.value : optVol.value);
+
+        optSound.checked = pauseSound.checked = s;
+        optAmb.checked = pauseAmb.checked = a;
+        optVol.value = pauseVol.value = v;
+
+        sound.enabled = s;
+        sound.ambienceEnabled = a;
+        sound.volume = v / 100;
+        sound.updateSettings();
+      }
+
+      [optSound, optAmb, optVol].forEach((el) => el.addEventListener('input', () => syncSoundFromUI('start')));
+      [pauseSound, pauseAmb, pauseVol].forEach((el) => el.addEventListener('input', () => syncSoundFromUI('pause')));
+
+      document.getElementById('btn-start-experience').addEventListener('click', () => {
+        sound.ensureContext();
+        syncSoundFromUI('start');
+        resetExperience();
+        gameState.started = true;
+        document.getElementById('start-screen').style.display = 'none';
+        document.getElementById('hud').style.display = 'block';
+        showToast('제주 초가마을에 도착했습니다. 주변을 둘러보며 체험을 시작하세요.', 3600);
+      });
+
+      document.getElementById('btn-archive').addEventListener('click', () => {
+        renderArchiveList();
+        toggleModal('archive-modal');
+      });
+
+      document.getElementById('btn-pause').addEventListener('click', togglePause);
+      document.getElementById('btn-resume').addEventListener('click', togglePause);
+      document.getElementById('btn-resume-x').addEventListener('click', togglePause);
+      document.getElementById('btn-restart-from-pause').addEventListener('click', () => {
+        resetExperience();
+        showToast('처음부터 다시 시작합니다.', 2500);
+      });
+
+      document.getElementById('btn-retry-after-death').addEventListener('click', () => {
+        resetExperience();
+        showToast('다시 시작했습니다. 주변 지형과 안전 구역을 기억해 두세요.', 3200);
+      });
+
+      document.querySelectorAll('[data-close]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-close');
+          document.getElementById(targetId).classList.remove('open');
+        });
+      });
+
+      // =========================================================================
+      // 13. MAIN SIMULATION LOOP (ANIMATION, LIGHTING, NPCS, CHASE & CAMERA)
+      // =========================================================================
+      const clock = new THREE.Clock();
+
+      function updateEnvironmentLighting(dt) {
+        // Slowly advance time of day
+        gameState.timeOfDay = (gameState.timeOfDay + dt * 0.04) % 24;
+        const hr = gameState.timeOfDay;
+        const hourStr = String(Math.floor(hr)).padStart(2, '0');
+        const minStr = String(Math.floor((hr % 1) * 60)).padStart(2, '0');
+
+        const isDusk = hr >= 17.5 || hr < 6.0;
+        const periodLabel = isDusk ? '황혼·저녁' : hr < 12 ? '오전' : '오후';
+        document.getElementById('hud-time-label').textContent = `${periodLabel} · ${hourStr}:${minStr}`;
+
+        // Sun position & color
+        const sunAngle = ((hr - 6) / 12) * Math.PI;
+        sunLight.position.set(Math.cos(sunAngle) * 65, Math.max(8, Math.sin(sunAngle) * 72), 32);
+
+        let skyColor = new THREE.Color(0x96aab8);
+        let sunColor = new THREE.Color(0xfff1d6);
+        let sunIntensity = 1.45;
+        let hemiIntensity = 0.88;
+
+        if (hr >= 17 && hr < 19.5) {
+          const t = (hr - 17) / 2.5;
+          skyColor.lerp(new THREE.Color(0x4c4756), t);
+          sunColor.lerp(new THREE.Color(0xe38a56), t);
+          sunIntensity = 1.45 - t * 0.95;
+          hemiIntensity = 0.88 - t * 0.45;
+        } else if (hr >= 19.5 || hr < 6) {
+          skyColor = new THREE.Color(0x28313d);
+          sunColor = new THREE.Color(0x8fa8c8);
+          sunIntensity = 0.35;
+          hemiIntensity = 0.38;
+        }
+
+        if (gameState.chase.active) {
+          skyColor.lerp(new THREE.Color(0x4b2f2d), 0.45);
+        }
+
+        if (player.inCave) {
+          skyColor = new THREE.Color(0x0c0e12);
+          sunIntensity = 0.05;
+          hemiIntensity = 0.16;
+          document.getElementById('atmosphere-overlay').classList.add('cave-active');
+        } else {
+          document.getElementById('atmosphere-overlay').classList.remove('cave-active');
+        }
+
+        scene.background.copy(skyColor);
+        fog.color.copy(skyColor);
+        fog.density = player.inCave ? 0.045 : gameState.chase.active ? 0.013 : 0.009;
+        skyMat.color.copy(skyColor);
+        sunLight.color.copy(sunColor);
+        sunLight.intensity = sunIntensity;
+        hemiLight.intensity = hemiIntensity;
+
+        // Drift clouds
+        clouds.forEach((c) => {
+          c.group.position.x += c.speed * dt;
+          if (c.group.position.x > 130) c.group.position.x = -130;
+        });
+      }
+
+      function animateLimbs(char, moving, speedFactor, dt) {
+        if (moving) {
+          char.walkPhase += dt * speedFactor;
+          const swing = Math.sin(char.walkPhase) * 0.65;
+          char.leftLeg.rotation.x = swing;
+          char.rightLeg.rotation.x = -swing;
+          char.leftArm.rotation.x = -swing * 0.7;
+          char.rightArm.rotation.x = swing * 0.7;
+        } else {
+          char.leftLeg.rotation.x *= 0.82;
+          char.rightLeg.rotation.x *= 0.82;
+          char.leftArm.rotation.x *= 0.82;
+          char.rightArm.rotation.x *= 0.82;
+        }
+      }
+
+      function updateNPCs(dt) {
+        villagers.forEach((npc) => {
+          if (npc.pauseTimer > 0) {
+            npc.pauseTimer -= dt;
+            animateLimbs(npc.char, false, 1, dt);
+            return;
+          }
+          const targetPt = npc.patrol[npc.patrolIdx];
+          const dx = targetPt[0] - npc.char.root.position.x;
+          const dz = targetPt[1] - npc.char.root.position.z;
+          const dist = Math.hypot(dx, dz);
+
+          if (dist < 0.35) {
+            npc.patrolIdx = (npc.patrolIdx + 1) % npc.patrol.length;
+            npc.pauseTimer = 1.4 + Math.random() * 1.5;
+            animateLimbs(npc.char, false, 1, dt);
+          } else {
+            const spd = 1.35;
+            npc.char.root.position.x += (dx / dist) * spd * dt;
+            npc.char.root.position.z += (dz / dist) * spd * dt;
+            npc.char.root.position.y = getTerrainHeight(npc.char.root.position.x, npc.char.root.position.z);
+            npc.char.root.rotation.y = Math.atan2(dx, dz);
+            animateLimbs(npc.char, true, 7.5, dt);
+          }
+        });
+      }
+
+      function updateChaseSystem(dt) {
+        sound.updateChasePulse(dt);
+
+        if (!gameState.chase.active) {
+          gameState.chase.nextEventTimer -= dt;
+          if (gameState.chase.nextEventTimer <= 0 && gameState.missionIndex >= 1) {
+            startChaseEvent();
+          }
+          return;
+        }
+
+        // Check if player entered a Safe Zone
+        for (const sz of SAFE_ZONES) {
+          const dSafe = Math.hypot(player.pos.x - sz.x, player.pos.z - sz.z);
+          if (dSafe <= sz.radius) {
+            endChaseBySafeZone(sz.name);
+            return;
+          }
+        }
+
+        if (!pursuer || !pursuer.active) return;
+
+        const pPos = pursuer.char.root.position;
+        const dx = player.pos.x - pPos.x;
+        const dz = player.pos.z - pPos.z;
+        const dist = Math.hypot(dx, dz);
+
+        // NPC recognizes player when within detection/pursuit range
+        if (dist < 48) {
+          pursuer.detectedPlayer = true;
+        }
+
+        if (dist > 0.05) {
+          const moveSpd = pursuer.detectedPlayer ? pursuer.speed : pursuer.speed * 0.72;
+          const nextX = pPos.x + (dx / dist) * moveSpd * dt;
+          const nextZ = pPos.z + (dz / dist) * moveSpd * dt;
+
+          // Keep pursuer outside solid walls
+          let blocked = false;
+          for (const c of colliders) {
+            if (nextX > c.minX - 0.35 && nextX < c.maxX + 0.35 && nextZ > c.minZ - 0.35 && nextZ < c.maxZ + 0.35) {
+              blocked = true;
+              break;
+            }
+          }
+
+          if (!blocked) {
+            pPos.x = nextX;
+            pPos.z = nextZ;
+          } else {
+            // Slide along X or Z if one axis is free
+            const perpX = pPos.x + (-dz / dist) * moveSpd * 0.65 * dt;
+            const perpZ = pPos.z + (dx / dist) * moveSpd * 0.65 * dt;
+            pPos.x = perpX;
+            pPos.z = perpZ;
+          }
+
+          pPos.y = getTerrainHeight(pPos.x, pPos.z);
+          pursuer.char.root.rotation.y = Math.atan2(dx, dz);
+          animateLimbs(pursuer.char, true, 12.5, dt);
+        }
+
+        // Collision / caught check
+        if (dist < 1.15) {
+          triggerPlayerCaught();
+        }
+      }
+
+      function updatePlayer(dt) {
+        // Animate doors smoothly
+        for (const d of doors) {
+          d.pivot.rotation.y += (d.targetAngle - d.pivot.rotation.y) * Math.min(1, dt * 9);
+        }
+
+        // Compute movement input from WASD / Arrows + Left Joystick
+        let moveForward = -joyState.dy;
+        let moveRight = joyState.dx;
+
+        if (keys['KeyW'] || keys['ArrowUp']) moveForward += 1;
+        if (keys['KeyS'] || keys['ArrowDown']) moveForward -= 1;
+        if (keys['KeyD'] || keys['ArrowRight']) moveRight += 1;
+        if (keys['KeyA'] || keys['ArrowLeft']) moveRight -= 1;
+
+        const mag = Math.hypot(moveForward, moveRight);
+        if (mag > 1) {
+          moveForward /= mag;
+          moveRight /= mag;
+        }
+
+        const wantsSprint = (keys['ShiftLeft'] || keys['ShiftRight'] || sprintHeld) && mag > 0.12 && player.stamina > 3;
+        player.isSprinting = wantsSprint;
+
+        if (player.isSprinting) {
+          player.stamina = Math.max(0, player.stamina - 24 * dt);
+        } else {
+          player.stamina = Math.min(100, player.stamina + (mag > 0.1 ? 10 : 20) * dt);
+        }
+        document.getElementById('stamina-bar').style.width = `${player.stamina}%`;
+
+        const speed = player.isSprinting ? player.sprintSpeed : player.walkSpeed;
+
+        // Forward & right vectors on XZ plane from yaw
+        const forwardX = -Math.sin(player.yaw);
+        const forwardZ = -Math.cos(player.yaw);
+        const rightX = Math.cos(player.yaw);
+        const rightZ = -Math.sin(player.yaw);
+
+        const vx = (forwardX * moveForward + rightX * moveRight) * speed;
+        const vz = (forwardZ * moveForward + rightZ * moveRight) * speed;
+
+        player.pos.x += vx * dt;
+        player.pos.z += vz * dt;
+
+        // Determine floor height (terrain or inside cave)
+        player.inCave =
+          player.pos.x > caveOrigin.x - 3.6 &&
+          player.pos.x < caveOrigin.x + 3.6 &&
+          player.pos.z > caveOrigin.z - 9.2 &&
+          player.pos.z < caveOrigin.z + 1.5;
+
+        const groundY = player.inCave ? caveOrigin.y : getTerrainHeight(player.pos.x, player.pos.z);
+
+        // Smooth step/slope follow
+        if (player.pos.y < groundY) {
+          player.pos.y = groundY;
+          player.velY = 0;
+        } else if (player.pos.y - groundY < 0.45 && player.velY <= 0) {
+          player.pos.y += (groundY - player.pos.y) * Math.min(1, dt * 16);
+          player.velY = 0;
+        } else {
+          player.velY -= 18 * dt;
+          player.pos.y += player.velY * dt;
+          if (player.pos.y <= groundY) {
+            player.pos.y = groundY;
+            player.velY = 0;
+          }
+        }
+
+        resolveXZCollisions(player.pos, player.pos.y, player.radius);
+
+        // Footstep sound & camera bob
+        const moving = mag > 0.1;
+        let bobOffset = 0;
+        if (moving) {
+          player.bobPhase += dt * (player.isSprinting ? 14.5 : 9.8);
+          bobOffset = Math.sin(player.bobPhase) * (player.isSprinting ? 0.065 : 0.042);
+
+          player.stepAccum += speed * dt;
+          const stepStride = player.isSprinting ? 3.2 : 2.55;
+          if (player.stepAccum >= stepStride) {
+            player.stepAccum = 0;
+            sound.playFootstep(player.isSprinting, false, player.inCave);
+          }
+        } else {
+          player.bobPhase = 0;
+          player.stepAccum = 1.2;
+        }
+
+        camera.position.set(player.pos.x, player.pos.y + player.eyeHeight + bobOffset, player.pos.z);
+        camera.rotation.y = player.yaw;
+        camera.rotation.x = player.pitch;
+
+        // Update location label & interaction button highlight
+        const locLabel = document.getElementById('hud-location-label');
+        if (player.inCave) locLabel.textContent = '산길 동굴 은신처';
+        else if (player.pos.z < -18) locLabel.textContent = '북쪽 산길·오름';
+        else if (player.pos.x > 24) locLabel.textContent = '동쪽 밭·기억석';
+        else locLabel.textContent = '제주 초가마을';
+
+        const nearest = findNearestInteractable();
+        if (nearest) {
+          interactBtn.classList.add('highlighted');
+          interactBtn.title = nearest.label;
+        } else {
+          interactBtn.classList.remove('highlighted');
+          interactBtn.title = '상호작용';
+        }
+      }
+
+      function renderLoop() {
+        requestAnimationFrame(renderLoop);
+        const dt = Math.min(clock.getDelta(), 0.05);
+
+        if (gameState.started && !gameState.paused && !gameState.dead && !anyModalOpen()) {
+          updatePlayer(dt);
+          updateNPCs(dt);
+          updateChaseSystem(dt);
+          updateEnvironmentLighting(dt);
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      });
+
+      // Initialize UI state & start render loop
+      updateMissionHUD();
+      renderArchiveList();
+      renderLoop();
+    })();
+  </script>
+</body>
+</html>
