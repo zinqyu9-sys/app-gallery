@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T05:27:50.903Z",
+  "updatedAt": "2026-12-08T05:32:32.978Z",
   "games": [
     {
       "id": "21214",
@@ -572,21 +572,6 @@
       "updatedAt": "2026-12-07T01:24:27.290Z"
     },
     {
-      "id": "30610",
-      "studentNo": "30610",
-      "name": "서채원",
-      "title": "남부대공 꼬시기",
-      "description": "",
-      "category": "계산·도구",
-      "file": "30610.html",
-      "driveId": "18YQxrVzCdkt1NH04yqnZxOSXBKr3VSUR",
-      "sourceName": "30610서채원 - 서다혜.html",
-      "hash": "b3d5b85ed7df2ec2",
-      "size": 667910,
-      "addedAt": "2026-12-07T01:26:05.053Z",
-      "updatedAt": "2026-12-07T01:26:05.053Z"
-    },
-    {
       "id": "30610-2",
       "studentNo": "30610",
       "name": "서채원",
@@ -600,24 +585,6 @@
       "size": 940664,
       "addedAt": "2026-12-08T05:24:12.297Z",
       "updatedAt": "2026-12-08T05:24:12.297Z"
-    },
-    {
-      "id": "30610-3",
-      "studentNo": "30610",
-      "name": "서채원",
-      "title": "남부대공 꼬시기 - 병맛 로판 비주얼 노벨",
-      "description": "남부대공 꼬시기",
-      "category": "계산·도구",
-      "file": "30610-3.html",
-      "driveId": "18Hbu2exD3s7g6m1UYcMX2L-_IsezaRYd",
-      "sourceName": "30610서채원 - 서다혜.html",
-      "hash": "df4aad66dd16eb02",
-      "size": 35444,
-      "addedAt": "2026-12-08T05:24:12.297Z",
-      "updatedAt": "2026-12-08T05:24:45.594Z",
-      "replaced": [
-        "1lI6ZonNUBUh1muzrsintOxI6yHIaKR-r"
-      ]
     },
     {
       "id": "30611",
