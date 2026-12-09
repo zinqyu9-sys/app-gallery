@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko"><head><script data-gallery-storage="30704-2">(function(){try{var P="app:30704-2:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>셀 포커</title>
+<style>
+:root{--bg:#f4f1ea;--sf:#fff;--tx:#1c1b19;--mu:#6b675e;--ac:#1f6f4a;--ac2:#fff;--bd:#d8d3c6;--rd:#c62828;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15201b;--sf:#1f2d26;--tx:#eee9dc;--mu:#a2a899;--ac:#4cc58a;--ac2:#0d1a13;--bd:#34473d;--rd:#ff7a70}}
+:root[data-theme="dark"]{--bg:#15201b;--sf:#1f2d26;--tx:#eee9dc;--mu:#a2a899;--ac:#4cc58a;--ac2:#0d1a13;--bd:#34473d;--rd:#ff7a70}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans KR",system-ui,-apple-system,sans-serif;min-height:100vh}
+.w{max-width:480px;margin:0 auto;padding:20px 16px;position:relative;z-index:1}
+#wm{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}#wm span{position:absolute;font-size:28px;line-height:1;opacity:.08}
+h1{font-size:34px;margin:24px 0 4px;text-align:center}
+.sub{text-align:center;color:var(--mu);margin:0 0 28px}
+button{font:inherit;color:inherit;cursor:pointer}
+.b{display:block;width:100%;padding:15px;margin:10px 0;border-radius:12px;border:1px solid var(--bd);background:var(--sf);font-size:17px;font-weight:600}
+.b.p{background:var(--ac);color:var(--ac2);border-color:var(--ac)}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:18px;line-height:1.65}
+.card h2{margin:0 0 8px;font-size:20px}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:4px 6px;border-bottom:1px solid var(--bd)}td:last-child{text-align:right;font-weight:700}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:14px;color:var(--mu)}
+.top button{background:none;border:none;color:var(--mu);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr) 46px;gap:5px;margin:12px 0}
+.c{aspect-ratio:3/4;border-radius:8px;border:1.5px dashed var(--bd);background:var(--sf);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:clamp(15px,4.6vw,22px);line-height:1.1}
+.c.f{border-style:solid}.c.red{color:var(--rd)}
+.c.e:hover,.c.e:active{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,var(--sf))}
+.sc{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--ac);text-align:center;line-height:1.15}
+.cur{display:flex;align-items:center;justify-content:center;gap:16px;margin:6px 0}
+.cur .c{width:76px;font-size:30px;border-style:solid;border-color:var(--ac)}
+.cur .c.sm{width:50px;font-size:20px;border-color:var(--bd)}
+.tot{font-size:28px;font-weight:800}
+.res{text-align:center}.res .tot{font-size:44px;margin:6px 0}
+.hide{display:none}
+</style></head><body><div id="wm"></div><div class="w" id="app"></div>
+<script>
+const $=document.getElementById('app');
+const SU=['♠','♥','♦','♣'],RK={11:'J',12:'Q',13:'K',14:'A'};
+const lb=r=>RK[r]||r;
+const BM=['...#.../..###../.#####./#######/#######/...#.../..###..','.##.##./#######/#######/.#####./..###../...#...','...#.../..###../.#####./#######/.#####./..###../...#...','..###../..###../#######/#######/#.###.#/...#.../..###..'].map(s=>s.split('/'));
+const G3={'2':'###/..#/###/#../###','3':'###/..#/###/..#/###','4':'#.#/#.#/###/..#/..#','5':'###/#../###/..#/###','6':'###/#../###/#.#/###','7':'###/..#/..#/..#/..#','8':'###/#.#/###/#.#/###','9':'###/#.#/###/..#/###','1':'.#./##./.#./.#./###','0':'###/#.#/#.#/#.#/###','J':'..#/..#/..#/#.#/###','Q':'###/#.#/#.#/###/..#','K':'#.#/#.#/##./#.#/#.#','A':'.#./#.#/###/#.#/#.#'};
+function rects(rows,ox,oy){let s='';rows.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch=='#')s+=`<rect x="${ox+x}" y="${oy+y}" width="1" height="1"/>`}));return s}
+function face(c){let g='',x=1;[...String(lb(c.r))].forEach(ch=>{g+=rects(G3[ch].split('/'),x,1);x+=4});
+return `<svg viewBox="0 0 15 20" fill="currentColor" shape-rendering="crispEdges" style="width:100%;height:100%">${g}${rects(BM[c.s],4,9)}</svg>`}
+function wm(){const w=document.getElementById('wm'),S=96,W=innerWidth,H=innerHeight;let h='';
+for(let r=0;r*S*.75<H+S;r++)for(let c=0;c*S<W+S;c++){const k=(c+r*2)%4,x=c*S+(r%2?S/2:0)-S/2,y=r*S*.75-S/2;
+h+=`<span style="left:${x}px;top:${y}px;color:${k==1||k==2?'var(--rd)':'var(--tx)'}">${SU[k]}</span>`}
+w.innerHTML=h}
+addEventListener('resize',wm);
+function wmOld(){const w=document.getElementById('wm');let h='';for(let i=0;i<26;i++){const k=Math.random()*4|0,s=24+(Math.random()*56|0);
+h+=`<svg viewBox="0 0 7 ${BM[k].length}" fill="currentColor" shape-rendering="crispEdges" style="left:${(Math.random()*100-5).toFixed(1)}%;top:${(Math.random()*100-5).toFixed(1)}%;width:${s}px;opacity:${(.05+Math.random()*.07).toFixed(3)};transform:rotate(${(Math.random()*60-30)|0}deg);color:${k==1||k==2?'var(--rd)':'var(--tx)'}">${rects(BM[k],0,0)}</svg>`}w.innerHTML=h}
+const TABLE=[['로열 플러시',100],['스트레이트 플러시',75],['포카드',50],['스트레이트',25],['풀하우스',20],['플러시',15],['트리플',10],['투 페어',5],['원 페어',2],['하이 카드',0]];
+function ev(c){const rs=c.map(x=>x.r).sort((a,b)=>a-b),fl=c.every(x=>x.s==c[0].s),n={};
+rs.forEach(r=>n[r]=(n[r]||0)+1);const v=Object.values(n).sort((a,b)=>b-a);
+const st=new Set(rs).size==5&&(rs[4]-rs[0]==4||rs.join()=="2,3,4,5,14");
+if(st&&fl&&rs[0]==10)return TABLE[0];if(st&&fl)return TABLE[1];if(v[0]==4)return TABLE[2];
+if(v[0]==3&&v[1]==2)return TABLE[4];if(fl)return TABLE[5];if(st)return TABLE[3];if(v[0]==3)return TABLE[6];
+if(v[0]==2&&v[1]==2)return TABLE[7];if(v[0]==2)return TABLE[8];return TABLE[9];}
+const LINES=[...[0,1,2,3,4].map(r=>[0,1,2,3,4].map(c=>r*5+c)),...[0,1,2,3,4].map(c=>[0,1,2,3,4].map(r=>r*5+c))];
+function deck(){const d=[];for(let s=0;s<4;s++)for(let r=2;r<=14;r++)d.push({r,s});
+for(let i=d.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}return d}
+function best(){try{return +localStorage.getItem('cp-best')||0}catch(e){return 0}}
+function saveBest(v){try{localStorage.setItem('cp-best',v)}catch(e){}}
+function storyDone(){try{return +localStorage.getItem('cp-story')||0}catch(e){return 0}}
+function saveStory(v){try{localStorage.setItem('cp-story',v)}catch(e){}}
+
+const STORY=[
+{t:'1장. 사라진 칩',x:'새벽, 카지노 ‘셀 하우스’의 사장 한도윤이 사무실에서 숨진 채 발견됩니다. 금고에서는 10만 달러짜리 특별 칩 한 개가 사라졌습니다. 당신은 사람의 속마음을 읽는 컨설턴트 유진. 수사반장 서진은 증거가 없다며 한숨을 쉽니다. 유진이 카드 한 벌을 꺼냅니다. “일단 몸부터 풀죠. 카드는 거짓말을 안 하거든요.”',g:40},
+{t:'2장. 세 명의 용의자',x:'현장에 있던 사람은 딜러, 지배인, 단골 도박사 강태오 세 명. 모두 알리바이가 있고 아무도 칩을 갖고 있지 않습니다. 유진은 세 사람의 손짓과 표정을 살피며 말합니다. “칩은 아직 이 건물 안에 있어요. 범인은 그걸 내놓고 싶어서 안달이 났을 겁니다.”',g:60},
+{t:'3장. 미끼를 던지다',x:'유진은 폐장 후 카지노에서 판돈이 큰 비공개 포커 대회를 연다고 소문을 냅니다. 우승 상금은 10만 달러. “범인이 도박꾼이라면 이런 판을 그냥 지나치지 못해요.” 첫 판부터 분위기는 팽팽합니다.',g:80},
+{t:'4장. 눈빛의 전쟁',x:'태오가 의자에 앉습니다. 그는 돈 이야기에는 웃지만, 칩 이야기가 나오면 손가락이 멈춥니다. 유진은 일부러 져 주며 판돈을 키웁니다. “이 정도면 올인할 만하죠?” 열 개의 줄을 흔들림 없이 완성해야 합니다.',g:100},
+{t:'5장. 마지막 한 장',x:'참가비가 모자란 태오는 결국 주머니에서 무언가를 꺼냅니다. 사라졌던 10만 달러 칩입니다. 마지막 판에서 유진이 마지막 카드를 뒤집습니다. 이 한 판이 끝나면 모든 것이 밝혀집니다.',g:120}];
+
+const TUT=[
+['환영합니다','셀 포커는 혼자 즐기는 포커 퍼즐입니다. 5×5 격자(25칸)가 있고, 덱에서 카드를 한 장씩 뽑아 원하는 빈 칸에 놓습니다.'],
+['족보 만들기','가로 5줄과 세로 5줄, 총 10개의 줄이 각각 5장짜리 포커 패가 됩니다. 한 칸에 놓은 카드는 가로줄과 세로줄 두 곳에 동시에 쓰입니다.'],
+['카드는 옮길 수 없어요','한 번 놓은 카드는 움직일 수 없습니다. 다음 카드가 무엇인지 모르니, 어느 줄을 어떤 족보로 키울지 미리 계획하세요.'],
+['점수표',null],
+['요령','① 같은 숫자는 같은 줄에 모으세요. ② 한 줄은 플러시, 다른 줄은 페어처럼 역할을 나누세요. ③ 필요 없는 카드는 점수가 낮은 줄에 버리듯 놓으세요. ④ 지금 카드를 길게 누르면 남은 카드의 확률이 나오고, 다음 카드는 옆에 미리 보여요.']];
+
+function menu(){wm();$.innerHTML=`<h1>♠ 셀 포커 ♥</h1><p class="sub">25장으로 10개의 족보를 만들어라</p>
+<button class="b" id="m1">튜토리얼</button><button class="b p" id="m2">스토리 모드</button><button class="b" id="m3">스코어 모드</button>
+<p class="sub" style="margin-top:24px">최고 점수 ${best()} · 스토리 진행 ${storyDone()}/${STORY.length}</p>`;
+m1.onclick=()=>tut(0);m2.onclick=storyMenu;m3.onclick=()=>play({mode:'score'})}
+
+function tut(i){const p=TUT[i];
+const DESC=['같은 무늬 10-J-Q-K-A<br>예) ♠10 J Q K A','같은 무늬로 숫자 5장이 연속<br>예) ♥5 6 7 8 9','같은 숫자 4장<br>예) K K K K + 아무 카드 1장','같은 숫자 3장 + 다른 같은 숫자 2장<br>예) 7 7 7 + 3 3','무늬 상관없이 숫자 5장이 연속 (A는 A-2-3-4-5, 10-J-Q-K-A 모두 가능, K-A-2처럼 이어지는 건 불가)<br>예) 4 5 6 7 8','무늬가 같은 5장 (숫자는 연속 아님)<br>예) ♦2 5 8 J K','같은 숫자 3장<br>예) 9 9 9 + 다른 2장','서로 다른 페어 2개<br>예) 4 4 + J J + 다른 1장','같은 숫자 2장<br>예) Q Q + 다른 3장','위의 어떤 족보도 아님'];
+const body=p[1]?p[1]:'<p style="margin-top:0">가로 5줄과 세로 5줄이 5장씩 모두 채워지면 그 줄의 족보가 점수가 됩니다. 한 줄에서는 가장 높은 족보 하나만 인정돼요. 총점은 10개 줄의 점수를 합친 값이에요.</p><table>'+TABLE.map((r,i)=>`<tr><td>${r[0]}<br><small style="color:var(--mu)">${DESC[i==3?4:i==4?3:i]}</small></td><td>${r[1]}점</td></tr>`).join('')+'</table>';
+$.innerHTML=`<div class="top"><button id="bk">← 메뉴</button><span>${i+1} / ${TUT.length}</span></div>
+<div class="card"><h2>${p[0]}</h2>${body}</div>
+${i>0?'<button class="b" id="pv">이전</button>':''}
+<button class="b p" id="nx">${i<TUT.length-1?'다음':'연습 게임 시작'}</button>`;
+bk.onclick=menu;if(i>0)pv.onclick=()=>tut(i-1);
+nx.onclick=()=>i<TUT.length-1?tut(i+1):play({mode:'practice'})}
+
+function storyMenu(){const d=storyDone();
+$.innerHTML=`<div class="top"><button id="bk">← 메뉴</button><span>스토리</span></div>`+
+STORY.map((s,i)=>`<button class="b ${i==d?'p':''}" data-i="${i}" ${i>d?'disabled style="opacity:.45"':''}>${s.t}<br><small>목표 ${s.g}점 ${i<d?'· 클리어':''}</small></button>`).join('');
+bk.onclick=menu;document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>intro(+b.dataset.i))}
+
+function intro(i){const s=STORY[i];
+$.innerHTML=`<div class="top"><button id="bk">← 목록</button></div><div class="card"><h2>${s.t}</h2>${s.x}<p><b>목표: ${s.g}점 이상</b></p></div><button class="b p" id="go">게임 시작</button>`;
+bk.onclick=storyMenu;go.onclick=()=>play({mode:'story',i})}
+
+function play(o){wm();let D=deck(),G=Array(25).fill(null),cur=D.pop(),n=0,showP=false,tm,lp=false;
+const tot=()=>LINES.reduce((a,l)=>{const c=l.map(k=>G[k]);return a+(c.every(Boolean)?ev(c)[1]:0)},0);
+function cd(c,cls=''){return `<div class="c f ${c.s==1||c.s==2?'red':''} ${cls}">${lb(c.r)}<span>${SU[c.s]}</span></div>`}
+function panel(){const U=D.slice(0,-1),t=U.length;if(!t)return'';
+const rc={},sc={};U.forEach(c=>{rc[c.r]=(rc[c.r]||0)+1;sc[c.s]=(sc[c.s]||0)+1});
+const pc=x=>(x*100/t).toFixed(0)+'%';
+let r='';for(let k=2;k<=14;k++)r+=`<span>${lb(k)} ${pc(rc[k]||0)}</span>`;
+let s='';for(let k=0;k<4;k++)s+=`<span style="${k==1||k==2?'color:var(--rd)':''}">${SU[k]} ${pc(sc[k]||0)}</span>`;
+return `<div class="card" style="font-size:13px;padding:10px;margin-bottom:8px"><b>그다음 카드 확률</b> (남은 ${t}장)<div style="display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px">${r}</div><div style="display:flex;gap:12px;margin-top:6px;font-weight:700">${s}</div></div>`}
+function draw(){
+const rowS=r=>{const c=LINES[r].map(k=>G[k]);return c.every(Boolean)?ev(c):null};
+const colS=r=>{const c=LINES[5+r].map(k=>G[k]);return c.every(Boolean)?ev(c):null};
+let h='';
+for(let r=0;r<5;r++){for(let c=0;c<5;c++){const k=r*5+c;h+=G[k]?cd(G[k]):`<button class="c e" data-k="${k}"></button>`}
+const s=rowS(r);h+=`<div class="sc">${s?s[0]+'<br>'+s[1]:''}</div>`}
+for(let c=0;c<5;c++){const s=colS(c);h+=`<div class="sc">${s?s[0]+'<br>'+s[1]:''}</div>`}h+='<div></div>';
+const nxt=D.length?D[D.length-1]:null;const pv=nxt?`<div style="text-align:center;font-size:12px;color:var(--mu)">다음${cd(nxt,'sm')}</div>`:'';
+const goal=o.mode=='story'?` / 목표 ${STORY[o.i].g}`:'';
+$.innerHTML=`<div class="top"><button id="bk">← 나가기</button><span>${o.mode=='story'?STORY[o.i].t:o.mode=='score'?'스코어 모드':'연습'} · 남은 카드 ${25-n}</span></div>
+<div class="cur"><span style="font-size:12px;color:var(--mu);text-align:center">지금<br>카드</span><div id="cc" title="길게 누르면 확률" style="touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none">${cd(cur)}</div>${pv}<span class="tot">${tot()}<small style="font-size:14px;color:var(--mu)">${goal}</small></span></div>
+${showP?panel():''}<div class="grid">${h}</div>`;
+bk.onclick=()=>o.mode=='story'?storyMenu():menu();
+const cc=document.getElementById('cc');const off=()=>clearTimeout(tm);
+cc.onpointerdown=()=>{lp=false;tm=setTimeout(()=>{showP=true;lp=true;draw()},400)};
+cc.onpointerup=off;cc.onpointerleave=off;cc.onpointercancel=off;cc.oncontextmenu=e=>e.preventDefault();
+cc.onclick=()=>{if(lp){lp=false;return}if(showP){showP=false;draw()}};
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{showP=false;G[+b.dataset.k]=cur;n++;if(n==25)return end();cur=D.pop();draw()})}
+function end(){const t=tot();let h,a;
+if(o.mode=='story'){const s=STORY[o.i],win=t>=s.g;
+h=win?'클리어!':'실패…';
+if(win&&storyDone()<o.i+1)saveStory(o.i+1);
+a=win?(o.i<STORY.length-1?`<button class="b p" id="nx">다음 장</button>`:`<p>칩을 테이블에 올린 순간 태오의 얼굴이 굳습니다. 서진이 수갑을 들고 다가옵니다. “도박꾼은 이기고 싶은 마음을 숨기지 못하죠.” 유진은 카드를 정리하며 웃습니다. 사건 종결, 그리고 칩은 증거품 봉투 안으로.</p>`):`<button class="b p" id="rt">다시 도전</button>`;
+a+=`<button class="b" id="ls">장 목록</button>`}
+else{const nb=o.mode=='score'&&t>best();if(nb)saveBest(t);h=o.mode=='score'?(nb?'신기록!':'게임 종료'):'연습 종료';
+a=`<button class="b p" id="rt">다시 하기</button><button class="b" id="ls">메뉴</button>`}
+let lines=LINES.map(l=>ev(l.map(k=>G[k]))[0]);
+$.innerHTML=`<div class="card res"><h2>${h}</h2><div class="tot">${t}점</div>${o.mode=='score'?`<div>최고 ${best()}점</div>`:o.mode=='story'?`<div>목표 ${STORY[o.i].g}점</div>`:''}</div>${a}`;
+if(window.rt)rt.onclick=()=>play(o);
+if(window.nx)nx.onclick=()=>intro(o.i+1);
+ls.onclick=o.mode=='story'?storyMenu:menu}
+draw()}
+menu();
+</script></body></html>

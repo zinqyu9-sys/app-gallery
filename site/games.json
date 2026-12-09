@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T04:34:37.888Z",
+  "updatedAt": "2026-12-09T04:42:08.326Z",
   "games": [
     {
       "id": "21214",
@@ -902,6 +902,21 @@
       "updatedAt": "2026-12-03T01:52:58.073Z"
     },
     {
+      "id": "30704-2",
+      "studentNo": "30704",
+      "name": "김도현",
+      "title": "셀 포커",
+      "description": "",
+      "category": "계산·도구",
+      "file": "30704-2.html",
+      "driveId": "1OR1rcWCfaWhC-Hhe-VnSYfcEN5MmLYLO",
+      "sourceName": "30704 김도현 - 30704 ID.html",
+      "hash": "1bbf9eb5a89c5d0e",
+      "size": 15975,
+      "addedAt": "2026-12-09T04:42:08.326Z",
+      "updatedAt": "2026-12-09T04:42:08.326Z"
+    },
+    {
       "id": "30705",
       "studentNo": "30705",
       "name": "김동후",
@@ -1145,6 +1160,21 @@
       "updatedAt": "2026-12-03T01:59:31.969Z"
     },
     {
+      "id": "30719-2",
+      "studentNo": "30719",
+      "name": "안소혁",
+      "title": "나의 게임 피지컬 테스트",
+      "description": "세 가지 미니게임으로 나의 게임 피지컬을 테스트해 보세요.",
+      "category": "건강",
+      "file": "30719-2.html",
+      "driveId": "1wmCg6jGBeZVW5adLu4TLpmF4P1d8Hrmg",
+      "sourceName": "30719 안소혁 - 안소혁.html",
+      "hash": "6ec0a500f41f27a7",
+      "size": 10901,
+      "addedAt": "2026-12-09T04:42:08.326Z",
+      "updatedAt": "2026-12-09T04:42:08.326Z"
+    },
+    {
       "id": "30720",
       "studentNo": "30720",
       "name": "여한진",
@@ -1281,11 +1311,6 @@
     }
   ],
   "rejected": [
-    {
-      "who": "cell-poker.html",
-      "reason": "파일명에서 학번을 찾지 못함",
-      "fix": "파일 이름을 내 학번과 이름으로 저장해서 다시 올려 주세요. 예) 21214홍길동.html"
-    },
     {
       "who": "horror_escape_3rooms.html",
       "reason": "파일명에서 학번을 찾지 못함",
