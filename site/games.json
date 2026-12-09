@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T20:56:08.419Z",
+  "updatedAt": "2026-12-09T23:49:59.338Z",
   "games": [
     {
       "id": "21214",
@@ -1070,21 +1070,6 @@
       "updatedAt": "2026-12-03T01:31:42.895Z"
     },
     {
-      "id": "30712-2",
-      "studentNo": "30712",
-      "name": "",
-      "title": "gta6",
-      "description": "",
-      "category": "생활 편의",
-      "file": "30712-2.html",
-      "driveId": "1qsPRjW5mdHwt4Q7dAAq6GspS5PzyBe6U",
-      "sourceName": "30712 문찬웅 gta6 - 30712 ID.html",
-      "hash": "042bea8e4554b911",
-      "size": 39244,
-      "addedAt": "2026-12-09T05:43:28.655Z",
-      "updatedAt": "2026-12-09T05:43:28.655Z"
-    },
-    {
       "id": "30713",
       "studentNo": "30713",
       "name": "박건율",
@@ -1361,16 +1346,5 @@
       "updatedAt": "2026-12-02T04:56:51.918Z"
     }
   ],
-  "rejected": [
-    {
-      "who": "gta6.html",
-      "reason": "파일명에서 학번을 찾지 못함",
-      "fix": "파일 이름을 내 학번과 이름으로 저장해서 다시 올려 주세요. 예) 21214홍길동.html"
-    },
-    {
-      "who": "horror_escape_3rooms.html",
-      "reason": "파일명에서 학번을 찾지 못함",
-      "fix": "파일 이름을 내 학번과 이름으로 저장해서 다시 올려 주세요. 예) 21214홍길동.html"
-    }
-  ]
+  "rejected": []
 }
