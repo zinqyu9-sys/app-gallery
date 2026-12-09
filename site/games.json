@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T04:42:08.326Z",
+  "updatedAt": "2026-12-09T04:47:21.933Z",
   "games": [
     {
       "id": "21214",
@@ -1122,12 +1122,15 @@
       "description": "",
       "category": "계산·도구",
       "file": "30717.html",
-      "driveId": "1pJfCAuZ4Stc6FulJ5HxIg4qCZ3yqCNNz",
-      "sourceName": "30717송시환 - 송시환.html",
-      "hash": "802067905db3d7a6",
-      "size": 14293,
+      "driveId": "1rS3u97ruLw1fHHZwQZ3cYseGRBC2Mjz5",
+      "sourceName": "30717_송시환격투v3 - 30717 ID.html",
+      "hash": "9a9cea9f529eb63a",
+      "size": 14903,
       "addedAt": "2026-12-03T02:06:08.537Z",
-      "updatedAt": "2026-12-04T02:34:00.041Z"
+      "updatedAt": "2026-12-09T04:47:21.933Z",
+      "replaced": [
+        "1pJfCAuZ4Stc6FulJ5HxIg4qCZ3yqCNNz"
+      ]
     },
     {
       "id": "30718",

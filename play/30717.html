@@ -85,7 +85,7 @@ document.addEventListener("keyup",function(e){kb(e,0)});
 
 /* 캐릭터 */
 function mk(i){return{i:i,x:i?600:200,y:GY,vy:0,f:i?-1:1,hp:100,m:0,at:null,t:0,hs:0,bl:false,hit:false,w:0,cd:0,bk:0,kx:0,mv:false}}
-function diffMenu(){showMenu("난이도 선택","컴퓨터 상대의 강함을 골라요.",[["어려움 (기본)",function(){diff=2;start(1)}],["보통",function(){diff=1;start(1)}],["쉬움",function(){diff=0;start(1)}],["뒤로",mainMenu]])}
+function diffMenu(){showMenu("난이도 선택","컴퓨터 상대의 강함을 골라요.",[["어려움",function(){diff=2;start(1)}],["보통",function(){diff=1;start(1)}],["쉬움",function(){diff=0;start(1)}],["뒤로",mainMenu]])}
 function newRound(){F=[mk(0),mk(1)];state="ready";st=0;timer=3600;sparks=[]}
 function start(m){mode=m;wins=[0,0];round=1;K=[{},{}];document.body.className="m"+m;$("menu").classList.add("hide");newRound();fit()}
 function showMenu(t,s,btns){$("mT").textContent=t;$("mS").textContent=s;$("mB").innerHTML="";btns.forEach(function(b){var e=document.createElement("button");e.textContent=b[0];e.onclick=b[1];$("mB").appendChild(e)});$("menu").classList.remove("hide")}
@@ -133,12 +133,25 @@ function step(f,o,q){
 function aiHard(f,o){
   var q={},d=Math.abs(o.x-f.x),tw=o.x>f.x?"r":"l",aw=tw==="r"?"l":"r",gr=f.y>=GY;
   f.cd--;
+  if(o.at&&o.t===1){if(o.at==="k"){f.kc=(f.kc||0)+1;f.kd=240}else f.kc=0}
+  if(f.kd>0){f.kd--;if(f.kd===0)f.kc=0}
+  var spam=(f.kc||0)>=2&&o.hp>0;
   if(f.hs>0)return q;
   if(f.bk>0){f.bk--;q.b=1;return q}
   /* 상대가 맞아서 휘청이면 연속 공격 (콤보) */
   if(o.hs>0&&o.hp>0&&d<150){
     if(f.m>=100){q.s=1;return q}
     if(d<76)q.p=1;else if(d<98)q.k=1;else q[tw]=1;
+    return q;
+  }
+  /* 상대가 발차기만 계속하면: 거리를 두고 헛발질 뒤 빈틈을 공격 */
+  if(spam){
+    if(o.at==="k"&&o.t>ATK.k.a[1]&&d<130){if(d<76)q.p=1;else if(d<98)q.k=1;else q[tw]=1;return q}
+    if(o.at==="k"&&d<=98&&gr&&Math.random()<.3){f.bk=8;q.b=1;return q}
+    if(f.m>=100&&d<145){q.s=1;return q}
+    if(f.cd<=0&&d<=98){q[d<76?"p":"k"]=1;f.cd=6;return q}
+    if(d<106&&f.x>45&&f.x<W-45){q[aw]=1;return q}
+    if(d>126){q[tw]=1;return q}
     return q;
   }
   /* 상대 공격은 대부분 읽고 막기 */
