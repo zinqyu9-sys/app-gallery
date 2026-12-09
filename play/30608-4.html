@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30608-4">(function(){try{var P="app:30608-4:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>고전 문학 3D 청소년 모의법정</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --bg-dark: #0e131f;
+      --panel-bg: rgba(17, 24, 39, 0.88);
+      --panel-border: rgba(212, 175, 55, 0.42);
+      --gold: #f5c84c;
+      --gold-dim: #b89128;
+      --text-main: #f3f4f6;
+      --text-sub: #cbd5e1;
+      --accent-blue: #38bdf8;
+      --accent-red: #f87171;
+      --accent-green: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      user-select: none;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+    }
+
+    /* 상단 헤더 바 */
+    .top-bar {
+      position: fixed;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .top-bar > * {
+      pointer-events: auto;
+    }
+
+    .brand-badge {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      backdrop-filter: blur(12px);
+      padding: 10px 16px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
+
+    .brand-badge h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge span {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+    }
+
+    .case-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .case-pill {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: var(--text-sub);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .case-pill:hover {
+      border-color: var(--gold);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .case-pill.active {
+      background: linear-gradient(135deg, #d4af37, #f59e0b);
+      color: #111827;
+      border-color: #fde68a;
+      font-weight: 800;
+      box-shadow: 0 0 16px rgba(245, 200, 76, 0.45);
+    }
+
+    .case-pill.done::after {
+      content: ' ✓';
+      font-weight: 900;
+    }
+
+    .top-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      color: var(--text-main);
+      padding: 9px 13px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      transition: 0.2s;
+    }
+
+    .icon-btn:hover {
+      background: rgba(30, 41, 59, 0.95);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* 카메라 힌트 */
+    .camera-hint {
+      position: fixed;
+      top: 68px;
+      left: 18px;
+      z-index: 8;
+      font-size: 0.75rem;
+      color: rgba(226, 232, 240, 0.78);
+      background: rgba(15, 23, 42, 0.65);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.1);
+      pointer-events: none;
+    }
+
+    /* 하단 재판 패널 (기본 및 전체화면 모드) */
+    .trial-panel {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(960px, calc(100vw - 28px));
+      max-height: 46vh;
+      z-index: 20;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 20px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .trial-panel.fullscreen {
+      top: 16px;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      transform: none;
+      width: auto;
+      max-height: none;
+      z-index: 50;
+      background: rgba(13, 19, 33, 0.96);
+    }
+
+    .panel-header {
+      padding: 13px 18px;
+      background: rgba(15, 23, 42, 0.75);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stage-tabs {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .stage-tab {
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(30, 41, 59, 0.6);
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .stage-tab.active {
+      background: rgba(245, 200, 76, 0.18);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .panel-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fs-btn {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .fs-btn:hover {
+      background: rgba(56, 189, 248, 0.28);
+      color: #fff;
+    }
+
+    .panel-body {
+      padding: 18px 22px;
+      overflow-y: auto;
+      flex: 1;
+      line-height: 1.6;
+    }
+
+    .panel-body::-webkit-scrollbar {
+      width: 6px;
+    }
+    .panel-body::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.4);
+      border-radius: 3px;
+    }
+
+    /* 1단계: 사건 요약 */
+    .case-title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .case-title-row h2 {
+      font-size: 1.25rem;
+      color: var(--gold);
+    }
+
+    .case-book {
+      font-size: 0.85rem;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.15);
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .summary-box {
+      background: rgba(30, 41, 59, 0.65);
+      border-left: 4px solid var(--gold);
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+      color: #f1f5f9;
+    }
+
+    .dilemma-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(239, 68, 68, 0.12));
+      border: 1px solid rgba(245, 200, 76, 0.35);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+    }
+
+    .dilemma-box strong {
+      color: var(--gold);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* 2단계: 변론 및 증거 */
+    .arguments-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .arguments-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .arg-card {
+      padding: 13px 15px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+    }
+
+    .arg-card.prosecutor {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+    }
+
+    .arg-card.defense {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .arg-card h4 {
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+
+    .arg-card.prosecutor h4 { color: #fca5a5; }
+    .arg-card.defense h4 { color: #7dd3fc; }
+
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .ev-card {
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+      position: relative;
+    }
+
+    .ev-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .ev-card.checked {
+      background: rgba(245, 200, 76, 0.14);
+      border-color: var(--gold);
+    }
+
+    .ev-card .ev-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .ev-card .ev-quote {
+      font-size: 0.83rem;
+      color: #e2e8f0;
+      font-style: italic;
+      margin-bottom: 6px;
+    }
+
+    .ev-card .ev-point {
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    /* 3단계: 판결 선고 */
+    .verdict-section-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin: 8px 0;
+    }
+
+    .verdict-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .choice-btn {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: var(--text-main);
+      padding: 12px;
+      border-radius: 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--gold);
+    }
+
+    .choice-btn.selected {
+      background: linear-gradient(135deg, rgba(245, 200, 76, 0.25), rgba(217, 119, 6, 0.25));
+      border-color: var(--gold);
+      box-shadow: 0 0 14px rgba(245, 200, 76, 0.25);
+    }
+
+    .choice-btn strong {
+      display: block;
+      font-size: 0.9rem;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+
+    .choice-btn span {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+    }
+
+    .value-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .value-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      color: var(--text-sub);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .value-pill.selected {
+      background: var(--gold);
+      color: #111827;
+      border-color: #fef08a;
+      font-weight: 800;
+    }
+
+    .panel-footer {
+      padding: 12px 20px;
+      background: rgba(15, 23, 42, 0.85);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, #f5c84c, #d97706);
+      color: #111827;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .secondary-btn {
+      background: rgba(51, 65, 85, 0.75);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* 4단계: 최종 판결 리포트 모달 */
+    .report-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(6, 10, 19, 0.86);
+      backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .report-modal.open {
+      display: flex;
+    }
+
+    .report-card {
+      background: linear-gradient(160deg, #111827, #1e293b);
+      border: 2px solid var(--gold);
+      border-radius: 24px;
+      width: min(760px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+    }
+
+    .report-badge {
+      display: inline-block;
+      background: rgba(245, 200, 76, 0.18);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .report-card h2 {
+      font-size: 1.65rem;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .report-desc {
+      color: var(--text-sub);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .bar-row {
+      margin-bottom: 10px;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      height: 10px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f5c84c, #38bdf8);
+      border-radius: 999px;
+    }
+
+    .history-list {
+      margin-top: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .history-item {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 12px 15px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* 판결 선고 배너 애니메이션 */
+    .gavel-banner {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.7);
+      z-index: 90;
+      background: rgba(15, 23, 42, 0.94);
+      border: 3px solid var(--gold);
+      color: var(--gold);
+      padding: 22px 44px;
+      border-radius: 20px;
+      font-size: 1.8rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      box-shadow: 0 0 50px rgba(245, 200, 76, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+
+    .gavel-banner.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <div class="top-bar">
+    <div class="brand-badge">
+      <span style="font-size:1.4rem;">⚖️</span>
+      <div>
+        <h1>고전 문학 3D 청소년 모의법정</h1>
+        <span>피고인 4인의 딜레마를 심리하고 판결하세요</span>
+      </div>
+    </div>
+
+    <div class="case-pills" id="case-pills"></div>
+
+    <div class="top-controls">
+      <button class="icon-btn" id="cam-reset-btn" title="카메라 시점 초기화">🎥 시점 초기화</button>
+      <button class="icon-btn" id="sound-btn" title="효과음 켜기/끄기">🔊 효과음 ON</button>
+      <button class="icon-btn" id="report-open-btn" style="display:none; border-color:#f5c84c; color:#f5c84c;">📜 최종 리포트</button>
+    </div>
+  </div>
+
+  <div class="camera-hint">🖱️ 마우스 드래그: 법정 둘러보기 · 휠: 확대/축소 · Esc: 창 축소</div>
+
+  <div class="gavel-banner" id="gavel-banner">탕! 탕! 탕! 판결이 선고되었습니다</div>
+
+  <section class="trial-panel" id="trial-panel">
+    <div class="panel-header">
+      <div class="stage-tabs">
+        <button class="stage-tab active" data-stage="0">1단계 · 사건 요약</button>
+        <button class="stage-tab" data-stage="1">2단계 · 변론 및 증거</button>
+        <button class="stage-tab" data-stage="2">3단계 · 판결 선고</button>
+      </div>
+      <div class="panel-actions">
+        <span id="progress-text" style="font-size:0.8rem; color:#94a3b8;">완료된 재판: 0 / 4</span>
+        <button class="fs-btn" id="fullscreen-btn">⛶ 전체화면</button>
+      </div>
+    </div>
+
+    <div class="panel-body" id="panel-body"></div>
+
+    <div class="panel-footer" id="panel-footer"></div>
+  </section>
+
+  <div class="report-modal" id="report-modal">
+    <div class="report-card" id="report-content"></div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. 재판 데이터 (고전 소설 인물 4인)
+    // ==========================================
+    const CASES = [
+      {
+        id: 'frankenstein',
+        name: '빅터 프랑켄슈타인',
+        role: '피고인 · 과학자',
+        book: '《프랑켄슈타인》 (메리 셸리)',
+        charge: '생명 창조 후 유기 및 보호 의무 위반 혐의',
+        summary: '젊은 과학자 빅터 프랑켄슈타인은 죽은 물질에 생명을 불어넣는 실험에 성공합니다. 그러나 막상 눈을 뜬 피조물의 기괴한 외모에 공포를 느껴 실험실에서 도망쳤고, 세상으로부터 버림받은 피조물은 외로움과 분노 끝에 비극적인 범죄를 저지르게 됩니다.',
+        dilemma: '새로운 생명을 만든 창조자에게는 끝까지 책임지고 돌볼 의무가 있을까요, 아니면 극심한 공포 앞에서의 인간적 한계와 피조물 스스로의 선택 책임을 구분해야 할까요?',
+        prosecutor: '“생명을 창조한 순간 부모와 같은 보호 의무가 생깁니다. 이름조차 주지 않고 내버려 둔 무책임한 방치가 모든 비극의 출발점입니다!”',
+        defense: '“예상치 못한 공포에 패닉에 빠진 것은 인간적인 한계입니다. 또한 피조물 역시 이성을 가진 존재이므로, 자신의 분노를 범죄로 표출한 책임까지 창조자에게 모두 물을 순 없습니다.”',
+        evidences: [
+          { tag: '증거 #1 · 실험실 일지', quote: '“숨이 가빠지고 공포가 마음을 채웠다. 나는 내가 만든 존재를 차마 바라볼 수 없어 방을 뛰쳐나왔다.”', point: '창조 직후 보호 조치 없이 즉각 유기한 정황' },
+          { tag: '증거 #2 · 피조물의 증언', quote: '“나는 본래 선량했으나 불행이 나를 악마로 만들었소. 내게 사랑과 친구를 허락해 주시오.”', point: '사회적 고립과 교육 부재가 비극에 미친 영향' },
+          { tag: '증거 #3 · 범죄 현장 기록', quote: '“피조물은 빅터의 가족들을 표적으로 삼아 계획적으로 보복을 실행했다.”', point: '피조물 자신의 도덕적 판단과 선택 책임' }
+        ],
+        verdicts: [
+          { title: '무죄 · 면책 선고', desc: '범죄는 피조물 개인의 선택이며 창조자의 공포는 정당방위적 한계로 인정', score: 0 },
+          { title: '조건부 화해 · 보호관찰', desc: '창조자의 도의적 책임을 인정하되 피조물과의 대화·화해 및 심리 치료 명령', score: 1 },
+          { title: '책임 인정 · 사회봉사 명령', desc: '생명 윤리 위반과 유기 책임을 물어 과학 연구 제한 및 사회봉사 명령', score: 2 },
+          { title: '중대한 유기 책임 · 배상 판결', desc: '창조자의 근원적 책임을 엄중히 물어 피해 회복과 평생 보호 의무 부과', score: 3 }
+        ]
+      },
+      {
+        id: 'littleprince',
+        name: '어린 왕자',
+        role: '피고인 · B-612 여행자',
+        book: '《어린 왕자》 (생텍쥐페리)',
+        charge: '길들인 관계에 대한 신의 위반 및 무단 이탈 혐의',
+        summary: '소행성 B-612에서 장미꽃을 정성껏 돌보던 어린 왕자는 장미의 투정과 오해에 지쳐 별을 떠나 우주를 여행합니다. 지구에서 여우를 만나 “네가 길들인 것에 대해 넌 언제까지나 책임이 있어”라는 깨달음을 얻지만, 그 과정에는 남겨진 이들의 그리움과 상처가 있었습니다.',
+        dilemma: '서로 길들인 관계에 대한 책임과 약속을 지키는 것이 우선일까요, 아니면 미성숙한 갈등 속에서 자신을 찾고 성장하기 위해 떠날 자유도 존중받아야 할까요?',
+        prosecutor: '“장미에게 물을 주고 바람막이를 씌워주며 특별한 관계로 만들어 놓고, 서운하다는 이유로 홀로 남겨둔 것은 관계의 책임을 저버린 행위입니다!”',
+        defense: '“당시 어린 왕자는 사랑하는 법을 몰랐던 미성숙한 존재였습니다. 넓은 세상을 여행하며 진정한 사랑의 의미를 배웠기에 비로소 장미에게 돌아갈 수 있게 된 것입니다.”',
+        evidences: [
+          { tag: '증거 #1 · 장미의 마지막 말', quote: '“물론 난 당신을 사랑해요. 내 탓에 당신이 그걸 전혀 몰랐을 뿐이죠. 어서 가세요.”', point: '서툰 표현으로 인한 오해와 이별의 배경' },
+          { tag: '증거 #2 · 여우와의 약속', quote: '“넌 네 장미에 대해 언제까지나 책임이 있어. 네가 길들였으니까.”', point: '관계가 형성된 이후 발생하는 윤리적 책임' },
+          { tag: '증거 #3 · 귀환의 결심', quote: '“내 별은 너무 멀어 이 무거운 몸을 가져갈 수 없어… 하지만 내 장미를 돌봐야 해.”', point: '성장을 거쳐 책임을 다하기 위해 돌아가려는 의지' }
+        ],
+        verdicts: [
+          { title: '무죄 · 성장의 자유 인정', desc: '자아 탐색을 위한 여행은 정당한 권리이며 비난할 수 없음', score: 0 },
+          { title: '화해 권고 · 관계 회복 명령', desc: '장미와 여우에게 진심을 전하고 정기적으로 안부를 나누도록 권고', score: 1 },
+          { title: '신뢰 회복 이행 명령', desc: '길들인 관계의 무게를 인정하고 장미 보호 의무를 성실히 이행할 것', score: 2 },
+          { title: '무단 이탈 책임 인정', desc: '작별 인사조차 충분하지 않았던 점을 지적하며 공식 사과 및 배상 명령', score: 3 }
+        ]
+      },
+      {
+        id: 'jara',
+        name: '별주부 자라',
+        role: '피고인 · 수궁 충신',
+        book: '《별주부전》 (작자 미상)',
+        charge: '기만 유인 및 타인 생명권 침해 미수 혐의',
+        summary: '용왕의 위독한 병을 고치기 위해 육지로 올라온 충신 자라는 꾀를 내어 토끼에게 “수궁에 가면 높은 벼슬과 부귀영화를 누릴 수 있다”고 속여 데려갑니다. 자라는 나라와 주군을 살리려는 일념이었으나, 그 수단은 토끼의 목숨(간)을 빼앗는 것이었습니다.',
+        dilemma: '공동체와 병든 왕을 살리려는 충성심과 공익 목적이라면 타인을 속여 희생시키는 행위가 정당화될 수 있을까요, 아니면 어떤 명분도 개인의 생명권을 침해할 수 없을까요?',
+        prosecutor: '“아무리 왕을 살리기 위해서라도, 거짓말로 무고한 토끼를 유인해 생명을 빼앗으려 한 행위는 명백한 사기이자 생명권 침해입니다!”',
+        defense: '“수궁 전체의 운명이 달린 위기 상황에서 신하로서 할 수 있는 유일한 선택이었습니다. 또한 토끼가 기지를 발휘해 무사히 돌아갔으므로 실질적 피해는 발생하지 않았습니다.”',
+        evidences: [
+          { tag: '증거 #1 · 육지 유인 대화록', quote: '“수궁은 산천이 수려하고 벼슬이 높으니, 나와 함께 가면 평생 부귀를 누릴 것이오.”', point: '의도적 허위 사실로 신뢰를 유도한 기만 행위' },
+          { tag: '증거 #2 · 수궁 어전 회의록', quote: '“용왕님의 병환이 위중하여 토끼의 생간이 아니면 수궁의 기둥이 무너질 지경이었다.”', point: '공동체 위기 극복이라는 공익적 동기' },
+          { tag: '증거 #3 · 토끼의 생환 증언', quote: '“내가 간을 육지에 두고 왔다고 속여 간신히 살아 돌아왔지, 하마터면 목숨을 잃을 뻔했소!”', point: '미수에 그쳤으나 생명 위협이 실재했음' }
+        ],
+        verdicts: [
+          { title: '무죄 · 충성 및 긴급피난 인정', desc: '공동체를 구하기 위한 불가피한 공무 수행으로 면책', score: 0 },
+          { title: '집행유예 · 상호 화해 조정', desc: '미수에 그친 점을 참작하되 토끼에게 정식 사과와 보상 명령', score: 1 },
+          { title: '유죄 · 기만 행위 봉사 명령', desc: '목적이 수단을 정당화할 수 없음을 선언하고 사회봉사 명령', score: 2 },
+          { title: '중형 · 생명권 침해 엄중 문책', desc: '타인의 생명을 수단화한 책임을 물어 공직 자격 박탈 및 배상', score: 3 }
+        ]
+      },
+      {
+        id: 'mongryong',
+        name: '암행어사 이몽룡',
+        role: '피고인 · 암행어사',
+        book: '《춘향전》 (작자 미상)',
+        charge: '사적 이해관계 개입 및 직권 남용 논란',
+        summary: '암행어사가 되어 남원에 내려온 이몽룡은 탐관오리 변학도의 생일잔치에 출두해 부패한 권력을 응징하고 옥에 갇힌 춘향을 구해냅니다. 백성을 괴롭힌 악행을 바로잡은 통쾌한 정의 구현이었지만, 한편으로는 자신의 연인을 구하기 위해 국가 공권력을 행사했다는 시각도 존재합니다.',
+        dilemma: '부패한 권력을 물리치고 약자를 구한 정의로운 결단으로 보아야 할까요, 아니면 공적 권한 행사에 사적 감정과 개인적 인연이 개입된 절차적 문제를 짚어야 할까요?',
+        prosecutor: '“피고인은 암행어사라는 막강한 국가 권력을 행사하면서, 개인적인 연인인 춘향의 사건을 직접 심판했습니다. 공과 사의 경계가 무너진 권한 행사입니다!”',
+        defense: '“변학도의 가렴주구와 불법 구금은 이미 백성 모두가 고통받던 명백한 범죄였습니다. 어사 출두는 법과 정의에 따라 백성과 억울한 약자를 동시에 구한 정당한 직무 집행입니다.”',
+        evidences: [
+          { tag: '증거 #1 · 잔치 시조(詩調)', quote: '“금준미주는 천인혈이요 옥반가효는 만성고라(좋은 술은 천 사람의 피요, 맛있는 안주는 만 백성의 기름이라).”', point: '변학도의 부패와 백성 수탈에 대한 공적 문제 제기' },
+          { tag: '증거 #2 · 어사 출두 및 봉고파직', quote: '“암행어사 출두야! 탐관오리 변학도를 파직하고 옥에 갇힌 죄수들을 모두 재심하라!”', point: '공권력을 통한 부패 척결과 약자 구제' },
+          { tag: '증거 #3 · 사적 인연 기록', quote: '“춘향은 피고인과 백년가약을 맺은 사이로, 피고인이 직접 춘향의 석방과 포상을 주도했다.”', point: '사적 이해관계가 개입된 직무 집행의 공정성 논란' }
+        ],
+        verdicts: [
+          { title: '무죄 · 정당한 정의 구현 인정', desc: '부패 권력 응징과 약자 구제는 암행어사의 본분에 부합', score: 0 },
+          { title: '정당성 인정 · 절차 보완 권고', desc: '결과적 정의는 인정하되 사적 이해관계 회피 원칙 권고', score: 1 },
+          { title: '조건부 책임 · 감찰 보고 명령', desc: '공권력 사유화 오해를 피하기 위해 상급 기관의 사후 검증 명령', score: 2 },
+          { title: '직권 남용 일부 인정', desc: '정의로운 의도라도 이해충돌 원칙 위반에 대한 경고 처분', score: 3 }
+        ]
+      }
+    ];
+
+    const VALUES = [
+      { id: '책임과 의무', icon: '🛡️', desc: '자신의 선택과 관계에 끝까지 책임을 지는 태도' },
+      { id: '생명과 인권', icon: '🌱', desc: '어떤 명분으로도 침해할 수 없는 생명의 존엄성' },
+      { id: '관계와 신의', icon: '🤝', desc: '서로 맺은 약속과 마음을 소중히 여기는 신뢰' },
+      { id: '정의와 공정', icon: '⚖️', desc: '부패를 바로잡고 절차의 공정함을 지키는 원칙' },
+      { id: '자유와 성장', icon: '🕊️', desc: '인간적 한계를 이해하고 변화와 성장을 존중하는 시선' }
+    ];
+
+    // ==========================================
+    // 2. 상태 관리
+    // ==========================================
+    let currentCaseIdx = 0;
+    let currentStage = 0;
+    let soundEnabled = true;
+    let isFullscreen = false;
+
+    const state = {
+      checkedEvidences: { 0: new Set(), 1: new Set(), 2: new Set(), 3: new Set() },
+      selectedVerdict: {},
+      selectedValue: {},
+      completed: {}
+    };
+
+    // ==========================================
+    // 3. Web Audio API 효과음
+    // ==========================================
+    let audioCtx = null;
+    function ensureAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      try {
+        ensureAudio();
+        const now = audioCtx.currentTime;
+        if (type === 'click') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(580, now);
+          osc.frequency.exponentialRampToValueAtTime(320, now + 0.06);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        } else if (type === 'evidence') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.setValueAtTime(660, now + 0.07);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.18);
+        } else if (type === 'gavel') {
+          [0, 0.22, 0.44].forEach((offset, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(idx === 2 ? 155 : 130, now + offset);
+            osc.frequency.exponentialRampToValueAtTime(42, now + offset + 0.16);
+            gain.gain.setValueAtTime(0.45, now + offset);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.17);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + offset);
+            osc.stop(now + offset + 0.17);
+          });
+        }
+      } catch (e) {}
+    }
+
+    // ==========================================
+    // 4. Three.js 3D 법정 및 레퍼런스 기반 4인 조형
+    // ==========================================
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b101d);
+    scene.fog = new THREE.FogExp2(0x0b101d, 0.022);
+
+    const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 120);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    container.appendChild(renderer.domElement);
+
+    // 절차적 텍스처 생성기
+    function makeWoodTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#4a2511';
+      ctx.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 90; i++) {
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(28,12,4,0.28)' : 'rgba(110,58,28,0.22)';
+        ctx.fillRect(0, i * 3, 256, 2);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      return tex;
+    }
+
+    function makeMarbleTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#182234';
+      ctx.fillRect(0, 0, 512, 512);
+      ctx.fillStyle = '#23314a';
+      ctx.fillRect(0, 0, 256, 256);
+      ctx.fillRect(256, 256, 256, 256);
+      ctx.strokeStyle = 'rgba(212,175,55,0.28)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(2, 2, 252, 252);
+      ctx.strokeRect(258, 258, 252, 252);
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(8, 8);
+      return tex;
+    }
+
+    function makeNameplateTexture(name, subtitle) {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 128;
+      const ctx = c.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 512, 128);
+      grad.addColorStop(0, '#1e1b18');
+      grad.addColorStop(0.5, '#362c22');
+      grad.addColorStop(1, '#1e1b18');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 512, 128);
+      ctx.strokeStyle = '#f5c84c';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(6, 6, 500, 116);
+      ctx.fillStyle = '#fde68a';
+      ctx.font = 'bold 42px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(name, 256, 62);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '24px sans-serif';
+      ctx.fillText(subtitle, 256, 102);
+      return new THREE.CanvasTexture(c);
+    }
+
+    const woodMat = new THREE.MeshStandardMaterial({ map: makeWoodTexture(), roughness: 0.45, metalness: 0.1 });
+    const darkWoodMat = new THREE.MeshStandardMaterial({ map: makeWoodTexture(), color: 0x6e4730, roughness: 0.5 });
+    const brassMat = new THREE.MeshStandardMaterial({ color: 0xf5c84c, roughness: 0.25, metalness: 0.85 });
+    const marbleMat = new THREE.MeshStandardMaterial({ map: makeMarbleTexture(), roughness: 0.22, metalness: 0.15 });
+
+    // 조명 설정
+    const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 0.85);
+    scene.add(hemiLight);
+
+    const mainDirLight = new THREE.DirectionalLight(0xfffbeb, 1.1);
+    mainDirLight.position.set(6, 16, 10);
+    mainDirLight.castShadow = true;
+    mainDirLight.shadow.mapSize.set(2048, 2048);
+    scene.add(mainDirLight);
+
+    const defendantSpot = new THREE.SpotLight(0xfff3c4, 2.4, 26, Math.PI / 6, 0.45, 1);
+    defendantSpot.position.set(0, 11, 2);
+    defendantSpot.target.position.set(0, 1.5, -2.2);
+    scene.add(defendantSpot);
+    scene.add(defendantSpot.target);
+
+    const evidenceSpot = new THREE.PointLight(0x38bdf8, 1.4, 10);
+    evidenceSpot.position.set(0, 3.2, 0.6);
+    scene.add(evidenceSpot);
+
+    // 바닥 및 벽면
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(34, 34), marbleMat);
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    const carpet = new THREE.Mesh(
+      new THREE.BoxGeometry(4.4, 0.03, 16),
+      new THREE.MeshStandardMaterial({ color: 0x6b1420, roughness: 0.85 })
+    );
+    carpet.position.set(0, 0.015, 0);
+    carpet.receiveShadow = true;
+    scene.add(carpet);
+
+    const backWall = new THREE.Mesh(
+      new THREE.BoxGeometry(28, 12, 0.6),
+      new THREE.MeshStandardMaterial({ color: 0x162033, roughness: 0.7 })
+    );
+    backWall.position.set(0, 6, -9);
+    scene.add(backWall);
+
+    // 플루팅 기둥 6개
+    const pillarMat = new THREE.MeshStandardMaterial({ color: 0xd6cfc2, roughness: 0.4 });
+    [-9.5, -4.8, 4.8, 9.5].forEach(x => {
+      const colGroup = new THREE.Group();
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.52, 9.5, 20), pillarMat);
+      shaft.position.y = 4.75;
+      shaft.castShadow = true;
+      const base = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.6, 1.3), brassMat);
+      base.position.y = 0.3;
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.55, 1.4), brassMat);
+      cap.position.y = 9.6;
+      colGroup.add(shaft, base, cap);
+      colGroup.position.set(x, 0, -8.2);
+      scene.add(colGroup);
+    });
+
+    // 판사석 (플레이어 전방 하단)
+    const judgeBench = new THREE.Group();
+    const benchBody = new THREE.Mesh(new THREE.BoxGeometry(6.8, 1.5, 1.4), woodMat);
+    benchBody.position.set(0, 0.75, 4.6);
+    benchBody.castShadow = true;
+    benchBody.receiveShadow = true;
+    const benchTop = new THREE.Mesh(new THREE.BoxGeometry(7.1, 0.14, 1.65), darkWoodMat);
+    benchTop.position.set(0, 1.55, 4.6);
+    judgeBench.add(benchBody, benchTop);
+
+    // 황금 천칭 저울
+    const scaleGroup = new THREE.Group();
+    const scaleBase = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.28, 0.08, 16), brassMat);
+    const scalePillar = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.04, 0.75, 12), brassMat);
+    scalePillar.position.y = 0.38;
+    const scaleBeam = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.7, 10), brassMat);
+    scaleBeam.rotation.z = Math.PI / 2;
+    scaleBeam.position.y = 0.72;
+    [-0.32, 0.32].forEach(px => {
+      const pan = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.08, 0.04, 16), brassMat);
+      pan.position.set(px, 0.52, 0);
+      scaleGroup.add(pan);
+    });
+    scaleGroup.add(scaleBase, scalePillar, scaleBeam);
+    scaleGroup.position.set(-2.1, 1.62, 4.45);
+    judgeBench.add(scaleGroup);
+
+    // 의사봉 (Gavel)
+    const gavelPivot = new THREE.Group();
+    gavelPivot.position.set(2.0, 1.72, 4.45);
+    const gavelHandle = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.032, 0.45, 12), darkWoodMat);
+    gavelHandle.rotation.z = Math.PI / 2;
+    gavelHandle.position.x = -0.18;
+    const gavelHead = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.22, 16), brassMat);
+    gavelHead.position.x = -0.38;
+    gavelPivot.add(gavelHandle, gavelHead);
+    const soundBlock = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.06, 20), darkWoodMat);
+    soundBlock.position.set(1.62, 1.64, 4.45);
+    judgeBench.add(gavelPivot, soundBlock);
+    scene.add(judgeBench);
+
+    // 검사석(좌) & 변호사석(우)
+    function createSideDesk(x, colorHex, labelText) {
+      const g = new THREE.Group();
+      const desk = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.1, 1.2), woodMat);
+      desk.position.y = 0.55;
+      desk.castShadow = true;
+      const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.15, 0.05, 14), brassMat);
+      lampBase.position.set(0.6, 1.12, 0);
+      const lampShade = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.1, 0.18, 0.14, 14),
+        new THREE.MeshStandardMaterial({ color: colorHex, emissive: colorHex, emissiveIntensity: 0.35 })
+      );
+      lampShade.position.set(0.6, 1.38, 0);
+      const plate = new THREE.Mesh(
+        new THREE.BoxGeometry(1.4, 0.32, 0.06),
+        new THREE.MeshStandardMaterial({ map: makeNameplateTexture(labelText, 'COURT COUNSEL') })
+      );
+      plate.position.set(0, 0.72, 0.62);
+      g.add(desk, lampBase, lampShade, plate);
+      g.position.set(x, 0, 1.1);
+      g.rotation.y = x < 0 ? 0.38 : -0.38;
+      scene.add(g);
+    }
+    createSideDesk(-4.3, 0xef4444, '검사석 · PROSECUTOR');
+    createSideDesk(4.3, 0x38bdf8, '변호사석 · DEFENSE');
+
+    // 중앙 증거대 및 홀로그램 유물
+    const pedestalGroup = new THREE.Group();
+    const pedBase = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.7, 1.05, 24), darkWoodMat);
+    pedBase.position.y = 0.525;
+    const pedRing = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.03, 12, 32), brassMat);
+    pedRing.rotation.x = Math.PI / 2;
+    pedRing.position.y = 1.06;
+    pedestalGroup.add(pedBase, pedRing);
+    pedestalGroup.position.set(0, 0, 0.6);
+    scene.add(pedestalGroup);
+
+    const artifactAnchor = new THREE.Group();
+    artifactAnchor.position.set(0, 1.65, 0.6);
+    scene.add(artifactAnchor);
+
+    // 피고인 증언대 & 3D 명패
+    const dockGroup = new THREE.Group();
+    const dockBox = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.05, 1.8), woodMat);
+    dockBox.position.set(0, 0.525, -2.2);
+    dockBox.castShadow = true;
+    const dockRail = new THREE.Mesh(new THREE.BoxGeometry(2.55, 0.1, 1.95), brassMat);
+    dockRail.position.set(0, 1.08, -2.2);
+    const nameplateMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.9, 0.48),
+      new THREE.MeshBasicMaterial({ map: makeNameplateTexture(CASES[0].name, CASES[0].role) })
+    );
+    nameplateMesh.position.set(0, 0.66, -1.28);
+    dockGroup.add(dockBox, dockRail, nameplateMesh);
+    scene.add(dockGroup);
+
+    // ==========================================
+    // 5. 레퍼런스 일러스트 기반 4인 3D 캐릭터 조형
+    // ==========================================
+    const defendantAnchor = new THREE.Group();
+    defendantAnchor.position.set(0, 0.15, -2.2);
+    scene.add(defendantAnchor);
+
+    function createHumanHead(skinHex, options = {}) {
+      const headGroup = new THREE.Group();
+      const skinMat = new THREE.MeshStandardMaterial({ color: skinHex, roughness: 0.55 });
+
+      // 얼굴형 (턱선이 살아있는 입체 두상)
+      const cranium = new THREE.Mesh(new THREE.SphereGeometry(0.36, 24, 24), skinMat);
+      cranium.scale.set(0.92, 1.08, 0.98);
+      headGroup.add(cranium);
+
+      const jaw = new THREE.Mesh(new THREE.ConeGeometry(0.27, 0.34, 18), skinMat);
+      jaw.rotation.x = Math.PI;
+      jaw.position.set(0, -0.2, 0.04);
+      headGroup.add(jaw);
+
+      // 오똑한 코
+      const nose = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.14, 10), skinMat);
+      nose.rotation.x = Math.PI * 0.38;
+      nose.position.set(0, -0.02, 0.36);
+      headGroup.add(nose);
+
+      // 눈 & 다크서클 옵션
+      [-0.12, 0.12].forEach(ex => {
+        if (options.darkCircles) {
+          const bag = new THREE.Mesh(
+            new THREE.SphereGeometry(0.065, 12, 12),
+            new THREE.MeshStandardMaterial({ color: 0x4c4478, roughness: 0.8 })
+          );
+          bag.scale.set(1.15, 0.65, 0.5);
+          bag.position.set(ex, 0.02, 0.30);
+          headGroup.add(bag);
+        }
+        const eye = new THREE.Mesh(
+          new THREE.SphereGeometry(0.036, 12, 12),
+          new THREE.MeshStandardMaterial({ color: options.eyeColor || 0x1e293b })
+        );
+        eye.position.set(ex, 0.05, 0.32);
+        const glint = new THREE.Mesh(
+          new THREE.SphereGeometry(0.012, 8, 8),
+          new THREE.MeshBasicMaterial({ color: 0xffffff })
+        );
+        glint.position.set(ex + 0.01, 0.06, 0.35);
+        headGroup.add(eye, glint);
+
+        const brow = new THREE.Mesh(
+          new THREE.BoxGeometry(0.11, 0.022, 0.025),
+          new THREE.MeshStandardMaterial({ color: options.hairColor || 0x1f1916 })
+        );
+        brow.position.set(ex, 0.11, 0.33);
+        brow.rotation.z = ex < 0 ? -0.12 : 0.12;
+        headGroup.add(brow);
+      });
+
+      return headGroup;
+    }
+
+    // [1] 빅터 프랑켄슈타인 (창백한 안색, 다크서클, 헝클어진 흑갈색 머리, 높은 깃 검은 코트, 진홍 크라바트)
+    function buildVictorModel() {
+      const g = new THREE.Group();
+      const coatMat = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.65 });
+      const cravatMat = new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.45 });
+
+      // 몸통 코트
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.52, 1.35, 18), coatMat);
+      torso.position.y = 1.35;
+      torso.castShadow = true;
+      g.add(torso);
+
+      // 높게 세운 코트 깃 (레퍼런스 포인트)
+      const collar = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.34, 0.28, 0.28, 18, 1, true, Math.PI * 0.2, Math.PI * 1.6),
+        new THREE.MeshStandardMaterial({ color: 0x111113, side: THREE.DoubleSide, roughness: 0.6 })
+      );
+      collar.position.set(0, 2.08, -0.02);
+      g.add(collar);
+
+      // 진홍색 크라바트 스카프
+      const cravat = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.21, 0.34, 14), cravatMat);
+      cravat.position.set(0, 1.94, 0.12);
+      g.add(cravat);
+
+      // 두상
+      const head = createHumanHead(0xdce6df, { darkCircles: true, hairColor: 0x1c1411 });
+      head.position.y = 2.38;
+
+      // 위로 뻗친 헝클어진 흑갈색 머리카락 다발
+      const hairMat = new THREE.MeshStandardMaterial({ color: 0x1c1411, roughness: 0.8 });
+      const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.38, 18, 18), hairMat);
+      hairCap.position.set(0, 0.08, -0.04);
+      head.add(hairCap);
+
+      for (let i = 0; i < 14; i++) {
+        const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.32, 8), hairMat);
+        const angle = (i / 14) * Math.PI * 2;
+        tuft.position.set(Math.cos(angle) * 0.22, 0.36 + (i % 3) * 0.05, Math.sin(angle) * 0.22);
+        tuft.rotation.set(Math.sin(angle) * 0.45, 0, -Math.cos(angle) * 0.45);
+        head.add(tuft);
+      }
+      g.add(head);
+
+      // 팔 & 발광 생체 플라스크
+      const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.08, 0.85, 12), coatMat);
+      armL.position.set(-0.46, 1.55, 0.15);
+      armL.rotation.set(-0.5, 0, 0.22);
+      const armR = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.08, 0.85, 12), coatMat);
+      armR.position.set(0.46, 1.5, 0);
+      armR.rotation.z = -0.18;
+      g.add(armL, armR);
+
+      const flask = new THREE.Mesh(
+        new THREE.SphereGeometry(0.14, 16, 16),
+        new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x10b981, emissiveIntensity: 0.8, transparent: true, opacity: 0.85 })
+      );
+      flask.position.set(-0.48, 1.22, 0.42);
+      g.add(flask);
+
+      return g;
+    }
+
+    // [2] 어린 왕자 (불꽃 금발, 진홍 안감 파란 망토 코트, 별 견장, 흰 바지, 남색 부츠, 보라 로제트, 은검)
+    function buildLittlePrinceModel() {
+      const g = new THREE.Group();
+      const blueCoatMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.5 });
+      const crimsonMat = new THREE.MeshStandardMaterial({ color: 0xbe123c, roughness: 0.5, side: THREE.DoubleSide });
+      const whiteMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.6 });
+      const bootMat = new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.4 });
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xca8a04, emissiveIntensity: 0.25 });
+
+      // 흰 상의 & 황금 허리띠
+      const shirt = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.26, 0.72, 16), whiteMat);
+      shirt.position.y = 1.52;
+      const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.265, 0.265, 0.14, 16), goldMat);
+      belt.position.y = 1.22;
+      g.add(shirt, belt);
+
+      // 흰 바지 & 남색 부츠
+      [-0.14, 0.14].forEach(lx => {
+        const pants = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.09, 0.5, 12), whiteMat);
+        pants.position.set(lx, 0.92, 0);
+        const boot = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.09, 0.55, 12), bootMat);
+        boot.position.set(lx, 0.42, 0.02);
+        g.add(pants, boot);
+      });
+
+      // 넓게 펼쳐진 파란 롱코트 망토 + 진홍색 안감
+      const outerCape = new THREE.Mesh(
+        new THREE.ConeGeometry(0.88, 1.35, 22, 1, true, Math.PI * 0.22, Math.PI * 1.56),
+        blueCoatMat
+      );
+      outerCape.position.set(0, 1.24, -0.05);
+      outerCape.castShadow = true;
+      const innerCape = new THREE.Mesh(
+        new THREE.ConeGeometry(0.85, 1.34, 22, 1, true, Math.PI * 0.22, Math.PI * 1.56),
+        crimsonMat
+      );
+      innerCape.position.set(0, 1.24, -0.04);
+      g.add(outerCape, innerCape);
+
+      // 진홍색 깃 & 보라색 꽃 모양 로제트 스카프
+      const collar = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.055, 10, 20), crimsonMat);
+      collar.rotation.x = Math.PI / 2.2;
+      collar.position.set(0, 1.86, 0.02);
+      const rosette = new THREE.Mesh(
+        new THREE.DodecahedronGeometry(0.085, 0),
+        new THREE.MeshStandardMaterial({ color: 0xc084fc, roughness: 0.4 })
+      );
+      rosette.position.set(0, 1.76, 0.24);
+      g.add(collar, rosette);
+
+      // 양 어깨 황금 별 견장 (레퍼런스 포인트)
+      [-0.32, 0.32].forEach(sx => {
+        const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.09, 0), goldMat);
+        star.position.set(sx, 1.94, 0);
+        g.add(star);
+      });
+
+      // 팔 & 진홍색 소맷부리
+      const armR = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.62, 12), blueCoatMat);
+      armR.position.set(-0.36, 1.55, 0.06);
+      armR.rotation.z = 0.35;
+      const cuffR = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 0.11, 12), crimsonMat);
+      cuffR.position.set(-0.46, 1.3, 0.08);
+
+      const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.62, 12), blueCoatMat);
+      armL.position.set(0.38, 1.55, 0.12);
+      armL.rotation.set(-0.3, 0, -0.35);
+      const cuffL = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 0.11, 12), crimsonMat);
+      cuffL.position.set(0.48, 1.3, 0.22);
+      g.add(armR, cuffR, armL, cuffL);
+
+      // 왼손 은색 장검
+      const swordGuard = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.015, 8, 16), new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.8 }));
+      swordGuard.position.set(0.5, 1.24, 0.26);
+      const swordBlade = new THREE.Mesh(new THREE.ConeGeometry(0.025, 0.88, 8), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.9, roughness: 0.2 }));
+      swordBlade.rotation.x = Math.PI;
+      swordBlade.position.set(0.5, 0.8, 0.26);
+      g.add(swordGuard, swordBlade);
+
+      // 두상 & 불꽃 모양 노란 머리카락
+      const head = createHumanHead(0xfde6c4, { hairColor: 0xfacc15 });
+      head.scale.set(0.88, 0.88, 0.88);
+      head.position.y = 2.18;
+      for (let i = 0; i < 16; i++) {
+        const spike = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.28, 7), goldMat);
+        const a = (i / 16) * Math.PI * 2;
+        spike.position.set(Math.cos(a) * 0.25, 0.30 + (i % 2) * 0.06, Math.sin(a) * 0.24);
+        spike.rotation.set(Math.sin(a) * 0.55, 0, -Math.cos(a) * 0.55);
+        head.add(spike);
+      }
+      g.add(head);
+
+      return g;
+    }
+
+    // [3] 별주부 자라 (연두색 길쭉한 머리, 작은 점 눈, 정수리 상투관, 남색 도포+노란 허리띠, 청록 격자 등껍질)
+    function buildJaraModel() {
+      const g = new THREE.Group();
+      const greenSkin = new THREE.MeshStandardMaterial({ color: 0x84cc16, roughness: 0.55 });
+      const robeMat = new THREE.MeshStandardMaterial({ color: 0x3b5998, roughness: 0.7 });
+      const sashMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.5 });
+
+      // 짧은 연두색 다리
+      [-0.22, 0.22].forEach(lx => {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.07, 0.42, 12), greenSkin);
+        leg.position.set(lx, 0.3, 0.05);
+        g.add(leg);
+      });
+
+      // 남색 도포 몸통 & 노란 허리띠
+      const robe = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.52, 1.05, 18), robeMat);
+      robe.position.set(0, 0.95, 0.05);
+      robe.castShadow = true;
+      const sash = new THREE.Mesh(new THREE.CylinderGeometry(0.41, 0.43, 0.14, 18), sashMat);
+      sash.position.set(0, 1.02, 0.05);
+      g.add(robe, sash);
+
+      // 등 뒤 올리브골드 등껍질 + 노란 테두리 + 청록 격자 무늬 (레퍼런스 핵심!)
+      const shellGroup = new THREE.Group();
+      const shellDome = new THREE.Mesh(
+        new THREE.SphereGeometry(0.56, 20, 16, 0, Math.PI * 2, 0, Math.PI * 0.55),
+        new THREE.MeshStandardMaterial({ color: 0x857f32, roughness: 0.45 })
+      );
+      shellDome.rotation.x = -Math.PI * 0.42;
+      const shellRim = new THREE.Mesh(
+        new THREE.TorusGeometry(0.54, 0.06, 12, 24),
+        sashMat
+      );
+      shellRim.rotation.x = Math.PI * 0.08;
+      shellGroup.add(shellDome, shellRim);
+
+      // 청록 격자 띠
+      const gridMat = new THREE.MeshStandardMaterial({ color: 0x2dd4bf, roughness: 0.4 });
+      [-0.2, 0.2].forEach(offset => {
+        const stripeV = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.022, 8, 24, Math.PI * 0.9), gridMat);
+        stripeV.position.x = offset;
+        stripeV.rotation.y = Math.PI / 2;
+        shellGroup.add(stripeV);
+      });
+      shellGroup.position.set(0, 1.12, -0.34);
+      g.add(shellGroup);
+
+      // 앞으로 모은 공손한 도포 소매 팔
+      [-0.34, 0.34].forEach(ax => {
+        const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.16, 0.52, 12), robeMat);
+        sleeve.position.set(ax, 1.18, 0.32);
+        sleeve.rotation.set(Math.PI * 0.38, 0, ax < 0 ? -0.35 : 0.35);
+        g.add(sleeve);
+      });
+
+      // 길쭉하게 위로 들린 연두색 자라 머리 + 점 눈 + 상투관
+      const headGroup = new THREE.Group();
+      const snout = new THREE.Mesh(new THREE.CapsuleGeometry ? new THREE.CapsuleGeometry(0.28, 0.48, 12, 18) : new THREE.CylinderGeometry(0.26, 0.28, 0.72, 18), greenSkin);
+      snout.rotation.x = Math.PI * 0.36;
+      snout.position.set(0, 0.12, 0.16);
+      headGroup.add(snout);
+
+      // 작은 점 눈 & 콧구멍
+      [-0.22, 0.22].forEach(ex => {
+        const dotEye = new THREE.Mesh(new THREE.SphereGeometry(0.032, 10, 10), new THREE.MeshBasicMaterial({ color: 0x111827 }));
+        dotEye.position.set(ex, 0.1, 0.14);
+        headGroup.add(dotEye);
+      });
+      [-0.06, 0.06].forEach(nx => {
+        const nostril = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 8), new THREE.MeshBasicMaterial({ color: 0x365314 }));
+        nostril.position.set(nx, 0.28, 0.44);
+        headGroup.add(nostril);
+      });
+
+      // 정수리의 작은 갈색 상투관
+      const topknot = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.06, 0.075, 0.22, 12),
+        new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.6 })
+      );
+      topknot.position.set(0, 0.38, -0.05);
+      headGroup.add(topknot);
+
+      headGroup.position.set(0, 1.68, 0.12);
+      g.add(headGroup);
+
+      return g;
+    }
+
+    // [4] 이몽룡 (반투명 말총 갓+갓끈, 금박 문양 왕실 청색 쾌자, 미색 안감 소매, 청록 광다회 허리띠, 황금 마패)
+    function buildMongryongModel() {
+      const g = new THREE.Group();
+      const royalBlueMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.45 });
+      const creamMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.6 });
+      const tealSashMat = new THREE.MeshStandardMaterial({ color: 0x0d9488, roughness: 0.5 });
+
+      // 하의 도포 자락 (금박 원형 문양 표현)
+      const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.54, 1.35, 22), royalBlueMat);
+      skirt.position.y = 1.05;
+      skirt.castShadow = true;
+      g.add(skirt);
+
+      // 금박 원형 문양 장식
+      for (let i = 0; i < 14; i++) {
+        const medallion = new THREE.Mesh(
+          new THREE.RingGeometry(0.03, 0.055, 14),
+          new THREE.MeshStandardMaterial({ color: 0xfacc15, side: THREE.DoubleSide })
+        );
+        const angle = (i / 14) * Math.PI * 2;
+        const yPos = 0.65 + (i % 3) * 0.36;
+        const rad = 0.46 - (yPos - 0.65) * 0.12;
+        medallion.position.set(Math.cos(angle) * rad, yPos, Math.sin(angle) * rad);
+        medallion.lookAt(Math.cos(angle) * (rad + 1), yPos, Math.sin(angle) * (rad + 1));
+        g.add(medallion);
+      }
+
+      // 깃 (흰 동정)
+      const whiteCollar = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.04, 8, 18), creamMat);
+      whiteCollar.rotation.x = Math.PI * 0.45;
+      whiteCollar.position.set(0, 1.88, 0.06);
+      g.add(whiteCollar);
+
+      // 청록빛 광다회 허리띠 & 앞으로 길게 늘어진 두 가닥 띠 (레퍼런스 핵심!)
+      const waistBand = new THREE.Mesh(new THREE.CylinderGeometry(0.355, 0.365, 0.13, 20), tealSashMat);
+      waistBand.position.y = 1.36;
+      g.add(waistBand);
+
+      [-0.07, 0.07].forEach(sx => {
+        const ribbon = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.85, 0.025), tealSashMat);
+        ribbon.position.set(sx, 0.9, 0.39);
+        ribbon.rotation.x = -0.14;
+        g.add(ribbon);
+      });
+
+      // 미색 소매 + 푸른 소맷부리 (토시)
+      [-0.42, 0.42].forEach((ax, idx) => {
+        const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.12, 0.62, 14), creamMat);
+        sleeve.position.set(ax, 1.56, idx === 1 ? 0.1 : -0.05);
+        sleeve.rotation.set(idx === 1 ? -0.25 : 0.2, 0, ax < 0 ? 0.16 : -0.16);
+        const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.085, 0.22, 14), royalBlueMat);
+        cuff.position.set(ax * 1.08, 1.22, idx === 1 ? 0.2 : -0.1);
+        g.add(sleeve, cuff);
+      });
+
+      // 왼손 황금 마패
+      const mapae = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.03, 20), brassMat);
+      mapae.rotation.x = Math.PI / 2.2;
+      mapae.position.set(0.46, 1.1, 0.26);
+      g.add(mapae);
+
+      // 두상 & 반투명 말총 갓 + 갓끈
+      const head = createHumanHead(0xe5b887, { hairColor: 0x111827 });
+      head.position.y = 2.24;
+
+      // 망건
+      const manggeon = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.34, 0.34, 0.1, 20),
+        new THREE.MeshStandardMaterial({ color: 0x111827 })
+      );
+      manggeon.position.y = 0.14;
+      head.add(manggeon);
+
+      // 갓 (양태 + 대우)
+      const gatMat = new THREE.MeshStandardMaterial({
+        color: 0x111827,
+        transparent: true,
+        opacity: 0.78,
+        roughness: 0.35,
+        side: THREE.DoubleSide
+      });
+      const gatBrim = new THREE.Mesh(new THREE.CylinderGeometry(0.76, 0.78, 0.02, 32), gatMat);
+      gatBrim.position.y = 0.28;
+      const gatCrown = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.38, 24), gatMat);
+      gatCrown.position.y = 0.47;
+      head.add(gatBrim, gatCrown);
+
+      // 턱 아래로 이어지는 갓끈
+      const strap = new THREE.Mesh(
+        new THREE.TorusGeometry(0.34, 0.014, 8, 24, Math.PI),
+        new THREE.MeshStandardMaterial({ color: 0x0f172a })
+      );
+      strap.rotation.z = Math.PI;
+      strap.position.set(0, 0.12, 0.08);
+      head.add(strap);
+
+      g.add(head);
+      return g;
+    }
+
+    const characterBuilders = [buildVictorModel, buildLittlePrinceModel, buildJaraModel, buildMongryongModel];
+    let activeDefendantMesh = null;
+
+    function buildCaseArtifact(idx) {
+      while (artifactAnchor.children.length) artifactAnchor.remove(artifactAnchor.children[0]);
+      const g = new THREE.Group();
+      if (idx === 0) {
+        // 테슬라 코일 & 생체 플라스크
+        const ring1 = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.025, 10, 24), brassMat);
+        const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.18, 1), new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x10b981, emissiveIntensity: 0.9 }));
+        g.add(ring1, core);
+      } else if (idx === 1) {
+        // 유리돔 속 붉은 장미
+        const dome = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.46, 20), new THREE.MeshStandardMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.32, roughness: 0.1 }));
+        const rose = new THREE.Mesh(new THREE.DodecahedronGeometry(0.11, 0), new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xbe123c, emissiveIntensity: 0.5 }));
+        rose.position.y = 0.06;
+        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.25, 8), new THREE.MeshStandardMaterial({ color: 0x22c55e }));
+        stem.position.y = -0.08;
+        g.add(dome, rose, stem);
+      } else if (idx === 2) {
+        // 용궁 어명 두루마리
+        const scroll = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.52, 16), new THREE.MeshStandardMaterial({ color: 0xfef3c7 }));
+        scroll.rotation.z = Math.PI / 3;
+        const ribbon = new THREE.Mesh(new THREE.TorusGeometry(0.095, 0.018, 8, 16), new THREE.MeshStandardMaterial({ color: 0xef4444 }));
+        ribbon.rotation.y = Math.PI / 2;
+        ribbon.rotation.z = Math.PI / 3;
+        g.add(scroll, ribbon);
+      } else {
+        // 황금 삼마패 (Three-Horse Medallion)
+        const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.05, 28), brassMat);
+        disc.rotation.x = Math.PI / 2;
+        const tassel = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.05, 0.28, 10), new THREE.MeshStandardMaterial({ color: 0xdc2626 }));
+        tassel.position.y = -0.34;
+        g.add(disc, tassel);
+      }
+      artifactAnchor.add(g);
+    }
+
+    function loadDefendant3D(idx) {
+      if (activeDefendantMesh) defendantAnchor.remove(activeDefendantMesh);
+      activeDefendantMesh = characterBuilders[idx]();
+      defendantAnchor.add(activeDefendantMesh);
+
+      const c = CASES[idx];
+      nameplateMesh.material.map.dispose();
+      nameplateMesh.material.map = makeNameplateTexture(c.name, c.role);
+      nameplateMesh.material.needsUpdate = true;
+
+      buildCaseArtifact(idx);
+    }
+
+    // ==========================================
+    // 6. 카메라 오빗 및 단계별 포커스 애니메이션
+    // ==========================================
+    let camYaw = 0;
+    let camPitch = 0.24;
+    let camDist = 8.4;
+    let targetCamYaw = 0;
+    let targetCamPitch = 0.24;
+    let targetCamDist = 8.4;
+    let lookTarget = new THREE.Vector3(0, 1.55, -1.2);
+    let targetLook = new THREE.Vector3(0, 1.55, -1.2);
+
+    function setStageCamera(stage) {
+      if (stage === 0) {
+        targetCamYaw = 0;
+        targetCamPitch = 0.24;
+        targetCamDist = 8.4;
+        targetLook.set(0, 1.65, -1.5);
+        defendantSpot.intensity = 2.6;
+        evidenceSpot.intensity = 1.0;
+      } else if (stage === 1) {
+        targetCamYaw = 0.42;
+        targetCamPitch = 0.28;
+        targetCamDist = 6.9;
+        targetLook.set(0, 1.45, 0.2);
+        defendantSpot.intensity = 1.8;
+        evidenceSpot.intensity = 2.5;
+      } else {
+        targetCamYaw = -0.22;
+        targetCamPitch = 0.20;
+        targetCamDist = 7.4;
+        targetLook.set(0, 1.75, -1.8);
+        defendantSpot.intensity = 3.0;
+        evidenceSpot.intensity = 1.4;
+      }
+    }
+
+    let isDragging = false;
+    let prevX = 0, prevY = 0;
+
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      prevX = e.clientX;
+      prevY = e.clientY;
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - prevX;
+      const dy = e.clientY - prevY;
+      prevX = e.clientX;
+      prevY = e.clientY;
+      targetCamYaw -= dx * 0.0055;
+      targetCamPitch = Math.max(0.08, Math.min(0.75, targetCamPitch + dy * 0.0045));
+    });
+
+    window.addEventListener('pointerup', () => { isDragging = false; });
+
+    renderer.domElement.addEventListener('wheel', (e) => {
+      targetCamDist = Math.max(4.5, Math.min(13.5, targetCamDist + e.deltaY * 0.005));
+    }, { passive: true });
+
+    let gavelAnimTime = 0;
+    function triggerGavel3D() {
+      gavelAnimTime = 1.0;
+      const banner = document.getElementById('gavel-banner');
+      banner.classList.add('show');
+      setTimeout(() => banner.classList.remove('show'), 1800);
+    }
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      camYaw += (targetCamYaw - camYaw) * 0.07;
+      camPitch += (targetCamPitch - camPitch) * 0.07;
+      camDist += (targetCamDist - camDist) * 0.07;
+      lookTarget.lerp(targetLook, 0.08);
+
+      camera.position.x = lookTarget.x + Math.sin(camYaw) * Math.cos(camPitch) * camDist;
+      camera.position.y = lookTarget.y + Math.sin(camPitch) * camDist;
+      camera.position.z = lookTarget.z + Math.cos(camYaw) * Math.cos(camPitch) * camDist;
+      camera.lookAt(lookTarget);
+
+      if (activeDefendantMesh) {
+        activeDefendantMesh.position.y = 0.15 + Math.sin(t * 2.1) * 0.025;
+        activeDefendantMesh.rotation.y = Math.sin(t * 0.9) * 0.08;
+      }
+
+      if (artifactAnchor.children[0]) {
+        artifactAnchor.children[0].rotation.y = t * 1.4;
+        artifactAnchor.position.y = 1.65 + Math.sin(t * 2.6) * 0.07;
+      }
+
+      if (gavelAnimTime > 0) {
+        gavelAnimTime = Math.max(0, gavelAnimTime - 0.025);
+        gavelPivot.rotation.z = Math.abs(Math.sin(gavelAnimTime * Math.PI * 3)) * 0.65;
+      } else {
+        gavelPivot.rotation.z = 0;
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // ==========================================
+    // 7. UI 렌더링 및 상호작용
+    // ==========================================
+    const casePillsEl = document.getElementById('case-pills');
+    const panelBodyEl = document.getElementById('panel-body');
+    const panelFooterEl = document.getElementById('panel-footer');
+    const trialPanelEl = document.getElementById('trial-panel');
+    const fullscreenBtn = document.getElementById('fullscreen-btn');
+
+    function toggleFullscreen(forceState) {
+      isFullscreen = typeof forceState === 'boolean' ? forceState : !isFullscreen;
+      trialPanelEl.classList.toggle('fullscreen', isFullscreen);
+      fullscreenBtn.innerHTML = isFullscreen ? '🗗 원래 크기로' : '⛶ 전체화면';
+      playSound('click');
+    }
+
+    fullscreenBtn.addEventListener('click', () => toggleFullscreen());
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isFullscreen) toggleFullscreen(false);
+    });
+
+    document.getElementById('cam-reset-btn').addEventListener('click', () => {
+      playSound('click');
+      setStageCamera(currentStage);
+    });
+
+    document.getElementById('sound-btn').addEventListener('click', (e) => {
+      soundEnabled = !soundEnabled;
+      e.target.textContent = soundEnabled ? '🔊 효과음 ON' : '🔇 효과음 OFF';
+      if (soundEnabled) playSound('click');
+    });
+
+    document.getElementById('report-open-btn').addEventListener('click', () => {
+      playSound('click');
+      openFinalReport();
+    });
+
+    document.querySelectorAll('.stage-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playSound('click');
+        currentStage = Number(btn.dataset.stage);
+        setStageCamera(currentStage);
+        renderUI();
+      });
+    });
+
+    function renderCasePills() {
+      casePillsEl.innerHTML = '';
+      CASES.forEach((c, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'case-pill' + (idx === currentCaseIdx ? ' active' : '') + (state.completed[idx] ? ' done' : '');
+        btn.textContent = `사건 ${idx + 1}. ${c.name}`;
+        btn.onclick = () => {
+          playSound('click');
+          currentCaseIdx = idx;
+          currentStage = 0;
+          loadDefendant3D(idx);
+          setStageCamera(0);
+          renderUI();
+        };
+        casePillsEl.appendChild(btn);
+      });
+    }
+
+    function renderUI() {
+      renderCasePills();
+      document.querySelectorAll('.stage-tab').forEach(t => {
+        t.classList.toggle('active', Number(t.dataset.stage) === currentStage);
+      });
+
+      const doneCount = Object.keys(state.completed).length;
+      document.getElementById('progress-text').textContent = `완료된 재판: ${doneCount} / 4`;
+      document.getElementById('report-open-btn').style.display = doneCount === 4 ? 'inline-block' : 'none';
+
+      const c = CASES[currentCaseIdx];
+
+      if (currentStage === 0) {
+        panelBodyEl.innerHTML = `
+          <div class="case-title-row">
+            <h2>${c.name} (${c.role})</h2>
+            <span class="case-book">${c.book}</span>
+          </div>
+          <div style="font-size:0.84rem; color:#fca5a5; font-weight:700; margin-bottom:8px;">📌 공소 요지: ${c.charge}</div>
+          <div class="summary-box">${c.summary}</div>
+          <div class="dilemma-box">
+            <strong>⚖️ 오늘 법정의 핵심 딜레마</strong>
+            ${c.dilemma}
+          </div>
+        `;
+        panelFooterEl.innerHTML = `
+          <span style="font-size:0.82rem; color:#94a3b8;">사건 개요를 파악했다면 양측의 변론과 증거를 검증하세요.</span>
+          <button class="primary-btn" onclick="goStage(1)">2단계: 변론 및 증거 검증 →</button>
+        `;
+      } else if (currentStage === 1) {
+        const checkedSet = state.checkedEvidences[currentCaseIdx];
+        const evHtml = c.evidences.map((ev, eIdx) => {
+          const isChecked = checkedSet.has(eIdx);
+          return `
+            <div class="ev-card ${isChecked ? 'checked' : ''}" onclick="toggleEvidence(${eIdx})">
+              <div class="ev-tag"><span>${ev.tag}</span><span>${isChecked ? '✅ 검토 완료' : '클릭하여 검토'}</span></div>
+              <div class="ev-quote">${ev.quote}</div>
+              <div class="ev-point">💡 쟁점 포인트: ${ev.point}</div>
+            </div>
+          `;
+        }).join('');
+
+        panelBodyEl.innerHTML = `
+          <div class="arguments-grid">
+            <div class="arg-card prosecutor">
+              <h4>🔴 검사 측 주장 (책임 추궁)</h4>
+              <p>${c.prosecutor}</p>
+            </div>
+            <div class="arg-card defense">
+              <h4>🔵 변호인 측 주장 (정상 참작)</h4>
+              <p>${c.defense}</p>
+            </div>
+          </div>
+          <div style="font-size:0.86rem; font-weight:700; color:#f5c84c; margin-bottom:8px;">
+            🔍 핵심 증거 카드 (클릭하여 쟁점을 체크하세요 · ${checkedSet.size}/${c.evidences.length} 확인)
+          </div>
+          <div class="evidence-grid">${evHtml}</div>
+        `;
+        panelFooterEl.innerHTML = `
+          <button class="secondary-btn" onclick="goStage(0)">← 이전 단계</button>
+          <button class="primary-btn" onclick="goStage(2)">3단계: 최종 판결 내리기 →</button>
+        `;
+      } else {
+        const selV = state.selectedVerdict[currentCaseIdx];
+        const selVal = state.selectedValue[currentCaseIdx];
+
+        const vHtml = c.verdicts.map((v, vIdx) => `
+          <button class="choice-btn ${selV === vIdx ? 'selected' : ''}" onclick="selectVerdict(${vIdx})">
+            <strong>${v.title}</strong>
+            <span>${v.desc}</span>
+          </button>
+        `).join('');
+
+        const valHtml = VALUES.map(val => `
+          <button class="value-pill ${selVal === val.id ? 'selected' : ''}" onclick="selectValue('${val.id}')" title="${val.desc}">
+            ${val.icon} ${val.id}
+          </button>
+        `).join('');
+
+        panelBodyEl.innerHTML = `
+          <div class="verdict-section-title">1) 판사님의 최종 판결 수위를 선택하세요</div>
+          <div class="verdict-options">${vHtml}</div>
+          <div class="verdict-section-title">2) 이 판결에서 가장 중요하게 지켜낸 핵심 가치는 무엇인가요?</div>
+          <div class="value-pills">${valHtml}</div>
+        `;
+        panelFooterEl.innerHTML = `
+          <button class="secondary-btn" onclick="goStage(1)">← 증거 다시 보기</button>
+          <button class="primary-btn" onclick="submitVerdict()">🔨 의사봉 두드려 판결 선고</button>
+        `;
+      }
+    }
+
+    window.goStage = function(st) {
+      playSound('click');
+      currentStage = st;
+      setStageCamera(st);
+      renderUI();
+    };
+
+    window.toggleEvidence = function(eIdx) {
+      playSound('evidence');
+      const set = state.checkedEvidences[currentCaseIdx];
+      if (set.has(eIdx)) set.delete(eIdx);
+      else set.add(eIdx);
+      renderUI();
+    };
+
+    window.selectVerdict = function(vIdx) {
+      playSound('click');
+      state.selectedVerdict[currentCaseIdx] = vIdx;
+      renderUI();
+    };
+
+    window.selectValue = function(valId) {
+      playSound('click');
+      state.selectedValue[currentCaseIdx] = valId;
+      renderUI();
+    };
+
+    window.submitVerdict = function() {
+      const vIdx = state.selectedVerdict[currentCaseIdx];
+      const valId = state.selectedValue[currentCaseIdx];
+      if (vIdx === undefined || !valId) {
+        alert('판결 수위와 가장 중요하게 본 가치를 모두 선택해 주세요!');
+        return;
+      }
+
+      playSound('gavel');
+      triggerGavel3D();
+      state.completed[currentCaseIdx] = {
+        verdictIdx: vIdx,
+        verdictTitle: CASES[currentCaseIdx].verdicts[vIdx].title,
+        score: CASES[currentCaseIdx].verdicts[vIdx].score,
+        value: valId
+      };
+
+      if (isFullscreen) toggleFullscreen(false);
+      renderUI();
+
+      setTimeout(() => {
+        const nextIdx = CASES.findIndex((_, i) => !state.completed[i]);
+        if (nextIdx !== -1) {
+          currentCaseIdx = nextIdx;
+          currentStage = 0;
+          loadDefendant3D(nextIdx);
+          setStageCamera(0);
+          renderUI();
+        } else {
+          openFinalReport();
+        }
+      }, 1500);
+    };
+
+    function openFinalReport() {
+      const entries = Object.entries(state.completed);
+      if (entries.length < 4) return;
+
+      let totalStrictness = 0;
+      const valueCounts = {};
+      VALUES.forEach(v => valueCounts[v.id] = 0);
+
+      entries.forEach(([, item]) => {
+        totalStrictness += item.score;
+        valueCounts[item.value] = (valueCounts[item.value] || 0) + 1;
+      });
+
+      const topValue = Object.entries(valueCounts).sort((a, b) => b[1] - a[1])[0][0];
+
+      let judgeType = '균형 잡힌 지혜의 중재자 판사';
+      let judgeSummary = '개인의 사정과 공동체의 규범 사이에서 섬세하게 균형을 잡으며, 처벌보다 성찰과 관계 회복을 중시하는 판결을 내렸습니다.';
+      if (totalStrictness >= 9) {
+        judgeType = '엄격한 원칙과 책임의 수호자 판사';
+        judgeSummary = '어떤 명분이나 감정이 있더라도 타인에게 끼친 피해와 도덕적 책임은 분명히 물어야 한다는 단호한 정의관을 보여주었습니다.';
+      } else if (totalStrictness <= 3) {
+        judgeType = '따뜻한 공감과 자유의 옹호자 판사';
+        judgeSummary = '인간의 불완전함과 성장의 과정을 깊이 이해하며, 엄격한 단죄보다는 변화할 기회와 선의를 신뢰하는 판결을 내렸습니다.';
+      }
+
+      const barsHtml = VALUES.map(v => {
+        const cnt = valueCounts[v.id] || 0;
+        const pct = Math.round((cnt / 4) * 100);
+        return `
+          <div class="bar-row">
+            <div class="bar-label"><span>${v.icon} ${v.id}</span><span>${cnt}회 선택 (${pct}%)</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join('');
+
+      const historyHtml = CASES.map((c, idx) => {
+        const res = state.completed[idx];
+        return `
+          <div class="history-item">
+            <div>
+              <strong style="color:#f5c84c;">사건 ${idx + 1}. ${c.name}</strong>
+              <div style="font-size:0.84rem; color:#cbd5e1;">판결: ${res.verdictTitle}</div>
+            </div>
+            <span style="background:rgba(56,189,248,0.18); color:#7dd3fc; padding:4px 10px; border-radius:999px; font-size:0.8rem; font-weight:700;">
+              핵심 가치: ${res.value}
+            </span>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('report-content').innerHTML = `
+        <span class="report-badge">📜 4대 고전 재판 완료 · 판사 가치관 분석 리포트</span>
+        <h2>“${judgeType}”</h2>
+        <p class="report-desc">${judgeSummary}<br>특히 이번 재판에서 가장 중시한 핵심 가치는 <strong style="color:#f5c84c;">[${topValue}]</strong>입니다.</p>
+        <div style="background:rgba(15,23,42,0.65); padding:16px; border-radius:14px; border:1px solid rgba(255,255,255,0.08);">
+          <div style="font-weight:700; color:#f5c84c; margin-bottom:10px; font-size:0.92rem;">📊 판결에서 선택한 핵심 가치 분포</div>
+          ${barsHtml}
+        </div>
+        <div class="history-list">${historyHtml}</div>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
+          <button class="secondary-btn" onclick="closeReport()">법정으로 돌아가기</button>
+          <button class="primary-btn" onclick="resetGame()">🔄 처음부터 다시 재판하기</button>
+        </div>
+      `;
+
+      document.getElementById('report-modal').classList.add('open');
+    }
+
+    window.closeReport = function() {
+      playSound('click');
+      document.getElementById('report-modal').classList.remove('open');
+    };
+
+    window.resetGame = function() {
+      playSound('click');
+      state.checkedEvidences = { 0: new Set(), 1: new Set(), 2: new Set(), 3: new Set() };
+      state.selectedVerdict = {};
+      state.selectedValue = {};
+      state.completed = {};
+      currentCaseIdx = 0;
+      currentStage = 0;
+      document.getElementById('report-modal').classList.remove('open');
+      loadDefendant3D(0);
+      setStageCamera(0);
+      renderUI();
+    };
+
+    // 초기화 실행
+    loadDefendant3D(0);
+    setStageCamera(0);
+    renderUI();
+    animate();
+  </script>
+</body>
+</html>
