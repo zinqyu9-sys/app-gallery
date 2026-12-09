@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T04:51:22.373Z",
+  "updatedAt": "2026-12-09T05:14:31.186Z",
   "games": [
     {
       "id": "21214",
@@ -1311,6 +1311,21 @@
       "size": 12332,
       "addedAt": "2026-12-09T04:51:22.373Z",
       "updatedAt": "2026-12-09T04:51:22.373Z"
+    },
+    {
+      "id": "30727-3",
+      "studentNo": "30727",
+      "name": "허지성",
+      "title": "13일: 벼랑 끝의 협상",
+      "description": "1962년 10월 · 당신은 존 F. 케네디 · 한 번의 오판이 핵전쟁이다",
+      "category": "계산·도구",
+      "file": "30727-3.html",
+      "driveId": "1prrwEskzcb2u7DOIBSA1Wv55C0mZ4sq0",
+      "sourceName": "30727허지성 - 30727 ID.html",
+      "hash": "d5d9234e2794dee1",
+      "size": 24596,
+      "addedAt": "2026-12-09T05:14:31.186Z",
+      "updatedAt": "2026-12-09T05:14:31.186Z"
     },
     {
       "id": "30728",

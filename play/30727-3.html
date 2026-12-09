@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30727-3">(function(){try{var P="app:30727-3:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="utf-8">
+<title>13일: 벼랑 끝의 협상</title>
+<meta name="claude:search" content="1962년 쿠바 미사일 위기를 케네디의 시점에서 겪는 선택형 협상 게임. 참모의 상충하는 조언 속에서 전쟁 위험도, 국내 압박, 소련의 신뢰, 국제 여론을 관리하며 핵전쟁을 피해야 한다. 3D 대통령 집무실에서 결정하는 텍스트 어드벤처, 위기 시뮬레이션 장르.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#ece8dc;--fg:#1c1b18;--card:#f8f5ec;--line:#cfc8b4;--mute:#6a6555;--acc:#9c2b22;--btn:#1c1b18;--btnfg:#f4f0e4;--r:#c0392b;--p:#c98a1b;--t:#2f7d5b;--o:#2a6ab5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#121315;--fg:#e8e4d6;--card:#1c1e22;--line:#34373e;--mute:#98947f;--acc:#e0584b;--btn:#e8e4d6;--btnfg:#121315;--r:#e0584b;--p:#e0a43a;--t:#4cb284;--o:#5a9be0}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#121315;--fg:#e8e4d6;--card:#1c1e22;--line:#34373e;--mute:#98947f;--acc:#e0584b;--btn:#e8e4d6;--btnfg:#121315;--r:#e0584b;--p:#e0a43a;--t:#4cb284;--o:#5a9be0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.55}
+.w{max-width:680px;margin:0 auto;padding:14px}
+h1{font-size:24px;margin:6px 0 2px;letter-spacing:-.5px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:10px}
+.tw{font-family:ui-monospace,"Courier New",monospace;font-size:14px;white-space:pre-wrap}
+.date{color:var(--acc);font-weight:700;font-size:13px;letter-spacing:1px}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:13px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;transition:width .4s}
+button.ch,button.go{display:block;width:100%;text-align:left;margin-top:8px;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:15px;cursor:pointer;line-height:1.4}
+button.ch:hover{border-color:var(--acc)}
+button.ch small{display:block;color:var(--mute);margin-top:2px;font-size:12px}
+button.go{background:var(--btn);color:var(--btnfg);text-align:center;border:0}
+.adv{font-size:13px;color:var(--mute);margin-top:6px}
+.hidden{display:none}
+.big{font-size:26px;margin:0 0 6px}
+.flags{display:flex;gap:12px;margin:0 0 6px}
+.flags div{text-align:center;font-size:12px;color:var(--mute)}
+.flags svg{width:58px;height:auto;display:block;border:1px solid var(--line);margin-bottom:2px}
+.ad{display:flex;gap:10px;margin-top:10px;font-size:14px}
+.ad:first-child{margin-top:0}
+.ad svg{width:40px;height:40px;flex:none}
+#stage{height:290px;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin-top:10px;touch-action:pan-y;background:#15151c}
+#stage canvas{display:block;width:100%;height:100%}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+<div class="w">
+<h1>13일: 벼랑 끝의 협상</h1>
+<p class="sub">1962년 10월 · 당신은 존 F. 케네디 · 한 번의 오판이 핵전쟁이다</p>
+<div class="flags" id="flags"></div>
+
+<div id="intro" class="card">
+<div class="tw">1962년 10월 16일 아침.
+쿠바에 소련의 중거리 핵미사일 기지가 있다는 U-2 정찰 사진이 도착했다.
+
+참모들의 조언은 서로 정반대다.
+강경파는 공습을 말하고, 신중파는 대화를 말한다.
+소련은 무엇을 원하는가. 시간은 며칠 남았는가.</div>
+<button class="go" onclick="start()">대통령 집무실로 들어간다</button>
+<p class="adv">전쟁 위험도가 100이 되면 핵전쟁, 국내 압박이 100이 되면 정치적 몰락이에요.</p>
+</div>
+
+<div id="game" class="hidden">
+<div id="stage"></div>
+<p class="adv">🏛 백악관 집무실 · 드래그해서 둘러보세요. 발언 중인 참모는 발밑에 불이 켜져요.</p>
+<div class="card bars" id="bars"></div>
+<div class="card"><div class="date" id="date"></div><div class="tw" id="brief"></div></div>
+<div class="card" id="adv"></div>
+<div id="choices"></div>
+<div id="res" class="card hidden"><div class="tw" id="resT"></div><button class="go" id="nx" onclick="next()">다음</button></div>
+</div>
+
+<div id="end" class="card hidden"><div class="big" id="eT"></div><div class="tw" id="eB"></div><button class="go" onclick="location.reload()">다시 도전한다</button></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const K=["r","p","t","o"],LB=["전쟁 위험도","국내 압박","소련 신뢰","국제 여론"],CL=["var(--r)","var(--p)","var(--t)","var(--o)"];
+// fx = [위험, 압박, 신뢰, 여론]
+const S=[
+{d:"10월 16일 화요일",b:"정찰 사진이 확인됐다. 쿠바 서부에 중거리 탄도미사일 기지가 건설 중이다.\n워싱턴까지 사거리 안이다. 중간선거는 3주 앞이다.\n\n어떻게 첫발을 뗄 것인가.",c:[
+{t:"즉각 공습으로 기지를 파괴한다",s:"군부 강경파의 요구",fx:[25,-10,-10,-8],r:"합참은 환호한다. 그러나 소련 기술자 수백 명의 사상이 불가피하다는 보고가 올라온다."},
+{t:"비밀로 하고 소수 참모와 숙의한다",s:"시간을 번다",fx:[0,5,0,0],f:"quiet",r:"ExComm(국가안보회의 집행위)이 비밀리에 소집된다. 소련은 아직 들켰다는 걸 모른다."},
+{t:"그로미코 외무장관을 불러 슬쩍 떠본다",s:"소련의 의도 파악",fx:[3,5,-12,0],r:"그로미코는 ‘방어용 무기뿐’이라며 시치미를 뗀다. 거짓말임을 알고 있는 당신은 속이 끓는다."}]},
+{d:"10월 18일 목요일",b:"ExComm은 둘로 갈렸다.\n합참은 전면 공습과 침공을, 맥나마라는 해상 봉쇄를, 스티븐슨은 외교적 해법을 주장한다.\n\n방침을 정해야 한다.",c:[
+{t:"전면 공습 계획을 승인한다",s:"합참 지지",fx:[20,-12,-8,-6],r:"르메이 장군이 ‘이건 유화책의 반대’라며 만족해한다. 하지만 되돌리기 어려운 길이다."},
+{t:"해상 봉쇄(격리)를 준비한다",s:"맥나마라 안",fx:[8,6,0,6],f:"block",r:"공격이 아닌 압박이라는 점이 설득력을 얻는다. 법률 자문은 ‘격리’라는 표현을 권한다."},
+{t:"소련과 비밀 외교를 먼저 시도한다",s:"스티븐슨 안",fx:[-4,16,6,3],f:"diplo",r:"강경파는 ‘유약하다’고 수군거린다. 그러나 대화 통로는 열렸다."}]},
+{d:"10월 22일 월요일 밤",b:"전 국민이 TV 앞에 앉았다. 연설문 초안이 둘 있다.\n하나는 ‘미사일 발사는 곧 소련의 공격’이라는 선언문, 다른 하나는 흐루쇼프에게 퇴로를 열어 둔 절제된 문안이다.",c:[
+{t:"강경 연설: 발사 시 즉각 보복한다",s:"국내외에 단호함 과시",fx:[10,-8,-8,10],r:"여론은 지지로 들끓지만 모스크바의 침묵은 불길하다."},
+{t:"절제된 연설: ‘격리’를 선언하되 대화 여지를 둔다",s:"퇴로 암시",fx:[3,3,8,8],r:"흐루쇼프가 체면을 잃지 않고 물러설 수 있는 문장이 하나 들어갔다."},
+{t:"연설을 하루 연기하고 정보를 더 모은다",s:"신중론",fx:[5,10,0,-8],r:"언론이 눈치채고 보도가 새기 시작한다. 주도권을 일부 잃었다."}]},
+{d:"10월 24일 수요일",b:"봉쇄선이 발효됐다. 소련 화물선들이 선을 향해 다가온다.\n옆에는 소련 잠수함이 따라붙고 있다는 보고다.\n\n10시 25분, 선박들이 멈춰 선 듯하다는 쪽지가 도착했다.",c:[
+{t:"선박을 나포한다",s:"봉쇄 원칙 고수",fx:[25,-5,-12,-5],r:"해군이 접근한다. 잠수함의 반응을 확신할 수 없는 팽팽한 순간이 흐른다."},
+{t:"멈춘 선박은 돌려보내고, 석유 유조선은 통과시킨다",s:"유연한 집행",fx:[-8,6,6,6],r:"러스크가 속삭인다. ‘저들이 눈을 깜빡였습니다.’ 일부 선박이 뱃머리를 돌린다."},
+{t:"현 상태로 대기하며 추가 정보를 기다린다",s:"관망",fx:[-3,4,2,0],r:"긴장이 유지된다. 시간이 누구 편인지는 아직 모른다."}]},
+{d:"10월 25일 목요일",b:"유엔 안보리에서 스티븐슨 대사가 소련 대표를 압박할 준비가 됐다. 정찰 사진을 공개할지 결정해야 한다.",c:[
+{t:"사진을 전격 공개한다",s:"국제 여론전",fx:[3,-3,-5,16],r:"‘대답하시오, 예스인가 노인가.’ 소련 대표의 침묵이 전 세계에 중계된다."},
+{t:"비공개 협상 통로를 지킨다",s:"소련 체면 배려",fx:[-3,8,8,-6],r:"세계는 아직 미국의 증거를 보지 못한다. 대신 모스크바와의 물밑 접촉이 늘었다."},
+{t:"군사 대비 태세를 한 단계 더 올린다",s:"DEFCON 상향",fx:[14,-8,-8,2],r:"B-52가 하늘에 상시 대기하고, 미사일 부대에 경계 명령이 떨어진다."}]},
+{d:"10월 26일 금요일 밤",b:"흐루쇼프의 긴 편지가 도착했다. 감정적인 문체다.\n‘미국이 쿠바를 침공하지 않겠다고 약속하면, 미사일을 철수하겠다.’\n\n희망적인 신호다. 어떻게 응할까.",c:[
+{t:"수락 의사를 담아 신속히 회신한다",s:"대화의 문 확대",fx:[-12,10,12,5],f:"accept",r:"로버트 케네디가 직접 초안을 다듬는다. 불침공 약속은 비용이 크지 않다."},
+{t:"회신하지 않고 상황을 지켜본다",s:"압박 유지",fx:[5,-3,-8,0],r:"시간이 흐르고 쿠바 현지 공사는 계속된다. 군부는 ‘더 늦기 전에’를 외친다."},
+{t:"편지를 무시하고 공습 준비를 병행한다",s:"이중 압박",fx:[15,-8,-12,-5],r:"합참은 모레 공습이 가능하다고 보고한다. 이제 정말 시간이 없다."}]},
+{d:"10월 27일 토요일 오전",b:"모스크바 방송으로 두 번째 편지가 전해졌다. 어젯밤과 어조가 다르다.\n‘튀르키예에 배치한 주피터 미사일도 철수하라.’\n\n강경파가 새로 만든 편지로 보인다. 어느 쪽에 답할 것인가.",c:[
+{t:"두 번째 편지는 무시하고 어젯밤 편지에만 답한다",s:"참모 로버트의 아이디어",fx:[-5,6,8,0],f:"accept",r:"‘두 편지 중 하나를 골라 대답한다.’ 이 절묘한 선택이 협상 테이블을 지킨다."},
+{t:"주피터 철수를 공개적으로 수락한다",s:"동맹은 반발",fx:[-12,22,6,4],f:"jup",r:"NATO가 놀란다. 튀르키예는 격분한다. 하지만 위기는 한 걸음 물러선다."},
+{t:"즉각 공습 준비를 지시한다",s:"합참 요구",fx:[20,-8,-12,-6],r:"B-52와 항모 전단이 움직인다. 모스크바에서도 병력이 움직이기 시작한다."}]},
+{d:"10월 27일 토요일 오후 · 검은 토요일",b:"쿠바 상공에서 U-2 정찰기가 소련 지대공 미사일에 격추됐다. 조종사 앤더슨 소령이 전사했다.\n\n합참은 즉각 보복을 요구한다.",c:[
+{t:"보복 폭격을 허가한다",s:"격추의 대가",fx:[30,-10,-12,-5],r:"합참의 보복 계획이 가동 직전까지 간다. 더는 말이 통하지 않을 수도 있다."},
+{t:"보복을 보류하고 내일 아침 상황을 본다",s:"자제",fx:[5,14,6,2],r:"‘저들이 이미 쏘았다’는 비난이 쏟아진다. 그러나 확전은 막았다."},
+{t:"소련 측에 정면 항의하고 최후 경고를 보낸다",s:"외교적 압박",fx:[10,5,-6,0],r:"모스크바는 강하게 반발하지만 군사 대응은 하지 않는다."}]},
+{d:"10월 27일 토요일 밤",b:"BOB 케네디 법무장관이 도브리닌 소련 대사를 비밀리에 만난다.\n쿠바 불침공을 약속하고, 공개하지 않는 조건으로 몇 달 안에 튀르키예 미사일을 철수하겠다고 전할 수 있다.\n\n마지막 승부수다.",c:[
+{t:"불침공 약속과 튀르키예 미사일의 비공개 철수를 제안한다",s:"비밀 거래",fx:[-20,6,22,0],f:"secret",r:"도브리닌의 표정이 풀린다. ‘내일 아침까지 모스크바에 전하겠습니다.’"},
+{t:"최후통첩만 전달한다: 내일까지 철수하지 않으면 공습",s:"시간 제한 압박",fx:[10,-5,-10,0],r:"도브리닌은 창백한 얼굴로 돌아선다. 선택지는 이제 거의 남지 않았다."},
+{t:"더 이상의 비밀 접촉을 거부한다",s:"원칙 고수",fx:[15,-6,-8,2],r:"통로가 닫혔다. 내일 아침이 마지막일 수도 있다."}]}
+];
+let i,st,F;
+let R3,SC3,CAM,amb,key,ph,winM,off=0,risk3=30,night3=false,spk=[],FG={};
+function setRisk(r){risk3=r}
+function upd3d(l,n){spk=l;night3=n}
+function lab(txt){const c=document.createElement('canvas');c.width=256;c.height=64;const x=c.getContext('2d');x.fillStyle='rgba(0,0,0,.65)';x.fillRect(0,0,256,64);x.fillStyle='#fff';x.font='bold 26px sans-serif';x.textAlign='center';x.fillText(txt,128,42);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c)}));s.scale.set(1.5,.375,1);return s}
+function flagTex(){const c=document.createElement('canvas');c.width=190;c.height=100;const x=c.getContext('2d');for(let k=0;k<13;k++){x.fillStyle=k%2?'#fff':'#b22234';x.fillRect(0,k*100/13,190,100/13+1)}x.fillStyle='#3c3b6e';x.fillRect(0,0,80,54);x.fillStyle='#fff';for(let a=0;a<20;a++)x.fillRect(8+(a%5)*15,7+Math.floor(a/5)*12,4,4);return new THREE.CanvasTexture(c)}
+function init3d(){
+ if(R3)return;
+ const el=$('stage'),W=el.clientWidth,H=el.clientHeight;
+ R3=new THREE.WebGLRenderer({antialias:true});R3.setPixelRatio(Math.min(window.devicePixelRatio||1,2));R3.setSize(W,H);el.appendChild(R3.domElement);
+ SC3=new THREE.Scene();SC3.background=new THREE.Color(0x15151c);
+ CAM=new THREE.PerspectiveCamera(52,W/H,.1,80);
+ amb=new THREE.AmbientLight(0xffffff,.6);SC3.add(amb);
+ key=new THREE.PointLight(0xffe3b5,1,30);key.position.set(0,4.5,0);SC3.add(key);
+ const M=(c)=>new THREE.MeshStandardMaterial({color:c,roughness:.8});
+ const box=(w,h,d,c,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c));m.position.set(x,y,z);SC3.add(m);return m};
+ const disc=(g,c,y,sy)=>{const m=new THREE.Mesh(g,M(c));m.rotation.x=-Math.PI/2;m.position.y=y;m.scale.set(1,sy,1);SC3.add(m)};
+ disc(new THREE.CircleGeometry(7,48),0x6b4a2f,0,1.25);
+ disc(new THREE.CircleGeometry(3.4,40),0x1f3a63,.01,1.2);
+ disc(new THREE.RingGeometry(2.3,2.5,40),0xc9a24a,.02,1.2);
+ const wall=new THREE.Mesh(new THREE.CylinderGeometry(7,7,5,48,1,true),new THREE.MeshStandardMaterial({color:0xd8cfae,side:THREE.BackSide,roughness:.9}));wall.position.y=2.5;wall.scale.set(1,1,1.25);SC3.add(wall);
+ box(3.4,.14,1.5,0x4a2f1b,0,.95,-3);box(.25,.95,1.4,0x3e2615,-1.5,.47,-3);box(.25,.95,1.4,0x3e2615,1.5,.47,-3);
+ ph=box(.3,.15,.22,0xaa1111,.8,1.08,-2.8);
+ box(1,.12,.9,0x1b2a40,0,.6,-4);box(1,1.1,.12,0x1b2a40,0,1.2,-4.4);box(.15,.6,.15,0x111111,0,.3,-4);
+ winM=new THREE.MeshBasicMaterial({color:0x9ec9ff});
+ [-1,0,1].forEach(k=>{const w=new THREE.Mesh(new THREE.PlaneGeometry(1.8,2.6),winM);w.position.set(k*2.6,2.4,-8);SC3.add(w);box(.3,3.2,.2,0xb8902f,k*2.6-1.1,2.4,-7.9);box(.3,3.2,.2,0xb8902f,k*2.6+1.1,2.4,-7.9)});
+ [[-3.6,new THREE.MeshBasicMaterial({map:flagTex(),side:THREE.DoubleSide})],[3.6,new THREE.MeshBasicMaterial({color:0x1a2d6e,side:THREE.DoubleSide})]].forEach(f=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,3.4,8),M(0xc9a24a));p.position.set(f[0],1.7,-5);SC3.add(p);const fl=new THREE.Mesh(new THREE.PlaneGeometry(1.9,1),f[1]);fl.position.set(f[0]+.95,3.1,-5);SC3.add(fl)});
+ const gb=new THREE.Mesh(new THREE.SphereGeometry(.35,20,16),M(0x2f6fb0));gb.position.set(-1.1,1.5,-3);SC3.add(gb);
+ const P={lemay:[-3.6,-.6],mcn:[-2.2,.7],rusk:[-.4,1.5],stev:[1.5,1.1],rfk:[3.2,-.2]};
+ Object.keys(P).forEach(k=>{
+  const a=AV[k],g=new THREE.Group();
+  const b=new THREE.Mesh(new THREE.CylinderGeometry(.3,.36,1.15,16),M(0x2b2f3a));b.position.y=.6;g.add(b);
+  const t=new THREE.Mesh(new THREE.BoxGeometry(.08,.45,.03),M(a[2]));t.position.set(0,.85,.33);g.add(t);
+  const h=new THREE.Mesh(new THREE.SphereGeometry(.22,16,12),M(0xe8c8a8));h.position.y=1.45;g.add(h);
+  const hr=new THREE.Mesh(new THREE.SphereGeometry(.235,16,10,0,Math.PI*2,0,Math.PI/2),M(a[3]));hr.position.y=1.47;g.add(hr);
+  const rn=new THREE.Mesh(new THREE.RingGeometry(.42,.58,24),new THREE.MeshBasicMaterial({color:0xffd54a,side:THREE.DoubleSide}));rn.rotation.x=-Math.PI/2;rn.position.set(P[k][0],.03,P[k][1]);rn.visible=false;SC3.add(rn);
+  const lb=lab(a[0]);lb.position.y=2.05;g.add(lb);
+  g.position.set(P[k][0],0,P[k][1]);g.lookAt(0,0,-3);SC3.add(g);FG[k]={g:g,rn:rn};
+ });
+ let dr=false,lx=0;const cv=R3.domElement;
+ cv.addEventListener('pointerdown',e=>{dr=true;lx=e.clientX});
+ window.addEventListener('pointerup',()=>{dr=false});
+ cv.addEventListener('pointermove',e=>{if(dr){off=Math.max(-.7,Math.min(.7,off-(e.clientX-lx)*.006));lx=e.clientX}});
+ window.addEventListener('resize',()=>{const w=el.clientWidth,h=el.clientHeight;if(w){R3.setSize(w,h);CAM.aspect=w/h;CAM.updateProjectionMatrix()}});
+ requestAnimationFrame(anim3);
+}
+function anim3(t){
+ requestAnimationFrame(anim3);
+ if(!R3||!$('stage').clientWidth)return;
+ const T=t/1000,a=off+Math.sin(T*.25)*.18,k=risk3/100;
+ CAM.position.set(Math.sin(a)*6.2,3.1,Math.cos(a)*6.2);CAM.lookAt(0,1.3,-1.8);
+ Object.keys(FG).forEach(n=>{const f=FG[n],on=spk.includes(n);f.rn.visible=on;f.g.position.y=on?Math.abs(Math.sin(T*3))*.1:0});
+ key.color.setRGB(1,.89-.55*k,.71-.55*k);
+ amb.intensity=.62-.25*k-(night3?.22:0);
+ ph.material.emissive.setRGB(k>.5?.5+.5*Math.sin(T*8):0,0,0);
+ winM.color.set(night3?0x0a1030:0x9ec9ff);
+ SC3.background.set(night3?0x07070d:0x15151c);
+ R3.render(SC3,CAM);
+}
+const star=(cx,cy,r)=>{const p=[];for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,q=k%2?r*.4:r;p.push((cx+q*Math.cos(a)).toFixed(1)+','+(cy+q*Math.sin(a)).toFixed(1))}return p.join(' ')};
+const FL={
+ us:'<svg viewBox="0 0 76 40"><rect width="76" height="40" fill="#fff"/>'+[0,1,2,3,4,5,6].map(k=>'<rect y="'+(k*2*40/13).toFixed(2)+'" width="76" height="'+(40/13).toFixed(2)+'" fill="#b22234"/>').join('')+'<rect width="32" height="21.5" fill="#3c3b6e"/>'+[...Array(20).keys()].map(n=>'<circle cx="'+(4.5+(n%5)*6)+'" cy="'+(4+Math.floor(n/5)*4.6)+'" r="1.1" fill="#fff"/>').join('')+'</svg>',
+ cu:'<svg viewBox="0 0 76 40"><rect width="76" height="40" fill="#fff"/>'+[0,2,4].map(k=>'<rect y="'+(k*8)+'" width="76" height="8" fill="#002a8f"/>').join('')+'<polygon points="0,0 35,20 0,40" fill="#cf142b"/><polygon points="'+star(11,20,6)+'" fill="#fff"/></svg>',
+ su:'<svg viewBox="0 0 76 40"><rect width="76" height="40" fill="#cc0000"/><polygon points="'+star(13,9,4.5)+'" fill="#ffd700"/><path d="M12 31A9 9 0 1 1 25 22" stroke="#ffd700" stroke-width="2" fill="none"/><path d="M10 30L25 17" stroke="#ffd700" stroke-width="2"/><rect x="19" y="13" width="9" height="4" transform="rotate(40 23.5 15)" fill="#ffd700"/></svg>'
+};
+$('flags').innerHTML=[['us','미국'],['cu','쿠바'],['su','소련']].map(f=>'<div>'+FL[f[0]]+f[1]+'</div>').join('');
+const AV={lemay:['커티스 르메이','공군참모총장','#6b3a2c','#b8b8b8'],mcn:['로버트 맥나마라','국방장관','#2f5d8a','#222'],stev:['애들레이 스티븐슨','유엔 대사','#3d7a5f','#ddd'],rfk:['로버트 케네디','법무장관','#8a3f5d','#7a4b2a'],rusk:['딘 러스크','국무장관','#5a5a7a','#bbb']};
+const ADV=[
+[['lemay','지금 쳐야 합니다. 기다릴수록 놈들은 단단해집니다.'],['rfk','서두르지 마세요. 선택지를 지키는 게 먼저입니다.']],
+[['mcn','봉쇄는 공격이 아닙니다. 그러면서 시간을 줍니다.'],['stev','먼저 말을 걸어 봐야 합니다. 쏘고 나면 되돌릴 수 없습니다.'],['lemay','봉쇄는 유화책입니다.']],
+[['rusk','퇴로를 열어 둬야 흐루쇼프가 물러섭니다.'],['lemay','단호하게 말씀하십시오. 물러서면 끝입니다.']],
+[['mcn','선박이 멈춘 것 같습니다. 서두르지 말고 지켜보십시오.'],['lemay','나포하면 놈들도 알아듣습니다.']],
+[['stev','사진을 보여 주면 소련 대표는 말문이 막힐 겁니다.'],['rusk','너무 몰아붙이면 퇴로가 사라집니다.']],
+[['rfk','편지에 절박함이 있습니다. 응해야 합니다.'],['lemay','시간을 벌려는 수작입니다.']],
+[['rfk','두 번째 편지는 못 본 척하고 첫 번째에만 답합시다.'],['lemay','조건을 바꿨습니다. 믿을 수 없습니다.']],
+[['lemay','조종사가 죽었습니다. 보복하십시오.'],['mcn','확전의 불씨입니다. 하루만 참으십시오.']],
+[['rfk','제가 도브리닌을 만나겠습니다. 비밀리에요.'],['lemay','더 기다리는 건 도박입니다.']]
+];
+function av(a){return '<svg viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="'+a[2]+'"/><path d="M6 40c0-9 6-14 14-14s14 5 14 14z" fill="#2b2f3a"/><path d="M18 26l2 5 2-5z" fill="#fff"/><circle cx="20" cy="16" r="7" fill="#e8c8a8"/><path d="M13 15c0-6 4-9 7-9s7 3 7 9c-2-3-5-4-7-4s-5 1-7 4z" fill="'+a[3]+'"/></svg>'}
+function advShow(){const l=ADV[i]||[];if(window.upd3d)upd3d(l.map(x=>x[0]),/밤/.test(S[i].d));$('adv').classList.toggle('hidden',!l.length);$('adv').innerHTML=l.map(x=>{const a=AV[x[0]];return '<div class="ad">'+av(a)+'<div><b>'+a[0]+'</b> <span class="adv">'+a[1]+'</span><div>“'+x[1]+'”</div></div></div>'}).join('')}
+function start(){i=0;st=[30,30,20,50];F={};$("intro").classList.add("hidden");$("game").classList.remove("hidden");try{init3d()}catch(e){$("stage").style.display="none"}show();}
+function bars(){if(window.setRisk)setRisk(st[0]);$("bars").innerHTML=K.map((k,n)=>"<div>"+LB[n]+" <b>"+st[n]+"</b><div class=\"bar\"><i style=\"width:"+st[n]+"%;background:"+CL[n]+"\"></i></div></div>").join("");}
+function show(){
+  bars();const s=S[i];let b=s.b;
+  if(i===8&&st[0]>=60){b="⚠ 쿠바 인근 해역, 소련 잠수함 B-59가 미 해군의 훈련용 폭뢰에 둘러싸였다. 함장은 핵어뢰 발사를 고려했으나 장교 아르키포프가 끝내 반대했다.\n\n"+b;st[0]=Math.min(100,st[0]+8);bars();}
+  $("date").textContent=s.d+" ("+(i+1)+"/"+S.length+")";$("brief").textContent=b;advShow();
+  $("res").classList.add("hidden");
+  $("choices").innerHTML=s.c.map((c,n)=>"<button class=\"ch\" onclick=\"pick("+n+")\">"+c.t+"<small>"+c.s+"</small></button>").join("");
+}
+function pick(n){
+  const c=S[i].c[n];
+  c.fx.forEach((v,k)=>{st[k]=Math.max(0,Math.min(100,st[k]+v))});
+  if(c.f)F[c.f]=1;
+  bars();$("choices").innerHTML="";
+  $("resT").textContent=c.r;$("res").classList.remove("hidden");
+  $("nx").textContent=i===S.length-1?"10월 28일 아침을 맞는다":"다음 날로";
+}
+function next(){
+  if(st[0]>=100)return fin("nuke");
+  if(st[1]>=100)return fin("oust");
+  i++;
+  if(i>=S.length)return fin();
+  show();
+}
+function fin(x){
+  $("game").classList.add("hidden");$("end").classList.remove("hidden");
+  let t,b;
+  if(!x){
+    if(st[0]>=100)x="nuke";else if(st[1]>=100)x="oust";
+    else if(F.secret&&st[0]<70)x="secret";
+    else if(F.accept&&st[0]<60&&st[2]>=30)x="open";
+    else if(st[0]>=75)x="war";
+    else x="shaky";
+  }
+  const E={
+   nuke:["☢ 핵전쟁","도시 하나가 지도에서 사라지는 데는 몇 분이면 충분했다. 협상의 시간은 끝났다."],
+   oust:["정치적 몰락","강경파의 압박을 이기지 못했다. 당신은 위기 한복판에서 권력을 잃었다."],
+   secret:["비밀 타결 · 역사대로의 결말","10월 28일 아침, 모스크바 방송이 미사일 철수를 발표한다. 불침공 약속과 튀르키예 미사일 철수는 수십 년간 공식적으로 부인됐다. 세계는 숨을 돌렸다."],
+   open:["공개 타결","흐루쇼프는 불침공 약속을 받고 철수를 발표했다. 위기는 넘겼지만 그가 입은 굴욕이 훗날 어떤 파장을 낳을지는 아무도 모른다."],
+   war:["제한전","결국 쿠바에 공습이 이루어졌다. 핵전쟁은 피했지만 수천 명이 목숨을 잃었고 세계는 새로운 냉전의 공포를 마주했다."],
+   shaky:["불안한 교착","미사일은 일부 철수됐지만 위기는 해소되지 않았다. 협상은 몇 달 더 이어졌고, 모두가 벼랑 끝에서 간신히 내려왔다."]
+  }[x];
+  $("eT").textContent=E[0];
+  $("eB").textContent=E[1]+"\n\n최종 수치 · 위험도 "+st[0]+" / 국내 압박 "+st[1]+" / 소련 신뢰 "+st[2]+" / 국제 여론 "+st[3];
+}
+</script>
+</body>
+</html>
