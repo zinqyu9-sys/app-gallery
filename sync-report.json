@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T04:28:55.429Z",
+  "updatedAt": "2026-12-09T04:34:37.888Z",
   "skipped": [
     {
       "sourceName": "30505김수연 - 30505 ID.html",
@@ -35,6 +35,11 @@
       "reason": "새 버전으로 교체됨 (옛 파일)",
       "studentNo": "30706",
       "name": "김륜환"
+    },
+    {
+      "sourceName": "cell-poker - 30704 ID.html",
+      "driveId": "1OR1rcWCfaWhC-Hhe-VnSYfcEN5MmLYLO",
+      "reason": "파일명에서 학번을 찾지 못함"
     },
     {
       "sourceName": "horror_escape_3rooms - 30625 ID.html",
