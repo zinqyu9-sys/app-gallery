@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T04:47:21.933Z",
+  "updatedAt": "2026-12-09T05:35:07.856Z",
   "skipped": [
     {
       "sourceName": "30505김수연 - 30505 ID.html",
@@ -49,6 +49,13 @@
       "reason": "새 버전으로 교체됨 (옛 파일)",
       "studentNo": "30717",
       "name": "송시환"
+    },
+    {
+      "sourceName": "30727허지성 - 30727 ID.html",
+      "driveId": "1CIbBi9DgzHoPkwNKFc259h0Qj-BMu-Hw",
+      "reason": "새 버전으로 교체됨 (옛 파일)",
+      "studentNo": "30727",
+      "name": "허지성"
     },
     {
       "sourceName": "horror_escape_3rooms - 30625 ID.html",

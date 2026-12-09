@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T05:14:31.186Z",
+  "updatedAt": "2026-12-09T05:35:07.856Z",
   "games": [
     {
       "id": "21214",
@@ -1305,12 +1305,15 @@
       "description": "1937년 7월, 루거우차오의 총성이 울렸다. 8년의 불길 속에서 대륙의 운명을 쥐어라. 33분기 · 21개 전선 · 단 하…",
       "category": "계산·도구",
       "file": "30727-2.html",
-      "driveId": "1CIbBi9DgzHoPkwNKFc259h0Qj-BMu-Hw",
+      "driveId": "12_wkwfx6XNXyPQZyNPR-oqFUmnGdU3Bd",
       "sourceName": "30727허지성 - 30727 ID.html",
-      "hash": "97832473c551fd5d",
-      "size": 12332,
+      "hash": "6575ca702063f041",
+      "size": 12387,
       "addedAt": "2026-12-09T04:51:22.373Z",
-      "updatedAt": "2026-12-09T04:51:22.373Z"
+      "updatedAt": "2026-12-09T05:35:07.856Z",
+      "replaced": [
+        "1CIbBi9DgzHoPkwNKFc259h0Qj-BMu-Hw"
+      ]
     },
     {
       "id": "30727-3",

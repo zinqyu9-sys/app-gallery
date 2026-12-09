@@ -55,8 +55,8 @@ h1{font-size:22px;margin:4px 0 2px}
   <div class="panel">
     <b>작전 수칙</b><br>
     · 내 지역을 눌러 선택 → 인접한 지역을 누르면 병력(1명 남기고 전부)이 이동하거나 공격해요. 지역마다 턴당 한 번 행동해요.<br>
-    · 자원 10으로 선택한 지역에 병력 5를 징집해요. 자원은 매 턴 기본 수입 + 보유 지역 산업력만큼 들어와요.<br>
-    · <b>일본 승리</b>: 충칭(쓰촨)을 점령하거나 중국 영토를 9개 이하로 줄이기. <b>중국 승리</b>: 만주 탈환, 또는 1945년 3분기까지 영토 10개 이상 유지.<br>
+    · 자원 10으로 선택한 지역에 병력을 징집해요(일본 8, 중국 5). 자원은 매 턴 기본 수입 + 보유 지역 산업력만큼 들어와요.<br>
+    · <b>일본 승리</b>: 충칭(쓰촨)을 점령하거나 중국 영토를 11개 이하로 줄이기. <b>중국 승리</b>: 만주 탈환, 또는 1945년 3분기까지 영토 12개 이상 유지.<br>
     · 1941년 이후 미국 원조와 일본 석유 금수 같은 사건이 일어나요.
   </div>
 </div>
@@ -90,7 +90,7 @@ function flag(o){
 }
 document.querySelectorAll(".fl").forEach(e=>{e.innerHTML=flag(e.dataset.f)});
 // 이름, x, y, 소유, 병력, 산업력
-const DATA=[["만주",5,0,"J",30,5],["열하",4,1,"J",16,1],["수이위안",3,1,"C",6,1],["허베이",4,2,"C",12,3],["산시",3,2,"C",8,2],["산둥",5,2,"C",9,2],["간쑤",2,3,"C",5,1],["섬서",3,3,"C",8,2],["허난",4,3,"C",10,2],["장쑤",5,3,"C",14,4],["쓰촨",2,4,"C",10,3],["후베이",4,4,"C",10,3],["안후이",5,4,"C",7,2],["저장",6,4,"C",7,2],["구이저우",3,5,"C",5,1],["후난",4,5,"C",8,2],["장시",5,5,"C",7,1],["푸젠",6,5,"C",5,1],["윈난",2,6,"C",5,1],["광시",4,6,"C",7,1],["광둥",5,6,"C",7,3]];
+const DATA=[["만주",5,0,"J",45,5],["열하",4,1,"J",28,1],["수이위안",3,1,"C",6,1],["허베이",4,2,"J",22,3],["산시",3,2,"C",8,2],["산둥",5,2,"C",9,2],["간쑤",2,3,"C",5,1],["섬서",3,3,"C",8,2],["허난",4,3,"C",10,2],["장쑤",5,3,"C",14,4],["쓰촨",2,4,"C",10,3],["후베이",4,4,"C",10,3],["안후이",5,4,"C",7,2],["저장",6,4,"C",7,2],["구이저우",3,5,"C",5,1],["후난",4,5,"C",8,2],["장시",5,5,"C",7,1],["푸젠",6,5,"C",5,1],["윈난",2,6,"C",5,1],["광시",4,6,"C",7,1],["광둥",5,6,"C",7,3]];
 let R,me,foe,turn,res,sel,acted,over;
 const $=id=>document.getElementById(id);
 const adj=(a,b)=>a!==b&&Math.abs(a.x-b.x)<=1&&Math.abs(a.y-b.y)<=1;
@@ -104,7 +104,7 @@ function begin(side){
   res=income(me);draw();
 }
 function base(o){
-  let b=o==="J"?12:4;
+  let b=o==="J"?26:3;
   if(o==="J"&&turn>=16)b-=4;       // 석유 금수 여파
   if(o==="C"&&turn>=14)b+=6;       // 미국 원조
   return b;
@@ -146,7 +146,7 @@ function click(r){
   check();draw();
 }
 function battle(a,d,s){
-  const am=a.o==="J"?1.3:1,dm=d.o==="C"?1.15:1;
+  const am=a.o==="J"?1.5:1,dm=d.o==="C"?1.1:1;
   const atk=s*am*rnd(.8,1.2),def=d.t*dm*rnd(.8,1.2);
   if(atk>def){
     const left=Math.max(1,Math.round(s*(1-def/atk)));
@@ -159,7 +159,7 @@ function battle(a,d,s){
 }
 function recruit(){
   if(!sel||sel.o!==me||res<10)return;
-  res-=10;sel.t+=5;log(sel.n+"에 병력 5 징집");draw();
+  const g=me==="J"?8:5;res-=10;sel.t+=g;log(sel.n+"에 병력 "+g+" 징집");draw();
 }
 function front(o){return R.filter(r=>r.o===o&&R.some(q=>q.o!==o&&adj(r,q)))}
 
@@ -182,7 +182,7 @@ function aiPhase(o){
   // 징집
   let f=front(o);
   while(rs>=10&&f.length){
-    const p=f.reduce((a,b)=>b.t<a.t?b:a);p.t+=5;rs-=10;
+    const p=f.reduce((a,b)=>b.t<a.t?b:a);p.t+=(o==="J"?8:5);rs-=10;
   }
   // 공격
   for(const r of R.filter(q=>q.o===o).sort((a,b)=>b.t-a.t)){
@@ -190,7 +190,7 @@ function aiPhase(o){
     const en=R.filter(q=>q.o!==o&&adj(r,q));
     if(!en.length)continue;
     const t=en.reduce((a,b)=>b.t<a.t?b:a);
-    const am=o==="J"?1.3:1,dm=t.o==="C"?1.15:1;
+    const am=o==="J"?1.5:1,dm=t.o==="C"?1.1:1;
     const s=r.t-1;
     if(s*am>t.t*dm*1.05||(Math.random()<.15&&s*am>t.t*dm*.8)){
       r.t=1;battle(r,t,s);ownTurnActed.add(t);
@@ -205,13 +205,13 @@ function aiPhase(o){
 function check(){
   if(over)return true;
   const sc=R.find(r=>r.n==="쓰촨"),mj=R.find(r=>r.n==="만주");
-  if(sc.o==="J"||cnt("C")<=9)return finish("J");
+  if(sc.o==="J"||cnt("C")<=11)return finish("J");
   if(mj.o==="C")return finish("C");
   return false;
 }
 function finish(w){
   over=true;
-  if(!w)w=cnt("C")>=10?"C":"J";
+  if(!w)w=cnt("C")>=12?"C":"J";
   const win=w===me;
   $("game").classList.add("hidden");$("over").classList.remove("hidden");
   $("oT").textContent=win?"승리!":"패배";
