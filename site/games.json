@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T03:15:03.094Z",
+  "updatedAt": "2026-12-09T04:28:55.429Z",
   "games": [
     {
       "id": "21214",
@@ -951,15 +951,18 @@
       "studentNo": "30706",
       "name": "김륜환",
       "title": "훈련장 FPS",
-      "description": "화면을 드래그해서(PC는 클릭 후 마우스 이동) 시점을 돌려 보며 맞춰 보세요.",
-      "category": "계산·도구",
+      "description": "이동·사격·조준을 해 보며 맞춰 보세요. (PC: 클릭 후 마우스 이동)",
+      "category": "건강",
       "file": "30706-3.html",
-      "driveId": "1hESqZEc4UH11HBHACSmjx2KjWKta6AvU",
-      "sourceName": "30706. 김륜환 - 30706 ID.html",
-      "hash": "579cacce1830f9c3",
-      "size": 41883,
+      "driveId": "1yge8T3u7aQz3P40x2WWwx09AA-DS5P42",
+      "sourceName": "30706김륜환 - 30706 ID.html",
+      "hash": "7733ab9ae0df590e",
+      "size": 55046,
       "addedAt": "2026-12-04T04:05:55.647Z",
-      "updatedAt": "2026-12-04T04:05:55.647Z"
+      "updatedAt": "2026-12-09T04:28:55.429Z",
+      "replaced": [
+        "1hESqZEc4UH11HBHACSmjx2KjWKta6AvU"
+      ]
     },
     {
       "id": "30707-2",
