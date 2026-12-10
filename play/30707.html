@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ko">
+<head><script data-gallery-storage="30707">(function(){try{var P="app:30707:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>두근톡</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f2fb;font-family:system-ui,-apple-system,sans-serif;color:#29243a}
+header{background:#8065d9;color:white;padding:18px 16px;font-size:23px;font-weight:800}
+main{max-width:620px;margin:auto;padding:14px}
+.panel{background:white;border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 3px 14px #35245b0d}
+.row{display:flex;gap:8px;align-items:center}.grow{flex:1;min-width:0}
+input{min-width:0;border:1px solid #ded9e9;border-radius:12px;padding:12px;font-size:15px}
+button{border:0;border-radius:12px;padding:12px 14px;background:#8065d9;color:white;font-weight:700;font-size:14px}
+button.alt{background:#eee9fa;color:#503b91}button.danger{background:#d94d67}
+small,.muted{color:#817b91}.status{font-size:12px;color:#169568}
+#messages{height:38vh;min-height:220px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:8px 2px}
+.msg{max-width:82%;background:#f0edf5;padding:10px 12px;border-radius:14px;overflow-wrap:anywhere}
+.msg.mine{align-self:flex-end;background:#e6dcff}.msg img{display:block;max-width:210px;max-height:210px;border-radius:10px}
+video{width:100%;max-height:230px;background:#171421;border-radius:14px;object-fit:cover}
+.videos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hidden{display:none!important}.hint{font-size:12px;line-height:1.5;color:#716b7d}
+footer{display:flex;gap:7px}.footerinput{flex:1}
+</style>
+</head>
+<body>
+<header>💜 두근톡 <small style="color:#eee">다정한 연락 공간</small></header>
+<main>
+<section class="panel">
+  <b>우리 방 만들기 / 들어가기</b>
+  <p class="hint">두 사람이 같은 방 코드를 입력해야 대화할 수 있어요. 방 코드는 믿을 수 있는 상대에게만 알려주세요.</p>
+  <div class="row"><input id="room" class="grow" placeholder="방 코드 (예: family-4821)"><button id="join">입장</button></div>
+  <p id="connection" class="status">Firebase 설정 후 입장할 수 있어요.</p>
+</section>
+<section class="panel">
+  <div class="row"><div class="grow"><b>💬 대화</b><div class="status" id="roomStatus">방에 입장해 주세요</div></div>
+    <button class="alt" id="photoBtn">📷 사진</button><input id="photo" type="file" accept="image/*" class="hidden">
+  </div>
+  <div id="messages"></div>
+  <footer><input id="message" class="footerinput" placeholder="메시지를 입력해 봐요"><button id="send">전송</button></footer>
+</section>
+<section class="panel">
+  <b>📹 영상통화</b>
+  <p class="hint">통화 상대도 같은 방에 입장해 있어야 해요. 처음에는 카메라·마이크 권한을 허용해 주세요.</p>
+  <div class="videos" style="margin:10px 0">
+    <div><small>내 화면</small><video id="localVideo" autoplay muted playsinline></video></div>
+    <div><small>상대 화면</small><video id="remoteVideo" autoplay playsinline></video></div>
+  </div>
+  <div class="row">
+    <button id="call">📞 영상통화 걸기</button>
+    <button id="answer" class="alt hidden">통화 받기</button>
+    <button id="hangup" class="danger">통화 종료</button>
+  </div>
+  <p id="callStatus" class="hint">통화 대기 중</p>
+</section>
+<section class="panel">
+  <b>🌷 다정한 AI 공감 친구</b>
+  <p class="hint">마음이 복잡할 때 이야기를 적어 보세요. 현재는 예시 공감 답변이 동작하며, 실제 생성형 AI 연결에는 안전한 별도 서버가 필요해요.</p>
+  <div class="row"><input id="feel" class="grow" placeholder="오늘 어떤 일이 있었어?"><button id="comfort">이야기하기</button></div>
+  <p id="comfortReply" style="line-height:1.6"></p>
+</section>
+<p class="hint">개인정보 보호를 위해 모르는 사람과 방 코드를 공유하지 마세요. 사진과 메시지는 상대방에게 전달될 수 있으니 보내기 전에 확인해 주세요.</p>
+</main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,signInAnonymously} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getDatabase,ref,push,set,onChildAdded,onValue,remove,update} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+import {getStorage,ref as storageRef,uploadBytes,getDownloadURL} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
+
+// Firebase Console > 프로젝트 설정에서 발급한 값으로 교체하세요.
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
+  projectId: "YOUR_PROJECT",
+  storageBucket: "YOUR_PROJECT.appspot.com",
+  appId: "YOUR_APP_ID"
+};
+const $=id=>document.getElementById(id);
+let app,auth,db,storage,user,roomId,stream,pc,callUnsub,seenCallId;
+const servers={iceServers:[{urls:"stun:stun.l.google.com:19302"}]};
+const say=(id,msg)=>$(id).textContent=msg;
+const safeRoom=()=>roomId && user;
+function addMessage(data){
+ const el=document.createElement("div");el.className="msg"+(data.uid===user.uid?" mine":"");
+ if(data.kind==="image"){const img=document.createElement("img");img.src=data.url;img.alt="전송된 사진";el.append(img)}
+ else el.textContent=(data.name||"상대")+": "+(data.text||"");
+ $("messages").append(el);$("messages").scrollTop=$("messages").scrollHeight;
+}
+async function init(){
+ if(firebaseConfig.apiKey.startsWith("YOUR_")){say("connection","먼저 HTML 안 firebaseConfig를 실제 Firebase 값으로 바꿔 주세요.");return}
+ try{
+  app=initializeApp(firebaseConfig);auth=getAuth(app);db=getDatabase(app);storage=getStorage(app);
+  const cred=await signInAnonymously(auth);user=cred.user;
+  say("connection","Firebase 연결 완료 · 익명 사용자로 접속");
+ }catch(e){say("connection","연결 실패: "+e.message)}
+}
+await init();
+
+$("join").onclick=async()=>{
+ roomId=$("room").value.trim().replace(/[.#$[\]]/g,"");
+ if(!user){say("connection","Firebase 설정과 연결을 먼저 완료해 주세요.");return}
+ if(roomId.length<5){say("connection","방 코드는 5글자 이상 입력해 주세요.");return}
+ $("messages").innerHTML="";
+ await set(ref(db,`rooms/${roomId}/members/${user.uid}`),true);
+ onChildAdded(ref(db,`rooms/${roomId}/messages`),s=>addMessage(s.val()));
+ listenForCalls();
+ say("roomStatus","입장한 방: "+roomId);
+ say("connection","방에 입장했어요. 상대방도 같은 코드를 입력하면 돼요.");
+};
+$("send").onclick=sendText;
+$("message").addEventListener("keydown",e=>{if(e.key==="Enter")sendText()});
+async function sendText(){
+ const text=$("message").value.trim();if(!safeRoom()||!text)return;
+ await push(ref(db,`rooms/${roomId}/messages`),{uid:user.uid,name:"나",text,kind:"text",createdAt:Date.now()});
+ $("message").value="";
+}
+$("photoBtn").onclick=()=>$("photo").click();
+$("photo").onchange=async e=>{
+ const file=e.target.files[0];if(!file||!safeRoom())return;
+ if(file.size>5*1024*1024){alert("사진은 5MB 이하로 선택해 주세요.");e.target.value="";return}
+ try{
+  const path=`rooms/${roomId}/photos/${user.uid}_${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g,"_")}`;
+  const target=storageRef(storage,path);await uploadBytes(target,file);
+  const url=await getDownloadURL(target);
+  await push(ref(db,`rooms/${roomId}/messages`),{uid:user.uid,name:"나",kind:"image",url,createdAt:Date.now()});
+ }catch(err){alert("사진 전송 실패: "+err.message)}
+ e.target.value="";
+};
+async function media(){
+ if(!safeRoom())throw Error("먼저 방에 입장해 주세요.");
+ if(!stream)stream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
+ $("localVideo").srcObject=stream;return stream;
+}
+function makePeer(){
+ pc=new RTCPeerConnection(servers);
+ stream.getTracks().forEach(t=>pc.addTrack(t,stream));
+ pc.ontrack=e=>{$("remoteVideo").srcObject=e.streams[0]};
+ pc.onconnectionstatechange=()=>say("callStatus","통화 상태: "+pc.connectionState);
+ return pc;
+}
+async function listenForCalls(){
+ if(callUnsub)callUnsub();
+ onValue(ref(db,`rooms/${roomId}/call`),async snap=>{
+  const c=snap.val();if(!c||c.from===user.uid||c.id===seenCallId)return;
+  if(c.status==="offer"){
+   seenCallId=c.id;$("answer").classList.remove("hidden");
+   say("callStatus","📲 영상통화가 왔어요. 받기를 눌러 주세요.");
+   $("answer").onclick=()=>answerCall(c);
+  }
+  if(c.status==="ended"){await closeCall(false)}
+ });
+}
+async function answerCall(c){
+ try{
+  await media();makePeer();
+  await pc.setRemoteDescription(c.offer);
+  const answer=await pc.createAnswer();await pc.setLocalDescription(answer);
+  await set(ref(db,`rooms/${roomId}/call/answer`),{type:answer.type,sdp:answer.sdp});
+  watchCandidates("callerCandidates");
+  pc.onicecandidate=e=>{if(e.candidate)push(ref(db,`rooms/${roomId}/call/calleeCandidates`),e.candidate.toJSON())};
+  $("answer").classList.add("hidden");say("callStatus","영상통화 연결 중...");
+ }catch(e){say("callStatus","통화 연결 실패: "+e.message)}
+}
+$("call").onclick=async()=>{
+ try{
+  await media();makePeer();
+  const id=String(Date.now());
+  await set(ref(db,`rooms/${roomId}/call`),{id,from:user.uid,status:"offer"});
+  const offer=await pc.createOffer();await pc.setLocalDescription(offer);
+  await update(ref(db,`rooms/${roomId}/call`),{offer:{type:offer.type,sdp:offer.sdp}});
+  pc.onicecandidate=e=>{if(e.candidate)push(ref(db,`rooms/${roomId}/call/callerCandidates`),e.candidate.toJSON())};
+  onValue(ref(db,`rooms/${roomId}/call/answer`),async s=>{
+   const a=s.val();if(a&&pc&&pc.signalingState==="have-local-offer")await pc.setRemoteDescription(a);
+  });
+  watchCandidates("calleeCandidates");say("callStatus","상대방이 받기를 기다리는 중...");
+ }catch(e){say("callStatus","통화 시작 실패: "+e.message)}
+};
+function watchCandidates(which){
+ onChildAdded(ref(db,`rooms/${roomId}/call/${which}`),async s=>{
+  if(pc&&s.val())try{await pc.addIceCandidate(s.val())}catch(e){}
+ });
+}
+$("hangup").onclick=()=>closeCall(true);
+async function closeCall(notify){
+ if(notify&&safeRoom())await update(ref(db,`rooms/${roomId}/call`),{status:"ended"});
+ if(pc){pc.close();pc=null}
+ if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+ $("localVideo").srcObject=null;$("remoteVideo").srcObject=null;
+ $("answer").classList.add("hidden");say("callStatus","통화가 종료됐어요.");
+}
+$("comfort").onclick=()=>{
+ const t=$("feel").value.trim();if(!t)return;
+ const replies=["그랬구나. 그런 일이 있었다면 마음이 쓰였겠다. 조금 더 이야기해도 괜찮아.","그 마음 이해하려고 해볼게. 지금 가장 신경 쓰이는 부분이 뭐야?","오늘도 여러 일이 있었겠네. 서두르지 말고 천천히 이야기해 보자.","그렇게 느끼는 건 자연스러운 일이야. 네 이야기를 차분히 들어줄게."];
+ say("comfortReply",replies[Math.floor(Math.random()*replies.length)]);
+};
+</script>
+</body>
+</html>
