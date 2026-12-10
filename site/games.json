@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T02:12:44.836Z",
+  "updatedAt": "2026-12-10T02:14:17.069Z",
   "games": [
     {
       "id": "21214",
@@ -1178,6 +1178,21 @@
       "updatedAt": "2026-12-02T04:53:23.621Z"
     },
     {
+      "id": "30718-2",
+      "studentNo": "30718",
+      "name": "송현동",
+      "title": "NITRO APEX - 레이싱게임",
+      "description": "0→100km/h 약 2.5초 · 최고속도 280km/h · 부스터 · 상대 3대",
+      "category": "계산·도구",
+      "file": "30718-2.html",
+      "driveId": "19RUdtBJPgZCbtGuUjH5BGpYE4lIko9Ef",
+      "sourceName": "30718송현동  - 30718 ID.html",
+      "hash": "c3d2facc0ae98811",
+      "size": 23805,
+      "addedAt": "2026-12-10T02:14:17.069Z",
+      "updatedAt": "2026-12-10T02:14:17.069Z"
+    },
+    {
       "id": "30719",
       "studentNo": "30719",
       "name": "안소혁",
@@ -1283,6 +1298,21 @@
       "updatedAt": "2026-12-02T04:45:10.882Z"
     },
     {
+      "id": "30723-2",
+      "studentNo": "30723",
+      "name": "이승훈",
+      "title": "커스텀 사과게임",
+      "description": "합이 10이 되게 네모로 드래그!",
+      "category": "계산·도구",
+      "file": "30723-2.html",
+      "driveId": "1FKK60GrRNH5Lzc8RKRidiDqRW-bkbcLQ",
+      "sourceName": "30723이승훈 - 30723 ID.html",
+      "hash": "032b4278c165dc3c",
+      "size": 20170,
+      "addedAt": "2026-12-10T02:14:17.069Z",
+      "updatedAt": "2026-12-10T02:14:17.069Z"
+    },
+    {
       "id": "30724",
       "studentNo": "30724",
       "name": "이윤호",
@@ -1372,7 +1402,6 @@
       "addedAt": "2026-12-09T04:51:22.373Z",
       "updatedAt": "2026-12-10T01:49:14.865Z",
       "replaced": [
-        "1CIbBi9DgzHoPkwNKFc259h0Qj-BMu-Hw",
         "12_wkwfx6XNXyPQZyNPR-oqFUmnGdU3Bd"
       ]
     },

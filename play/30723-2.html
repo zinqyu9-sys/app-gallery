@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30723-2">(function(){try{var P="app:30723-2:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>커스텀 사과게임</title>
+<style>
+:root{--red:#e94d4d;--green:#2e9d59;--cream:#fff8e9;--ink:#46352d}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100dvh;overflow:hidden;background:linear-gradient(160deg,#fff2d8,#ffe5d4);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:var(--ink)}
+main{max-width:1100px;height:100dvh;margin:auto;padding:8px 10px 10px;display:flex;flex-direction:column;justify-content:space-between}
+.top-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{display:flex;align-items:center;gap:8px}
+h1{margin:0;font-size:clamp(20px,3.2vw,30px);color:#d94343;letter-spacing:-1.5px;white-space:nowrap;display:flex;align-items:center;gap:6px}
+#titleThumb{width:28px;height:28px;border-radius:7px;object-fit:cover;display:none;border:1.5px solid #e6c59c;vertical-align:middle}
+.sub{margin:0;color:#80685a;font-size:12px}
+.stats{display:flex;gap:6px}
+.stat{background:#fffdf7;border:2px solid #f4d6b7;border-radius:11px;padding:3px 10px;text-align:center;box-shadow:0 2px 0 #ebd1b6;min-width:60px}
+.stat small{display:block;font-size:10px;color:#947b6a}
+.stat strong{font-size:clamp(14px,2.5vw,19px)}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+button,.file-btn,select{border:0;border-radius:10px;padding:6px 10px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;transition:transform .08s;font-family:inherit}
+button:active,.file-btn:active{transform:scale(.96)}
+#start{background:#e34b4b;color:white;box-shadow:0 3px 0 #b93131}
+#practice{background:#fff;color:#b43c3c;border:1.5px solid #f0b9a7}
+.file-btn{background:#fff3d6;color:#7c4d2b;border:1.5px solid #e3b882;box-shadow:0 2px 0 #e6c59c}
+select{background:#fffdf7;color:#5a3e2b;border:1.5px solid #e3b882;box-shadow:0 2px 0 #e6c59c;padding:5px 8px}
+#resetImg{background:#eee4d8;color:#6e5546;display:none}
+#message{min-height:20px;text-align:center;font-weight:700;font-size:13px;color:#8c5742;margin:4px 0;transition:color .15s}
+
+.board-area{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.board-wrap{background:#fffaf0;border:3px solid #e8c9a5;border-radius:15px;padding:6px;box-shadow:0 5px 0 #dfbd98;touch-action:none;max-width:100%;max-height:100%;display:flex;align-items:center;justify-content:center}
+#board{display:grid;grid-template-columns:repeat(17,1fr);grid-template-rows:repeat(10,1fr);gap:2px;touch-action:none;user-select:none;aspect-ratio:17/10;width:min(95vw,calc((100dvh - 115px) * 1.7));max-height:100%}
+
+.apple{width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative;border-radius:45% 45% 48% 48%;background:radial-gradient(circle at 33% 27%,#ffaaa0 0 12%,#f15b51 35%,#d93637 100%);color:white;font-weight:900;font-size:clamp(10px,2.1vw,20px);text-shadow:0 1px 2px #9e2929;box-shadow:inset 0 -2px 0 #bd3030,0 1px 1px #d8b49b;overflow:hidden}
+.apple:before{content:"";position:absolute;top:-2px;left:50%;width:5px;height:5px;background:#568b42;border-radius:6px 0;transform:rotate(-28deg)}
+
+/* 커스텀 이미지 적용 스타일 */
+.apple.custom{background-size:cover;background-position:center;background-repeat:no-repeat;box-shadow:0 1px 3px rgba(0,0,0,0.22);border:1px solid rgba(255,255,255,0.45)}
+.apple.custom:before{display:none}
+.apple.custom span{position:relative;z-index:2;padding:0 3px;border-radius:6px;background:rgba(0,0,0,0.34);color:#fff;text-shadow:0 1px 2px #000;line-height:1.1}
+
+/* 모양 옵션 (기본 사과 및 커스텀 이미지 공통 적용) */
+.apple.shape-circle{border-radius:50%!important;clip-path:none}
+.apple.shape-square{border-radius:14%!important;clip-path:none}
+.apple.shape-sharp{border-radius:2px!important;clip-path:none}
+.apple.shape-diamond{border-radius:0!important;clip-path:polygon(50% 2%, 98% 50%, 50% 98%, 2% 50%)}
+.apple.shape-star{border-radius:0!important;clip-path:polygon(50% 0%, 63% 35%, 98% 35%, 70% 57%, 80% 92%, 50% 71%, 20% 92%, 30% 57%, 2% 35%, 37% 35%)}
+.apple.shape-heart{border-radius:0!important;clip-path:polygon(50% 92%, 6% 52%, 4% 28%, 18% 12%, 36% 12%, 50% 27%, 64% 12%, 82% 12%, 96% 28%, 94% 52%)}
+.apple[class*="shape-"]:not(.shape-apple):before{display:none}
+
+.apple.empty{background:transparent!important;box-shadow:none;border:none;clip-path:none}
+.apple.empty:before{display:none}
+.apple.selected{outline:2.5px solid #168344;outline-offset:-1.5px;filter:brightness(1.12);z-index:1;background:radial-gradient(circle at 33% 27%,#baf3c6 0 10%,#43bd70 40%,#21884d 100%)}
+.apple.custom.selected{outline:2.5px solid #168344;outline-offset:-1.5px;box-shadow:inset 0 0 0 40px rgba(46,189,102,0.48)}
+.apple.empty.selected{background:#b7e9bd88!important;outline:1.5px dashed #35a85e}
+
+/* 이펙트 */
+.burst{position:fixed;pointer-events:none;z-index:9999;font-size:16px;animation:popBurst 460ms ease-out forwards}
+@keyframes popBurst{
+  0%{transform:translate(-50%,-50%) scale(.45);opacity:1}
+  100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.12);opacity:0}
+}
+.pop-ring{position:fixed;pointer-events:none;z-index:9998;width:24px;height:24px;border:2.5px solid #45c476;border-radius:50%;animation:ringExpand 380ms ease-out forwards}
+@keyframes ringExpand{
+  0%{transform:translate(-50%,-50%) scale(.4);opacity:.85}
+  100%{transform:translate(-50%,-50%) scale(2.4);opacity:0}
+}
+
+.hint{text-align:center;font-size:11px;color:#886f60;margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.overlay{position:fixed;inset:0;background:#3b281e99;display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
+.dialog{background:#fffaf0;border-radius:22px;padding:24px;text-align:center;max-width:300px;width:100%;box-shadow:0 8px 0 #d7b996}
+.dialog h2{margin:0 0 8px;color:#d94343}
+.dialog strong{font-size:40px}
+.dialog button{display:block;width:100%;margin-top:14px;padding:11px;font-size:15px;background:#e34b4b;color:white}
+
+@media(max-width:640px){
+ .sub,.hint{display:none}
+ main{padding:6px 6px 8px}
+ .top-bar{justify-content:center;gap:4px}
+ h1{font-size:16px}
+ #titleThumb{width:20px;height:20px}
+ .stat{padding:2px 6px;min-width:46px}
+ .stat small{font-size:9px}
+ .stat strong{font-size:12px}
+ button,.file-btn,select{padding:4px 7px;font-size:11px}
+ #message{font-size:12px;margin:2px 0;min-height:18px}
+ .board-wrap{padding:4px;border-width:2px;border-radius:11px}
+ #board{gap:1.5px;width:min(97vw,calc((100dvh - 94px) * 1.7))}
+ .apple{font-size:clamp(9px,2.4vw,15px)}
+ .apple:before{width:4px;height:4px;top:-1.5px}
+}
+</style>
+</head>
+<body>
+<main>
+ <div class="top-bar">
+  <header>
+   <h1><span id="titleEmoji">🍎</span><img id="titleThumb" alt="선택 이미지"> 사과게임</h1>
+   <p class="sub">합이 10이 되게 네모로 드래그!</p>
+  </header>
+  <section class="stats">
+   <div class="stat"><small>점수</small><strong id="score">0</strong></div>
+   <div class="stat"><small>남은 시간</small><strong id="time">2:30</strong></div>
+   <div class="stat"><small>남은 개수</small><strong id="left">170</strong></div>
+  </section>
+  <div class="controls">
+   <button id="start">게임 시작</button>
+   <button id="practice">연습</button>
+   <select id="shapeSelect" aria-label="모양 선택" title="모양 변경">
+    <option value="apple">🍎 사과형</option>
+    <option value="circle">⚪ 동그라미</option>
+    <option value="square"> Rounded 네모</option>
+    <option value="sharp">⬛ 직각 네모</option>
+    <option value="diamond">🔶 다이아몬드</option>
+    <option value="star">⭐ 별</option>
+    <option value="heart">❤️ 하트</option>
+   </select>
+   <label class="file-btn">🖼️ 이미지<input type="file" id="imgInput" accept="image/*" hidden></label>
+   <button id="resetImg">초기화</button>
+  </div>
+ </div>
+ <div id="message">시작을 누르고 드래그해 합이 10이 되도록 묶어 봐!</div>
+ <div class="board-area">
+  <div class="board-wrap"><div id="board" aria-label="사과 게임판"></div></div>
+ </div>
+ <p class="hint">모양 드롭다운에서 동그라미·네모·하트 등을 고르고, [🖼️ 이미지]로 원하는 사진을 넣을 수 있어요 (서버 전송 없이 기기 내부에만 저장)</p>
+</main>
+<div class="overlay" id="overlay"><div class="dialog"><h2 id="endTitle">게임 종료!</h2><p>이번 점수</p><strong id="finalScore">0</strong><p id="bestLine"></p><button id="again">다시 하기</button></div></div>
+
+<script>
+const ROWS=10,COLS=17,TOTAL=ROWS*COLS;
+const GAME_DURATION=150;
+const boardEl=document.getElementById('board');
+const scoreEl=document.getElementById('score'),timeEl=document.getElementById('time'),leftEl=document.getElementById('left');
+const message=document.getElementById('message');
+const imgInput=document.getElementById('imgInput'),resetImgBtn=document.getElementById('resetImg');
+const shapeSelect=document.getElementById('shapeSelect');
+const titleEmoji=document.getElementById('titleEmoji'),titleThumb=document.getElementById('titleThumb');
+
+let cells=[],score=0,timeLeft=GAME_DURATION,timer=null,running=false,practice=false;
+let startCell=null,currentCell=null,dragging=false,best=Number(localStorage.getItem('appleGameBest')||0);
+let customImg=localStorage.getItem('appleCustomImg')||'';
+let currentShape=localStorage.getItem('appleCustomShape')||(customImg?'square':'apple');
+
+shapeSelect.value=currentShape;
+
+function syncCustomUI(){
+ if(customImg){
+  resetImgBtn.style.display='inline-flex';
+  titleEmoji.style.display='none';
+  titleThumb.src=customImg;
+  titleThumb.style.display='inline-block';
+  titleThumb.style.borderRadius=currentShape==='circle'?'50%':'7px';
+ }else{
+  resetImgBtn.style.display='none';
+  titleEmoji.style.display='inline';
+  titleThumb.style.display='none';
+ }
+}
+syncCustomUI();
+
+function splitTen(k){
+ if(k===2){const a=Math.floor(Math.random()*9)+1;return [a,10-a];}
+ if(k===3){
+  const a=Math.floor(Math.random()*7)+1;
+  const b=Math.floor(Math.random()*(8-a))+1;
+  return [a,b,10-a-b];
+ }
+ const a=Math.floor(Math.random()*5)+1;
+ const b=Math.floor(Math.random()*(7-a))+1;
+ const c=Math.floor(Math.random()*(8-a-b))+1;
+ return [a,b,c,10-a-b-c];
+}
+
+function generateSolvableBoard(){
+ for(let attempt=0;attempt<60;attempt++){
+  const grid=Array(TOTAL).fill(0);
+  let remaining=TOTAL;
+  let stuck=0;
+
+  while(remaining>0 && stuck<400){
+   const r1=Math.floor(Math.random()*ROWS);
+   const c1=Math.floor(Math.random()*COLS);
+   const r2=Math.min(ROWS-1,r1+Math.floor(Math.random()*4));
+   const c2=Math.min(COLS-1,c1+Math.floor(Math.random()*4));
+
+   const emptyIds=[];
+   for(let r=r1;r<=r2;r++){
+    for(let c=c1;c<=c2;c++){
+     const idx=r*COLS+c;
+     if(grid[idx]===0) emptyIds.push(idx);
+    }
+   }
+
+   if(emptyIds.length>=2 && emptyIds.length<=4 && remaining-emptyIds.length!==1){
+    const vals=splitTen(emptyIds.length).sort(()=>Math.random()-0.5);
+    emptyIds.forEach((idx,i)=>grid[idx]=vals[i]);
+    remaining-=emptyIds.length;
+    stuck=0;
+   }else{
+    stuck++;
+   }
+  }
+  if(remaining===0) return grid;
+ }
+ return Array.from({length:TOTAL},()=>Math.floor(Math.random()*9)+1);
+}
+
+function makeBoard(){
+ cells=generateSolvableBoard();
+ render();updateStats();
+}
+
+function render(){
+ boardEl.innerHTML='';
+ cells.forEach((n,i)=>{
+  const el=document.createElement('div');
+  el.className='apple'+(n===0?' empty':'')+(customImg&&n>0?' custom':'')+(n>0?` shape-${currentShape}`:'');
+  if(customImg && n>0) el.style.backgroundImage=`url(${customImg})`;
+  el.dataset.i=i;
+  if(n>0){
+   const numSpan=document.createElement('span');
+   numSpan.textContent=n;
+   el.appendChild(numSpan);
+  }
+  boardEl.appendChild(el);
+ });
+}
+
+function updateStats(){
+ scoreEl.textContent=score;
+ leftEl.textContent=cells.filter(x=>x>0).length;
+ timeEl.textContent=practice?'연습':`${Math.floor(timeLeft/60)}:${String(timeLeft%60).padStart(2,'0')}`;
+}
+
+function idxFromPoint(x,y){
+ const el=document.elementFromPoint(x,y)?.closest('.apple');
+ return el?Number(el.dataset.i):null;
+}
+
+function rectRange(a,b){
+ const ar=Math.floor(a/COLS),ac=a%COLS,br=Math.floor(b/COLS),bc=b%COLS;
+ return {r1:Math.min(ar,br),r2:Math.max(ar,br),c1:Math.min(ac,bc),c2:Math.max(ac,bc)};
+}
+
+function selectedIndices(a,b){
+ const q=rectRange(a,b),out=[];
+ for(let r=q.r1;r<=q.r2;r++)for(let c=q.c1;c<=q.c2;c++)out.push(r*COLS+c);
+ return out;
+}
+
+function showSelection(){
+ document.querySelectorAll('.apple').forEach(el=>el.classList.remove('selected'));
+ if(startCell===null||currentCell===null)return;
+ const ids=selectedIndices(startCell,currentCell);
+ let sum=ids.reduce((s,i)=>s+cells[i],0);
+ ids.forEach(i=>boardEl.children[i].classList.add('selected'));
+ message.textContent=`선택 ${ids.filter(i=>cells[i]>0).length}개 · 합계 ${sum}${sum===10?' 🎉 딱 10! 손을 떼세요!':''}`;
+ message.style.color=sum===10?'#23884a':'#8c5742';
+}
+
+function pointerDown(e){
+ const i=idxFromPoint(e.clientX,e.clientY);
+ if(i===null||(!running&&!practice))return;
+ e.preventDefault();dragging=true;startCell=currentCell=i;showSelection();
+}
+
+function pointerMove(e){
+ if(!dragging)return;e.preventDefault();
+ const i=idxFromPoint(e.clientX,e.clientY);
+ if(i!==null){currentCell=i;showSelection();}
+}
+
+let audioCtx=null;
+function playPop(){
+ try{
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  const now=audioCtx.currentTime;
+
+  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+  osc.type='triangle';
+  osc.frequency.setValueAtTime(680,now);
+  osc.frequency.exponentialRampToValueAtTime(95,now+0.11);
+  gain.gain.setValueAtTime(0.001,now);
+  gain.gain.linearRampToValueAtTime(0.42,now+0.008);
+  gain.gain.exponentialRampToValueAtTime(0.001,now+0.13);
+  osc.connect(gain);gain.connect(audioCtx.destination);
+  osc.start(now);osc.stop(now+0.14);
+
+  const sub=audioCtx.createOscillator(),subGain=audioCtx.createGain();
+  sub.type='sine';
+  sub.frequency.setValueAtTime(240,now);
+  sub.frequency.exponentialRampToValueAtTime(65,now+0.12);
+  subGain.gain.setValueAtTime(0.32,now);
+  subGain.gain.exponentialRampToValueAtTime(0.001,now+0.13);
+  sub.connect(subGain);subGain.connect(audioCtx.destination);
+  sub.start(now);sub.stop(now+0.14);
+
+  const len=Math.floor(audioCtx.sampleRate*0.045);
+  const noiseBuffer=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
+  const data=noiseBuffer.getChannelData(0);
+  for(let i=0;i<len;i++) data[i]=(Math.random()*2-1)*Math.pow(1-i/len,2);
+
+  const noise=audioCtx.createBufferSource();
+  noise.buffer=noiseBuffer;
+  const filter=audioCtx.createBiquadFilter();
+  filter.type='bandpass';
+  filter.frequency.value=1600;
+  filter.Q.value=1.2;
+
+  const ng=audioCtx.createGain();
+  ng.gain.setValueAtTime(0.28,now);
+  ng.gain.exponentialRampToValueAtTime(0.001,now+0.045);
+
+  noise.connect(filter);filter.connect(ng);ng.connect(audioCtx.destination);
+  noise.start(now);
+ }catch(err){}
+}
+
+function burstAt(ids){
+ const centers=ids.map(i=>boardEl.children[i]?.getBoundingClientRect()).filter(Boolean);
+ if(!centers.length)return;
+ const x=centers.reduce((s,r)=>s+r.left+r.width/2,0)/centers.length;
+ const y=centers.reduce((s,r)=>s+r.top+r.height/2,0)/centers.length;
+
+ const ring=document.createElement('span');
+ ring.className='pop-ring';
+ ring.style.left=x+'px';ring.style.top=y+'px';
+ document.body.appendChild(ring);
+ setTimeout(()=>ring.remove(),390);
+
+ const bits=['✨','💥','✦','⭐'];
+ for(let k=0;k<8;k++){
+  const p=document.createElement('span');
+  p.className='burst';
+  p.textContent=bits[k%bits.length];
+  p.style.left=x+'px';p.style.top=y+'px';
+  const angle=(Math.PI*2*k)/8 + (Math.random()*0.25);
+  const dist=22+Math.random()*24;
+  p.style.setProperty('--dx',Math.cos(angle)*dist+'px');
+  p.style.setProperty('--dy',Math.sin(angle)*dist+'px');
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),470);
+ }
+}
+
+function pointerUp(e){
+ if(!dragging)return;dragging=false;
+ if(startCell!==null&&currentCell!==null){
+  const ids=selectedIndices(startCell,currentCell),sum=ids.reduce((s,i)=>s+cells[i],0);
+  if(ids.length>1&&sum===10){
+   const cleared=ids.filter(i=>cells[i]>0).length;
+   burstAt(ids);playPop();
+   ids.forEach(i=>cells[i]=0);score+=cleared;
+   render();updateStats();
+   message.textContent='팡! 터졌어!';message.style.color='#23884a';
+   if(cells.every(x=>x===0)){
+    endGame(true);
+   }else if(!hasMove()){
+    makeBoard();
+    message.textContent='남은 조합이 없어 새 판으로 리셋됐어!';
+   }
+  }else{
+   message.textContent=sum===10?'2개 이상 선택해 줘!':`합계가 ${sum}이야. 정확히 10을 만들어 봐!`;
+   message.style.color='#8c5742';
+  }
+ }
+ startCell=currentCell=null;
+ document.querySelectorAll('.apple').forEach(el=>el.classList.remove('selected'));
+}
+
+function hasMove(){
+ for(let r1=0;r1<ROWS;r1++)for(let c1=0;c1<COLS;c1++){
+  let sums=Array(COLS-c1).fill(0);
+  for(let r2=r1;r2<ROWS;r2++){
+   for(let c2=c1;c2<COLS;c2++)sums[c2-c1]+=cells[r2*COLS+c2];
+   for(let c2=c1;c2<COLS;c2++)if(sums[c2-c1]===10)return true;
+  }
+ }
+ return false;
+}
+
+function startGame(isPractice=false){
+ clearInterval(timer);practice=isPractice;score=0;timeLeft=GAME_DURATION;running=true;
+ makeBoard();
+ document.getElementById('overlay').style.display='none';
+ message.textContent=practice?'연습 모드야. 시간 제한 없이 천천히 해 봐!':'2분 30초 동안 모든 칸을 지워 봐!';
+ updateStats();
+ if(!practice)timer=setInterval(()=>{timeLeft--;updateStats();if(timeLeft<=0)endGame(false);},1000);
+}
+
+function endGame(clearedAll=false){
+ if(!running)return;running=false;clearInterval(timer);
+ best=Math.max(best,score);localStorage.setItem('appleGameBest',best);
+ document.getElementById('endTitle').textContent=clearedAll?'🎉 퍼펙트 클리어!':'게임 종료!';
+ document.getElementById('finalScore').textContent=score;
+ document.getElementById('bestLine').textContent=`최고 기록: ${best}점`;
+ document.getElementById('overlay').style.display='flex';
+}
+
+// 모양 변경 처리
+shapeSelect.addEventListener('change',e=>{
+ currentShape=e.target.value;
+ localStorage.setItem('appleCustomShape',currentShape);
+ syncCustomUI();
+ render();
+});
+
+// 커스텀 이미지 업로드 및 적용
+imgInput.addEventListener('change',e=>{
+ const file=e.target.files?.[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=ev=>{
+  const img=new Image();
+  img.onload=()=>{
+   const canvas=document.createElement('canvas');
+   canvas.width=120;canvas.height=120;
+   const ctx=canvas.getContext('2d');
+   const size=Math.min(img.width,img.height);
+   ctx.drawImage(img,(img.width-size)/2,(img.height-size)/2,size,size,0,0,120,120);
+   customImg=canvas.toDataURL('image/jpeg',0.88);
+   localStorage.setItem('appleCustomImg',customImg);
+   if(currentShape==='apple'){
+    currentShape='circle';
+    shapeSelect.value='circle';
+    localStorage.setItem('appleCustomShape','circle');
+   }
+   syncCustomUI();
+   render();
+   message.textContent='선택한 이미지가 적용되었어!';
+   message.style.color='#23884a';
+  };
+  img.src=ev.target.result;
+ };
+ reader.readAsDataURL(file);
+});
+
+resetImgBtn.addEventListener('click',()=>{
+ customImg='';
+ localStorage.removeItem('appleCustomImg');
+ imgInput.value='';
+ currentShape='apple';
+ shapeSelect.value='apple';
+ localStorage.setItem('appleCustomShape','apple');
+ syncCustomUI();
+ render();
+ message.textContent='기본 사과 이미지와 모양으로 돌아왔어!';
+ message.style.color='#8c5742';
+});
+
+boardEl.addEventListener('pointerdown',pointerDown);
+window.addEventListener('pointermove',pointerMove,{passive:false});
+window.addEventListener('pointerup',pointerUp);
+document.getElementById('start').addEventListener('click',()=>startGame(false));
+document.getElementById('practice').addEventListener('click',()=>startGame(true));
+document.getElementById('again').addEventListener('click',()=>startGame(practice));
+
+makeBoard();
+</script>
+</body>
+</html>
