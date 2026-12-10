@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T02:16:06.594Z",
+  "updatedAt": "2026-12-10T05:29:02.717Z",
   "skipped": [
     {
       "sourceName": "30505김수연 - 30505 ID.html",
@@ -56,6 +56,11 @@
       "reason": "새 버전으로 교체됨 (옛 파일)",
       "studentNo": "30728",
       "name": "김창희"
+    },
+    {
+      "sourceName": "독서 기록  - 30501 ID.html",
+      "driveId": "1REif_aDnRbDx8OvxvbWJlrDi2cjVcevt",
+      "reason": "파일명에서 학번을 찾지 못함"
     }
   ]
 }
