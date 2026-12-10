@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30527">(function(){try{var P="app:30527:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>☕ 오늘 카페인 몇 mg? 잔류량 & 취침 시간 계산기</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --border: #e5e8eb;
+      --text-main: #191f28;
+      --text-sub: #6b7684;
+      --primary: #ff5a36;
+      --primary-hover: #e54825;
+      --dark-btn: #24292f;
+      --chip-bg: #f2f4f6;
+      --safe: #0ca678;
+      --warn: #f59f00;
+      --danger: #f03e3e;
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      padding: 32px 20px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .title-area h1 {
+      font-size: 26px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .title-area p {
+      color: var(--text-sub);
+      font-size: 14px;
+      margin-top: 6px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-outline {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-outline:hover {
+      background: #f1f3f5;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* 왼쪽 카드: 도넛 게이지 & 취침 예측 & 감쇠 그래프 */
+    .gauge-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 0 20px;
+    }
+
+    .gauge-circle {
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      background: conic-gradient(var(--primary) 0deg, #eceff3 0deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background 0.5s ease;
+    }
+
+    .gauge-inner {
+      width: 176px;
+      height: 176px;
+      background: var(--card);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .mg-value {
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -1px;
+    }
+
+    .mg-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .status-badge {
+      margin-top: 18px;
+      background: #fff3f0;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 15px;
+      padding: 8px 18px;
+      border-radius: 999px;
+    }
+
+    .sleep-box {
+      width: 100%;
+      background: var(--bg);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sleep-box .s-title {
+      font-size: 13px;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    .sleep-box .s-time {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    /* 시간별 잔류량 차트 */
+    .chart-wrap {
+      margin-top: 20px;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 84px;
+      padding-top: 12px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .bar-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .bar-fill {
+      width: 100%;
+      border-radius: 4px 4px 0 0;
+      min-height: 4px;
+      transition: height 0.4s ease, background 0.3s ease;
+    }
+
+    .bar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-top: 6px;
+    }
+
+    .btn-primary-large {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 15px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: background 0.15s;
+    }
+
+    .btn-primary-large:hover {
+      background: var(--primary-hover);
+    }
+
+    /* 오른쪽 카드: 음료 선택 & 마신 시간 & 섭취 기록 */
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .preset-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .preset-btn {
+      background: var(--chip-bg);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .preset-btn.active {
+      background: var(--dark-btn);
+      color: #fff;
+    }
+
+    /* 음료 퀵 추가 그리드 */
+    .drink-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .drink-btn {
+      background: #fafbfc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: left;
+    }
+
+    .drink-btn:hover {
+      border-color: var(--primary);
+      background: #fff8f6;
+      transform: translateY(-1px);
+    }
+
+    .drink-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .drink-mg {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: #fff0ec;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    /* 직접 입력 및 시간 설정 바 */
+    .custom-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .input-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    .btn-dark {
+      background: var(--dark-btn);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* 섭취 기록 칩 리스트 (룰렛 이미지 스타일 동일 적용) */
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 44px;
+      max-height: 165px;
+      overflow-y: auto;
+      padding-bottom: 4px;
+    }
+
+    .log-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--chip-bg);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .del-x {
+      color: var(--text-sub);
+      cursor: pointer;
+      margin-left: 2px;
+      font-weight: 700;
+    }
+
+    .del-x:hover {
+      color: var(--danger);
+    }
+
+    .tip-footer {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-sub);
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-area">
+        <h1>☕ 카페인 잔류량 & 취침 가능 시간 계산기</h1>
+        <p>오늘 마신 커피와 음료를 누르면 체내 카페인 반감기(5시간)를 계산해 숙면 가능 시간을 알려줍니다. 기록은 브라우저에 자동 저장됩니다.</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-outline" onclick="setCurrentTime()">🕒 현재 시각 맞추기</button>
+        <button class="btn-outline" onclick="clearLogs()">↻ 전체 초기화</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- 왼쪽 카드: 실시간 잔류량 게이지 & 취침 예측 -->
+      <div class="card">
+        <div>
+          <div class="section-title">
+            <span>현재 체내 잔류 카페인</span>
+            <span id="nowTimeLabel" style="font-size: 12px; color: var(--text-sub); font-weight: 600;">기준 시각: 14:30</span>
+          </div>
+
+          <div class="gauge-wrapper">
+            <div class="gauge-circle" id="gaugeCircle">
+              <div class="gauge-inner">
+                <div class="mg-value" id="currentMgText">0 mg</div>
+                <div class="mg-label" id="dailyRatioText">일일 권장량(400mg)의 0%</div>
+              </div>
+            </div>
+
+            <div class="status-badge" id="statusBadge">😴 언제든 푹 잘 수 있는 상태</div>
+
+            <div class="sleep-box">
+              <div>
+                <div class="s-title">숙면 권장 기준(50mg 이하) 도달</div>
+                <div style="font-size: 12px; color: var(--text-sub); margin-top: 2px;">카페인 반감기 5시간 기준</div>
+              </div>
+              <div class="s-time" id="sleepTimeText">지금 바로 가능</div>
+            </div>
+          </div>
+
+          <div class="chart-wrap">
+            <div class="chart-header">
+              <span>향후 12시간 체내 카페인 감소 예측</span>
+              <span style="color: var(--safe); font-size: 12px;">● 50mg 이하 숙면 구간</span>
+            </div>
+            <div class="bar-chart" id="forecastChart"></div>
+            <div class="bar-labels" id="forecastLabels"></div>
+          </div>
+        </div>
+
+        <button class="btn-primary-large" onclick="addQuickDrink('아이스 아메리카노 (2샷)', 150)">
+          ☕ 지금 아이스 아메리카노 1잔 추가 (+150mg)
+        </button>
+      </div>
+
+      <!-- 오른쪽 카드: 카테고리별 음료 선택 & 마신 시간 & 섭취 내역 -->
+      <div class="card">
+        <div>
+          <div class="section-title">
+            <span>마신 시간 설정</span>
+            <span style="font-size: 12px; color: var(--text-sub);">음료를 누르면 아래 시간으로 기록됩니다</span>
+          </div>
+          <div class="custom-row" style="margin-bottom: 18px;">
+            <input type="time" id="drinkTimeInput" class="input-box" style="flex: 1; font-weight: 700;" />
+            <button class="btn-outline" onclick="setOffsetTime(-120)">2시간 전</button>
+            <button class="btn-outline" onclick="setOffsetTime(-60)">1시간 전</button>
+            <button class="btn-outline" onclick="setOffsetTime(0)">방금 전</button>
+          </div>
+
+          <div class="section-title">음료 카테고리 프리셋</div>
+          <div class="preset-group" id="catGroup">
+            <button class="preset-btn active" onclick="selectCategory('coffee', this)">커피·에스프레소</button>
+            <button class="preset-btn" onclick="selectCategory('energy', this)">에너지드링크</button>
+            <button class="preset-btn" onclick="selectCategory('tea', this)">차·라떼·초코</button>
+          </div>
+
+          <div class="drink-grid" id="drinkGrid"></div>
+
+          <div class="section-title">직접 입력 추가</div>
+          <div class="custom-row">
+            <input type="text" id="customName" class="input-box" placeholder="예: 샷 추가 라떼" style="flex: 2;" />
+            <input type="number" id="customMg" class="input-box" placeholder="mg (예: 200)" style="flex: 1;" />
+            <button class="btn-dark" onclick="addCustomDrink()">추가</button>
+          </div>
+
+          <div class="section-title">
+            <span id="logCountTitle">오늘 마신 기록 (0잔)</span>
+            <span id="totalIntakeText" style="font-size: 12px; color: var(--primary); font-weight: 700;">총 섭취: 0mg</span>
+          </div>
+          <div class="chip-list" id="logChipList"></div>
+        </div>
+
+        <div class="tip-footer">
+          <span>성인 일일 최대 권고량: 400mg</span>
+          <span>민감군 숙면 기준: 50mg 미만</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CHIP_COLORS = ["#ff5a36", "#2b8a3e", "#3b5bdb", "#ae3ec9", "#f59f00", "#0ca678"];
+    const HALF_LIFE_HOURS = 5.0; // 인체 평균 카페인 반감기 5시간
+
+    const DRINK_PRESETS = {
+      coffee: [
+        { name: "아메리카노 (레귤러)", mg: 150 },
+        { name: "벤티/대용량 아메리카노", mg: 225 },
+        { name: "카페라떼 / 카푸치노", mg: 150 },
+        { name: "콜드브루 / 더치커피", mg: 210 },
+        { name: "에스프레소 1샷", mg: 75 },
+        { name: "디카페인 아메리카노", mg: 10 }
+      ],
+      energy: [
+        { name: "몬스터 에너지 (355ml)", mg: 100 },
+        { name: "핫식스 오리지널 (250ml)", mg: 60 },
+        { name: "핫식스 더킹 (355ml)", mg: 100 },
+        { name: "레드불 (250ml)", mg: 80 },
+        { name: "스누피 커피우유", mg: 237 },
+        { name: "박카스 F / D", mg: 30 }
+      ],
+      tea: [
+        { name: "녹차 / 말차 라떼", mg: 65 },
+        { name: "얼그레이 / 홍차", mg: 50 },
+        { name: "밀크티 / 버블티", mg: 85 },
+        { name: "콜라 (355ml 캔)", mg: 35 },
+        { name: "다크 초콜릿 (50g)", mg: 40 },
+        { name: "코코아 / 핫초코", mg: 10 }
+      ]
+    };
+
+    let logs = JSON.parse(localStorage.getItem("caffeine_logs_v1") || "[]");
+    let currentCategory = "coffee";
+
+    // 현재 시각 HH:MM 포맷
+    function getNowMinutes() {
+      const now = new Date();
+      return now.getHours() * 60 + now.getMinutes();
+    }
+
+    function minutesToHHMM(totalMin) {
+      const wrapped = ((Math.round(totalMin) % 1440) + 1440) % 1440;
+      const h = String(Math.floor(wrapped / 60)).padStart(2, "0");
+      const m = String(wrapped % 60).padStart(2, "0");
+      return `${h}:${m}`;
+    }
+
+    function setOffsetTime(offsetMin) {
+      const target = getNowMinutes() + offsetMin;
+      document.getElementById("drinkTimeInput").value = minutesToHHMM(target);
+    }
+
+    function setCurrentTime() {
+      setOffsetTime(0);
+      renderAll();
+    }
+
+    // 카테고리 프리셋 렌더링
+    function selectCategory(cat, btnEl) {
+      currentCategory = cat;
+      document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+
+      const grid = document.getElementById("drinkGrid");
+      grid.innerHTML = "";
+      DRINK_PRESETS[cat].forEach(item => {
+        const btn = document.createElement("button");
+        btn.className = "drink-btn";
+        btn.onclick = () => addDrink(item.name, item.mg);
+        btn.innerHTML = `<span class="drink-name">${item.name}</span><span class="drink-mg">+${item.mg}mg</span>`;
+        grid.appendChild(btn);
+      });
+    }
+
+    function addDrink(name, mg) {
+      const timeVal = document.getElementById("drinkTimeInput").value || minutesToHHMM(getNowMinutes());
+      const [hh, mm] = timeVal.split(":").map(Number);
+      const drinkMin = hh * 60 + mm;
+
+      logs.push({
+        id: Date.now() + Math.random(),
+        name,
+        mg: Number(mg),
+        timeStr: timeVal,
+        drinkMin
+      });
+      saveAndRender();
+    }
+
+    function addQuickDrink(name, mg) {
+      const nowStr = minutesToHHMM(getNowMinutes());
+      document.getElementById("drinkTimeInput").value = nowStr;
+      addDrink(name, mg);
+    }
+
+    function addCustomDrink() {
+      const nameInput = document.getElementById("customName");
+      const mgInput = document.getElementById("customMg");
+      const name = nameInput.value.trim();
+      const mg = parseInt(mgInput.value, 10);
+
+      if (!name || isNaN(mg) || mg <= 0) {
+        alert("음료 이름과 카페인 함량(mg)을 정확히 입력해 주세요.");
+        return;
+      }
+      addDrink(name, mg);
+      nameInput.value = "";
+      mgInput.value = "";
+    }
+
+    function removeLog(id) {
+      logs = logs.filter(item => item.id !== id);
+      saveAndRender();
+    }
+
+    function clearLogs() {
+      if (logs.length === 0) return;
+      logs = [];
+      saveAndRender();
+    }
+
+    function saveAndRender() {
+      localStorage.setItem("caffeine_logs_v1", JSON.stringify(logs));
+      renderAll();
+    }
+
+    // 특정 시점(targetMin)의 체내 잔류 카페인 계산
+    function calcRemainingAt(targetMin) {
+      let total = 0;
+      for (const item of logs) {
+        let elapsedMin = targetMin - item.drinkMin;
+        // 자정을 넘긴 경우(예: 어제 밤 11시에 마시고 오늘 새벽 1시 계산) 보정
+        if (elapsedMin < -720) elapsedMin += 1440;
+        if (elapsedMin >= 0) {
+          const elapsedHours = elapsedMin / 60.0;
+          const rem = item.mg * Math.pow(0.5, elapsedHours / HALF_LIFE_HOURS);
+          total += rem;
+        }
+      }
+      return total;
+    }
+
+    function renderAll() {
+      const nowMin = getNowMinutes();
+      document.getElementById("nowTimeLabel").textContent = `현재 시각: ${minutesToHHMM(nowMin)}`;
+
+      // 1. 섭취 기록 칩 렌더링
+      const chipList = document.getElementById("logChipList");
+      chipList.innerHTML = "";
+      let totalIntake = 0;
+
+      logs.forEach((item, idx) => {
+        totalIntake += item.mg;
+        const color = CHIP_COLORS[idx % CHIP_COLORS.length];
+        const chip = document.createElement("div");
+        chip.className = "log-chip";
+        chip.innerHTML = `
+          <span class="dot" style="background:${color}"></span>
+          <span>${item.timeStr} ${item.name} (${item.mg}mg)</span>
+          <span class="del-x" onclick="removeLog(${item.id})">×</span>
+        `;
+        chipList.appendChild(chip);
+      });
+
+      if (logs.length === 0) {
+        chipList.innerHTML = `<span style="font-size:13px; color:var(--text-sub);">아직 기록된 음료가 없습니다. 위에서 마신 음료를 눌러보세요!</span>`;
+      }
+
+      document.getElementById("logCountTitle").textContent = `오늘 마신 기록 (${logs.length}잔)`;
+      document.getElementById("totalIntakeText").textContent = `총 섭취: ${totalIntake}mg`;
+
+      // 2. 현재 잔류 카페인 계산 및 게이지 업데이트
+      const currentMg = Math.round(calcRemainingAt(nowMin));
+      const pct = Math.min(100, Math.round((currentMg / 400) * 100));
+      const deg = Math.round((pct / 100) * 360);
+
+      let gaugeColor = "var(--safe)";
+      let badgeText = "😴 언제든 푹 잘 수 있는 상태";
+      let badgeBg = "#e6fcf5";
+
+      if (currentMg >= 250) {
+        gaugeColor = "var(--danger)";
+        badgeText = "🚨 각성 상태! 심장 두근거림·불면 주의";
+        badgeBg = "#fff5f5";
+      } else if (currentMg >= 100) {
+        gaugeColor = "var(--primary)";
+        badgeText = "⚡ 집중력 부스트 ON (취침엔 아직 많음)";
+        badgeBg = "#fff3f0";
+      } else if (currentMg >= 50) {
+        gaugeColor = "var(--warn)";
+        badgeText = "☕ 카페인이 서서히 빠지는 중";
+        badgeBg = "#fff9db";
+      }
+
+      document.getElementById("gaugeCircle").style.background =
+        `conic-gradient(${gaugeColor} ${deg}deg, #eceff3 ${deg}deg)`;
+      document.getElementById("currentMgText").textContent = `${currentMg} mg`;
+      document.getElementById("dailyRatioText").textContent = `권장량(400mg) 대비 ${pct}% 잔류`;
+
+      const badge = document.getElementById("statusBadge");
+      badge.textContent = badgeText;
+      badge.style.color = gaugeColor;
+      badge.style.background = badgeBg;
+
+      // 3. 숙면 가능 시간(50mg 이하 도달 시각) 탐색
+      let sleepText = "지금 바로 가능";
+      if (currentMg > 50) {
+        let foundMin = null;
+        for (let add = 10; add <= 1440; add += 10) {
+          if (calcRemainingAt(nowMin + add) <= 50) {
+            foundMin = nowMin + add;
+            break;
+          }
+        }
+        if (foundMin !== null) {
+          const isNextDay = foundMin >= 1440;
+          sleepText = `${isNextDay ? "내일 " : "오늘 "}${minutesToHHMM(foundMin)} 이후`;
+        } else {
+          sleepText = "24시간 이상 소요";
+        }
+      }
+      document.getElementById("sleepTimeText").textContent = sleepText;
+
+      // 4. 향후 12시간 예측 막대 그래프 (2시간 간격 7개 포인트)
+      const chart = document.getElementById("forecastChart");
+      const labels = document.getElementById("forecastLabels");
+      chart.innerHTML = "";
+      labels.innerHTML = "";
+
+      const points = [];
+      for (let h = 0; h <= 12; h += 2) {
+        points.push({
+          hourOffset: h,
+          timeLabel: h === 0 ? "지금" : `${Math.floor(((nowMin + h * 60) % 1440) / 60)}시`,
+          val: Math.round(calcRemainingAt(nowMin + h * 60))
+        });
+      }
+
+      const maxChartVal = Math.max(...points.map(p => p.val), 150);
+
+      points.forEach(pt => {
+        const item = document.createElement("div");
+        item.className = "bar-item";
+        const barH = Math.max(6, Math.round((pt.val / maxChartVal) * 100));
+        const barColor = pt.val <= 50 ? "var(--safe)" : pt.val >= 200 ? "var(--danger)" : "var(--primary)";
+
+        item.innerHTML = `
+          <span style="font-size:10px; font-weight:700; color:var(--text-sub); margin-bottom:2px;">${pt.val}</span>
+          <div class="bar-fill" style="height:${barH}%; background:${barColor};" title="${pt.timeLabel}: ${pt.val}mg"></div>
+        `;
+        chart.appendChild(item);
+
+        const lbl = document.createElement("span");
+        lbl.textContent = pt.timeLabel;
+        labels.appendChild(lbl);
+      });
+    }
+
+    // 초기화 실행
+    setOffsetTime(0);
+    selectCategory("coffee", document.querySelector(".preset-btn"));
+    renderAll();
+  </script>
+</body>
+</html>
