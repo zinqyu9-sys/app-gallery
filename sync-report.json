@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T05:36:36.660Z",
+  "updatedAt": "2026-12-10T05:48:49.693Z",
   "skipped": [
     {
       "sourceName": "30505김수연 - 30505 ID.html",
@@ -14,6 +14,20 @@
       "reason": "같은 파일을 두 번 올림 (한 번만 게시)",
       "studentNo": "30511",
       "name": "박다엘"
+    },
+    {
+      "sourceName": "30511박다엘 (1) - 30511 ID.html",
+      "driveId": "1q7MQHmXVT-NcyxmvBPzAsEu76w1E2I5L",
+      "reason": "새 버전으로 교체됨 (옛 파일)",
+      "studentNo": "30511",
+      "name": "박다엘"
+    },
+    {
+      "sourceName": "30528홍슬아 - 30528 ID.html",
+      "driveId": "1DGTJvdrp81cwwd61DGb0UWjcP3kMwbdE",
+      "reason": "같은 파일을 두 번 올림 (한 번만 게시)",
+      "studentNo": "30528",
+      "name": "홍슬아"
     },
     {
       "sourceName": "30608 문규리 - 30608 ID.html",

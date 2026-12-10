@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T05:47:06.263Z",
+  "updatedAt": "2026-12-10T05:48:49.693Z",
   "games": [
     {
       "id": "21214",
@@ -204,12 +204,15 @@
       "description": "✂️ 피자를 잘라요",
       "category": "계산·도구",
       "file": "30511-2.html",
-      "driveId": "1q7MQHmXVT-NcyxmvBPzAsEu76w1E2I5L",
-      "sourceName": "30511박다엘 (1) - 30511 ID.html",
-      "hash": "8cc883b04d3b2923",
-      "size": 18430,
+      "driveId": "1zpPEUkwnKTX5LnaiF-DKsTSEvU1Px7V0",
+      "sourceName": "30511박다엘 (2) - 30511 ID.html",
+      "hash": "fa195b800f2dc7e6",
+      "size": 51700,
       "addedAt": "2026-12-04T03:15:17.881Z",
-      "updatedAt": "2026-12-04T03:15:17.881Z"
+      "updatedAt": "2026-12-10T05:48:49.693Z",
+      "replaced": [
+        "1q7MQHmXVT-NcyxmvBPzAsEu76w1E2I5L"
+      ]
     },
     {
       "id": "30512",
