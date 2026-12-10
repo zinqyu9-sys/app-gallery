@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T05:29:45.952Z",
+  "updatedAt": "2026-12-10T05:36:36.660Z",
   "games": [
     {
       "id": "21214",
@@ -45,6 +45,21 @@
       "size": 22855,
       "addedAt": "2026-12-01T04:58:09.471Z",
       "updatedAt": "2026-12-01T04:58:09.471Z"
+    },
+    {
+      "id": "30501",
+      "studentNo": "30501",
+      "name": "강수현",
+      "title": "나의 서가",
+      "description": "올해 다 읽은 책",
+      "category": "시간·일정",
+      "file": "30501.html",
+      "driveId": "1REif_aDnRbDx8OvxvbWJlrDi2cjVcevt",
+      "sourceName": "30501 강수현  - 30501 ID.html",
+      "hash": "3f7320770603aba6",
+      "size": 34740,
+      "addedAt": "2026-12-10T05:36:36.660Z",
+      "updatedAt": "2026-12-10T05:36:36.660Z"
     },
     {
       "id": "30503",
@@ -1541,11 +1556,5 @@
       ]
     }
   ],
-  "rejected": [
-    {
-      "who": "독서 기록.html",
-      "reason": "파일명에서 학번을 찾지 못함",
-      "fix": "파일 이름을 내 학번과 이름으로 저장해서 다시 올려 주세요. 예) 21214홍길동.html"
-    }
-  ]
+  "rejected": []
 }

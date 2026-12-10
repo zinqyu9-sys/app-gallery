@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="ko"><script data-gallery-storage="30501">(function(){try{var P="app:30501:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<meta charset="utf-8">
+<title>나의 서가</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+/* 레이아웃: 머리글 → 올해의 서가(책등) → 필터 → 책 목록 */
+:root{--bg:#eef1ee;--card:#fbfcfa;--ink:#17233a;--mute:#5b667a;--line:#d3dad5;--accent:#2447b8;--on:#fff;--mark:#b7791f;--wood:#8a6a4a;
+--serif:'Gowun Batang','Nanum Myeongjo',serif;--sans:'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111722;--card:#1a2231;--ink:#e8ecf3;--mute:#9aa5b8;--line:#2e394d;--accent:#8ea9ff;--on:#0e1524;--mark:#e5ad55;--wood:#a8845f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111722;--card:#1a2231;--ink:#e8ecf3;--mute:#9aa5b8;--line:#2e394d;--accent:#8ea9ff;--on:#0e1524;--mark:#e5ad55;--wood:#a8845f;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans)}
+main{max-width:860px;margin:0 auto;padding-block:28px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px}
+main>*{min-width:0}
+#booksView,#wordsView,#words{display:grid;gap:22px;min-width:0}#booksView>*,#wordsView>*,#words>*{min-width:0}#words{gap:10px}
+#wFilter{max-width:280px}#wSearch{max-width:240px}
+#views button{padding:8px 16px;font-weight:600}
+#quotesView,#quotes{display:grid;gap:22px;min-width:0}#quotesView>*,#quotes>*{min-width:0}#quotes{gap:10px}
+#qFilter{max-width:280px}#qSearch{max-width:240px}
+#detailView,.part{display:grid;gap:12px;min-width:0}#detailView{gap:26px}#detailView>*,.part>*{min-width:0}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:0}dt{color:var(--mute);font-size:13px}dd{margin:0;overflow-wrap:anywhere}
+.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.source{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;min-width:0}
+button.link{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline;text-align:left;overflow-wrap:anywhere;min-width:0}
+.more{justify-self:start}
+#calView,#day{display:grid;gap:14px;min-width:0}#calView>*,#day>*{min-width:0}
+#grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.dow{text-align:center;font-size:12px;color:var(--mute)}
+#grid button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:2px;min-width:0;min-height:74px;padding:3px;text-align:left;font-variant-numeric:tabular-nums}
+#grid button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+#grid .today b{background:var(--ink);color:var(--bg);border-radius:3px;align-self:flex-start;padding:0 4px}
+#grid b{font-size:12px;font-weight:600}
+.chip{font-size:10px;line-height:1.5;background:var(--accent);color:var(--on);border-radius:2px;padding:0 3px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.quote{margin:0;font:17px/1.8 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere}
+.note{white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px dashed var(--line);padding-top:8px}
+h1,h2,h3{font-family:var(--serif);margin:0;text-wrap:balance}
+h1{font-size:30px}h2{font-size:18px}h3{font-size:18px;overflow-wrap:anywhere}
+header,.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:7px 14px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
+button.danger{color:var(--mark)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 10px;width:100%;min-width:0}
+.mute{color:var(--mute);font-size:13px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 28px;font-variant-numeric:tabular-nums}
+.stats b{font:700 22px var(--serif);margin-right:4px}
+#shelf{display:flex;align-items:flex-end;gap:3px;height:176px;overflow-x:auto;border-bottom:8px solid var(--wood);padding:0 8px}
+.spine{flex:none;border:0;border-radius:3px 3px 0 0;padding:8px 0;background:var(--accent);color:var(--on);writing-mode:vertical-rl;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:13px var(--serif)}
+.spine:nth-child(3n+2){background:var(--ink);color:var(--bg)}
+.spine:nth-child(3n){background:var(--mark);color:var(--on)}
+#shelf p{align-self:center;margin:auto}
+.goal{display:flex;align-items:center;gap:8px}.goal input{width:76px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#search{max-width:240px}
+#list{display:grid;gap:10px}
+.book{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:8px}
+.book>*{min-width:0}.book .tabs{justify-content:flex-end}
+.badge{font-size:12px;font-weight:600;color:var(--accent)}
+.stars{color:var(--mark);letter-spacing:2px}
+.memo{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--serif);border-top:1px dashed var(--line);padding-top:8px}
+progress{width:100%;height:8px;accent-color:var(--accent)}
+.page{display:flex;gap:6px;align-items:center}.page input{width:90px}
+.empty{text-align:center;padding:36px 12px;border:1px dashed var(--line);border-radius:6px}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;width:min(480px,calc(100% - 32px));max-height:90%;padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-size:13px;font-weight:500;min-width:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:4px;max-width:90%;z-index:5}
+</style>
+<main>
+  <header>
+    <div><h1>나의 서가</h1><div class="mute" id="where">기록을 불러오는 중…</div></div>
+    <button class="primary" id="add" disabled>책 추가</button>
+  </header>
+  <nav class="tabs" id="views"><button id="vBooks" aria-pressed="true">책</button><button id="vWords" aria-pressed="false">단어장</button><button id="vQuotes" aria-pressed="false">문장</button><button id="vCal" aria-pressed="false">캘린더</button></nav>
+  <div id="booksView">
+  <section class="row">
+    <div class="stats" id="stats"></div>
+    <label class="goal">올해 목표(권)<input id="goal" type="number" min="1" max="999" disabled></label>
+  </section>
+  <section>
+    <h2 id="shelfTitle">올해 다 읽은 책</h2>
+    <div id="shelf"></div>
+    <div class="mute">책등을 누르면 책 상세가 열립니다. 쪽수가 많을수록 두꺼워집니다.</div>
+  </section>
+  <section class="row">
+    <div class="tabs" id="tabs"></div>
+    <input id="search" type="search" placeholder="제목, 저자, 독후감 검색" aria-label="검색">
+  </section>
+  <section id="list"></section>
+  </div>
+  <div id="detailView" hidden></div>
+  <div id="wordsView" hidden>
+    <section class="row">
+      <select id="wFilter" aria-label="책별로 보기"></select>
+      <input id="wSearch" type="search" placeholder="단어, 뜻, 문장 검색" aria-label="단어 검색">
+    </section>
+    <section id="words"></section>
+  </div>
+  <div id="quotesView" hidden>
+    <section class="row">
+      <select id="qFilter" aria-label="책별로 보기"></select>
+      <input id="qSearch" type="search" placeholder="문장, 내 생각 검색" aria-label="문장 검색">
+    </section>
+    <section id="quotes"></section>
+  </div>
+  <div id="calView" hidden>
+    <section class="row">
+      <button id="prev" aria-label="이전 달">‹</button>
+      <h2 id="month"></h2>
+      <div class="tabs"><button id="now">오늘</button><button id="next" aria-label="다음 달">›</button></div>
+    </section>
+    <div class="mute" id="monthSum"></div>
+    <section id="grid"></section>
+    <section id="day"></section>
+  </div>
+</main>
+<dialog id="qDlg">
+  <form id="qForm">
+    <h2 id="qDlgTitle"></h2>
+    <label>문장<textarea id="qText" rows="5" required maxlength="8000"></textarea></label>
+    <label>내 생각<textarea id="qNote" rows="3" maxlength="8000"></textarea></label>
+    <div class="two">
+      <label>책<select id="qBook"></select></label>
+      <label>쪽<input id="qPage" type="number" min="0" max="99999"></label>
+    </div>
+    <div class="row">
+      <button type="button" class="danger" id="qDel">삭제</button>
+      <div class="tabs"><button type="button" id="qCancel">취소</button><button class="primary">저장</button></div>
+    </div>
+  </form>
+</dialog>
+<dialog id="rDlg">
+  <form id="rForm">
+    <h2 id="rDlgTitle"></h2>
+    <label>날짜<input id="rDate" type="date" required></label>
+    <label>책<select id="rBook" required></select></label>
+    <div class="two">
+      <label>시작 쪽<input id="rFrom" type="number" min="0" max="99999"></label>
+      <label>끝 쪽<input id="rTo" type="number" min="0" max="99999"></label>
+    </div>
+    <label>메모<textarea id="rMemo" rows="3" maxlength="4000"></textarea></label>
+    <div class="row">
+      <button type="button" class="danger" id="rDel">삭제</button>
+      <div class="tabs"><button type="button" id="rCancel">취소</button><button class="primary">저장</button></div>
+    </div>
+  </form>
+</dialog>
+<dialog id="wDlg">
+  <form id="wForm">
+    <h2 id="wDlgTitle"></h2>
+    <label>단어<input id="wWord" required maxlength="100"></label>
+    <label>뜻<textarea id="wMeaning" rows="2" maxlength="2000"></textarea></label>
+    <label>단어가 나온 문장<textarea id="wSentence" rows="3" maxlength="4000"></textarea></label>
+    <div class="two">
+      <label>책<select id="wBook"></select></label>
+      <label>쪽<input id="wPage" type="number" min="0" max="99999"></label>
+    </div>
+    <div class="row">
+      <button type="button" class="danger" id="wDel">삭제</button>
+      <div class="tabs"><button type="button" id="wCancel">취소</button><button class="primary">저장</button></div>
+    </div>
+  </form>
+</dialog>
+<dialog id="dlg">
+  <form id="form">
+    <h2 id="dlgTitle"></h2>
+    <label>제목<input id="fTitle" required maxlength="200"></label>
+    <label>저자<input id="fAuthor" maxlength="100"></label>
+    <div class="two">
+      <label>상태<select id="fStatus"><option value="want">읽을 책</option><option value="reading">읽고 있는 책</option><option value="done">읽은 책</option></select></label>
+      <label>별점<select id="fRating"><option value="0">없음</option><option value="1">★</option><option value="2">★★</option><option value="3">★★★</option><option value="4">★★★★</option><option value="5">★★★★★</option></select></label>
+      <label>전체 쪽수<input id="fTotal" type="number" min="0" max="99999"></label>
+      <label>읽은 쪽<input id="fPage" type="number" min="0" max="99999"></label>
+    </div>
+    <label>완독한 날<input id="fDate" type="date"></label>
+    <label>독후감<textarea id="fMemo" rows="8" maxlength="20000"></textarea></label>
+    <div class="row">
+      <button type="button" class="danger" id="del">삭제</button>
+      <div class="tabs"><button type="button" id="cancel">취소</button><button class="primary">저장</button></div>
+    </div>
+  </form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+const $=id=>document.getElementById(id);
+const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
+const STATUS={want:'읽을 책',reading:'읽고 있는 책',done:'읽은 책'};
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const year=String(new Date().getFullYear());
+const KEY='reading-log-v1';
+let items={},filter='all',query='',editing=null,col=null,armed=false,timer;
+
+function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3500)}
+const chains={};
+async function save(id,data){
+  const before=items[id];
+  if(data)items[id]=data;else delete items[id];
+  render();
+  if(col){
+    const run=(chains[id]||Promise.resolve()).then(()=>data?col.doc(id).set(data):col.doc(id).delete());
+    chains[id]=run.catch(()=>{});
+    try{await run;return true}catch(e){if(before)items[id]=before;else delete items[id];render();toast('저장하지 못했습니다. 잠시 후 다시 시도해 주세요.');return false}
+  }
+  try{localStorage.setItem(KEY,JSON.stringify(items));return true}catch(e){toast('이 환경에서는 저장되지 않습니다. 창을 닫으면 기록이 사라집니다.');return false}
+}
+const words=()=>Object.entries(items).filter(([id])=>id[0]==='w').map(([id,w])=>({id,...w})).sort((a,b)=>(b.created||0)-(a.created||0));
+const books=()=>Object.entries(items).filter(([id])=>id[0]==='b').map(([id,b])=>({id,...b})).sort((a,b)=>(b.created||0)-(a.created||0));
+
+let view='books',wFilter='',wQuery='',wEditing=null,wArmed=false;
+const bookName=w=>items[w.bookId]?.title||w.bookTitle||'';
+function bookOptions(select,first,value){
+  select.replaceChildren(el('option',{value:'',textContent:first}),...books().map(b=>el('option',{value:b.id,textContent:b.title})));
+  select.value=value;if(select.selectedIndex<0)select.value='';
+}
+function renderWords(){
+  if(wFilter&&!items[wFilter])wFilter='';
+  const all=words();
+  $('vWords').textContent=`단어장 ${all.length}`;
+  bookOptions($('wFilter'),'모든 책',wFilter);
+  const shown=all.filter(w=>(!wFilter||w.bookId===wFilter)&&`${w.word} ${w.meaning} ${w.sentence}`.toLowerCase().includes(wQuery));
+  if(!shown.length){
+    $('words').replaceChildren(el('div',{className:'empty'},el('h3',{textContent:all.length?'조건에 맞는 단어가 없습니다':'아직 기록한 단어가 없습니다'}),el('p',{className:'mute',textContent:all.length?'검색어나 책을 바꿔 보세요.':'‘단어 추가’를 눌러 책에서 만난 단어를 적어 보세요.'})));return;
+  }
+  $('words').replaceChildren(...shown.map(w=>wordCard(w)));
+}
+function wordCard(w,inDetail){
+    const card=el('article',{className:'book'},el('div',{className:'row'},el('h3',{textContent:w.word}),el('button',{textContent:'수정',onclick:()=>openWord(w.id)})));
+    if(w.meaning)card.append(el('div',{className:'meaning',textContent:w.meaning}));
+    if(w.sentence)card.append(el('p',{className:'memo',textContent:w.sentence}));
+    card.append(source(w,inDetail));
+    return card;
+}
+function source(x,inDetail){
+  const line=el('div',{className:'mute source'});
+  if(!inDetail){
+    if(items[x.bookId])line.append(el('button',{className:'link',textContent:bookName(x),onclick:()=>openDetail(x.bookId)}));
+    else if(bookName(x))line.append(bookName(x));
+  }
+  if(x.page)line.append(el('span',{textContent:`${x.page}쪽`}));
+  return line;
+}
+function openWord(id,bookId=wFilter){
+  wEditing=id;wArmed=false;const w=items[id]||{bookId};
+  $('wDlgTitle').textContent=id?'단어 수정':'단어 추가';
+  $('wWord').value=w.word||'';$('wMeaning').value=w.meaning||'';$('wSentence').value=w.sentence||'';$('wPage').value=w.page||'';
+  const gone=w.bookId&&!items[w.bookId];
+  bookOptions($('wBook'),gone&&w.bookTitle?`${w.bookTitle} (삭제한 책)`:'선택 안 함',w.bookId||'');
+  $('wDel').hidden=!id;$('wDel').textContent='삭제';$('wDlg').showModal();
+}
+let qFilter='',qQuery='',qEditing=null,qArmed=false;
+const quotes=()=>Object.entries(items).filter(([id])=>id[0]==='q').map(([id,q])=>({id,...q})).sort((a,b)=>(b.created||0)-(a.created||0));
+function renderQuotes(){
+  if(qFilter&&!items[qFilter])qFilter='';
+  const all=quotes();
+  $('vQuotes').textContent=`문장 ${all.length}`;
+  bookOptions($('qFilter'),'모든 책',qFilter);
+  const shown=all.filter(q=>(!qFilter||q.bookId===qFilter)&&`${q.text} ${q.note}`.toLowerCase().includes(qQuery));
+  if(!shown.length){
+    $('quotes').replaceChildren(el('div',{className:'empty'},el('h3',{textContent:all.length?'조건에 맞는 문장이 없습니다':'아직 기록한 문장이 없습니다'}),el('p',{className:'mute',textContent:all.length?'검색어나 책을 바꿔 보세요.':'‘문장 추가’를 눌러 남기고 싶은 문장을 적어 보세요.'})));return;
+  }
+  $('quotes').replaceChildren(...shown.map(q=>quoteCard(q)));
+}
+function quoteCard(q,inDetail){
+    const card=el('article',{className:'book'},el('blockquote',{className:'quote',textContent:q.text}));
+    if(q.note)card.append(el('div',{className:'note',textContent:q.note}));
+    card.append(el('div',{className:'row'},source(q,inDetail),el('button',{textContent:'수정',onclick:()=>openQuote(q.id)})));
+    return card;
+}
+function openQuote(id,bookId=qFilter){
+  qEditing=id;qArmed=false;const q=items[id]||{bookId};
+  $('qDlgTitle').textContent=id?'문장 수정':'문장 추가';
+  $('qText').value=q.text||'';$('qNote').value=q.note||'';$('qPage').value=q.page||'';
+  const gone=q.bookId&&!items[q.bookId];
+  bookOptions($('qBook'),gone&&q.bookTitle?`${q.bookTitle} (삭제한 책)`:'선택 안 함',q.bookId||'');
+  $('qDel').hidden=!id;$('qDel').textContent='삭제';$('qDlg').showModal();
+}
+$('vQuotes').onclick=()=>show('quotes');
+$('qFilter').onchange=e=>{qFilter=e.target.value;renderQuotes()};
+$('qSearch').oninput=e=>{qQuery=e.target.value.trim().toLowerCase();renderQuotes()};
+$('qCancel').onclick=()=>$('qDlg').close();
+$('qDel').onclick=()=>{
+  if(!qArmed){qArmed=true;$('qDel').textContent='한 번 더 누르면 삭제';return}
+  $('qDlg').close();save(qEditing,null).then(ok=>ok&&toast('삭제했습니다'));
+};
+$('qForm').onsubmit=e=>{
+  e.preventDefault();
+  const text=$('qText').value.trim();if(!text){$('qText').value='';$('qText').reportValidity();return}
+  const id=qEditing||'q'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const old=items[id],picked=$('qBook').value;
+  const bookId=picked||(old&&old.bookId&&!items[old.bookId]?old.bookId:'');
+  const data={text,note:$('qNote').value.trim(),page:Math.max(0,parseInt($('qPage').value)||0),bookId,bookTitle:items[bookId]?.title||(bookId?old?.bookTitle||'':''),created:old?.created||Date.now()};
+  $('qDlg').close();save(id,data).then(ok=>ok&&toast('저장했습니다'));
+};
+
+let selected=today(),month=selected.slice(0,7),rEditing=null,rArmed=false;
+const logs=()=>Object.entries(items).filter(([id])=>id[0]==='r').map(([id,x])=>({id,...x})).sort((a,b)=>(a.created||0)-(b.created||0));
+const newLogId=()=>'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const range=x=>x.to?(x.from?`${x.from}–${x.to}쪽`:`${x.to}쪽까지`):x.from?`${x.from}쪽부터`:'';
+function renderCal(){
+  const [y,m]=month.split('-').map(Number),all=logs();
+  const inMonth=all.filter(x=>x.date.startsWith(month));
+  $('month').textContent=`${y}년 ${m}월`;
+  $('monthSum').textContent=`이 달에 책을 읽은 날 ${new Set(inMonth.map(x=>x.date)).size}일`;
+  const cells=[...'일월화수목금토'].map(d=>el('div',{className:'dow',textContent:d}));
+  for(let i=new Date(y,m-1,1).getDay();i>0;i--)cells.push(el('div'));
+  const last=new Date(y,m,0).getDate();
+  for(let d=1;d<=last;d++){
+    const date=`${month}-${pad(d)}`,list=inMonth.filter(x=>x.date===date);
+    const b=el('button',{id:'d-'+date,className:date===today()?'today':'',onclick:()=>{selected=date;renderCal();$('d-'+date).focus()}},el('b',{textContent:d}),
+      ...list.slice(0,2).map(x=>el('span',{className:'chip',textContent:bookName(x)})));
+    if(list.length>2)b.append(el('span',{className:'mute',textContent:`+${list.length-2}`}));
+    b.setAttribute('aria-pressed',date===selected);
+    b.setAttribute('aria-label',`${m}월 ${d}일, 기록 ${list.length}건 ${list.map(bookName).join(', ')}`);
+    cells.push(b);
+  }
+  $('grid').replaceChildren(...cells);
+  const list=all.filter(x=>x.date===selected);
+  const [,sm,sd]=selected.split('-').map(Number);
+  $('day').replaceChildren(el('div',{className:'row'},el('h2',{textContent:`${sm}월 ${sd}일에 읽은 책`}),el('button',{textContent:'이 날에 기록',onclick:()=>openLog(null)})),
+    ...(list.length?list.map(x=>{
+      const card=el('article',{className:'book'},el('div',{className:'row'},el('h3',{textContent:bookName(x)}),el('button',{textContent:'수정',onclick:()=>openLog(x.id)})));
+      if(range(x))card.append(el('div',{className:'mute',textContent:range(x)}));
+      if(x.memo)card.append(el('p',{className:'memo',textContent:x.memo}));
+      return card;
+    }):[el('div',{className:'empty mute',textContent:'이 날의 독서 기록이 없습니다.'})]));
+}
+function openLog(id){
+  if(!id&&!books().length){toast('먼저 ‘책’ 화면에서 책을 추가해 주세요.');return}
+  rEditing=id;rArmed=false;const x=items[id]||{date:selected,bookId:books().find(b=>b.status==='reading')?.id||''};
+  $('rDlgTitle').textContent=id?'독서 기록 수정':'독서 기록 추가';
+  $('rDate').value=x.date;$('rFrom').value=x.from||'';$('rTo').value=x.to||'';$('rMemo').value=x.memo||'';
+  const gone=x.bookId&&!items[x.bookId];
+  bookOptions($('rBook'),'책을 고르세요',x.bookId||'');
+  if(gone){$('rBook').append(el('option',{value:x.bookId,textContent:`${x.bookTitle} (삭제한 책)`}));$('rBook').value=x.bookId}
+  $('rDel').hidden=!id;$('rDel').textContent='삭제';$('rTo').setCustomValidity('');$('rDlg').showModal();
+}
+function logProgress(bookId,title,from,to){
+  const date=today(),old=logs().find(x=>x.date===date&&x.bookId===bookId);
+  if(old){const {id,...data}=old;save(id,{...data,to})}
+  else save(newLogId(),{date,bookId,bookTitle:title,from,to,memo:'',created:Date.now()});
+}
+function moveMonth(n){
+  const [y,m]=month.split('-').map(Number),d=new Date(y,m-1+n,1);
+  month=`${d.getFullYear()}-${pad(d.getMonth()+1)}`;
+  selected=month===today().slice(0,7)?today():month+'-01';renderCal();
+}
+$('prev').onclick=()=>moveMonth(-1);
+$('next').onclick=()=>moveMonth(1);
+$('now').onclick=()=>{selected=today();month=selected.slice(0,7);renderCal()};
+$('vCal').onclick=()=>show('cal');
+$('rCancel').onclick=()=>$('rDlg').close();
+$('rDel').onclick=()=>{
+  if(!rArmed){rArmed=true;$('rDel').textContent='한 번 더 누르면 삭제';return}
+  $('rDlg').close();save(rEditing,null).then(ok=>ok&&toast('삭제했습니다'));
+};
+$('rForm').onsubmit=e=>{
+  e.preventDefault();
+  const date=$('rDate').value,bookId=$('rBook').value;if(!date||!bookId)return;
+  const from=Math.max(0,parseInt($('rFrom').value)||0),to=Math.max(0,parseInt($('rTo').value)||0);
+  if(from&&to&&to<from){toast('끝 쪽은 시작 쪽보다 작을 수 없습니다.');$('rTo').setCustomValidity('끝 쪽은 시작 쪽 이상이어야 합니다');$('rTo').reportValidity();return}
+  const id=rEditing||newLogId(),old=items[id];
+  const data={date,bookId,bookTitle:items[bookId]?.title||old?.bookTitle||'',from,to,memo:$('rMemo').value.trim(),created:old?.created||Date.now()};
+  selected=date;month=date.slice(0,7);
+  $('rDlg').close();save(id,data).then(ok=>ok&&toast('저장했습니다'));
+};
+$('rFrom').oninput=$('rTo').oninput=()=>$('rTo').setCustomValidity('');
+
+let detailId=null,backTo='books';
+function openDetail(id){if(view!=='detail')backTo=view;detailId=id;renderDetail();show('detail');window.scrollTo(0,0)}
+function renderDetail(){
+  const b=items[detailId];
+  if(!b){$('detailView').replaceChildren();if(view==='detail')show('books');return}
+  const mine=x=>x.bookId===detailId;
+  const w=words().filter(mine),q=quotes().filter(mine),days=[...new Set(logs().filter(mine).map(x=>x.date))].sort();
+  const info=[['저자',b.author||'미입력'],['상태',STATUS[b.status]],['별점',b.rating?'★'.repeat(b.rating)+'☆'.repeat(5-b.rating):'없음'],
+    ['쪽수',b.total?(b.status==='reading'?`${b.page||0} / ${b.total}쪽`:`${b.total}쪽`):(b.page?`${b.page}쪽까지`:'미입력')]];
+  if(b.status==='done'&&b.date)info.push(['다 읽은 날',b.date]);
+  info.push(['읽은 날',days.length?`${days.length}일 (${days.length>1?`${days[0]} ~ ${days[days.length-1]}`:days[0]})`:'기록 없음']);
+  const section=(title,button,action,cards,empty)=>el('section',{className:'part'},
+    el('div',{className:'row'},el('h2',{textContent:title}),el('button',{textContent:button,onclick:action})),
+    ...(cards.length?cards:[el('div',{className:'empty mute',textContent:empty})]));
+  $('detailView').replaceChildren(
+    el('div',{},el('button',{textContent:'‹ 뒤로',onclick:()=>{show(backTo);window.scrollTo(0,0)}})),
+    el('article',{className:'book'},el('div',{className:'row'},el('h3',{textContent:b.title}),el('button',{textContent:'책 정보 수정',onclick:()=>open(detailId)})),
+      el('dl',{},...info.flatMap(([k,v])=>[el('dt',{textContent:k}),el('dd',{textContent:v})]))),
+    section('독후감',b.memo?'독후감 수정':'독후감 쓰기',()=>{open(detailId);$('fMemo').focus()},b.memo?[el('article',{className:'book'},el('p',{className:'quote',textContent:b.memo}))]:[],'아직 쓴 독후감이 없습니다.'),
+    section(`단어 ${w.length}`,'단어 추가',()=>openWord(null,detailId),w.map(x=>wordCard(x,true)),'이 책에서 기록한 단어가 없습니다.'),
+    section(`문장 ${q.length}`,'문장 추가',()=>openQuote(null,detailId),q.map(x=>quoteCard(x,true)),'이 책에서 기록한 문장이 없습니다.'));
+}
+
+function show(v){
+  view=v;$('booksView').hidden=v!=='books';$('detailView').hidden=v!=='detail';$('add').hidden=v==='detail';$('wordsView').hidden=v!=='words';
+  $('vBooks').setAttribute('aria-pressed',v==='books'||v==='detail');$('vWords').setAttribute('aria-pressed',v==='words');
+  $('quotesView').hidden=v!=='quotes';$('vQuotes').setAttribute('aria-pressed',v==='quotes');
+  $('calView').hidden=v!=='cal';$('vCal').setAttribute('aria-pressed',v==='cal');
+  $('add').textContent={books:'책 추가',words:'단어 추가',quotes:'문장 추가',cal:'읽은 기록 추가'}[v]||'';
+}
+$('vBooks').onclick=()=>show('books');
+$('vWords').onclick=()=>show('words');
+$('wFilter').onchange=e=>{wFilter=e.target.value;renderWords()};
+$('wSearch').oninput=e=>{wQuery=e.target.value.trim().toLowerCase();renderWords()};
+$('wCancel').onclick=()=>$('wDlg').close();
+$('wDel').onclick=()=>{
+  if(!wArmed){wArmed=true;$('wDel').textContent='한 번 더 누르면 삭제';return}
+  $('wDlg').close();save(wEditing,null).then(ok=>ok&&toast('삭제했습니다'));
+};
+$('wForm').onsubmit=e=>{
+  e.preventDefault();
+  const word=$('wWord').value.trim();if(!word){$('wWord').value='';$('wWord').reportValidity();return}
+  const id=wEditing||'w'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const old=items[id],picked=$('wBook').value;
+  const bookId=picked||(old&&old.bookId&&!items[old.bookId]?old.bookId:'');
+  const data={word,meaning:$('wMeaning').value.trim(),sentence:$('wSentence').value.trim(),page:Math.max(0,parseInt($('wPage').value)||0),bookId,bookTitle:items[bookId]?.title||(bookId?old?.bookTitle||'':''),created:old?.created||Date.now()};
+  $('wDlg').close();save(id,data).then(ok=>ok&&toast('저장했습니다'));
+};
+
+function render(){
+  renderWords();
+  renderQuotes();
+  renderCal();
+  if(view==='detail')renderDetail();
+  const all=books();
+  const done=all.filter(b=>b.status==='done'&&String(b.date||'').startsWith(year)).sort((a,b)=>a.date.localeCompare(b.date));
+  const goal=Number(items.settings?.goal)||12;
+  if(document.activeElement!==$('goal'))$('goal').value=goal;
+  const pages=done.reduce((s,b)=>s+(Number(b.total)||0),0);
+  const stat=(n,t)=>el('span',{},el('b',{textContent:n}),t);
+  $('stats').replaceChildren(stat(`${done.length}/${goal}`,'권 완독'),stat(pages.toLocaleString(),'쪽'),stat(all.filter(b=>b.status==='reading').length,'권 읽고 있음'));
+  $('shelfTitle').textContent=`${year}년에 다 읽은 책`;
+  $('shelf').replaceChildren(...(done.length?done.map((b,i)=>{
+    const s=el('button',{className:'spine',textContent:b.title,title:b.title,onclick:()=>openDetail(b.id)});
+    s.style.width=Math.min(64,Math.max(28,(Number(b.total)||250)/9))+'px';
+    s.style.height=(126+(i*37%40))+'px';return s;
+  }):[el('p',{className:'mute',textContent:'완독한 책이 여기에 한 권씩 꽂힙니다.'})]));
+  $('tabs').replaceChildren(...[['all','전체'],...Object.entries(STATUS)].map(([k,t])=>{
+    const b=el('button',{textContent:`${t} ${k==='all'?all.length:all.filter(x=>x.status===k).length}`,onclick:()=>{filter=k;render()}});
+    b.setAttribute('aria-pressed',filter===k);return b;
+  }));
+  const shown=all.filter(b=>(filter==='all'||b.status===filter)&&`${b.title} ${b.author} ${b.memo}`.toLowerCase().includes(query));
+  if(!shown.length){
+    $('list').replaceChildren(el('div',{className:'empty'},el('h3',{textContent:all.length?'조건에 맞는 책이 없습니다':'아직 기록한 책이 없습니다'}),el('p',{className:'mute',textContent:all.length?'검색어나 상태를 바꿔 보세요.':'‘책 추가’를 눌러 첫 번째 책을 기록해 보세요.'})));return;
+  }
+  const focused=document.activeElement?.id;
+  const typed=focused?.startsWith('pg-')?document.activeElement.value:null;
+  $('list').replaceChildren(...shown.map(b=>{
+    const card=el('article',{className:'book'},
+      el('div',{className:'row'},el('span',{className:'badge',textContent:STATUS[b.status]+(b.status==='done'&&b.date?` · ${b.date}`:'')}),el('div',{className:'tabs'},el('button',{textContent:'단어 추가',onclick:()=>openWord(null,b.id)}),el('button',{textContent:'문장 추가',onclick:()=>openQuote(null,b.id)}),el('button',{textContent:'수정',onclick:()=>open(b.id)}))),
+      el('div',{},el('h3',{textContent:b.title}),el('div',{className:'mute',textContent:b.author||'저자 미입력'})));
+    if(b.rating)card.append(el('div',{className:'stars',textContent:'★'.repeat(b.rating)+'☆'.repeat(5-b.rating)}));
+    if(b.status==='reading'){
+      const input=el('input',{id:'pg-'+b.id,type:'number',min:0,value:b.page||0,ariaLabel:'읽은 쪽'});
+      if(b.total)input.max=b.total;
+      const update=()=>{
+        let p=Math.max(0,Math.floor(Number(input.value)||0));if(b.total)p=Math.min(p,b.total);
+        const finished=b.total&&p>=b.total;const {id,...data}=b;
+        save(id,{...data,page:p,...(finished?{status:'done',date:today()}:{})});
+        if(p>(b.page||0))logProgress(b.id,b.title,b.page||0,p);
+        toast(finished?'읽은 책으로 옮겼습니다':`${p}쪽까지 기록했습니다`);
+      };
+      input.onkeydown=e=>{if(e.key==='Enter')update()};
+      if(b.total){const pct=Math.round((b.page||0)/b.total*100);card.append(el('progress',{max:b.total,value:b.page||0}),el('div',{className:'mute',textContent:`${b.page||0} / ${b.total}쪽 (${pct}%)`}))}
+      card.append(el('div',{className:'page'},input,'쪽까지',el('button',{textContent:'기록',onclick:update})));
+    }
+    if(b.memo)card.append(el('p',{className:'memo clamp',textContent:b.memo}));
+    const n=words().filter(w=>w.bookId===b.id).length,m=quotes().filter(q=>q.bookId===b.id).length;
+    card.append(el('button',{className:'more',textContent:`책 상세 보기 · 단어 ${n} · 문장 ${m}`,onclick:()=>openDetail(b.id)}));
+    return card;
+  }));
+  if(typed!==null&&$(focused)){$(focused).value=typed;$(focused).focus()}
+}
+
+function open(id){
+  editing=id;armed=false;const b=items[id]||{status:'reading'};
+  $('dlgTitle').textContent=id?'기록 수정':'책 추가';
+  $('fTitle').value=b.title||'';$('fAuthor').value=b.author||'';$('fStatus').value=b.status;
+  $('fRating').value=b.rating||0;$('fTotal').value=b.total||'';$('fPage').value=b.page||'';
+  $('fDate').value=b.date||'';$('fMemo').value=b.memo||'';
+  $('del').hidden=!id;$('del').textContent='삭제';$('dlg').showModal();
+}
+$('add').onclick=()=>({books:()=>open(null),words:()=>openWord(null),quotes:()=>openQuote(null),cal:()=>openLog(null)})[view]();
+$('cancel').onclick=()=>$('dlg').close();
+$('fStatus').onchange=()=>{if($('fStatus').value==='done'&&!$('fDate').value)$('fDate').value=today()};
+$('del').onclick=()=>{
+  if(!armed){armed=true;$('del').textContent='한 번 더 누르면 삭제';return}
+  $('dlg').close();save(editing,null).then(ok=>ok&&toast('삭제했습니다'));
+};
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  const title=$('fTitle').value.trim();if(!title){$('fTitle').value='';$('fTitle').reportValidity();return}
+  const status=$('fStatus').value,total=Math.max(0,parseInt($('fTotal').value)||0);
+  let page=Math.max(0,parseInt($('fPage').value)||0);if(total)page=status==='done'?total:Math.min(page,total);
+  const id=editing||'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const data={title,author:$('fAuthor').value.trim(),status,rating:Number($('fRating').value),total,page,date:status==='done'?($('fDate').value||today()):'',memo:$('fMemo').value.trim(),created:items[id]?.created||Date.now()};
+  $('dlg').close();save(id,data).then(ok=>ok&&toast('저장했습니다'));
+};
+$('goal').onchange=()=>{const g=Math.min(999,Math.max(1,parseInt($('goal').value)||12));$('goal').value=g;save('settings',{goal:g})};
+$('search').oninput=e=>{query=e.target.value.trim().toLowerCase();render()};
+
+function ready(msg){$('where').textContent=msg;$('add').disabled=false;$('goal').disabled=false;render()}
+function useLocal(){
+  try{items=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){items={}}
+  ready('기록은 이 브라우저에 저장됩니다.');
+}
+async function start(){
+  render();
+  let db=null,uid=null;
+  try{if(window.claude){const user=await window.claude.use('user');db=await window.claude.use('db');uid=user&&await user.id()}}catch(e){}
+  if(!db||!uid)return useLocal();
+  col=db.collection('data/users/'+uid);
+  const slow=setTimeout(()=>$('where').textContent='아직 기록을 불러오지 못했습니다. 연결을 확인해 주세요.',10000);
+  col.onSnapshot(snap=>{
+    if(snap.metadata.fromCache&&snap.empty)return;
+    items=Object.fromEntries(snap.docs.map(d=>[d.id,d.data()]));
+    if(!snap.metadata.fromCache)clearTimeout(slow);
+    ready('내 기록은 나에게만 보입니다.');
+  },()=>{clearTimeout(slow);$('where').textContent='기록을 불러올 수 없습니다.';$('add').disabled=true;$('goal').disabled=true});
+}
+start();
+</script>
