@@ -16,7 +16,7 @@ main{max-width:900px;margin:0 auto;padding:10px 16px 42px}.grid{display:grid;gri
 </style>
 </head>
 <body>
-<header><span class="tag">STUDY MODE · MIDDLE SCHOOL</span><h1>📚 나의 공부 도우미</h1><p>오늘의 작은 공부가 내일의 실력이 돼요!</p></header>
+<header><span class="tag">STUDY MODE · CSAT STYLE</span><h1>📚 수능형 실전 공부 도우미</h1><p>독해·추론·자료 해석 중심의 수능형 창작 문항으로 실력을 점검하세요.</p></header>
 <main>
 <div class="grid">
  <div class="stat"><small>누적 정답</small><strong id="totalCorrect">0</strong></div>
@@ -29,8 +29,9 @@ main{max-width:900px;margin:0 auto;padding:10px 16px 42px}.grid{display:grid;gri
 <section class="panel">
  <div class="row"><h2 style="margin:0">② 오늘의 퀴즈</h2><div class="timer" id="timer">⏱ 00:00</div></div>
  <div class="row" style="margin-top:12px"><span class="muted" id="progress">과목을 선택하고 퀴즈를 시작해 보세요.</span><button class="btn secondary" id="startBtn">퀴즈 시작</button></div>
- <div id="quizArea" style="display:none"><div id="question"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="row"><span class="muted" id="explanation"></span><button class="btn" id="nextBtn" disabled>다음 문제 →</button></div></div>
- <div id="welcome" class="empty">과목을 고른 뒤 <b>퀴즈 시작</b>을 눌러 주세요. 문제는 과목별 중학교 기초 개념으로 구성되어 있어요.</div>
+ <div class="muted" style="margin-top:12px">※ 실제 수능 기출문제 원문을 복제하지 않고, 수능의 독해·추론·개념 적용 방식을 참고해 새로 만든 문항입니다. 과목별 5문항 · 정답 20점</div>
+  <div id="quizArea" style="display:none"><div id="question"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="row"><span class="muted" id="explanation"></span><button class="btn" id="nextBtn" disabled>다음 문제 →</button></div></div>
+ <div id="welcome" class="empty">과목을 고른 뒤 <b>퀴즈 시작</b>을 눌러 주세요. 문제는 수능 기출의 출제 방식과 사고력을 참고해 새로 만든 수능형 문항으로 구성되어 있어요.</div>
 </section>
 <section class="panel"><div class="row"><h2 style="margin:0">③ 집중 타이머</h2><span class="muted">공부 시간 재기</span></div><div class="row" style="margin-top:12px"><div class="timer" id="focusTime">25:00</div><div><button class="btn" id="focusStart">시작</button> <button class="btn secondary" id="focusReset">초기화</button></div></div></section>
 <section class="panel"><div class="row"><h2 style="margin:0">④ 학습 기록</h2><button class="btn secondary" id="resetData">기록 초기화</button></div><div id="history"><div class="empty">아직 기록이 없어요. 첫 퀴즈에 도전해 보세요!</div></div></section>
@@ -39,38 +40,47 @@ main{max-width:900px;margin:0 auto;padding:10px 16px 42px}.grid{display:grid;gri
 <script>
 const bank={
 '국어':[
-['다음 중 의성어는 무엇일까요?',['반짝반짝','멍멍','살금살금','울긋불긋'],1,'‘멍멍’은 개 짖는 소리를 흉내 낸 말이에요.'],
-['글쓴이가 글을 통해 궁극적으로 전하려는 생각은?',['소재','주제','문단','운율'],1,'글의 중심 생각을 주제라고 해요.'],
-['다음 중 관용 표현은?',['책을 읽다','발이 넓다','물을 마시다','문을 열다'],1,'‘발이 넓다’는 아는 사람이 많다는 뜻의 관용 표현이에요.'],
-['문장에서 동작이나 작용을 나타내는 품사는?',['명사','관형사','동사','감탄사'],2,'동사는 움직임이나 작용을 나타내요.'],
-['시에서 말하는 이의 정서나 태도를 드러내는 요소는?',['화자','배경','갈등','사건'],0,'시 속에서 말하는 이를 화자라고 해요.']],
+['[독서] 다음 글의 핵심 주장으로 가장 적절한 것은?\n\n사람들은 흔히 정보가 많을수록 더 합리적인 판단을 내릴 수 있다고 생각한다. 그러나 정보가 지나치게 많아지면 중요한 정보와 사소한 정보를 구별하는 데 더 많은 인지적 자원이 쓰인다. 따라서 판단의 질을 높이려면 정보를 무조건 늘리기보다 판단 목적에 맞는 정보를 선별하고, 각 정보의 신뢰도를 검토해야 한다.',['정보의 양이 많을수록 판단의 정확성은 반드시 높아진다.','합리적 판단을 위해서는 정보의 양보다 선별과 평가가 중요하다.','정보의 신뢰도는 판단 목적과 관계없이 동일하게 평가해야 한다.','인지적 자원을 줄이려면 가능한 한 모든 정보를 배제해야 한다.'],1,'글은 정보의 양 자체보다 목적에 맞는 선별과 신뢰도 검토가 판단의 질을 좌우한다고 주장한다.'],
+['[문학] 다음 시적 상황에서 화자의 태도로 가장 적절한 것은?\n\n저녁 창에 빗방울이 맺히고\n빈 의자 하나가 오래도록 빛난다\n돌아오지 않을 발자국을 세다가\n나는 마른 화분에 물을 준다',['과거의 잘못을 타인에게 돌리며 분노하고 있다.','상실을 인식하면서도 일상의 삶을 이어 가려 한다.','미래에 대한 확신으로 현재의 고통을 잊고 있다.','자연의 위협을 피하기 위해 현실에서 도피하고 있다.'],1,'빈 의자와 돌아오지 않을 발자국은 부재와 상실을, 화분에 물을 주는 행동은 삶을 이어 가려는 태도를 드러낸다.'],
+['[독서] 다음 추론이 성립하기 위해 필요한 전제로 가장 적절한 것은?\n\n지역 도서관의 야간 운영을 시작한 뒤 야간 이용자 수가 증가했다. 이에 따라 야간 운영이 주민의 독서 활동을 늘렸다고 결론 내렸다.',['야간 이용자 중에는 이전에도 낮 시간에 도서관을 이용하던 사람이 전혀 없다.','도서관의 장서 수는 야간 운영 기간에 감소했다.','야간 이용자 수의 증가가 독서 활동 증가를 반영한다고 볼 수 있다.','주민의 독서 활동은 도서관 이용 여부와 무관하게 결정된다.'],2,'이용자 수 증가를 독서 활동 증가로 연결하려면 도서관 이용이 실제 독서 활동을 반영한다는 전제가 필요하다.'],
+['[문법] 다음 문장에서 밑줄 친 표현의 기능을 가장 적절하게 설명한 것은?\n\n“바람이 잦아들자, 아이들은 운동장으로 나갔다.”',['앞 절의 상황이 이루어진 뒤 뒤 절의 행위가 이어짐을 나타낸다.','앞 절과 뒤 절이 대등한 의미 관계임을 나타낸다.','뒤 절의 행위가 앞 절의 목적임을 나타낸다.','두 절의 주체가 같음을 나타내는 관형사가 쓰였다.'],0,'연결 어미 ‘-자’는 여기서 바람이 잦아든 뒤 아이들이 운동장으로 나갔다는 시간적 선후 관계를 나타낸다.'],
+['[독서] 다음 사례를 바탕으로 판단할 때 가장 적절한 것은?\n\nA시는 버스 배차 간격을 줄였지만 승객 수는 거의 늘지 않았다. 조사 결과, 정류장까지의 보행 환경이 불편하고 환승 정보도 부족한 것으로 나타났다.',['대중교통 이용률은 배차 간격 하나만으로 결정된다고 볼 수 있다.','운행 횟수 확대만으로는 이용자의 접근성과 정보 문제를 해결하기 어렵다.','승객 수가 늘지 않았으므로 배차 간격 조정은 언제나 무의미하다.','보행 환경은 대중교통 이용과 관련이 없는 외부 요인이다.'],1,'사례는 서비스 공급뿐 아니라 정류장 접근성과 환승 정보 등 이용 환경도 중요함을 보여 준다.']],
 '영어':[
-['“나는 매일 학교에 간다.”에 알맞은 영어 문장은?',['I go to school every day.','I goes to school every day.','I going school every day.','I went school every day.'],0,'주어가 I일 때 현재형 동사는 go를 써요.'],
-['빈칸에 알맞은 말은? She ___ a student.',['am','are','is','be'],2,'주어가 3인칭 단수(She)이므로 is가 와요.'],
-['“도서관”을 뜻하는 단어는?',['museum','library','hospital','station'],1,'library는 도서관이라는 뜻이에요.'],
-['과거형이 바르게 쓰인 것은?',['goed','goes','going','went'],3,'go의 과거형은 불규칙 변화인 went예요.'],
-['“더 큰”이라는 뜻으로 알맞은 것은?',['big','bigger','biggest','biger'],1,'짧은 형용사 big의 비교급은 bigger예요.']],
+['[Reading] 다음 글의 주제로 가장 적절한 것은?\n\nPeople often assume that creativity appears when the mind is completely free. Yet many creative achievements emerge under carefully chosen limits. A fixed deadline, a limited set of materials, or a clear question can help people focus their attention and explore possibilities more deeply. The key is not the absence of limits, but choosing limits that guide rather than block exploration.',['Why deadlines should always be avoided','How useful constraints can support creativity','Why creative work requires unlimited resources','How rules prevent people from exploring ideas'],1,'글은 적절한 제약이 집중을 돕고 창의적 탐색을 촉진할 수 있다는 내용이다.'],
+['[Vocabulary in Context] 문맥상 “subtle”과 의미가 가장 가까운 것은?\n\nThe change was subtle, so only a few careful observers noticed it.',['obvious','slight','sudden','harmful'],1,'subtle은 여기서 ‘미묘한, 쉽게 알아차리기 어려운’이라는 뜻으로 slight와 가깝다.'],
+['[Grammar] 빈칸에 들어갈 말로 가장 적절한 것은?\n\nNeither the students nor their teacher _____ aware of the schedule change.',['were','are','was','have been'],2,'neither A nor B 구문은 가까운 주어인 their teacher에 수를 일치시킨다. 과거 문맥에서 was가 적절하다.'],
+['[Inference] 다음 글에서 추론할 수 있는 것은?\n\nA study found that people remembered a story better when they paused to summarize each section in their own words. Simply rereading the same section did not produce a similar improvement. The researchers suggested that actively reorganizing information may strengthen memory.',['Repeating information is always more effective than explaining it.','Memory improves only when people study in groups.','Putting information into one’s own words can aid retention.','The study proved that rereading has no educational value.'],2,'자신의 말로 내용을 재구성하는 능동적 처리가 기억 유지에 도움을 준다는 추론이 가능하다.'],
+['[Sentence Insertion] 다음 문장이 들어가기에 가장 적절한 위치는?\n\n“Consequently, a solution that works in one community may fail in another.”\n\nMany cities are introducing shared bicycle programs. (A) These programs can reduce short-distance car trips. (B) However, their success depends on local conditions such as road design and travel habits. (C) Planners therefore need to examine the needs of residents before expanding a program.',['A 앞','A와 B 사이','B와 C 사이','C 뒤'],2,'지역 조건에 따라 성공 여부가 달라진다는 내용 뒤에 ‘따라서 한 지역의 해결책이 다른 지역에서는 실패할 수 있다’가 자연스럽게 이어진다.']],
 '수학':[
-['일차방정식 x + 5 = 12일 때 x의 값은?',['5','6','7','8'],2,'양변에서 5를 빼면 x = 7이에요.'],
-['(-3) + 8의 값은?',['-11','-5','5','11'],2,'절댓값이 큰 양수 쪽이므로 8 - 3 = 5예요.'],
-['삼각형의 내각의 합은?',['90°','180°','270°','360°'],1,'모든 삼각형의 내각의 합은 180°예요.'],
-['2의 세제곱은?',['6','8',' 표현','16'],1,'2 × 2 × 2 = 8이에요.'],
-['정비례 관계 y = 3x에서 x = 4일 때 y는?',['7','12','16','24'],1,'y = 3 × 4 = 12예요.']],
+['[수학Ⅰ·수학Ⅱ] 함수 f(x)=x²-4x-1에 대하여 f(x)의 최솟값은?',['-5','-4','-3','-2'],0,'완전제곱식으로 정리하면 f(x)=(x-2)²-5이므로 최솟값은 -5이다.'], 
+['[수학] 이차방정식 x²-(k+2)x+2k=0이 중근을 갖도록 하는 실수 k의 값은?',['-2','0','2','4'],2,'판별식 D=(k+2)²-8k=(k-2)²이다. 중근 조건 D=0에서 k=2이다.'], 
+['[확률과 통계] 주머니에 빨간 공 3개와 파란 공 2개가 있다. 임의로 공 2개를 동시에 꺼낼 때, 두 공의 색이 같을 확률은?',['1/5','2/5','3/5','4/5'],1,'전체 경우의 수는 5C2=10, 같은 색인 경우는 3C2+2C2=4이므로 확률은 4/10=2/5이다.'],
+['[수학] 등차수열 {a_n}의 첫째항이 3이고 공차가 2일 때, 첫째항부터 제10항까지의 합은?',['100','110','120','130'],2,'a_10=3+9×2=21이고, S_10=10(3+21)/2=120이다.'],
+['[수학] 함수 y=2x+2의 그래프와 x축, y축으로 둘러싸인 삼각형의 넓이는?',['1/2','1','2','4'],1,'x절편은 -1, y절편은 2이므로 넓이는 (1/2)×1×2=1이다.']],
 '과학':[
-['식물이 광합성을 할 때 주로 흡수하는 기체는?',['산소','질소','이산화 탄소','수소'],2,'식물은 이산화 탄소와 물을 이용해 양분을 만들어요.'],
-['물의 끓는점은 표준 기압에서 몇 도일까요?',['0℃','50℃','100℃','150℃'],2,'표준 기압에서 물은 100℃에 끓어요.'],
-['전류의 단위는?',['볼트(V)','암페어(A)','옴(Ω)','와트(W)'],1,'전류의 단위는 암페어(A)예요.'],
-['태양계에서 가장 큰 행성은?',['지구','화성','토성','목성'],3,'목성은 태양계에서 가장 큰 행성이에요.'],
-['물질을 이루는 기본 입자 중 원자핵 주위를 도는 것은?',['양성자','중성자','전자','분자'],2,'전자는 원자핵 주위에 분포해요.']],
+['[물리학] 마찰을 무시할 수 있는 수평면에서 질량이 2 kg인 물체에 수평 방향으로 6 N의 알짜힘이 작용한다. 물체의 가속도는?',['2 m/s²','3 m/s²','6 m/s²','12 m/s²'],1,'뉴턴의 운동 제2법칙 F=ma에 따라 a=6/2=3 m/s²이다.'],
+['[화학] 밀폐된 용기에서 A와 B가 반응하여 C만 생성된다. 반응 전 A와 B의 질량 합이 18 g이고 반응 후 생성된 C의 질량이 18 g이라면, 이에 대한 설명으로 옳은 것은?',['반응 중 원자의 일부가 사라졌다.','질량 보존 법칙에 어긋난다.','반응 전후 전체 질량이 보존되었다.','생성물의 질량은 반응물 질량보다 항상 작다.'],2,'밀폐된 계에서 화학 반응 전후 전체 질량은 보존된다.'],
+['[생명과학] 어떤 생태계에서 생산자의 에너지량이 20,000 kJ이고 1차 소비자에게 전달되는 에너지가 2,000 kJ이다. 에너지 전달 효율은?',['1%','5%','10%','20%'],2,'에너지 전달 효율은 (전달된 에너지/이전 영양 단계의 에너지)×100이므로 10%이다.'],
+['[지구과학] 북반구 중위도 지역에서 저기압이 발달할 때 일반적으로 나타나는 현상은?',['공기가 하강하고 날씨가 맑아진다.','공기가 상승하고 구름이 발달하기 쉽다.','지표 부근의 바람이 중심에서 바깥으로 분다.','주변보다 기압이 높아진다.'],1,'저기압에서는 지표 부근 공기가 수렴하고 상승하므로 구름과 강수가 발달하기 쉽다.'],
+['[자료 해석] 어떤 물질의 온도를 일정한 열량으로 가열했더니 온도가 일정하게 유지되는 구간이 나타났다. 이 구간에 대한 설명으로 가장 적절한 것은?',['입자의 평균 운동 에너지가 계속 증가한다.','물질의 상태 변화가 진행될 수 있다.','외부에서 공급된 열이 사라진다.','물질의 질량이 감소한다.'],1,'순수한 물질은 상태 변화 동안 공급된 열이 입자 사이 상호작용 변화 등에 쓰여 온도가 일정하게 유지될 수 있다.']],
 '사회':[
-['우리나라의 수도는?',['부산','서울','대전','인천'],1,'대한민국의 수도는 서울특별시예요.'],
-['민주주의에서 국가의 주권이 있는 곳은?',['왕','국민','군대','법원'],1,'민주주의에서는 주권이 국민에게 있어요.'],
-['지구가 하루에 한 바퀴 도는 운동은?',['공전','자전','혁명','이동'],1,'지구가 자전하기 때문에 낮과 밤이 생겨요.'],
-['지도에서 실제 거리를 줄여 나타낸 정도는?',['방위','기호','축척','등고선'],2,'축척은 지도상의 거리와 실제 거리의 비율이에요.'],
-['우리나라의 입법 기관은?',['법원','국회','정부','헌법재판소'],1,'국회는 법률을 만들고 고치는 입법 기관이에요.']]
+['[정치와 법] 민주 국가에서 권력 분립을 두는 주된 이유로 가장 적절한 것은?',['국가 정책의 결정을 한 기관에 집중하기 위해','국가 권력의 남용을 방지하고 상호 견제하기 위해','사법 기관이 입법 기관을 항상 지휘하도록 하기 위해','국민의 정치 참여를 제한하기 위해'],1,'권력 분립은 국가 권력을 여러 기관에 나누고 상호 견제하게 하여 권력 남용을 방지하려는 제도이다.'],
+['[경제] 어떤 상품의 가격이 상승하자 해당 상품의 수요량이 감소했다. 다른 조건이 일정할 때 이를 설명하는 개념은?',['공급 법칙','수요 법칙','규모의 경제','외부 경제'],1,'일반적으로 가격이 상승하면 수요량은 감소한다는 관계를 수요 법칙이라고 한다.'],
+['[사회·문화] 사회 조사에서 표본을 모집단의 특성이 잘 반영되도록 선정해야 하는 가장 중요한 이유는?',['조사 비용을 반드시 0으로 만들기 위해','조사 결과를 모집단에 일반화할 가능성을 높이기 위해','응답자의 의견을 모두 같게 만들기 위해','조사자의 가치관을 결과에 반영하기 위해'],1,'대표성 있는 표본은 조사 결과를 모집단에 일반화할 때 발생하는 편향을 줄이는 데 중요하다.'],
+['[한국지리] 인구 공동화 현상이 나타나기 쉬운 지역의 특징으로 가장 적절한 것은?',['주간보다 야간 상주인구가 크게 많은 도심 업무 지역','주간 유동 인구에 비해 야간 상주인구가 적은 도심 중심부','농업 종사자 비율이 매우 높은 농촌 지역','대규모 주거 단지가 밀집한 교외 지역'],1,'도심 중심부는 업무·상업 기능이 집중되어 주간 인구가 많고 야간 상주인구가 적어 인구 공동화가 나타나기 쉽다.'],
+['[세계사] 산업 혁명 이후 나타난 사회 변화로 가장 적절한 것은?',['농업 중심의 자급자족 경제가 더욱 강화되었다.','공장제 기계 공업이 확산되고 도시 노동자 계층이 성장했다.','수공업 생산이 모든 지역에서 완전히 사라졌다.','국가 간 교역과 도시화가 전반적으로 위축되었다.'],1,'산업 혁명으로 공장제 기계 공업과 도시화가 확산되고 임금 노동자 계층이 성장했다.']]
 };
 let subject='국어',questions=[],idx=0,correct=0,answered=false,elapsed=0,quizInterval=null;
-let saved=JSON.parse(localStorage.getItem('studyStats')||'{"correct":0,"score":0,"history":[]}');
+let saved;
+try {
+  saved = JSON.parse(localStorage.getItem('studyStats') || '{"correct":0,"score":0,"history":[]}');
+  if (!saved || !Array.isArray(saved.history)) throw new Error('invalid saved data');
+  saved.correct = Number(saved.correct) || 0;
+  saved.score = Number(saved.score) || 0;
+} catch (e) {
+  saved = {correct:0, score:0, history:[]};
+  try { localStorage.removeItem('studyStats'); } catch (_) {}
+}
 const $=id=>document.getElementById(id);
 function stats(){ $('totalCorrect').textContent=saved.correct;$('totalScore').textContent=saved.score+'점';$('accuracy').textContent=questions.length&&idx?Math.round(correct/idx*100)+'%':'-';renderHistory();}
 function renderHistory(){let h=$('history');if(!saved.history.length){h.innerHTML='<div class="empty">아직 기록이 없어요. 첫 퀴즈에 도전해 보세요!</div>';return;}h.innerHTML=saved.history.slice(0,8).map(x=>`<div class="history"><span>${x.subject} · ${x.date}</span><b>${x.correct}/${x.total}개 정답 · ${x.score}점</b></div>`).join('');}
@@ -78,9 +88,9 @@ document.querySelectorAll('.subject').forEach(b=>b.onclick=()=>{document.querySe
 function start(){clearInterval(quizInterval);questions=[...bank[subject]].sort(()=>Math.random()-.5);idx=0;correct=0;elapsed=0;answered=false;$('welcome').style.display='none';$('quizArea').style.display='block';$('startBtn').textContent='다시 시작';quizInterval=setInterval(()=>{elapsed++;$('timer').textContent='⏱ '+fmt(elapsed);},1000);show();}
 function fmt(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
 function show(){answered=false;$('progress').textContent=`${subject} · ${idx+1} / ${questions.length} 문제`;$('question').textContent=questions[idx][0];$('answers').innerHTML='';$('feedback').textContent='';$('explanation').textContent='';$('nextBtn').disabled=true;questions[idx][1].forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(9312+i)+' '+a;b.onclick=()=>choose(i,b);$('answers').appendChild(b);});}
-function choose(i,button){if(answered)return;answered=true;let q=questions[idx],buttons=[...document.querySelectorAll('.answer')];buttons.forEach((b,j)=>{b.disabled=true;if(j===q[2])b.classList.add('correct');});if(i===q[2]){correct++;$('feedback').textContent='정답이에요! +10점 🎉';$('feedback').style.color='#23945d';}else{button.classList.add('wrong');$('feedback').textContent='아쉽지만 괜찮아요. 다음 문제에 도전해 봐요!';$('feedback').style.color='#c35a65';}$('explanation').textContent=q[3];$('nextBtn').disabled=false;$('nextBtn').textContent=idx===questions.length-1?'결과 보기':'다음 문제 →';$('accuracy').textContent=Math.round(correct/(idx+1)*100)+'%';}
+function choose(i,button){if(answered)return;answered=true;let q=questions[idx],buttons=[...document.querySelectorAll('.answer')];buttons.forEach((b,j)=>{b.disabled=true;if(j===q[2])b.classList.add('correct');});if(i===q[2]){correct++;$('feedback').textContent='정답이에요! +20점 🎉';$('feedback').style.color='#23945d';}else{button.classList.add('wrong');$('feedback').textContent='아쉽지만 괜찮아요. 다음 문제에 도전해 봐요!';$('feedback').style.color='#c35a65';}$('explanation').textContent=q[3];$('nextBtn').disabled=false;$('nextBtn').textContent=idx===questions.length-1?'결과 보기':'다음 문제 →';$('accuracy').textContent=Math.round(correct/(idx+1)*100)+'%';}
 function next(){if(!answered)return;if(idx<questions.length-1){idx++;show();}else finish();}
-function finish(){clearInterval(quizInterval);let score=correct*10;saved.correct+=correct;saved.score+=score;saved.history.unshift({subject,date:new Date().toLocaleDateString('ko-KR'),correct,total:questions.length,score});saved.history=saved.history.slice(0,20);localStorage.setItem('studyStats',JSON.stringify(saved));$('question').textContent=`퀴즈 완료! ${correct}개 정답, ${score}점을 획득했어요. 🌟`;$('answers').innerHTML='';$('feedback').textContent=correct===questions.length?'완벽해요! 모든 문제를 맞혔어요!':'도전하느라 수고했어요. 해설을 다시 읽어 보세요.';$('explanation').textContent=`정답률 ${Math.round(correct/questions.length*100)}% · 소요 시간 ${fmt(elapsed)}`;$('nextBtn').disabled=true;$('nextBtn').textContent='완료';$('progress').textContent='학습 완료';$('accuracy').textContent=Math.round(correct/questions.length*100)+'%';stats();}
+function finish(){clearInterval(quizInterval);let score=correct*20;saved.correct+=correct;saved.score+=score;saved.history.unshift({subject,date:new Date().toLocaleDateString('ko-KR'),correct,total:questions.length,score});saved.history=saved.history.slice(0,20);localStorage.setItem('studyStats',JSON.stringify(saved));$('question').textContent=`퀴즈 완료! ${correct}개 정답, ${score}점을 획득했어요. 🌟`;$('answers').innerHTML='';$('feedback').textContent=correct===questions.length?'완벽해요! 모든 문제를 맞혔어요!':'도전하느라 수고했어요. 해설을 다시 읽어 보세요.';$('explanation').textContent=`정답률 ${Math.round(correct/questions.length*100)}% · 소요 시간 ${fmt(elapsed)}`;$('nextBtn').disabled=true;$('nextBtn').textContent='완료';$('progress').textContent='학습 완료';$('accuracy').textContent=Math.round(correct/questions.length*100)+'%';stats();}
 $('startBtn').onclick=start;$('nextBtn').onclick=next;
 let focus=1500,focusInt=null;function drawFocus(){$('focusTime').textContent=fmt(focus)}$('focusStart').onclick=()=>{if(focusInt){clearInterval(focusInt);focusInt=null;$('focusStart').textContent='계속';return;}if(focus<=0)focus=1500;focusInt=setInterval(()=>{focus--;drawFocus();if(focus<=0){clearInterval(focusInt);focusInt=null;$('focusStart').textContent='시작';alert('집중 시간 완료! 잠깐 쉬어 가세요.');}},1000);$('focusStart').textContent='일시정지';};$('focusReset').onclick=()=>{clearInterval(focusInt);focusInt=null;focus=1500;drawFocus();$('focusStart').textContent='시작';};
 $('resetData').onclick=()=>{if(confirm('누적 점수와 학습 기록을 모두 초기화할까요?')){saved={correct:0,score:0,history:[]};localStorage.setItem('studyStats',JSON.stringify(saved));stats();}};

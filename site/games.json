@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T02:04:50.852Z",
+  "updatedAt": "2026-12-10T02:06:26.272Z",
   "games": [
     {
       "id": "21214",
@@ -1381,15 +1381,18 @@
       "studentNo": "30728",
       "name": "김창희",
       "title": "중학생 공부 도우미",
-      "description": "오늘의 작은 공부가 내일의 실력이 돼요!",
+      "description": "독해·추론·자료 해석 중심의 수능형 창작 문항으로 실력을 점검하세요.",
       "category": "학습",
       "file": "30728.html",
-      "driveId": "1viWxgM8jpbvY0NfbOoyKCNN7-SZ5Ai_I",
-      "sourceName": "30728 김창희 - 김창희.html",
-      "hash": "cfb1d81bccf4db43",
-      "size": 13856,
+      "driveId": "1GwZgqfv5UGEECnCRroJThTmwRsi9bvkb",
+      "sourceName": "30728 김창희. - 김창희.html",
+      "hash": "e9d8c5cc8629542c",
+      "size": 23014,
       "addedAt": "2026-12-02T04:56:51.918Z",
-      "updatedAt": "2026-12-02T04:56:51.918Z"
+      "updatedAt": "2026-12-10T02:06:26.272Z",
+      "replaced": [
+        "1viWxgM8jpbvY0NfbOoyKCNN7-SZ5Ai_I"
+      ]
     }
   ],
   "rejected": []
