@@ -79,8 +79,8 @@ function flag(o){
   const P=(cx,cy,r,a)=>(cx+r*Math.cos(a*Math.PI/180)).toFixed(1)+","+(cy+r*Math.sin(a*Math.PI/180)).toFixed(1);
   if(o==="J"){
     s+='<rect width="90" height="60" fill="#fff"/>';
-    for(let i=0;i<16;i++){const a=i*22.5;s+='<polygon fill="#bc002d" points="45,30 '+P(45,30,80,a-5.625)+' '+P(45,30,80,a+5.625)+'"/>';}
-    s+='<circle cx="45" cy="30" r="11" fill="#bc002d"/>';
+    
+    s+='<circle cx="45" cy="30" r="18" fill="#bc002d"/>';
   }else{
     s+='<rect width="90" height="60" fill="#e0202b"/><rect width="45" height="30" fill="#1a2d8c"/>';
     for(let i=0;i<12;i++){const a=i*30;s+='<polygon fill="#fff" points="'+P(22.5,15,11.5,a)+' '+P(22.5,15,6.5,a+15)+' '+P(22.5,15,6.5,a-15)+'"/>';}
