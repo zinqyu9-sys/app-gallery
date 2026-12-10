@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ko">
+<head><script data-gallery-storage="30722-2">(function(){try{var P="app:30722-2:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0b1220">
+<title>MINI LOL: Nexus Clash</title>
+<style>
+:root{--bg:#0b1220;--panel:#131f33;--line:#29405f;--cyan:#70e7ff;--gold:#ffd477;--red:#ff6475;--muted:#a9bad0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1a3150 0,#0b1220 58%);color:#f4f7ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+#app{width:min(100%,980px);margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.logo{font-weight:1000;font-size:clamp(23px,5vw,34px);letter-spacing:2px;color:var(--cyan);text-shadow:0 0 22px #4ac8ff66}
+.badge{font-size:11px;color:#d4e5f7;border:1px solid #3c5b7d;padding:6px 10px;border-radius:99px;background:#14243a}
+.panel{background:linear-gradient(145deg,#182942ee,#101a2cee);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 14px 40px #0005;margin-bottom:13px}
+h2{font-size:19px;margin:0 0 12px}p{color:var(--muted);margin:6px 0 12px;font-size:13px;line-height:1.5}
+.champs,.difficulties{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.card,.diff{background:#1b2d47;border:1px solid #365273;color:white;border-radius:14px;padding:12px;text-align:left;min-height:84px}
+.card.selected,.diff.selected{border:2px solid var(--cyan);background:linear-gradient(145deg,#214d68,#1b2d47);box-shadow:0 0 18px #60dfff22}
+.card strong{display:block;font-size:16px;margin-bottom:4px}.card span,.diff span{font-size:12px;color:#c0d0e4}
+.diff{min-height:68px}.diff strong{display:block;margin-bottom:3px}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+.primary{width:100%;border:0;border-radius:13px;padding:14px;background:linear-gradient(90deg,#1b9eb2,#3678ce);color:white;font-weight:900;font-size:16px;margin-top:13px;box-shadow:0 7px 18px #167ca044}
+#game{display:none}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.stat{background:#101c2e;border:1px solid #2c4565;border-radius:12px;padding:8px 10px;min-width:0}
+.stat small{display:block;color:#91a8c3;font-size:10px}.stat b{font-size:14px}
+#healthbar,#nexusbar{height:7px;background:#29384c;border-radius:10px;overflow:hidden;margin-top:5px}
+#healthfill{height:100%;width:100%;background:linear-gradient(90deg,#54d88b,#b5f36b);transition:width .15s}
+#nexusfill{height:100%;width:100%;background:linear-gradient(90deg,#ff9c68,#ff536e);transition:width .15s}
+.canvaswrap{position:relative;border:1px solid #476989;border-radius:15px;overflow:hidden;background:#142c2b;box-shadow:inset 0 0 35px #0008}
+canvas{display:block;width:100%;height:auto;touch-action:none}
+#toast{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:7px 13px;border:1px solid #ffffff2a;border-radius:99px;background:#081323d9;color:#fff;font-size:12px;white-space:nowrap;pointer-events:none}
+.controls{display:grid;grid-template-columns:1fr 1.2fr;gap:12px;margin-top:12px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;max-width:220px;align-content:center}
+.controlbtn{border:1px solid #456382;border-radius:12px;background:linear-gradient(#294766,#1a2d46);color:white;font-weight:900;min-height:47px;font-size:18px}
+.pad .blank{visibility:hidden}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.actions button{min-height:49px;font-size:13px}
+#attack{background:linear-gradient(#b64d4e,#7d303c);border-color:#d66a6a}
+#skill{background:linear-gradient(#7955bd,#44327e);border-color:#a58ce4}
+#heal{background:linear-gradient(#268c6c,#175442);border-color:#53c99d}
+#pause{background:linear-gradient(#53667e,#30445c)}
+#restart{width:100%;margin-top:10px;background:#20334d}
+.footer{font-size:11px;color:#8095af;text-align:center;margin:12px 0}
+.overlay{display:none;position:absolute;inset:0;background:#07101bdc;align-items:center;justify-content:center;text-align:center;padding:20px}
+.overlay.show{display:flex}.resultbox{background:#172943;border:1px solid #5a789c;border-radius:18px;padding:22px;width:min(90%,340px);box-shadow:0 15px 50px #0009}
+.resultbox h2{font-size:28px;color:var(--gold)}
+@media(min-width:700px){.champs{grid-template-columns:repeat(4,1fr)}.difficulties{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:420px){#app{padding:10px}.panel{padding:12px}.hud{gap:5px}.stat{padding:7px}.stat b{font-size:12px}.controls{gap:8px}.controlbtn{min-height:43px}}
+</style>
+</head>
+<body>
+<div id="app">
+<header><div class="logo">MINI LOL <span style="color:#fff;font-size:12px;letter-spacing:0">/ NEXUS CLASH</span></div><div class="badge">ARENA • 1 PLAYER</div></header>
+<section id="setup" class="panel">
+<h2>⚔️ 챔피언 선택</h2>
+<div class="champs" id="champions">
+<button class="card selected" data-champ="warrior"><strong>⚔️ 검사</strong><span>공격과 체력의 균형</span></button>
+<button class="card" data-champ="mage"><strong>🔥 마법사</strong><span>넓은 범위의 강력한 스킬</span></button>
+<button class="card" data-champ="archer"><strong>🏹 궁수</strong><span>긴 사거리와 빠른 공격</span></button>
+<button class="card" data-champ="tank"><strong>🛡️ 탱커</strong><span>높은 체력과 단단한 방어</span></button>
+</div>
+<h2 style="margin-top:18px">🎚️ 난이도 설정</h2>
+<div class="difficulties" id="difficulties">
+<button class="diff selected" data-diff="easy"><strong>🟢 쉬움</strong><span>적이 느리고 약해요</span></button>
+<button class="diff" data-diff="normal"><strong>🟡 보통</strong><span>균형 잡힌 기본 난이도</span></button>
+<button class="diff" data-diff="hard"><strong>🔴 어려움</strong><span>적이 빠르고 강해요</span></button>
+</div>
+<button class="primary" id="start">전투 시작하기　▶</button>
+<p>조작: 방향키 또는 WASD / 화면 방향 버튼으로 이동 · 공격과 스킬로 적을 처치하고 넥서스를 파괴하세요.</p>
+</section>
+<section id="game" class="panel">
+<div class="hud">
+<div class="stat"><small>CHAMPION</small><b id="heroLabel">검사</b></div>
+<div class="stat"><small>HEALTH</small><b id="hpLabel">100 / 100</b><div id="healthbar"><div id="healthfill"></div></div></div>
+<div class="stat"><small>TAKEDOWNS</small><b id="killsLabel">0</b></div>
+<div class="stat"><small>ENEMY NEXUS</small><b id="nexusLabel">100%</b><div id="nexusbar"><div id="nexusfill"></div></div></div>
+</div>
+<div class="canvaswrap">
+<canvas id="field" width="900" height="540"></canvas>
+<div id="toast">적 미니언을 물리치고 적 넥서스를 파괴하세요!</div>
+<div id="overlay" class="overlay"><div class="resultbox"><h2 id="resultTitle">승리!</h2><p id="resultText"></p><button class="primary" id="again">다시 플레이</button><button class="controlbtn" id="back" style="width:100%;margin-top:8px">챔피언 / 난이도 변경</button></div></div>
+</div>
+<div class="controls">
+<div class="pad">
+<div class="blank"></div><button class="controlbtn" data-dir="up">▲</button><div class="blank"></div>
+<button class="controlbtn" data-dir="left">◀</button><button class="controlbtn" data-dir="down">▼</button><button class="controlbtn" data-dir="right">▶</button>
+</div>
+<div class="actions">
+<button class="controlbtn" id="attack">⚔️ 일반 공격</button><button class="controlbtn" id="skill">✨ 스킬</button>
+<button class="controlbtn" id="heal">💚 회복</button><button class="controlbtn" id="pause">⏸ 일시정지</button>
+</div>
+</div>
+<button class="controlbtn" id="restart" style="width:100%">↩ 챔피언 / 난이도 다시 선택</button>
+</section>
+<div class="footer">MINI LOL은 오리지널 미니 게임입니다. 실제 리그 오브 레전드와는 별개의 팬메이드 스타일 게임입니다.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id),canvas=$('field'),ctx=canvas.getContext('2d');
+const W=900,H=540;
+const champs={
+ warrior:{name:'검사',hp:145,speed:3.5,range:78,damage:28,skill:58,color:'#59d5ed',radius:17},
+ mage:{name:'마법사',hp:105,speed:3.15,range:185,damage:20,skill:62,color:'#c18aff',radius:15},
+ archer:{name:'궁수',hp:115,speed:3.8,range:205,damage:24,skill:50,color:'#9be77e',radius:15},
+ tank:{name:'탱커',hp:190,speed:2.85,range:83,damage:24,skill:46,color:'#f0c66f',radius:19}
+};
+const levels={easy:{name:'쉬움',spawn:115,enemyHp:42,enemySpeed:.48,enemyDamage:3,baseDamage:8},normal:{name:'보통',spawn:83,enemyHp:57,enemySpeed:.72,enemyDamage:5,baseDamage:6},hard:{name:'어려움',spawn:58,enemyHp:76,enemySpeed:1.02,enemyDamage:8,baseDamage:4}};
+let champ='warrior',difficulty='easy',hero=null,enemies=[],particles=[],kills=0,nexus=100,running=false,paused=false,spawnTick=0,last=0,attackCd=0,skillCd=0,healCd=0,keys={},toastTimer=0;
+document.querySelectorAll('[data-champ]').forEach(b=>b.onclick=()=>{champ=b.dataset.champ;document.querySelectorAll('[data-champ]').forEach(x=>x.classList.toggle('selected',x===b))});
+document.querySelectorAll('[data-diff]').forEach(b=>b.onclick=()=>{difficulty=b.dataset.diff;document.querySelectorAll('[data-diff]').forEach(x=>x.classList.toggle('selected',x===b))});
+function say(s){$('toast').textContent=s;toastTimer=110}
+function start(){
+ const c=champs[champ];hero={x:130,y:270,hp:c.hp,max:c.hp,speed:c.speed,range:c.range,damage:c.damage,skill:c.skill,color:c.color,radius:c.radius,inv:0};
+ enemies=[];particles=[];kills=0;nexus=100;spawnTick=0;attackCd=0;skillCd=0;healCd=0;paused=false;running=true;
+ $('setup').style.display='none';$('game').style.display='block';$('overlay').classList.remove('show');$('heroLabel').textContent=c.name+' · '+levels[difficulty].name;$('pause').textContent='⏸ 일시정지';say('전투 시작! 적 미니언을 막고 넥서스를 파괴하세요.');
+ last=performance.now();requestAnimationFrame(loop);
+}
+$('start').onclick=start;$('again').onclick=start;
+$('back').onclick=()=>{$('overlay').classList.remove('show');$('game').style.display='none';$('setup').style.display='block';running=false};
+$('restart').onclick=$('back').onclick;
+function setDir(d,v){keys[d]=v}
+document.querySelectorAll('[data-dir]').forEach(b=>{let d=b.dataset.dir;b.addEventListener('pointerdown',e=>{e.preventDefault();setDir(d,true)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,e=>{e.preventDefault();setDir(d,false)}))});
+window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['arrowup','w'].includes(k))keys.up=true;if(['arrowdown','s'].includes(k))keys.down=true;if(['arrowleft','a'].includes(k))keys.left=true;if(['arrowright','d'].includes(k))keys.right=true;if(k===' '){e.preventDefault();doAttack()}if(k==='q')doSkill()});
+window.addEventListener('keyup',e=>{let k=e.key.toLowerCase();if(['arrowup','w'].includes(k))keys.up=false;if(['arrowdown','s'].includes(k))keys.down=false;if(['arrowleft','a'].includes(k))keys.left=false;if(['arrowright','d'].includes(k))keys.right=false});
+function nearest(){let best=null,dist=Infinity;for(const e of enemies){let d=Math.hypot(e.x-hero.x,e.y-hero.y);if(d<dist){best=e;dist=d}}return {e:best,d:dist}}
+function burst(x,y,color,n=12){for(let i=0;i<n;i++){let a=Math.random()*Math.PI*2,s=1+Math.random()*3;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:25+Math.random()*18,color})}}
+function hurt(e,n){e.hp-=n;burst(e.x,e.y,'#ff9c8e',5);if(e.hp<=0){enemies=enemies.filter(v=>v!==e);kills++;burst(e.x,e.y,'#ffd477',14)}}
+function doAttack(){if(!running||paused||attackCd>0)return;attackCd=22;let {e,d}=nearest();if(e&&d<hero.range+e.r+8){hurt(e,hero.damage);say('적 미니언을 공격했다!')}else if(Math.hypot(760-hero.x,270-hero.y)<hero.range+58){nexus=Math.max(0,nexus-levels[difficulty].baseDamage);burst(760,270,'#ff7a8b',8);say('적 넥서스에 피해를 줬다!')}else say('공격 사거리 안에 적이 없어!')}
+function doSkill(){if(!running||paused||skillCd>0)return;skillCd=190;let radius=champ==='mage'?220:145;burst(hero.x,hero.y,hero.color,30);for(const e of [...enemies])if(Math.hypot(e.x-hero.x,e.y-hero.y)<radius)hurt(e,hero.skill);if(Math.hypot(760-hero.x,270-hero.y)<radius+40)nexus=Math.max(0,nexus-14);say('✨ 챔피언 스킬 발동!')}
+$('attack').onclick=doAttack;$('skill').onclick=doSkill;
+$('heal').onclick=()=>{if(!running||paused||healCd>0)return;hero.hp=Math.min(hero.max,hero.hp+Math.ceil(hero.max*.28));healCd=330;say('체력을 회복했다!')};
+$('pause').onclick=()=>{if(!running)return;paused=!paused;$('pause').textContent=paused?'▶ 계속':'⏸ 일시정지';if(!paused){last=performance.now();requestAnimationFrame(loop)}else draw()};
+function end(win){running=false;$('resultTitle').textContent=win?'🏆 승리!':'전투 종료';$('resultText').textContent=win?`적 넥서스를 파괴했어요! 처치 수: ${kills}`:`체력이 모두 소진됐어요. 처치 수: ${kills} · 난이도: ${levels[difficulty].name}`;$('overlay').classList.add('show')}
+function update(dt){
+ const lv=levels[difficulty];
+ let dx=(keys.right?1:0)-(keys.left?1:0),dy=(keys.down?1:0)-(keys.up?1:0),len=Math.hypot(dx,dy)||1;
+ hero.x+=dx/len*hero.speed*dt;hero.y+=dy/len*hero.speed*dt;hero.x=Math.max(28,Math.min(860,hero.x));hero.y=Math.max(48,Math.min(490,hero.y));
+ attackCd=Math.max(0,attackCd-dt);skillCd=Math.max(0,skillCd-dt);healCd=Math.max(0,healCd-dt);hero.inv=Math.max(0,hero.inv-dt);
+ spawnTick+=dt;if(spawnTick>lv.spawn&&enemies.length<9){spawnTick=0;let y=190+Math.random()*160;enemies.push({x:690+Math.random()*30,y,hp:lv.enemyHp,max:lv.enemyHp,speed:lv.enemySpeed*(.82+Math.random()*.35),damage:lv.enemyDamage,cd:0,r:14})}
+ for(const e of [...enemies]){
+  let d=Math.hypot(hero.x-e.x,hero.y-e.y);
+  if(d>hero.radius+e.r+5){e.x+=(hero.x-e.x)/d*e.speed*dt;e.y+=(hero.y-e.y)/d*e.speed*dt}
+  else {e.cd-=dt;if(e.cd<=0&&hero.inv<=0){hero.hp-=e.damage;hero.inv=16;e.cd=43;burst(hero.x,hero.y,'#ff6677',7)}}
+ }
+ for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;p.vx*=.97;p.vy*=.97}particles=particles.filter(p=>p.life>0);
+ if(hero.hp<=0){hero.hp=0;end(false)}if(nexus<=0){nexus=0;end(true)}
+ if(toastTimer>0)toastTimer-=dt;
+}
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#244c40');g.addColorStop(1,'#142d2b');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ // subtle forest tiles
+ for(let y=18;y<H;y+=42)for(let x=18;x<W;x+=42){ctx.fillStyle=((x+y)/42%2<1)?'#ffffff06':'#00000008';ctx.fillRect(x,y,38,38)}
+ // lane and river
+ ctx.fillStyle='#85795d';ctx.beginPath();ctx.moveTo(0,210);ctx.lineTo(W,210);ctx.lineTo(W,330);ctx.lineTo(0,330);ctx.fill();
+ ctx.strokeStyle='#c4b58b55';ctx.lineWidth=3;ctx.setLineDash([16,13]);ctx.beginPath();ctx.moveTo(0,270);ctx.lineTo(W,270);ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle='#356b88';ctx.globalAlpha=.55;ctx.beginPath();ctx.ellipse(470,85,130,35,-.2,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+ // decorative trees
+ for(let i=0;i<18;i++){let x=(i*113+37)%W,y=i%2?55:470;ctx.fillStyle='#0b211e';ctx.beginPath();ctx.arc(x,y,17,0,Math.PI*2);ctx.fill();ctx.fillStyle='#2d6849';ctx.beginPath();ctx.arc(x-3,y-4,13,0,Math.PI*2);ctx.fill()}
+ // bases
+ ctx.fillStyle='#2e83bb';ctx.fillRect(40,220,54,100);ctx.strokeStyle='#9ee9ff';ctx.lineWidth=3;ctx.strokeRect(40,220,54,100);
+ ctx.fillStyle='#a33d50';ctx.fillRect(735,212,55,116);ctx.strokeStyle='#ff9ba7';ctx.strokeRect(735,212,55,116);
+ ctx.fillStyle='#ffced2';ctx.beginPath();ctx.arc(762,270,18,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 12px system-ui';ctx.fillText('NEXUS',740,345);
+ // towers
+ ctx.fillStyle='#69c9ed';ctx.fillRect(145,235,24,70);ctx.fillStyle='#ff697b';ctx.fillRect(655,235,24,70);
+ // nexus bar
+ ctx.fillStyle='#1b1b27';ctx.fillRect(728,354,70,8);ctx.fillStyle='#ff687e';ctx.fillRect(728,354,70*nexus/100,8);
+ // enemies
+ enemies.forEach(e=>{ctx.fillStyle='#0007';ctx.beginPath();ctx.ellipse(e.x,e.y+13,17,6,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e9576c';ctx.beginPath();ctx.arc(e.x,e.y, e.r,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#ffc1c9';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#241a27';ctx.fillRect(e.x-17,e.y-25,34,5);ctx.fillStyle='#79e28b';ctx.fillRect(e.x-17,e.y-25,34*Math.max(0,e.hp/e.max),5)});
+ // hero aura and body
+ if(hero){ctx.fillStyle=hero.color+'25';ctx.beginPath();ctx.arc(hero.x,hero.y,hero.range,0,Math.PI*2);ctx.fill();ctx.fillStyle='#0007';ctx.beginPath();ctx.ellipse(hero.x,hero.y+14,20,7,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=hero.color;ctx.beginPath();ctx.arc(hero.x,hero.y,hero.radius,0,Math.PI*2);ctx.fill();ctx.strokeStyle=hero.inv>0?'#fff': '#d9f8ff';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#102030';ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillText('YOU',hero.x,hero.y+4);ctx.textAlign='left'}
+ particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life/35);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,2.5,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1});
+ if(paused){ctx.fillStyle='#06101bbd';ctx.fillRect(0,0,W,H);ctx.fillStyle='white';ctx.font='bold 42px system-ui';ctx.textAlign='center';ctx.fillText('PAUSED',W/2,H/2);ctx.textAlign='left'}
+ $('hpLabel').textContent=`${Math.ceil(hero.hp)} / ${hero.max}`;$('healthfill').style.width=(100*hero.hp/hero.max)+'%';$('killsLabel').textContent=kills;$('nexusLabel').textContent=Math.ceil(nexus)+'%';$('nexusfill').style.width=nexus+'%';
+ $('heal').textContent=healCd>0?'💚 회복 대기':'💚 회복';$('skill').textContent=skillCd>0?'✨ 스킬 대기':'✨ 스킬';
+}
+function loop(now){if(!running||paused)return;let dt=Math.min(2.5,(now-last)/16.67);last=now;update(dt);draw();if(running)requestAnimationFrame(loop)}
+</script>
+</body></html>
