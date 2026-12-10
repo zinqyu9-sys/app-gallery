@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T02:09:58.912Z",
+  "updatedAt": "2026-12-10T02:12:44.836Z",
   "games": [
     {
       "id": "21214",
@@ -1390,6 +1390,21 @@
       "size": 24596,
       "addedAt": "2026-12-09T05:14:31.186Z",
       "updatedAt": "2026-12-09T05:14:31.186Z"
+    },
+    {
+      "id": "30727-4",
+      "studentNo": "30727",
+      "name": "허지성",
+      "title": "烈火大陸 · 불타는 대륙 1937",
+      "description": "일본제국 vs 중화민국 · 캐삭빵 33분기 · 21개 전선 · 단 하나의 승자",
+      "category": "계산·도구",
+      "file": "30727-4.html",
+      "driveId": "1jeQE4D-rvEYeh_VumYnmhakZAQ1FOy10",
+      "sourceName": "30727허지성 - 30727 ID.html",
+      "hash": "9db76842579a5c7d",
+      "size": 24240,
+      "addedAt": "2026-12-10T02:12:44.836Z",
+      "updatedAt": "2026-12-10T02:12:44.836Z"
     },
     {
       "id": "30728",
