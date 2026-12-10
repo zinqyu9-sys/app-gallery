@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T02:03:04.813Z",
+  "updatedAt": "2026-12-10T02:04:50.852Z",
   "games": [
     {
       "id": "21214",
@@ -1296,6 +1296,21 @@
       "size": 9307,
       "addedAt": "2026-12-02T04:53:23.621Z",
       "updatedAt": "2026-12-02T04:53:23.621Z"
+    },
+    {
+      "id": "30725-2",
+      "studentNo": "30725",
+      "name": "정인우",
+      "title": "검투 아레나 2D",
+      "description": "플레이어 1 · 파란 검객",
+      "category": "계산·도구",
+      "file": "30725-2.html",
+      "driveId": "1rr6LHI7eF_g-bL7ft6C8s07UrXx5bcOu",
+      "sourceName": "30725 정인우 - 30725 ID.html",
+      "hash": "f9f8b25d34ef3a41",
+      "size": 15029,
+      "addedAt": "2026-12-10T02:04:50.852Z",
+      "updatedAt": "2026-12-10T02:04:50.852Z"
     },
     {
       "id": "30726",

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head><script data-gallery-storage="30725-2">(function(){try{var P="app:30725-2:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>검투 아레나 2D</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101827;color:#f4f7fb;font-family:system-ui,-apple-system,sans-serif}
+#game{max-width:980px;margin:auto;padding:12px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:21px;margin:4px 0 10px}.sub{font-size:12px;color:#b8c5d6}
+button,select{font:inherit;color:#fff;background:#25364d;border:1px solid #60748e;border-radius:10px;padding:10px 13px}
+button:active{filter:brightness(1.3);transform:scale(.98)}
+#stage{height:min(56vh,500px);min-height:285px;background:#182a3b;border:1px solid #4c6075;border-radius:16px;overflow:hidden;position:relative}
+#stage.slowmo canvas{filter:grayscale(1) contrast(1.12)}
+#stage.slowmo{border-color:#f2e7c5;box-shadow:inset 0 0 0 3px #ffffff55}
+canvas{width:100%;height:100%;display:block}
+#status{display:flex;gap:10px;justify-content:space-between;margin:10px 0;flex-wrap:wrap}
+.fighter{flex:1;min-width:130px;background:#1b293b;border:1px solid #3a5068;border-radius:12px;padding:9px}
+.fighter b{display:flex;justify-content:space-between;font-size:13px}.bar{height:10px;background:#485364;border-radius:10px;overflow:hidden;margin-top:7px}.fill{height:100%;width:100%;background:#56d58b;transition:width .08s linear}
+#msg{text-align:center;min-height:24px;color:#ffe6a3;font-size:14px;margin:8px}
+#menu{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+#controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pad{background:#182638;border:1px solid #344a62;border-radius:14px;padding:10px}
+.pad h3{font-size:13px;margin:0 0 8px;color:#dce7f5}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.keys button{min-height:47px;font-weight:700;padding:7px 3px}
+.attack{background:#8f3e3b}.defend{background:#28634e}.parry{background:#7355a1}
+#restart{background:#176a52}
+.note{font-size:12px;color:#bac8d8;line-height:1.5;margin:10px 2px}
+@media(max-width:600px){#game{padding:8px}#stage{height:40vh;min-height:250px}#controls{grid-template-columns:1fr}h1{font-size:18px}.keys button{min-height:44px}}
+</style>
+</head>
+<body>
+<main id="game">
+<header><div><h1>⚔️ 검투 아레나 2D</h1><div class="sub">날렵한 2D 검객 · 베기 / 막기 / 패링</div></div><button id="restart">라운드 다시 시작</button></header>
+<div id="menu">
+<label class="sub" for="mode">게임 모드</label>
+<select id="mode"><option value="cpu">컴퓨터와 대전 (패링 20ms)</option><option value="pvp">2인 대전 (패링 0.1초)</option></select>
+<label class="sub" for="difficulty">컴퓨터 난이도</label>
+<select id="difficulty"><option value="easy">하</option><option value="normal" selected>중</option><option value="hard">상</option></select>
+<span class="sub">2인 모드는 한 기기에서 함께 플레이</span>
+</div>
+<div id="status">
+ <div class="fighter"><b><span>🔵 플레이어 1</span><span id="hp1t">100</span></b><div class="bar"><div class="fill" id="hp1"></div></div></div>
+ <div class="fighter"><b><span>🔴 <span id="enemyname">컴퓨터</span></span><span id="hp2t">100</span></b><div class="bar"><div class="fill" id="hp2"></div></div></div>
+</div>
+<section id="stage" aria-label="2D 검술 경기장"><canvas id="view"></canvas></section>
+<div id="msg" aria-live="polite">모드를 선택하고 대전을 시작하세요!</div>
+<div id="controls">
+ <section class="pad"><h3>플레이어 1 · 파란 검객</h3><div class="keys">
+ <button data-p="1" data-a="left">◀ 이동</button><button data-p="1" data-a="forward">전진</button><button data-p="1" data-a="right">이동 ▶</button>
+ <button class="attack" data-p="1" data-a="slash">⚔ 베기</button><button class="defend" data-p="1" data-a="block">🛡 막기</button><button class="parry" data-p="1" data-a="parry">✦ 패링</button>
+ </div></section>
+ <section class="pad"><h3>플레이어 2 / 컴퓨터 · 빨간 검객</h3><div class="keys">
+ <button data-p="2" data-a="left">◀ 이동</button><button data-p="2" data-a="forward">전진</button><button data-p="2" data-a="right">이동 ▶</button>
+ <button class="attack" data-p="2" data-a="slash">⚔ 베기</button><button class="defend" data-p="2" data-a="block">🛡 막기</button><button class="parry" data-p="2" data-a="parry">✦ 패링</button>
+ </div></section>
+</div>
+<div class="note"><strong>키보드 조작</strong> · P1: A/D 이동, W 전진, F 베기, G 막기, H 패링 · P2: ←/→ 이동, ↑ 전진, Enter 베기, Shift 막기, Ctrl 패링.<br>패링 성공 시 '칭!' 효과음과 함께 약 0.7초간 흑백 슬로모션이 적용되고, 상대에게 일반 공격의 2배인 34 피해를 줘. 컴퓨터 난이도는 하·중·상으로 조절할 수 있어. 패링은 한 번 누를 때 상대 공격 1회만 막고, 판정 시간은 컴퓨터전 20ms·2인전 100ms야.</div>
+</main>
+<script>
+(()=>{
+const canvas=document.getElementById('view'),ctx=canvas.getContext('2d'),stage=document.getElementById('stage'),msg=document.getElementById('msg'),modeEl=document.getElementById('mode'),difficultyEl=document.getElementById('difficulty');
+let W=0,H=0,dpr=1,last=0,raf=0,ended=false,gameNow=0,slowMoUntil=0,audioCtx=null;
+const fighters=[
+ {hp:100,x:.28,y:.69,face:1,cd:0,blocking:false,parryUntil:0,parryCharges:0,attack:null,stun:0,color:'#3ba6ff',dark:'#15558d',name:'P1',move:null},
+ {hp:100,x:.72,y:.69,face:-1,cd:0,blocking:false,parryUntil:0,parryCharges:0,attack:null,stun:0,color:'#f06460',dark:'#922f3d',name:'P2',move:null}
+];
+function resize(){const r=stage.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr)}
+addEventListener('resize',resize);resize();
+function say(t){msg.textContent=t}
+function reset(){fighters.forEach((f,i)=>Object.assign(f,{hp:100,x:i?.72:.28,y:.69,face:i?-1:1,cd:0,blocking:false,parryUntil:0,parryCharges:0,attack:null,stun:0,move:null}));ended=false;updateHud();say('대전 시작! 상대의 공격 순간에 패링을 눌러 보세요.')}
+function updateHud(){fighters.forEach((f,i)=>{document.getElementById('hp'+(i+1)).style.width=f.hp+'%';document.getElementById('hp'+(i+1)+'t').textContent=Math.ceil(f.hp)})}
+function modeChanged(){document.getElementById('enemyname').textContent=modeEl.value==='cpu'?'컴퓨터':'플레이어 2';document.querySelectorAll('[data-p="2"]').forEach(b=>b.disabled=modeEl.value==='cpu');difficultyEl.disabled=modeEl.value!=='cpu';reset()}
+modeEl.addEventListener('change',modeChanged);document.getElementById('restart').addEventListener('click',reset);
+function act(i,a){const f=fighters[i];if(ended||f.hp<=0)return;
+ if(['left','right','forward'].includes(a)){f.move=a;return}
+ if(a==='block'){f.blocking=true;return}
+ if(a==='parry'&&f.parryCharges===0){f.parryUntil=performance.now()+(modeEl.value==='cpu'?20:100);f.parryCharges=1;f.blocking=false;return}
+ if(a==='slash'&&f.cd<=0&&!f.attack){f.cd=.58;f.attack={start:performance.now(),hit:false};f.blocking=false}
+}
+function release(i,a){const f=fighters[i];if(a==='block')f.blocking=false;if(['left','right','forward'].includes(a))f.move=null}
+document.querySelectorAll('[data-p]').forEach(b=>{const i=Number(b.dataset.p)-1,a=b.dataset.a;b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);act(i,a)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>release(i,a)))});
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();const m1={a:'left',d:'right',w:'forward',f:'slash',g:'block',h:'parry'},m2={arrowleft:'left',arrowright:'right',arrowup:'forward',enter:'slash',shift:'block',control:'parry'};if(e.repeat&&(k==='h'||k==='control'))return;if(m1[k]){e.preventDefault();act(0,m1[k])}if(m2[k]){e.preventDefault();act(1,m2[k])}});
+addEventListener('keyup',e=>{const k=e.key.toLowerCase(),m1={a:'left',d:'right',w:'forward',g:'block'},m2={arrowleft:'left',arrowright:'right',arrowup:'forward',shift:'block'};if(m1[k])release(0,m1[k]);if(m2[k])release(1,m2[k])});
+function cpu(now){if(modeEl.value!=='cpu'||ended)return;const a=fighters[1],b=fighters[0],dist=Math.abs(a.x-b.x);
+ const cfg={easy:{speed:.105,parry:.04,block:.22,attack:.55,cooldown:1.25},normal:{speed:.17,parry:.22,block:.35,attack:.72,cooldown:.9},hard:{speed:.25,parry:.48,block:.42,attack:.9,cooldown:.62}}[difficultyEl.value];
+ if(b.attack&&now-b.attack.start>265&&now-b.attack.start<390&&a.parryCharges===0&&now>a.parryUntil&&Math.random()<cfg.parry){a.parryUntil=now+20;a.parryCharges=1;a.blocking=false}
+ if(dist>.18){a.x-=Math.sign(a.x-b.x)*cfg.speed/60;a.blocking=false}
+ else if(a.cd<=0&&!a.attack){if(Math.random()<cfg.block)a.blocking=true;else{a.attack={start:now,hit:false};a.cd=cfg.cooldown;if(Math.random()<cfg.attack)a.blocking=false}}
+} 
+function playParrySound(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!audioCtx)audioCtx=new AC();if(audioCtx.state==='suspended')audioCtx.resume();const t=audioCtx.currentTime;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.setValueAtTime(1450,t);o.frequency.exponentialRampToValueAtTime(720,t+.22);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.32);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+.33)}catch(e){}}
+function triggerParry(defender,attacker){slowMoUntil=performance.now()+720;stage.classList.add('slowmo');playParrySound();const bonus=34;attacker.hp=Math.max(0,attacker.hp-bonus);attacker.stun=.85;attacker.attack=null;attacker.cd=Math.max(attacker.cd,.85);say((defender.name==='P1'?'플레이어 1':'플레이어 2')+' 패링 성공! 칭! 반격 피해 34 (일반 공격의 2배)');updateHud()}
+function update(now,dt){cpu(now);fighters.forEach((f,i)=>{const t=fighters[1-i];f.cd=Math.max(0,f.cd-dt);f.stun=Math.max(0,f.stun-dt);
+ if(f.stun<=0&&f.move){let speed=.42*dt;if(f.move==='left')f.x-=speed;if(f.move==='right')f.x+=speed;if(f.move==='forward')f.x+=f.face*speed}
+ f.x=Math.max(.07,Math.min(.93,f.x));f.face=f.x<t.x?1:-1;
+ if(f.attack&&!f.attack.hit&&now-f.attack.start>=290){f.attack.hit=true;if(Math.abs(f.x-t.x)<.19){if(t.parryCharges>0&&now<=t.parryUntil){t.parryCharges=0;triggerParry(t,f);f.stun=.65;f.attack=null;f.cd=Math.max(f.cd,.65)}else if(t.blocking){t.hp=Math.max(0,t.hp-4);say((i?'P2':'P1')+' 막기 성공! 피해 감소.')}else{t.hp=Math.max(0,t.hp-17);t.stun=.28;say((i?'P1':'P2')+' 베기 적중!')}updateHud()}else say('공격이 빗나갔어요!')}
+ if(f.parryCharges>0&&now>f.parryUntil)f.parryCharges=0;
+ if(f.attack&&now-f.attack.start>520)f.attack=null;
+ });
+ if(Math.abs(fighters[0].x-fighters[1].x)<.09){const mid=(fighters[0].x+fighters[1].x)/2;fighters[0].x=mid-.046;fighters[1].x=mid+.046}
+ if(!ended&&(fighters[0].hp<=0||fighters[1].hp<=0)){ended=true;say(fighters[0].hp<=0?'플레이어 2 승리!':'플레이어 1 승리!')}
+}
+function drawBackground(){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1b3045');g.addColorStop(.62,'#405b63');g.addColorStop(1,'#243c38');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ // distant banners and arena floor
+ for(let i=0;i<7;i++){let x=W*(.08+i*.14);ctx.fillStyle='#26394b';ctx.fillRect(x, H*.12, 5,H*.36);ctx.fillStyle=i%2?'#a94e50':'#477eaa';ctx.beginPath();ctx.moveTo(x+5,H*.14);ctx.lineTo(x+W*.055,H*.18);ctx.lineTo(x+5,H*.27);ctx.fill()}
+ ctx.fillStyle='#5b625c';ctx.beginPath();ctx.ellipse(W/2,H*.78,W*.48,H*.28,0,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='#c8b27b';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(W/2,H*.78,W*.43,H*.23,0,0,Math.PI*2);ctx.stroke();
+ ctx.strokeStyle='#8d8a77';ctx.lineWidth=1;for(let i=0;i<6;i++){ctx.beginPath();ctx.moveTo(W*.05,H*(.64+i*.055));ctx.lineTo(W*.95,H*(.64+i*.055));ctx.stroke()}
+}
+function drawFighter(f,i,now){const x=f.x*W,y=f.y*H,dir=f.face,scale=Math.min(W/650,1.15),bob=Math.sin(now/130+i)*2;
+ ctx.save();ctx.translate(x,y+bob);ctx.scale(scale,scale);
+ // ground shadow
+ ctx.fillStyle='#111a20aa';ctx.beginPath();ctx.ellipse(0,5,27,8,0,0,Math.PI*2);ctx.fill();
+ // slim legs with angled stance
+ const legSwing=f.move?Math.sin(now/75)*7:0;ctx.lineCap='round';
+ ctx.strokeStyle=f.dark;ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(-5, -34);ctx.lineTo(-12+legSwing,-5);ctx.lineTo(-21+legSwing,0);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(6,-34);ctx.lineTo(14-legSwing,-9);ctx.lineTo(23-legSwing,0);ctx.stroke();
+ // torso: narrow tapered silhouette
+ ctx.fillStyle=f.color;ctx.beginPath();ctx.moveTo(-10,-76);ctx.lineTo(10,-76);ctx.lineTo(14,-42);ctx.lineTo(5,-32);ctx.lineTo(-7,-32);ctx.lineTo(-15,-45);ctx.closePath();ctx.fill();
+ ctx.strokeStyle=f.dark;ctx.lineWidth=3;ctx.stroke();
+ // shoulder and head
+ ctx.fillStyle=f.color;ctx.beginPath();ctx.ellipse(-11,-70,8,7,-.3,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(11,-70,8,7,.3,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#e5c3a5';ctx.beginPath();ctx.ellipse(0,-91,9,11,0,0,Math.PI*2);ctx.fill();
+ // tied-back scarf/ponytail for agile look
+ ctx.fillStyle=f.dark;ctx.beginPath();ctx.moveTo(-6,-97);ctx.lineTo(-27,-105);ctx.lineTo(-17,-91);ctx.lineTo(-8,-88);ctx.fill();
+ // arm and sword
+ let swing=0;if(f.attack){let p=Math.min(1,(now-f.attack.start)/290);swing=Math.sin(p*Math.PI)*1.5}
+ ctx.save();ctx.translate(10,-69);ctx.rotate(f.blocking?-.95:(f.attack?-.35-swing: -.2));
+ ctx.strokeStyle=f.dark;ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(17,13);ctx.stroke();
+ ctx.strokeStyle='#d7b46a';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(13,12);ctx.lineTo(25,15);ctx.stroke();
+ ctx.strokeStyle='#e9f2f7';ctx.lineWidth=3.5;ctx.beginPath();ctx.moveTo(23,14);ctx.lineTo(70,14);ctx.stroke();
+ ctx.strokeStyle='#9eb7c8';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(25,12);ctx.lineTo(69,12);ctx.stroke();ctx.restore();
+ if(f.blocking){ctx.strokeStyle='#73e8a4';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,-62,39,-1.3,.7);ctx.stroke()}
+ if(now<f.parryUntil){ctx.strokeStyle='#e8d27b';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,-66,48,0,Math.PI*2);ctx.stroke()}
+ if(f.attack){ctx.strokeStyle='#fff0ad';ctx.lineWidth=3;ctx.beginPath();ctx.arc(dir*22,-70,48,dir===1?-1.1:Math.PI-.9,dir===1?.65:Math.PI+.8);ctx.stroke()}
+ ctx.fillStyle='#fff';ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.fillText(f.name,0,-119);
+ ctx.restore();
+}
+function render(now){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);drawBackground();fighters.forEach((f,i)=>drawFighter(f,i,now));}
+function loop(now){let realDt=Math.min(.04,(now-last)/1000||0);last=now;const slow=now<slowMoUntil;stage.classList.toggle('slowmo',slow);const scale=slow?.24:1;const dt=realDt*scale;gameNow+=dt*1000;update(gameNow,dt);render(gameNow);raf=requestAnimationFrame(loop)}
+modeChanged();last=performance.now();raf=requestAnimationFrame(loop);
+})();
+</script>
+</main>
+</body>
+</html>
