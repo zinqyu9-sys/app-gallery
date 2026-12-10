@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30720-3">(function(){try{var P="app:30720-3:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>아스팔트 호라이즌 GT - 1인칭 후드뷰 레이싱</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #060913;
+      color: #f8fafc;
+    }
+
+    canvas#gameCanvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    /* 상단 레이스 HUD */
+    .hud-top {
+      position: fixed;
+      top: 18px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .hud-group {
+      display: flex;
+      gap: 12px;
+    }
+
+    .hud-card {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.82), rgba(9, 13, 24, 0.88));
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 10px 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .hud-card span {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+      margin-bottom: 2px;
+    }
+
+    .hud-card strong {
+      font-size: 1.35rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: #f8fafc;
+    }
+
+    .hud-card strong.gold { color: #fbbf24; }
+    .hud-card strong.cyan { color: #38bdf8; }
+
+    /* 우측 하단 슈퍼카 계기판 클러스터 */
+    .cluster {
+      position: fixed;
+      bottom: 20px;
+      right: 22px;
+      width: 245px;
+      background: radial-gradient(circle at 80% 20%, rgba(30, 41, 59, 0.9), rgba(9, 13, 24, 0.95));
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 18px;
+      padding: 14px 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .cluster-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .speed-readout {
+      font-size: 2.5rem;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+    }
+
+    .gear-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid #38bdf8;
+      color: #38bdf8;
+      font-weight: 900;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .speed-sub {
+      font-size: 0.7rem;
+      color: #94a3b8;
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+    }
+
+    /* RPM & 니트로 바 */
+    .gauge-row {
+      margin-top: 7px;
+    }
+
+    .gauge-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 3px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 7px;
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .rpm-fill {
+      height: 100%;
+      width: 15%;
+      background: linear-gradient(90deg, #22c55e 0%, #eab308 65%, #ef4444 100%);
+      transition: width 0.05s linear;
+    }
+
+    .nitro-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #0ea5e9, #38bdf8, #e0f2fe);
+      box-shadow: 0 0 10px #38bdf8;
+      transition: width 0.06s linear;
+    }
+
+    /* 중앙 카운트다운 및 알림 */
+    .center-banner {
+      position: fixed;
+      top: 30%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 4.5rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #fbbf24;
+      text-shadow: 0 6px 30px rgba(0, 0, 0, 0.85);
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    /* 조작 가이드 */
+    .controls-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 22px;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* 모바일 터치 컨트롤 */
+    .touch-controls {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      left: 16px;
+      right: 16px;
+      justify-content: space-between;
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    @media (pointer: coarse) {
+      .touch-controls { display: flex; }
+      .controls-bar { display: none; }
+      .cluster { bottom: 96px; right: 16px; width: 200px; padding: 10px 14px; }
+      .speed-readout { font-size: 2rem; }
+    }
+
+    .touch-group {
+      display: flex;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .t-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .t-btn:active {
+      background: #38bdf8;
+      color: #090d16;
+    }
+
+    /* 시작 / 종료 모달 */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 17, 0.82);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 30;
+      padding: 16px;
+    }
+
+    .overlay.hidden { display: none; }
+
+    .modal {
+      background: linear-gradient(180deg, #1e293b, #0f172a);
+      border: 1px solid #334155;
+      border-radius: 24px;
+      padding: 30px 26px;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal h1 {
+      font-size: 1.7rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, #38bdf8, #fbbf24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .modal p.desc {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    .hood-colors {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .color-chip {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 3px solid transparent;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      transition: transform 0.15s;
+    }
+
+    .color-chip.selected {
+      border-color: #ffffff;
+      transform: scale(1.16);
+    }
+
+    .result-box {
+      background: rgba(9, 13, 24, 0.85);
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-around;
+    }
+
+    .result-box div span {
+      display: block;
+      font-size: 0.74rem;
+      color: #94a3b8;
+    }
+
+    .result-box div strong {
+      font-size: 1.3rem;
+      color: #f8fafc;
+    }
+
+    .btn-launch {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.4);
+    }
+
+    .btn-launch:hover {
+      filter: brightness(1.1);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+
+  <div class="hud-top">
+    <div class="hud-group">
+      <div class="hud-card">
+        <span>POSITION</span>
+        <strong class="gold" id="rankHud">1 / 12</strong>
+      </div>
+      <div class="hud-card">
+        <span>LAP</span>
+        <strong class="cyan" id="lapHud">1 / 2</strong>
+      </div>
+    </div>
+    <div class="hud-group">
+      <div class="hud-card">
+        <span>TIME</span>
+        <strong id="timeHud">00:00.0</strong>
+      </div>
+      <div class="hud-card">
+        <span>TOP SPEED</span>
+        <strong id="topSpeedHud">0 KM/H</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="center-banner" id="bannerText"></div>
+
+  <div class="cluster">
+    <div class="cluster-top">
+      <div>
+        <div class="speed-readout" id="speedNum">0</div>
+        <div class="speed-sub">KM/H · HOOD CAM</div>
+      </div>
+      <div class="gear-badge" id="gearBadge">N</div>
+    </div>
+    <div class="gauge-row">
+      <div class="gauge-header">
+        <span>ENGINE RPM</span>
+        <span id="rpmText">1,000</span>
+      </div>
+      <div class="bar-track">
+        <div class="rpm-fill" id="rpmFill"></div>
+      </div>
+    </div>
+    <div class="gauge-row">
+      <div class="gauge-header">
+        <span>NITRO BOOST (SHIFT)</span>
+        <span id="nitroText">100%</span>
+      </div>
+      <div class="bar-track">
+        <div class="nitro-fill" id="nitroFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls-bar">
+    <strong>↑ / W</strong> 가속 &nbsp;·&nbsp; <strong>↓ / S</strong> 브레이크 &nbsp;·&nbsp; <strong>← → / A D</strong> 조향 &nbsp;·&nbsp; <strong>Shift</strong> 니트로 부스트 &nbsp;·&nbsp; <strong>M</strong> 엔진 사운드
+  </div>
+
+  <div class="touch-controls">
+    <div class="touch-group">
+      <button class="t-btn" id="btnLeft">◀</button>
+      <button class="t-btn" id="btnRight">▶</button>
+    </div>
+    <div class="touch-group">
+      <button class="t-btn" id="btnNitro" style="color:#38bdf8;">N2O</button>
+      <button class="t-btn" id="btnBrake">감속</button>
+      <button class="t-btn" id="btnGas" style="background:rgba(2,132,199,0.75);">가속</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="menuOverlay">
+    <div class="modal">
+      <h1 id="modalTitle">🏎️ 아스팔트 호라이즌 GT</h1>
+      <p class="desc" id="modalDesc">
+        차체 보닛(후드) 위 1인칭 시점으로 질주하는 하이스피드 서킷 레이싱입니다.<br/>
+        석양빛 해안·터널·네온 야경 구간을 돌파해 <strong>12대 중 1위</strong>로 완주하세요!
+      </p>
+
+      <div style="font-size:0.78rem; color:#cbd5e1; margin-bottom:8px;">차량 보닛 컬러 선택</div>
+      <div class="hood-colors" id="hoodColors">
+        <div class="color-chip selected" data-idx="0" style="background:linear-gradient(135deg,#ef4444,#991b1b);"></div>
+        <div class="color-chip" data-idx="1" style="background:linear-gradient(135deg,#0ea5e9,#1e3a8a);"></div>
+        <div class="color-chip" data-idx="2" style="background:linear-gradient(135deg,#facc15,#b45309);"></div>
+        <div class="color-chip" data-idx="3" style="background:linear-gradient(135deg,#f8fafc,#64748b);"></div>
+        <div class="color-chip" data-idx="4" style="background:linear-gradient(135deg,#10b981,#065f46);"></div>
+      </div>
+
+      <div class="result-box" id="resultBox" style="display:none;">
+        <div>
+          <span>최종 순위</span>
+          <strong id="resRank">1위</strong>
+        </div>
+        <div>
+          <span>완주 기록</span>
+          <strong id="resTime">00:00.0</strong>
+        </div>
+        <div>
+          <span>최고 속도</span>
+          <strong id="resTopSpeed">0 KM/H</strong>
+        </div>
+      </div>
+
+      <button class="btn-launch" id="startBtn">엔진 시동 & 레이스 시작</button>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+
+    // 고해상도(Retina / HiDPI) 렌더링 설정
+    let viewW = window.innerWidth;
+    let viewH = window.innerHeight;
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      viewW = window.innerWidth;
+      viewH = window.innerHeight;
+      canvas.width = Math.floor(viewW * dpr);
+      canvas.height = Math.floor(viewH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    // 보닛 컬러 테마
+    const HOOD_THEMES = [
+      { main: "#dc2626", dark: "#7f1d1d", highlight: "#fca5a5", stripe: "#ffffff" },
+      { main: "#0284c7", dark: "#1e3a8a", highlight: "#7dd3fc", stripe: "#f8fafc" },
+      { main: "#eab308", dark: "#854d0e", highlight: "#fef08a", stripe: "#0f172a" },
+      { main: "#e2e8f0", dark: "#475569", highlight: "#ffffff", stripe: "#ef4444" },
+      { main: "#059669", dark: "#064e3b", highlight: "#6ee7b7", stripe: "#facc15" }
+    ];
+    let selectedHoodIdx = 0;
+    document.querySelectorAll(".color-chip").forEach(chip => {
+      chip.onclick = () => {
+        selectedHoodIdx = Number(chip.dataset.idx);
+        document.querySelectorAll(".color-chip").forEach(c => c.classList.remove("selected"));
+        chip.classList.add("selected");
+      };
+    });
+
+    // 의사 3D(Pseudo-3D) 로드 트랙 상수
+    const SEGMENT_LENGTH = 200;
+    const RUMBLE_LENGTH = 3;
+    const ROAD_WIDTH = 2200;
+    const CAMERA_HEIGHT = 1050;
+    const CAMERA_DEPTH = 0.84;
+    const DRAW_DISTANCE = 260;
+    const TOTAL_LAPS = 2;
+
+    let segments = [];
+    let trackLength = 0;
+    let aiCars = [];
+    let boostStrips = [];
+
+    // Web Audio 엔진 사운드 합성기
+    let audioCtx = null;
+    let engineOsc = null;
+    let engineGain = null;
+    let soundMuted = false;
+
+    function initAudio() {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          engineOsc = audioCtx.createOscillator();
+          const filter = audioCtx.createBiquadFilter();
+          engineGain = audioCtx.createGain();
+
+          engineOsc.type = "sawtooth";
+          engineOsc.frequency.value = 55;
+          filter.type = "lowpass";
+          filter.frequency.value = 260;
+          engineGain.gain.value = 0.0;
+
+          engineOsc.connect(filter);
+          filter.connect(engineGain);
+          engineGain.connect(audioCtx.destination);
+          engineOsc.start();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+      } catch (e) {}
+    }
+
+    function updateEngineSound(speedRatio, isBoosting, active) {
+      if (!engineOsc || !engineGain || !audioCtx) return;
+      if (!active || soundMuted) {
+        engineGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.08);
+        return;
+      }
+      const gear = Math.min(6, Math.floor(speedRatio * 5.8) + 1);
+      const gearProgress = (speedRatio * 5.8) % 1;
+      const baseFreq = 48 + gear * 14 + gearProgress * 65 + (isBoosting ? 28 : 0);
+      engineOsc.frequency.setTargetAtTime(baseFreq, audioCtx.currentTime, 0.05);
+      engineGain.gain.setTargetAtTime(0.045 + speedRatio * 0.035, audioCtx.currentTime, 0.08);
+    }
+
+    // 도로 세그먼트 생성 유틸리티
+    function addSegment(curve, y) {
+      const n = segments.length;
+      const isDark = Math.floor(n / RUMBLE_LENGTH) % 2 === 1;
+      segments.push({
+        index: n,
+        p1: { world: { y: lastY(), z: n * SEGMENT_LENGTH }, camera: {}, screen: {} },
+        p2: { world: { y: y, z: (n + 1) * SEGMENT_LENGTH }, camera: {}, screen: {} },
+        curve: curve,
+        color: isDark
+          ? { road: "#1e2430", grass: "#0b1726", rumble: "#ef4444", lane: "transparent" }
+          : { road: "#252c3b", grass: "#0e1d30", rumble: "#f8fafc", lane: "rgba(255,255,255,0.65)" },
+        props: [],
+        tunnel: false,
+        boost: false
+      });
+    }
+
+    function lastY() {
+      return segments.length === 0 ? 0 : segments[segments.length - 1].p2.world.y;
+    }
+
+    function easeIn(a, b, percent) { return a + (b - a) * Math.pow(percent, 2); }
+    function easeInOut(a, b, percent) { return a + (b - a) * ((-Math.cos(percent * Math.PI) / 2) + 0.5); }
+
+    function addRoad(enter, hold, leave, curve, y) {
+      const startY = lastY();
+      const endY = startY + y * SEGMENT_LENGTH;
+      const total = enter + hold + leave;
+      for (let n = 0; n < enter; n++) addSegment(easeIn(0, curve, n / enter), easeInOut(startY, endY, n / total));
+      for (let n = 0; n < hold; n++) addSegment(curve, easeInOut(startY, endY, (enter + n) / total));
+      for (let n = 0; n < leave; n++) addSegment(easeInOut(curve, 0, n / leave), easeInOut(startY, endY, (enter + hold + n) / total));
+    }
+
+    function buildCircuit() {
+      segments = [];
+      // 1. 출발 직선 구간 & 첫 완만한 우코너
+      addRoad(0, 70, 0, 0, 0);
+      addRoad(35, 65, 35, 2.4, 25);
+      // 2. 언덕 오르막 & S자 연속 코너
+      addRoad(30, 50, 30, -2.8, 45);
+      addRoad(30, 55, 30, 2.9, -40);
+      // 3. 고속 터널 구간
+      const tunnelStart = segments.length;
+      addRoad(25, 110, 25, -1.5, -20);
+      const tunnelEnd = segments.length;
+      for (let i = tunnelStart; i < tunnelEnd; i++) {
+        segments[i].tunnel = true;
+      }
+      // 4. 내리막 헤어핀 & 네온 야경 직선
+      addRoad(40, 75, 40, 3.6, -35);
+      addRoad(25, 90, 25, -2.2, 25);
+      addRoad(30, 80, 30, 0, 0);
+
+      // 결승선 체커 무늬 표시
+      for (let i = 0; i < 6; i++) {
+        segments[i].isStart = true;
+      }
+
+      // 가로등, 네온 아치, 빌딩/야자수 프롭 배치
+      for (let i = 12; i < segments.length; i += 8) {
+        const seg = segments[i];
+        seg.props.push({ side: -1, offset: -1.28, type: seg.tunnel ? "tunnelLight" : "lamp" });
+        seg.props.push({ side: 1, offset: 1.28, type: seg.tunnel ? "tunnelLight" : "lamp" });
+
+        if (i % 24 === 0 && !seg.tunnel) {
+          seg.props.push({ side: -1, offset: -2.1 - Math.random() * 1.4, type: "tower" });
+          seg.props.push({ side: 1, offset: 2.1 + Math.random() * 1.4, type: "tower" });
+        }
+        if (i % 96 === 0 && !seg.tunnel) {
+          seg.props.push({ side: 0, offset: 0, type: "arch" });
+        }
+      }
+
+      // 트랙 위 부스트 패드 배치
+      [95, 240, 410, 560, 710].forEach(idx => {
+        if (segments[idx]) {
+          segments[idx].boost = true;
+          segments[idx + 1].boost = true;
+        }
+      });
+
+      trackLength = segments.length * SEGMENT_LENGTH;
+    }
+
+    function findSegment(z) {
+      const idx = Math.floor(((z % trackLength) + trackLength) % trackLength / SEGMENT_LENGTH);
+      return segments[idx];
+    }
+
+    // AI 차량 생성
+    function spawnAICars() {
+      aiCars = [];
+      const carColors = ["#38bdf8", "#f43f5e", "#facc15", "#a855f7", "#10b981", "#fb923c"];
+      const count = 11;
+      for (let i = 0; i < count; i++) {
+        const z = (i + 1) * (trackLength / (count + 1.5)) + 1600;
+        const laneOffset = ((i % 3) - 1) * 0.52;
+        aiCars.push({
+          z: z % trackLength,
+          offset: laneOffset,
+          speed: 9800 + (i % 4) * 750,
+          color: carColors[i % carColors.length],
+          totalZ: z % trackLength
+        });
+      }
+    }
+
+    // 입력 처리
+    const keys = {};
+    window.addEventListener("keydown", (e) => {
+      keys[e.code] = true;
+      if (e.code === "KeyM") soundMuted = !soundMuted;
+    });
+    window.addEventListener("keyup", (e) => { keys[e.code] = false; });
+
+    function bindTouch(id, code) {
+      const el = document.getElementById(id);
+      el.addEventListener("touchstart", (e) => { e.preventDefault(); keys[code] = true; });
+      el.addEventListener("touchend", (e) => { e.preventDefault(); keys[code] = false; });
+    }
+    bindTouch("btnLeft", "ArrowLeft");
+    bindTouch("btnRight", "ArrowRight");
+    bindTouch("btnGas", "ArrowUp");
+    bindTouch("btnBrake", "ArrowDown");
+    bindTouch("btnNitro", "ShiftLeft");
+
+    // 플레이어 상태
+    const player = {
+      x: 0, // -1 ~ +1 (도로 중앙 기준 좌우 위치)
+      z: 0,
+      totalZ: 0,
+      speed: 0,
+      maxSpeed: 14800,
+      nitro: 100,
+      boostTimer: 0,
+      steerAngle: 0,
+      pitch: 0,
+      lap: 1,
+      topSpeedKmh: 0
+    };
+
+    let gameState = "menu"; // menu | countdown | racing | finished
+    let countdown = 0;
+    let raceTime = 0;
+    let speedLines = [];
+    let lastTime = performance.now();
+
+    function startRace() {
+      initAudio();
+      buildCircuit();
+      spawnAICars();
+
+      player.x = 0;
+      player.z = 0;
+      player.totalZ = 0;
+      player.speed = 0;
+      player.nitro = 100;
+      player.boostTimer = 0;
+      player.steerAngle = 0;
+      player.lap = 1;
+      player.topSpeedKmh = 0;
+
+      raceTime = 0;
+      countdown = 3.2;
+      gameState = "countdown";
+      document.getElementById("menuOverlay").classList.add("hidden");
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${s < 10 ? "0" : ""}${s.toFixed(1)}`;
+    }
+
+    function update(dt) {
+      if (gameState === "countdown") {
+        countdown -= dt;
+        const banner = document.getElementById("bannerText");
+        if (countdown > 2) banner.textContent = "3";
+        else if (countdown > 1) banner.textContent = "2";
+        else if (countdown > 0) banner.textContent = "1";
+        else {
+          banner.textContent = "GO!";
+          gameState = "racing";
+          setTimeout(() => { banner.textContent = ""; }, 650);
+        }
+        updateEngineSound(0.08, false, true);
+        return;
+      }
+
+      if (gameState !== "racing") {
+        updateEngineSound(0, false, false);
+        return;
+      }
+
+      raceTime += dt;
+
+      const gas = keys["ArrowUp"] || keys["KeyW"];
+      const brake = keys["ArrowDown"] || keys["KeyS"];
+      const left = keys["ArrowLeft"] || keys["KeyA"];
+      const right = keys["ArrowRight"] || keys["KeyD"];
+      const wantNitro = (keys["ShiftLeft"] || keys["ShiftRight"]) && player.nitro > 1 && gas;
+
+      const curSeg = findSegment(player.z);
+      if (curSeg.boost) {
+        player.boostTimer = 0.65;
+        player.nitro = Math.min(100, player.nitro + 20 * dt * 10);
+      }
+      if (player.boostTimer > 0) player.boostTimer -= dt;
+
+      if (wantNitro) {
+        player.nitro = Math.max(0, player.nitro - 28 * dt);
+      } else {
+        player.nitro = Math.min(100, player.nitro + 5.5 * dt);
+      }
+
+      const isBoosting = wantNitro || player.boostTimer > 0;
+      const effectiveMaxSpeed = isBoosting ? player.maxSpeed * 1.26 : player.maxSpeed;
+      const accelRate = isBoosting ? 9800 : 6400;
+
+      // 가속 및 감속 물리
+      if (gas) {
+        player.speed += accelRate * dt;
+      } else if (brake) {
+        player.speed -= 12500 * dt;
+      } else {
+        player.speed -= 3400 * dt;
+      }
+
+      // 도로 이탈(오프로드) 감속
+      if (Math.abs(player.x) > 1.03 && player.speed > 5500) {
+        player.speed -= 8500 * dt;
+      }
+
+      player.speed = Math.max(0, Math.min(effectiveMaxSpeed, player.speed));
+
+      // 조향 및 코너 원심력
+      const speedRatio = player.speed / player.maxSpeed;
+      const steerInput = (right ? 1 : 0) - (left ? 1 : 0);
+      player.steerAngle += (steerInput - player.steerAngle) * Math.min(1, dt * 11);
+
+      player.x += player.steerAngle * 1.65 * Math.min(1, speedRatio * 1.4) * dt;
+      // 커브 원심력 (코너 바깥쪽으로 밀리는 힘)
+      player.x -= curSeg.curve * speedRatio * speedRatio * 0.48 * dt;
+      player.x = Math.max(-2.1, Math.min(2.1, player.x));
+
+      // 전진 및 랩 체크
+      const prevZ = player.z;
+      const deltaZ = player.speed * dt;
+      player.z = (player.z + deltaZ) % trackLength;
+      player.totalZ += deltaZ;
+
+      if (prevZ > trackLength * 0.8 && player.z < trackLength * 0.2) {
+        player.lap += 1;
+        if (player.lap > TOTAL_LAPS) {
+          player.lap = TOTAL_LAPS;
+          finishRace();
+        }
+      }
+
+      // AI 차량 업데이트 및 충돌 판정
+      for (const ai of aiCars) {
+        const aiSeg = findSegment(ai.z);
+        // 코너에서는 AI 약간 감속
+        const targetSpeed = ai.speed * (Math.abs(aiSeg.curve) > 2.2 ? 0.86 : 1.0);
+        ai.z = (ai.z + targetSpeed * dt) % trackLength;
+        ai.totalZ += targetSpeed * dt;
+
+        // 플레이어와 AI 차량 근접 충돌 체크
+        const dz = ((ai.z - player.z) + trackLength) % trackLength;
+        if (dz < 170 || dz > trackLength - 130) {
+          if (Math.abs(player.x - ai.offset) < 0.34) {
+            player.speed *= 0.68;
+            player.x += player.x < ai.offset ? -0.18 : 0.18;
+          }
+        }
+      }
+
+      // HUD 및 사운드 갱신
+      const kmh = Math.round(player.speed * 0.022);
+      if (kmh > player.topSpeedKmh) player.topSpeedKmh = kmh;
+
+      const rank = 1 + aiCars.filter(ai => ai.totalZ > player.totalZ).length;
+      document.getElementById("rankHud").textContent = `${rank} / ${aiCars.length + 1}`;
+      document.getElementById("lapHud").textContent = `${player.lap} / ${TOTAL_LAPS}`;
+      document.getElementById("timeHud").textContent = formatTime(raceTime);
+      document.getElementById("topSpeedHud").textContent = `${player.topSpeedKmh} KM/H`;
+
+      document.getElementById("speedNum").textContent = kmh;
+      const gear = kmh === 0 ? "N" : Math.min(6, Math.floor(kmh / 55) + 1);
+      document.getElementById("gearBadge").textContent = gear;
+
+      const rpmPct = kmh === 0 ? 12 : Math.min(100, 22 + ((kmh % 55) / 55) * 72 + (isBoosting ? 12 : 0));
+      document.getElementById("rpmFill").style.width = `${rpmPct}%`;
+      document.getElementById("rpmText").textContent = Math.round(1000 + rpmPct * 80).toLocaleString();
+
+      document.getElementById("nitroFill").style.width = `${player.nitro}%`;
+      document.getElementById("nitroText").textContent = `${Math.round(player.nitro)}%`;
+
+      updateEngineSound(Math.min(1, player.speed / player.maxSpeed), isBoosting, true);
+    }
+
+    function finishRace() {
+      gameState = "finished";
+      const rank = 1 + aiCars.filter(ai => ai.totalZ > player.totalZ).length;
+      document.getElementById("modalTitle").textContent =
+        rank === 1 ? "🏆 그랑프리 우승!" : `🏁 ${rank}위로 결승선 통과!`;
+      document.getElementById("modalDesc").textContent =
+        "화려한 주행이었습니다! 다른 보닛 컬러나 더 빠른 기록에도 도전해 보세요.";
+      document.getElementById("resultBox").style.display = "flex";
+      document.getElementById("resRank").textContent = `${rank}위`;
+      document.getElementById("resTime").textContent = formatTime(raceTime);
+      document.getElementById("resTopSpeed").textContent = `${player.topSpeedKmh} KM/H`;
+      document.getElementById("startBtn").textContent = "다시 레이스하기";
+      document.getElementById("menuOverlay").classList.remove("hidden");
+    }
+
+    // 3D -> 2D 원근 투영 함수
+    function project(p, cameraX, cameraY, cameraZ) {
+      p.camera.x = (p.world.x || 0) - cameraX;
+      p.camera.y = (p.world.y || 0) - cameraY;
+      p.camera.z = (p.world.z || 0) - cameraZ;
+      const scale = CAMERA_DEPTH / Math.max(1, p.camera.z);
+      p.screen.scale = scale;
+      p.screen.x = Math.round((viewW / 2) + (scale * p.camera.x * viewW / 2));
+      p.screen.y = Math.round((viewH / 2) - (scale * p.camera.y * viewH / 2));
+      p.screen.w = Math.round(scale * ROAD_WIDTH * viewW / 2);
+    }
+
+    function drawPolygon(x1, y1, x2, y2, x3, y3, x4, y4, color) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.lineTo(x3, y3);
+      ctx.lineTo(x4, y4);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // 석양 & 야경 도시 배경 렌더링
+    function drawSkyAndHorizon(horizonY, steerShift) {
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+      skyGrad.addColorStop(0, "#050816");
+      skyGrad.addColorStop(0.42, "#172554");
+      skyGrad.addColorStop(0.76, "#7c2d12");
+      skyGrad.addColorStop(1, "#f97316");
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, viewW, horizonY + 4);
+
+      // 수평선 석양 태양 & 글로우
+      const sunX = viewW * 0.5 - steerShift * 0.25;
+      const sunY = horizonY - 22;
+      const sunGlow = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, 220);
+      sunGlow.addColorStop(0, "rgba(254, 240, 138, 0.95)");
+      sunGlow.addColorStop(0.25, "rgba(251, 146, 60, 0.55)");
+      sunGlow.addColorStop(1, "rgba(249, 115, 22, 0)");
+      ctx.fillStyle = sunGlow;
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, 220, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 원경 산맥 & 도시 스카이라인 실루엣
+      ctx.fillStyle = "#090f1d";
+      ctx.beginPath();
+      ctx.moveTo(0, horizonY);
+      for (let x = 0; x <= viewW + 80; x += 60) {
+        const wx = x + steerShift * 0.5;
+        const h = 24 + Math.abs(Math.sin(wx * 0.004) * 38 + Math.cos(wx * 0.011) * 22);
+        ctx.lineTo(x, horizonY - h);
+      }
+      ctx.lineTo(viewW, horizonY);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // 도로 위 라이벌 AI 슈퍼카 렌더링
+    function drawAICar(car, screenX, screenY, scale) {
+      const w = Math.max(8, scale * 1150);
+      const h = w * 0.48;
+      const x = screenX - w / 2;
+      const y = screenY - h;
+
+      // 차량 그림자
+      ctx.fillStyle = "rgba(0,0,0,0.5)";
+      ctx.fillRect(x - w * 0.05, screenY - h * 0.14, w * 1.1, h * 0.18);
+
+      // 리어 타이어
+      ctx.fillStyle = "#090d16";
+      ctx.fillRect(x + w * 0.06, y + h * 0.65, w * 0.18, h * 0.35);
+      ctx.fillRect(x + w * 0.76, y + h * 0.65, w * 0.18, h * 0.35);
+
+      // 하단 디퓨저
+      ctx.fillStyle = "#111827";
+      ctx.beginPath();
+      ctx.roundRect(x + w * 0.04, y + h * 0.45, w * 0.92, h * 0.44, w * 0.06);
+      ctx.fill();
+
+      // 차체 바디
+      ctx.fillStyle = car.color;
+      ctx.beginPath();
+      ctx.roundRect(x + w * 0.08, y + h * 0.25, w * 0.84, h * 0.45, w * 0.08);
+      ctx.fill();
+
+      // 캐빈 유리
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath();
+      ctx.moveTo(x + w * 0.22, y + h * 0.28);
+      ctx.lineTo(x + w * 0.32, y + h * 0.04);
+      ctx.lineTo(x + w * 0.68, y + h * 0.04);
+      ctx.lineTo(x + w * 0.78, y + h * 0.28);
+      ctx.closePath();
+      ctx.fill();
+
+      // 리어 스포일러 윙
+      ctx.fillStyle = "#090d16";
+      ctx.fillRect(x + w * 0.06, y + h * 0.14, w * 0.88, h * 0.07);
+      ctx.fillRect(x + w * 0.25, y + h * 0.18, w * 0.05, h * 0.12);
+      ctx.fillRect(x + w * 0.70, y + h * 0.18, w * 0.05, h * 0.12);
+
+      // LED 테일램프 (네온 붉은 빛)
+      ctx.fillStyle = "#ff2a55";
+      ctx.shadowColor = "#ff2a55";
+      ctx.shadowBlur = Math.min(18, w * 0.12);
+      ctx.fillRect(x + w * 0.12, y + h * 0.46, w * 0.24, h * 0.1);
+      ctx.fillRect(x + w * 0.64, y + h * 0.46, w * 0.24, h * 0.1);
+      ctx.shadowBlur = 0;
+    }
+
+    // 도로변 가로등·빌딩·아치 렌더링
+    function drawProp(prop, screenX, screenY, scale) {
+      if (prop.type === "lamp") {
+        const h = scale * 4600;
+        const w = Math.max(2, scale * 90);
+        if (h < 4) return;
+        ctx.fillStyle = "#475569";
+        ctx.fillRect(screenX - w / 2, screenY - h, w, h);
+
+        // 가로등 불빛 글로우
+        const arm = prop.side < 0 ? w * 4 : -w * 4;
+        ctx.fillStyle = "#38bdf8";
+        ctx.beginPath();
+        ctx.arc(screenX + arm, screenY - h, Math.max(2, w * 1.4), 0, Math.PI * 2);
+        ctx.fill();
+      } else if (prop.type === "tower") {
+        const h = scale * 11500;
+        const w = scale * 2600;
+        if (h < 8) return;
+        const bx = screenX - w / 2;
+        const by = screenY - h;
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(bx, by, w, h);
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.28)";
+        ctx.lineWidth = Math.max(1, scale * 45);
+        ctx.strokeRect(bx, by, w, h);
+      } else if (prop.type === "arch") {
+        const roadW = scale * ROAD_WIDTH * viewW / 2;
+        const h = scale * 4800;
+        if (h < 10) return;
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = Math.max(3, scale * 220);
+        ctx.strokeRect(screenX - roadW, screenY - h, roadW * 2, h);
+      }
+    }
+
+    // 1인칭 차체 위(보닛 후드 뷰) 고화질 렌더링
+    function drawFirstPersonHood(now) {
+      const theme = HOOD_THEMES[selectedHoodIdx];
+      const speedRatio = player.speed / player.maxSpeed;
+      const isBoosting = (keys["ShiftLeft"] || keys["ShiftRight"]) && player.nitro > 1 && player.speed > 1000 || player.boostTimer > 0;
+
+      // 고속 주행 시 차체 미세 진동 + 조향 시 롤링 기울기
+      const vibX = Math.sin(now * 0.045) * speedRatio * 2.2;
+      const vibY = Math.cos(now * 0.06) * speedRatio * 2.5;
+      const rollAngle = -player.steerAngle * 0.032 * Math.min(1, speedRatio * 1.2);
+
+      // 1) 니트로/고속 스피드 라인 효과
+      if (speedRatio > 0.68 || isBoosting) {
+        ctx.save();
+        ctx.strokeStyle = isBoosting ? "rgba(56, 189, 248, 0.35)" : "rgba(255, 255, 255, 0.16)";
+        ctx.lineWidth = isBoosting ? 2.5 : 1.5;
+        for (let i = 0; i < 18; i++) {
+          const angle = (i / 18) * Math.PI * 2 + (now * 0.002);
+          const r1 = Math.min(viewW, viewH) * (0.42 + ((now * 0.003 + i * 0.17) % 0.25));
+          const r2 = r1 + 75 + speedRatio * 90;
+          ctx.beginPath();
+          ctx.moveTo(viewW / 2 + Math.cos(angle) * r1, viewH * 0.48 + Math.sin(angle) * r1);
+          ctx.lineTo(viewW / 2 + Math.cos(angle) * r2, viewH * 0.48 + Math.sin(angle) * r2);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      ctx.save();
+      ctx.translate(viewW / 2 + vibX, viewH + vibY);
+      ctx.rotate(rollAngle);
+
+      const hoodBottomW = Math.min(viewW * 0.78, 860);
+      const hoodTopW = hoodBottomW * 0.54;
+      const hoodH = Math.min(viewH * 0.24, 195);
+      const steerShiftX = player.steerAngle * 22;
+
+      // 2) 좌우 사이드 미러 (차체 위 1인칭 몰입감 포인트)
+      [-1, 1].forEach(side => {
+        const mx = side * (hoodBottomW * 0.49) + steerShiftX * 0.4;
+        const my = -hoodH * 0.48;
+        ctx.save();
+        ctx.translate(mx, my);
+        // 미러 지지대
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(side < 0 ? 12 : -28, 6, 18, 10);
+        // 미러 하우징
+        ctx.fillStyle = theme.dark;
+        ctx.beginPath();
+        ctx.roundRect(-24, -14, 48, 24, 9);
+        ctx.fill();
+        // 반사 거울면
+        ctx.fillStyle = "#1e293b";
+        ctx.beginPath();
+        ctx.roundRect(-19, -10, 38, 16, 6);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      // 3) 슈퍼카 보닛(후드) 본체 메탈릭 그라데이션
+      const hoodGrad = ctx.createLinearGradient(0, -hoodH, 0, 10);
+      hoodGrad.addColorStop(0, theme.highlight);
+      hoodGrad.addColorStop(0.18, theme.main);
+      hoodGrad.addColorStop(1, theme.dark);
+
+      ctx.fillStyle = hoodGrad;
+      ctx.beginPath();
+      ctx.moveTo(-hoodBottomW / 2, 20);
+      ctx.lineTo(-hoodTopW / 2 + steerShiftX, -hoodH);
+      ctx.quadraticCurveTo(steerShiftX, -hoodH - 14, hoodTopW / 2 + steerShiftX, -hoodH);
+      ctx.lineTo(hoodBottomW / 2, 20);
+      ctx.closePath();
+      ctx.fill();
+
+      // 보닛 외곽 엣지 하이라이트
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // 4) 중앙 레이싱 스트라이프 & 카본 에어 인테이크 덕트
+      ctx.fillStyle = theme.stripe;
+      ctx.beginPath();
+      ctx.moveTo(-hoodBottomW * 0.06, 20);
+      ctx.lineTo(-hoodTopW * 0.05 + steerShiftX, -hoodH - 4);
+      ctx.lineTo(hoodTopW * 0.05 + steerShiftX, -hoodH - 4);
+      ctx.lineTo(hoodBottomW * 0.06, 20);
+      ctx.closePath();
+      ctx.fill();
+
+      // 카본 본넷 벤트(공기흡입구)
+      ctx.fillStyle = "#090d16";
+      ctx.beginPath();
+      ctx.moveTo(-hoodTopW * 0.24 + steerShiftX * 0.7, -hoodH * 0.42);
+      ctx.lineTo(-hoodTopW * 0.18 + steerShiftX * 0.85, -hoodH * 0.72);
+      ctx.lineTo(hoodTopW * 0.18 + steerShiftX * 0.85, -hoodH * 0.72);
+      ctx.lineTo(hoodTopW * 0.24 + steerShiftX * 0.7, -hoodH * 0.42);
+      ctx.closePath();
+      ctx.fill();
+
+      // 5) 양쪽 펜더 볼륨 라인
+      ctx.strokeStyle = "rgba(0, 0, 0, 0.4)";
+      ctx.lineWidth = 3;
+      [-1, 1].forEach(side => {
+        ctx.beginPath();
+        ctx.moveTo(side * hoodBottomW * 0.31, 15);
+        ctx.lineTo(side * hoodTopW * 0.32 + steerShiftX, -hoodH + 4);
+        ctx.stroke();
+      });
+
+      // 6) 전방 헤드라이트 빔 투사
+      if (speedRatio > 0.02) {
+        const beamGrad = ctx.createLinearGradient(0, -hoodH, 0, -hoodH - 220);
+        beamGrad.addColorStop(0, "rgba(224, 242, 254, 0.22)");
+        beamGrad.addColorStop(1, "rgba(224, 242, 254, 0)");
+        ctx.fillStyle = beamGrad;
+        ctx.beginPath();
+        ctx.moveTo(-hoodTopW * 0.45 + steerShiftX, -hoodH);
+        ctx.lineTo(-hoodTopW * 1.3 + steerShiftX * 1.4, -hoodH - 220);
+        ctx.lineTo(hoodTopW * 1.3 + steerShiftX * 1.4, -hoodH - 220);
+        ctx.lineTo(hoodTopW * 0.45 + steerShiftX, -hoodH);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // 7) 윈드실드 하단 와이퍼 및 대시보드 림
+      ctx.fillStyle = "#060913";
+      ctx.fillRect(-viewW, -6, viewW * 2, 30);
+
+      ctx.restore();
+    }
+
+    function render(now) {
+      if (segments.length === 0) {
+        buildCircuit();
+      }
+
+      const baseSegment = findSegment(player.z);
+      const basePercent = (player.z % SEGMENT_LENGTH) / SEGMENT_LENGTH;
+      const playerY = baseSegment.p1.world.y + (baseSegment.p2.world.y - baseSegment.p1.world.y) * basePercent;
+
+      let maxy = viewH;
+      let x = 0;
+      let dx = -(baseSegment.curve * basePercent);
+
+      const horizonY = Math.round(viewH * 0.46);
+      drawSkyAndHorizon(horizonY, player.x * 160);
+
+      // 하단 기본 지면 채우기
+      ctx.fillStyle = "#0b1726";
+      ctx.fillRect(0, horizonY, viewW, viewH - horizonY);
+
+      const visibleObjects = [];
+
+      // 1) 전방 도로 세그먼트 투영 및 렌더링
+      for (let n = 0; n < DRAW_DISTANCE; n++) {
+        const seg = segments[(baseSegment.index + n) % segments.length];
+        const looped = seg.index < baseSegment.index;
+        const camZ = player.z - (looped ? trackLength : 0);
+
+        project(seg.p1, player.x * ROAD_WIDTH - x, playerY + CAMERA_HEIGHT, camZ);
+        project(seg.p2, player.x * ROAD_WIDTH - x - dx, playerY + CAMERA_HEIGHT, camZ);
+
+        x += dx;
+        dx += seg.curve;
+
+        if (seg.p1.camera.z <= CAMERA_DEPTH || seg.p2.screen.y >= seg.p1.screen.y || seg.p2.screen.y >= maxy) {
+          continue;
+        }
+
+        const x1 = seg.p1.screen.x, y1 = seg.p1.screen.y, w1 = seg.p1.screen.w;
+        const x2 = seg.p2.screen.x, y2 = seg.p2.screen.y, w2 = seg.p2.screen.w;
+
+        // 잔디/노면 바깥 배경
+        ctx.fillStyle = seg.color.grass;
+        ctx.fillRect(0, y2, viewW, y1 - y2);
+
+        // 연석(Rumble Strips)
+        const r1 = w1 * 1.13, r2 = w2 * 1.13;
+        drawPolygon(x1 - r1, y1, x1 + r1, y1, x2 + r2, y2, x2 - r2, y2, seg.color.rumble);
+
+        // 아스팔트 도로 본체
+        const roadColor = seg.isStart ? "#f8fafc" : (seg.boost ? "#facc15" : seg.color.road);
+        drawPolygon(x1 - w1, y1, x1 + w1, y1, x2 + w2, y2, x2 - w2, y2, roadColor);
+
+        // 차선 점선 (3차선 구성)
+        if (!seg.isStart && seg.color.lane !== "transparent") {
+          const l1 = w1 * 0.025, l2 = w2 * 0.025;
+          [-0.34, 0.34].forEach(lanePos => {
+            const lx1 = x1 + w1 * lanePos;
+            const lx2 = x2 + w2 * lanePos;
+            drawPolygon(lx1 - l1, y1, lx1 + l1, y1, lx2 + l2, y2, lx2 - l2, y2, seg.color.lane);
+          });
+        }
+
+        // 터널 천장 아치 구조물
+        if (seg.tunnel && seg.index % 3 === 0) {
+          const th1 = w1 * 1.05, th2 = w2 * 1.05;
+          ctx.strokeStyle = seg.index % 6 === 0 ? "#38bdf8" : "#1e293b";
+          ctx.lineWidth = Math.max(2, seg.p1.screen.scale * 160);
+          ctx.beginPath();
+          ctx.moveTo(x1 - r1, y1);
+          ctx.lineTo(x1 - r1, y1 - th1);
+          ctx.lineTo(x1 + r1, y1 - th1);
+          ctx.lineTo(x1 + r1, y1);
+          ctx.stroke();
+        }
+
+        // 세그먼트 위 프롭 수집 (뒤에서 앞으로 그리기 위해 저장)
+        for (const prop of seg.props) {
+          const px = x1 + prop.offset * w1;
+          visibleObjects.push({
+            kind: "prop",
+            prop,
+            x: px,
+            y: y1,
+            scale: seg.p1.screen.scale
+          });
+        }
+
+        // 세그먼트 위 AI 차량 수집
+        for (const ai of aiCars) {
+          const aiSegIdx = Math.floor(ai.z / SEGMENT_LENGTH);
+          if (aiSegIdx === seg.index) {
+            const aiPct = (ai.z % SEGMENT_LENGTH) / SEGMENT_LENGTH;
+            const sx = x1 + (x2 - x1) * aiPct + ai.offset * (w1 + (w2 - w1) * aiPct);
+            const sy = y1 + (y2 - y1) * aiPct;
+            const sc = seg.p1.screen.scale + (seg.p2.screen.scale - seg.p1.screen.scale) * aiPct;
+            visibleObjects.push({
+              kind: "car",
+              car: ai,
+              x: sx,
+              y: sy,
+              scale: sc
+            });
+          }
+        }
+
+        maxy = y2;
+      }
+
+      // 2) 원근 깊이순(먼 것부터 가까운 순)으로 차량과 프롭 그리기
+      visibleObjects.sort((a, b) => a.scale - b.scale);
+      for (const obj of visibleObjects) {
+        if (obj.kind === "prop") {
+          drawProp(obj.prop, obj.x, obj.y, obj.scale);
+        } else {
+          drawAICar(obj.car, obj.x, obj.y, obj.scale);
+        }
+      }
+
+      // 3) 1인칭 차체 보닛(후드뷰) 오버레이 렌더링
+      drawFirstPersonHood(now);
+    }
+
+    function loop(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      update(dt);
+      render(now);
+      requestAnimationFrame(loop);
+    }
+
+    document.getElementById("startBtn").onclick = startRace;
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

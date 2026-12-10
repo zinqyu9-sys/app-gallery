@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30706-4">(function(){try{var P="app:30706-4:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="utf-8">
+<title>반응게임</title>
+<meta name="claude:search" content="반응게임은 화면 곳곳에 뜨는 터치·키보드 과제를 제한 시간 안에 처리하며 최대한 오래 버티는 반응속도 서바이벌 게임입니다. 꾹 누르기, 밀기, 슬라이더, 키 입력 같은 과제가 점점 빨리 늘어납니다. 모바일과 PC 모드를 고를 수 있고 밝은 색 버튼 카드 모양으로 표시됩니다. 웨어하우스 스타일 아케이드, 반응 게임, 서바이벌 게임과 비슷합니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+:root{--bg:#171b26;--ink:#f4efe6;--dim:#8d93a6;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:'Jua','Apple SD Gothic Neo','Malgun Gothic',sans-serif;overflow:hidden;overscroll-behavior:none}
+body{display:flex;flex-direction:column}
+#hud{height:52px;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font-size:1.3rem;flex:none}
+#hud span{color:var(--dim);font-size:.9rem;margin-right:6px}
+#arena{flex:1;display:grid;padding:4px;min-height:0;touch-action:none}
+.card{position:relative;background:var(--c);color:#1c1712;border-radius:20px;border-bottom:6px solid rgba(0,0,0,.28);overflow:hidden;display:flex;flex-direction:column;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;margin:6px;animation:in .18s ease-out}
+.bar{height:8px;background:rgba(0,0,0,.18);flex:none}
+.bar i{display:block;height:100%;background:#1c1712;transform-origin:left}
+.body{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;text-align:center;overflow:hidden}
+.body>*{position:relative;z-index:1}
+.body>.fill{position:absolute;inset:0;background:rgba(255,255,255,.55);transform:scaleY(0);transform-origin:bottom;z-index:0}
+.big{font-size:clamp(2rem,8vw,3.4rem);line-height:1}
+.sub{font-size:clamp(.8rem,2.6vw,1rem);opacity:.8}
+kbd{font:inherit;background:#1c1712;color:var(--c);padding:.15em .55em;border-radius:10px;font-size:clamp(1.2rem,4.5vw,2rem)}
+.word{font-size:clamp(1.4rem,5vw,2.2rem);letter-spacing:.05em}
+.word u{text-decoration:none;opacity:.35}
+.track{position:relative;width:86%;height:34px;background:rgba(0,0,0,.2);border-radius:20px;margin-top:8px}
+.zone{position:absolute;top:0;bottom:0;width:16%;background:rgba(255,255,255,.7);border-radius:20px}
+.knob{position:absolute;left:0;top:50%;width:32px;height:32px;margin:-16px 0 0 -16px;background:#1c1712;border-radius:50%;touch-action:none}
+.row{display:flex;gap:8px}
+.pad{position:relative;width:90%;flex:1;min-height:50px}
+.hole{position:absolute;width:36px;height:36px;margin:-18px;border-radius:50%;background:rgba(0,0,0,.35)}
+.ball{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;background:#fff;touch-action:none}
+.row button{font:inherit;font-size:1.6rem;width:46px;height:46px;border-radius:12px;border:0;background:#1c1712;color:#fff;touch-action:none;cursor:pointer}
+.row button.ok{background:#fff;color:#1c1712}
+.low{animation:pulse .4s infinite alternate}
+.pop{animation:pop .22s forwards;pointer-events:none}
+.bad{animation:shake .25s 3;outline:4px solid #fff}
+@keyframes in{from{transform:scale(.7);opacity:0}}
+@keyframes pulse{to{filter:brightness(1.3)}}
+@keyframes pop{to{transform:scale(.6);opacity:0}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.scr{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;z-index:5}
+.scr.hide{display:none}
+h1{margin:0;font-size:clamp(3rem,15vw,6rem);font-weight:400;line-height:1}
+p{margin:0;color:var(--dim);max-width:30em;line-height:1.5}
+.mode{font:inherit;width:min(340px,100%);padding:18px;border-radius:22px;border:0;border-bottom:6px solid rgba(0,0,0,.3);font-size:1.5rem;color:#1c1712;cursor:pointer}
+.mode small{display:block;font-size:.85rem;opacity:.75;margin-top:4px}
+.mode:active{transform:translateY(3px);border-bottom-width:3px}
+#bm{background:#ffc233}#bp{background:#6aa8ff}
+.mode.rec{outline:3px solid var(--ink);outline-offset:3px}
+#res{font-size:1.2rem;line-height:1.8}
+#res b{font-weight:400;font-size:2.6rem;display:block}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="hud"><div><span>버틴 시간</span><b id="tm" style="font-weight:400">0.0</b></div><div><span>처리</span><b id="dn" style="font-weight:400">0</b></div></div>
+<div id="arena"></div>
+
+<div id="menu" class="scr">
+<h1>반응게임</h1>
+<p>화면에 과제 카드가 계속 뜹니다. 막대가 다 줄어들기 전에 처리하세요. 하나라도 놓치면 끝입니다.</p>
+<button class="mode" id="bm">모바일<small>터치 과제 10종</small></button>
+<button class="mode" id="bp">PC<small>키보드·마우스 포함 16종</small></button>
+<p id="bestl"></p>
+</div>
+
+<div id="over" class="scr hide">
+<h1>실패</h1>
+<div id="res"></div>
+<button class="mode" id="again" style="background:#ff7a59">다시 도전</button>
+<button class="mode" id="tomenu" style="background:#3a4157;color:#f4efe6">모드 바꾸기</button>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
+const arena=$('#arena');
+let mode='m',run=0,tasks=[],t0,last,sp,done,best=0,used=new Set(),cols,rows;
+
+function charge(T,f,d){let s=0;const tick=()=>{if(!s||T.dead)return;const p=(performance.now()-s)/d;f.style.transform='scaleY('+Math.min(p,1)+')';p>=1?T.fin():requestAnimationFrame(tick)};return{go(){s=performance.now();tick()},stop(){s=0;f.style.transform='scaleY(0)'}}}
+
+const TY={
+tap:{n:'연타',c:'#ff7a59',b(T,B){let n=3+rnd(3);B.innerHTML='<div class=big>'+n+'</div><div class=sub>번 탭</div>';const g=B.firstChild;T.el.onpointerdown=()=>{g.textContent=--n;if(n<=0)T.fin()}}},
+hold:{n:'꾹 누르기',c:'#ffc233',b(T,B){const d=600+rnd(500);B.innerHTML='<i class=fill></i><div class=big>꾹</div><div class=sub>'+(d/1000).toFixed(1)+'초 누르고 있기</div>';const h=charge(T,B.firstChild,d);T.el.onpointerdown=h.go;T.el.onpointerup=T.el.onpointerleave=T.el.onpointercancel=h.stop}},
+swipe:{n:'밀기',c:'#5ad1a6',b(T,B){const [a,dx,dy]=pick([['↑',0,-1],['↓',0,1],['←',-1,0],['→',1,0]]);B.innerHTML='<div class=big>'+a+'</div><div class=sub>그 방향으로 밀기</div>';let sx,sy,on=0;T.el.onpointerdown=e=>{sx=e.clientX;sy=e.clientY;on=1;try{T.el.setPointerCapture(e.pointerId)}catch(_){}};T.el.onpointermove=e=>{if(!on)return;const x=e.clientX-sx,y=e.clientY-sy;if(Math.hypot(x,y)>50){on=0;if(x*dx+y*dy>Math.abs(x*dy-y*dx)*1.2)T.fin()}}}},
+slider:{n:'슬라이더',c:'#6aa8ff',tm:1.1,b(T,B){const tg=.5+Math.random()*.4;B.innerHTML='<div class=sub>흰 구간까지 끌기</div><div class=track><i class=zone style="left:'+(tg-.08)*100+'%"></i><b class=knob></b></div>';const k=B.querySelector('.knob'),tr=B.querySelector('.track');let on=0;k.onpointerdown=e=>{e.stopPropagation();k.setPointerCapture(e.pointerId);on=1};k.onpointerup=k.onpointercancel=()=>on=0;k.onpointermove=e=>{if(!on)return;const r=tr.getBoundingClientRect(),p=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));k.style.left=p*100+'%';if(Math.abs(p-tg)<.08)T.fin()}}},
+seq:{n:'순서 탭',c:'#c58bff',tm:1.2,b(T,B){const o=[1,2,3].sort(()=>Math.random()-.5);let n=1;B.innerHTML='<div class=sub>1→2→3 순서로</div><div class=row>'+o.map(i=>'<button data-i='+i+'>'+i+'</button>').join('')+'</div>';const bs=B.querySelectorAll('button');bs.forEach(b=>b.onpointerdown=e=>{e.stopPropagation();if(+b.dataset.i==n){b.classList.add('ok');if(++n>3)T.fin()}else{n=1;bs.forEach(x=>x.classList.remove('ok'))}})}},
+two:{n:'두 손가락',c:'#ff6fa5',b(T,B){B.innerHTML='<div class=big>✌</div><div class=sub>두 손가락 동시에 터치</div>';const s=new Set();T.el.onpointerdown=e=>{s.add(e.pointerId);if(s.size>=2)T.fin()};T.el.onpointerup=T.el.onpointercancel=e=>s.delete(e.pointerId)}},
+dtap:{n:'더블탭',c:'#8be08b',b(T,B){B.innerHTML='<div class=big>••</div><div class=sub>빠르게 두 번 탭</div>';let l=0;T.el.onpointerdown=()=>{const n=performance.now();if(n-l<350)T.fin();l=n}}},
+color:{n:'색 맞추기',c:'#f2f2f2',b(T,B){const a0=[['빨강','#e5484d'],['파랑','#3e63dd'],['초록','#30a46c'],['노랑','#f5c518']].sort(()=>Math.random()-.5).slice(0,3),a=pick(a0);B.innerHTML='<div class=sub>'+a[0]+' 누르기</div><div class=row>'+a0.map(c=>'<button style="background:'+c[1]+'" data-c='+c[0]+'></button>').join('')+'</div>';B.querySelectorAll('button').forEach(b=>b.onpointerdown=e=>{e.stopPropagation();if(b.dataset.c==a[0])T.fin();else T.born-=1500})}},
+timing:{n:'타이밍',c:'#ffd0a0',b(T,B){const z=.2+Math.random()*.5;B.innerHTML='<div class=sub>막대가 흰 구간에 올 때 탭</div><div class=track><i class=zone style="left:'+z*100+'%"></i><b class=knob></b></div>';const k=B.querySelector('.knob'),v=.7+Math.random()*.5,t=performance.now();let p=0;const mv=()=>{if(T.dead)return;p=Math.abs(((performance.now()-t)/1000*v)%2-1);k.style.left=p*100+'%';requestAnimationFrame(mv)};mv();T.el.onpointerdown=()=>{if(p>=z&&p<=z+.16)T.fin();else T.born-=1200}}},
+drag:{n:'구멍에 넣기',c:'#d9a6ff',tm:1.1,b(T,B){const hx=.45+Math.random()*.45,hy=.2+Math.random()*.6,by=.2+Math.random()*.6;B.innerHTML='<div class=sub>공을 구멍으로 끌기</div><div class=pad><i class=hole style="left:'+hx*100+'%;top:'+hy*100+'%"></i><b class=ball style="left:10%;top:'+by*100+'%"></b></div>';const pd=B.querySelector('.pad'),bl=B.querySelector('.ball');let on=0;bl.onpointerdown=e=>{e.stopPropagation();bl.setPointerCapture(e.pointerId);on=1};bl.onpointerup=bl.onpointercancel=()=>on=0;bl.onpointermove=e=>{if(!on)return;const r=pd.getBoundingClientRect(),x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));bl.style.left=x*100+'%';bl.style.top=y*100+'%';if(Math.hypot((x-hx)*r.width,(y-hy)*r.height)<20)T.fin()}}},
+arrows:{n:'방향키',c:'#9be0c0',tm:1.5,b(T,B){const A=[['↑','ArrowUp'],['↓','ArrowDown'],['←','ArrowLeft'],['→','ArrowRight']],q=[pick(A),pick(A),pick(A)];let i=0;const r=()=>B.innerHTML='<div class=word>'+q.map((a,j)=>j<i?'<u>'+a[0]+'</u>':a[0]).join(' ')+'</div><div class=sub>방향키 순서대로</div>';r();T.key=e=>{if(!e.key.startsWith('Arrow'))return;if(e.key==q[i][1]){if(++i>=3)T.fin();else r()}else{i=0;r()}return 1}}},
+key:{n:'키 입력',c:'#ff9f5a',b(T,B){const k=pick('QWERASDFZXCV'.split(''));B.innerHTML='<kbd>'+k+'</kbd><div class=sub>키 누르기</div>';T.key=e=>{if(!e.shiftKey&&e.key.length==1&&e.key.toUpperCase()==k){T.fin();return 1}}}},
+combo:{n:'Shift 조합',c:'#7be0e0',tm:1.2,b(T,B){const k=pick('QWERASDF'.split(''));B.innerHTML='<kbd>Shift+'+k+'</kbd><div class=sub>동시에 누르기</div>';T.key=e=>{if(e.shiftKey&&e.key.toUpperCase()==k){T.fin();return 1}}}},
+word:{n:'단어 입력',c:'#e8e36a',tm:1.7,b(T,B){const w=pick(['go','fire','jump','boom','zap','dash','pixel','rocket','quick','storm']);let i=0;const r=()=>B.innerHTML='<div class=word><u>'+w.slice(0,i)+'</u>'+w.slice(i)+'</div><div class=sub>영문 소문자로 입력</div>';r();T.key=e=>{if(e.key==w[i]){i++;if(i>=w.length)T.fin();else r();return 1}}}},
+mash:{n:'스페이스 연타',c:'#ff8fb0',tm:1.4,b(T,B){let n=8+rnd(5);const r=()=>B.innerHTML='<kbd>SPACE</kbd><div class=big>'+n+'</div>';r();T.key=e=>{if(e.code=='Space'){if(--n<=0)T.fin();else r();return 1}}}},
+rclick:{n:'우클릭',c:'#a6e36a',b(T,B){B.innerHTML='<div class=big>🖱</div><div class=sub>마우스 우클릭</div>';T.el.oncontextmenu=e=>{e.preventDefault();T.fin()}}},
+dbl:{n:'더블클릭',c:'#ffb36a',b(T,B){B.innerHTML='<div class=big>×2</div><div class=sub>더블클릭</div>';T.el.ondblclick=()=>T.fin()}},
+hover:{n:'올려두기',c:'#9ad0ff',tm:1.1,b(T,B){B.innerHTML='<i class=fill></i><div class=big>👆</div><div class=sub>커서를 1.2초 올려두기 (클릭 금지)</div>';const h=charge(T,B.firstChild,1200);T.el.onpointerenter=e=>{if(e.pointerType=='mouse')h.go()};T.el.onpointerleave=h.stop}}
+};
+const POOL={m:['tap','hold','swipe','dtap','color','timing','seq','slider','drag','two'],p:['tap','key','hold','swipe','dbl','color','word','timing','rclick','arrows','seq','combo','slider','drag','hover','mash']};
+
+function spawn(){
+  const free=[];for(let i=0;i<cols*rows;i++)if(!used.has(i))free.push(i);
+  if(!free.length)return;
+  const s=(performance.now()-t0)/1000,pool=POOL[mode],av=pool.slice(0,Math.min(pool.length,3+Math.floor(s/7)));let id=pick(av);if(id=='hold'&&Math.random()<.65)id=pick(av);const ty=TY[id],slot=pick(free);
+  used.add(slot);
+  const el=document.createElement('div');el.className='card';el.style.setProperty('--c',ty.c);
+  el.style.gridColumn=slot%cols+1;el.style.gridRow=Math.floor(slot/cols)+1;
+  el.innerHTML='<div class=bar><i></i></div><div class=body></div>';
+  const T={el,slot,name:ty.n,bar:el.querySelector('i'),born:performance.now(),dl:Math.max(2600,6200-s*60)*(ty.tm||1),dead:0};
+  T.fin=()=>{if(T.dead)return;T.dead=1;used.delete(slot);tasks.splice(tasks.indexOf(T),1);done++;el.classList.add('pop');setTimeout(()=>el.remove(),230);navigator.vibrate&&navigator.vibrate(12)};
+  ty.b(T,el.querySelector('.body'));arena.append(el);tasks.push(T);
+}
+
+function loop(){
+  if(!run)return;
+  const now=performance.now();let dt=now-last;last=now;
+  if(dt>400){t0+=dt;tasks.forEach(T=>T.born+=dt);dt=16}
+  const s=(now-t0)/1000;sp+=dt;
+  if(sp>=Math.max(380,2200-s*45)||!tasks.length){sp=0;const n=1+(s>20&&Math.random()<Math.min(.6,(s-20)/60))+(s>45&&Math.random()<.4);for(let i=0;i<n;i++)spawn()}
+  for(const T of tasks){
+    const r=1-(now-T.born)/T.dl;
+    T.bar.style.transform='scaleX('+Math.max(r,0)+')';
+    T.el.classList.toggle('low',r<.3);
+    if(r<=0){return fail(T,s)}
+  }
+  $('#tm').textContent=s.toFixed(1)+'초';$('#dn').textContent=done;
+  requestAnimationFrame(loop);
+}
+
+function fail(T,s){
+  run=0;T.el.classList.add('bad');navigator.vibrate&&navigator.vibrate(200);
+  const prev=best;if(s>best){best=s;try{localStorage.setItem('bf'+mode,s)}catch(e){}}
+  setTimeout(()=>{
+    $('#res').innerHTML='<b>'+s.toFixed(1)+'초</b>처리한 과제 '+done+'개<br>놓친 과제: '+T.name+'<br>'+(s>prev&&prev>0?'새 최고 기록!':'최고 기록 '+best.toFixed(1)+'초');
+    $('#over').classList.remove('hide');
+  },900);
+}
+
+function start(){
+  arena.innerHTML='';tasks=[];used.clear();done=0;
+  const W=arena.clientWidth,H=arena.clientHeight;
+  cols=mode=='m'?2:W>1100?4:3;rows=mode=='m'?Math.max(3,Math.floor(H/150)):Math.max(2,Math.floor(H/170));
+  arena.style.gridTemplateColumns='repeat('+cols+',1fr)';arena.style.gridTemplateRows='repeat('+rows+',1fr)';
+  best=0;try{best=+localStorage.getItem('bf'+mode)||0}catch(e){}
+  $('#menu').classList.add('hide');$('#over').classList.add('hide');
+  run=1;t0=last=performance.now();sp=0;spawn();requestAnimationFrame(loop);
+}
+
+addEventListener('keydown',e=>{
+  if(!run)return;
+  if(e.code=='Space'||e.key.startsWith('Arrow'))e.preventDefault();
+  if(e.repeat)return;
+  for(const T of tasks)if(T.key&&T.key(e))return;
+});
+arena.addEventListener('contextmenu',e=>e.preventDefault());
+$('#bm').onclick=()=>{mode='m';start()};
+$('#bp').onclick=()=>{mode='p';start()};
+$('#again').onclick=start;
+$('#tomenu').onclick=()=>{$('#over').classList.add('hide');$('#menu').classList.remove('hide')};
+if(matchMedia('(pointer:coarse)').matches)$('#bm').classList.add('rec');else $('#bp').classList.add('rec');
+</script>
+</body>
+</html>
