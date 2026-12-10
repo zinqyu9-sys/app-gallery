@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T02:14:17.069Z",
+  "updatedAt": "2026-12-10T02:16:06.594Z",
   "games": [
     {
       "id": "21214",
@@ -1085,6 +1085,21 @@
       "updatedAt": "2026-12-03T01:31:42.895Z"
     },
     {
+      "id": "30712-2",
+      "studentNo": "30712",
+      "name": "",
+      "title": "GTA6 3D 레이싱",
+      "description": "🏁 GTA6 3D 레이싱",
+      "category": "시간·일정",
+      "file": "30712-2.html",
+      "driveId": "1f-3l-RWuVzmrer6Vya34YMUOit7otG1X",
+      "sourceName": "30712 문찬웅 레이싱게임 - 30712 ID.html",
+      "hash": "f73829cf83199748",
+      "size": 82929,
+      "addedAt": "2026-12-10T02:16:06.594Z",
+      "updatedAt": "2026-12-10T02:16:06.594Z"
+    },
+    {
       "id": "30713",
       "studentNo": "30713",
       "name": "박건율",
@@ -1400,10 +1415,7 @@
       "hash": "7e788dd405d55105",
       "size": 12255,
       "addedAt": "2026-12-09T04:51:22.373Z",
-      "updatedAt": "2026-12-10T01:49:14.865Z",
-      "replaced": [
-        "12_wkwfx6XNXyPQZyNPR-oqFUmnGdU3Bd"
-      ]
+      "updatedAt": "2026-12-10T01:49:14.865Z"
     },
     {
       "id": "30727-3",
