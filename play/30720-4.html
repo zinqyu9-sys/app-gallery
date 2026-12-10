@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30720-4">(function(){try{var P="app:30720-4:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>골든 야바위: 컵 셔플 베팅 게임</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: rgba(15, 23, 42, 0.88);
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #f8fafc;
+      --sub: #94a3b8;
+      --gold: #facc15;
+      --cyan: #38bdf8;
+      --green: #22c55e;
+      --red: #f43f5e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+      user-select: none;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 20%, #1a243b 0%, #090e1a 58%, #050811 100%);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 40px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* 상단 헤더 & 소지금 */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px 20px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+    }
+
+    .title h1 {
+      font-size: 1.45rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, #facc15, #fb923c, #f43f5e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .title p {
+      font-size: 0.82rem;
+      color: var(--sub);
+      margin-top: 2px;
+    }
+
+    .wallet-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .money-pill {
+      background: rgba(9, 13, 24, 0.85);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .streak-pill {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--cyan);
+    }
+
+    /* 게임 테이블 (Canvas) */
+    .stage-card {
+      position: relative;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    canvas#gameCanvas {
+      width: 100%;
+      height: 340px;
+      display: block;
+      border-radius: 16px;
+      background: radial-gradient(ellipse at 50% 62%, #134e4a 0%, #0f172a 72%, #070b14 100%);
+      border: 1px solid rgba(250, 204, 21, 0.18);
+      cursor: pointer;
+    }
+
+    .status-banner {
+      position: absolute;
+      top: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(7, 11, 20, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    /* 베팅 & 난이도 컨트롤 패널 */
+    .controls-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .row-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--sub);
+    }
+
+    .diff-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .diff-btn {
+      background: rgba(9, 13, 24, 0.78);
+      border: 2px solid #1e293b;
+      border-radius: 14px;
+      padding: 10px 8px;
+      color: var(--text);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .diff-btn.active {
+      border-color: var(--gold);
+      background: rgba(250, 204, 21, 0.12);
+    }
+
+    .diff-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .diff-btn strong {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 900;
+      margin-bottom: 2px;
+    }
+
+    .diff-btn span {
+      font-size: 0.75rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* 베팅 금액 조절 */
+    .bet-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(9, 13, 24, 0.78);
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    .bet-amount-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bet-amount-box span {
+      font-size: 0.84rem;
+      color: var(--sub);
+      font-weight: 700;
+    }
+
+    .bet-amount-box strong {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .chip-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .chip-btn:hover:not(:disabled) {
+      background: #334155;
+      border-color: var(--gold);
+    }
+
+    .chip-btn.allin {
+      background: rgba(244, 63, 94, 0.2);
+      border-color: rgba(244, 63, 94, 0.6);
+      color: #fda4af;
+    }
+
+    .chip-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* 메인 액션 버튼 */
+    .action-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-start {
+      flex: 1;
+      padding: 15px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      font-size: 1.08rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(234, 88, 12, 0.35);
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .btn-start:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-start:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-bailout {
+      padding: 15px 16px;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      border-radius: 14px;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+    }
+
+    .btn-bailout.show {
+      display: block;
+    }
+
+    /* 기록 로그 */
+    .history-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 18px;
+    }
+
+    .history-list {
+      margin-top: 8px;
+      max-height: 120px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.8rem;
+    }
+
+    .h-item {
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(9, 13, 24, 0.72);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .h-item.win { border-left: 3px solid var(--green); color: #bbf7d0; }
+    .h-item.lose { border-left: 3px solid var(--red); color: #fecdd3; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 상단 헤더 -->
+    <div class="header">
+      <div class="title">
+        <h1>🥤 골든 야바위: 컵 셔플 베팅</h1>
+        <p>황금 구슬이 들어간 컵을 끝까지 눈으로 쫓아 판돈을 불려보세요!</p>
+      </div>
+      <div class="wallet-box">
+        <div class="streak-pill" id="streakDisp">🔥 연승: 0연승</div>
+        <div class="money-pill">💰 <span id="moneyDisp">10,000</span> 원</div>
+      </div>
+    </div>
+
+    <!-- 무대 -->
+    <div class="stage-card">
+      <div class="status-banner" id="statusBanner">판돈과 난이도를 정하고 [게임 시작]을 누르세요!</div>
+      <canvas id="gameCanvas"></canvas>
+    </div>
+
+    <!-- 베팅 및 난이도 조작 -->
+    <div class="controls-card">
+      <div class="row-header">
+        <span>1. 난이도 & 배당률 선택 (어려울수록 컵 개수·속도·배당 증가)</span>
+        <span id="payoutPreview" style="color:var(--gold);">적중 시 예상 수령액: 2,000원</span>
+      </div>
+      <div class="diff-group">
+        <button class="diff-btn active" data-diff="easy">
+          <strong>초급 (컵 3개)</strong>
+          <span>배당 2.0배 · 보통 속도</span>
+        </button>
+        <button class="diff-btn" data-diff="normal">
+          <strong>중급 (컵 4개)</strong>
+          <span>배당 3.0배 · 빠른 섞기</span>
+        </button>
+        <button class="diff-btn" data-diff="hard">
+          <strong>타짜 (컵 5개)</strong>
+          <span>배당 5.0배 · 초고속 교차</span>
+        </button>
+      </div>
+
+      <div class="bet-bar">
+        <div class="bet-amount-box">
+          <span>현재 베팅액</span>
+          <strong id="betDisp">1,000 원</strong>
+        </div>
+        <div class="chip-btns">
+          <button class="chip-btn" data-add="-1000">-1,000</button>
+          <button class="chip-btn" data-add="1000">+1,000</button>
+          <button class="chip-btn" data-add="5000">+5,000</button>
+          <button class="chip-btn" data-mult="2">x2배</button>
+          <button class="chip-btn allin" id="allInBtn">🔥 올인 (ALL-IN)</button>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button class="btn-start" id="startBtn">🎲 판돈 걸고 야바위 시작 (1,000원)</button>
+        <button class="btn-bailout" id="bailoutBtn">🆘 파산 구제금 받기 (+5,000원)</button>
+      </div>
+    </div>
+
+    <!-- 베팅 결과 기록 -->
+    <div class="history-box">
+      <div class="row-header">
+        <span>📜 최근 베팅 전적</span>
+        <span id="maxMoneyDisp">최고 보유액: 10,000원</span>
+      </div>
+      <div class="history-list" id="historyList">
+        <div class="h-item win"><span>야바위 판에 입장했습니다. 초기 자본금 지급!</span><span>+10,000원</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    // 난이도 설정
+    const DIFFICULTIES = {
+      easy:   { cups: 3, mult: 2.0, swaps: 7,  swapTime: 0.42, label: "초급" },
+      normal: { cups: 4, mult: 3.0, swaps: 11, swapTime: 0.31, label: "중급" },
+      hard:   { cups: 5, mult: 5.0, swaps: 16, swapTime: 0.23, label: "타짜" }
+    };
+
+    // 게임 상태
+    let state = {
+      money: 10000,
+      maxMoney: 10000,
+      bet: 1000,
+      diff: "easy",
+      streak: 0,
+      phase: "idle", // idle | reveal_start | shuffling | choosing | reveal_end
+      cups: [],
+      ballCupIndex: 0,
+      pickedCupIndex: -1,
+      hoveredCupIndex: -1,
+      activeSwap: null,
+      swapsRemaining: 0,
+      lastSwapPair: [-1, -1],
+      particles: []
+    };
+
+    // 효과음 (Web Audio API)
+    let audioCtx = null;
+    function playSound(freq, endFreq, dur, type = "sine", vol = 0.15) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), audioCtx.currentTime + dur);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function setBanner(text, color = "#f8fafc") {
+      const el = document.getElementById("statusBanner");
+      el.textContent = text;
+      el.style.color = color;
+    }
+
+    function addHistory(msg, amountText, isWin) {
+      const list = document.getElementById("historyList");
+      const item = document.createElement("div");
+      item.className = `h-item ${isWin ? "win" : "lose"}`;
+      item.innerHTML = `<span>${msg}</span><strong>${amountText}</strong>`;
+      list.prepend(item);
+    }
+
+    function spawnConfetti(x, y, color, count = 28) {
+      for (let i = 0; i < count; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const spd = 70 + Math.random() * 220;
+        state.particles.push({
+          x, y,
+          vx: Math.cos(a) * spd,
+          vy: Math.sin(a) * spd - 90,
+          size: 3 + Math.random() * 4,
+          color,
+          life: 0.6 + Math.random() * 0.4,
+          maxLife: 1.0
+        });
+      }
+    }
+
+    function getSlotX(slotIdx, totalCups, width) {
+      const margin = Math.min(120, width * 0.14);
+      const usable = width - margin * 2;
+      if (totalCups === 1) return width * 0.5;
+      return margin + (usable / (totalCups - 1)) * slotIdx;
+    }
+
+    function setupCups() {
+      const rect = canvas.getBoundingClientRect();
+      const count = DIFFICULTIES[state.diff].cups;
+      state.cups = [];
+      for (let i = 0; i < count; i++) {
+        const sx = getSlotX(i, count, rect.width);
+        state.cups.push({
+          id: i,
+          slot: i,
+          x: sx,
+          y: rect.height * 0.62,
+          lift: 0, // 들어올려진 높이
+          targetLift: 0
+        });
+      }
+    }
+
+    function updateUI() {
+      if (state.money > state.maxMoney) state.maxMoney = state.money;
+      if (state.bet > state.money && state.money > 0) state.bet = state.money;
+      if (state.money === 0) state.bet = 0;
+
+      const dSpec = DIFFICULTIES[state.diff];
+      const expectedWin = Math.round(state.bet * dSpec.mult);
+
+      document.getElementById("moneyDisp").textContent = state.money.toLocaleString();
+      document.getElementById("maxMoneyDisp").textContent = `최고 보유액: ${state.maxMoney.toLocaleString()}원`;
+      document.getElementById("streakDisp").textContent = `🔥 연승: ${state.streak}연승`;
+      document.getElementById("betDisp").textContent = `${state.bet.toLocaleString()} 원`;
+      document.getElementById("payoutPreview").textContent = `적중 시 예상 수령액: ${expectedWin.toLocaleString()}원`;
+
+      const isPlaying = state.phase !== "idle";
+      document.querySelectorAll(".diff-btn").forEach(btn => {
+        btn.disabled = isPlaying;
+        btn.classList.toggle("active", btn.dataset.diff === state.diff);
+      });
+      document.querySelectorAll(".chip-btn").forEach(btn => {
+        btn.disabled = isPlaying || state.money <= 0;
+      });
+
+      const startBtn = document.getElementById("startBtn");
+      startBtn.disabled = isPlaying || state.bet <= 0 || state.money < state.bet;
+      startBtn.textContent = isPlaying
+        ? "⏳ 게임 진행 중..."
+        : `🎲 판돈 걸고 야바위 시작 (${state.bet.toLocaleString()}원)`;
+
+      const bailoutBtn = document.getElementById("bailoutBtn");
+      bailoutBtn.classList.toggle("show", !isPlaying && state.money < 500);
+    }
+
+    function startRound() {
+      if (state.phase !== "idle") return;
+      if (state.bet <= 0 || state.money < state.bet) return;
+
+      // 판돈 차감
+      state.money -= state.bet;
+      setupCups();
+
+      const count = state.cups.length;
+      state.ballCupIndex = Math.floor(Math.random() * count);
+      state.pickedCupIndex = -1;
+      state.phase = "reveal_start";
+
+      // 구슬이 들어있는 컵을 먼저 들어올려 보여줌
+      state.cups[state.ballCupIndex].targetLift = 72;
+      setBanner(`👀 황금 구슬은 [${state.ballCupIndex + 1}번 컵] 안에 있습니다!`, "#facc15");
+      playSound(440, 660, 0.22, "triangle", 0.16);
+      updateUI();
+
+      // 1.15초 후 컵을 덮고 섞기 시작
+      setTimeout(() => {
+        if (state.phase !== "reveal_start") return;
+        state.cups[state.ballCupIndex].targetLift = 0;
+        playSound(240, 140, 0.14, "sine", 0.14);
+
+        setTimeout(() => {
+          state.phase = "shuffling";
+          state.swapsRemaining = DIFFICULTIES[state.diff].swaps;
+          state.lastSwapPair = [-1, -1];
+          setBanner("🌀 눈을 떼지 마세요! 컵을 섞는 중...", "#38bdf8");
+          scheduleNextSwap();
+        }, 320);
+      }, 1150);
+    }
+
+    function scheduleNextSwap() {
+      if (state.swapsRemaining <= 0) {
+        state.activeSwap = null;
+        state.phase = "choosing";
+        setBanner("👆 황금 구슬이 들어있는 컵을 클릭하세요!", "#4ade80");
+        return;
+      }
+
+      const count = state.cups.length;
+      let a = Math.floor(Math.random() * count);
+      let b = Math.floor(Math.random() * count);
+      while (b === a || (a === state.lastSwapPair[0] && b === state.lastSwapPair[1]) || (a === state.lastSwapPair[1] && b === state.lastSwapPair[0])) {
+        a = Math.floor(Math.random() * count);
+        b = Math.floor(Math.random() * count);
+      }
+      state.lastSwapPair = [a, b];
+
+      const cupA = state.cups[a];
+      const cupB = state.cups[b];
+      const rect = canvas.getBoundingClientRect();
+
+      state.activeSwap = {
+        cupA,
+        cupB,
+        startX_A: getSlotX(cupA.slot, count, rect.width),
+        startX_B: getSlotX(cupB.slot, count, rect.width),
+        arcDir: Math.random() < 0.5 ? 1 : -1, // 위/아래 원호 교차 방향
+        elapsed: 0,
+        duration: DIFFICULTIES[state.diff].swapTime
+      };
+
+      // 슬롯 번호 교환
+      const tempSlot = cupA.slot;
+      cupA.slot = cupB.slot;
+      cupB.slot = tempSlot;
+
+      state.swapsRemaining--;
+      playSound(190 + Math.random() * 90, 130, 0.08, "triangle", 0.1);
+    }
+
+    function handleCupPick(cupIndex) {
+      if (state.phase !== "choosing") return;
+      state.phase = "reveal_end";
+      state.pickedCupIndex = cupIndex;
+
+      const dSpec = DIFFICULTIES[state.diff];
+      const isWin = cupIndex === state.ballCupIndex;
+
+      // 선택한 컵과 정답 컵 모두 들어올리기
+      state.cups[cupIndex].targetLift = 76;
+      state.cups[state.ballCupIndex].targetLift = 76;
+
+      if (isWin) {
+        const payout = Math.round(state.bet * dSpec.mult);
+        const profit = payout - state.bet;
+        state.money += payout;
+        state.streak += 1;
+
+        const winCup = state.cups[cupIndex];
+        spawnConfetti(winCup.x, winCup.y - 10, "#facc15", 36);
+        playSound(523, 1046, 0.35, "triangle", 0.22);
+        setBanner(`🎉 적중! +${payout.toLocaleString()}원 획득! (순수익 +${profit.toLocaleString()}원)`, "#4ade80");
+        addHistory(`[${dSpec.label} 적중] 베팅 ${state.bet.toLocaleString()}원 (${dSpec.mult.toFixed(1)}배)`, `+${payout.toLocaleString()}원`, true);
+      } else {
+        state.streak = 0;
+        playSound(180, 55, 0.35, "sawtooth", 0.2);
+        setBanner(`💥 꽝! 구슬은 다른 컵에 있었습니다 (-${state.bet.toLocaleString()}원)`, "#fb7185");
+        addHistory(`[${dSpec.label} 실패] 판돈 손실`, `-${state.bet.toLocaleString()}원`, false);
+      }
+
+      updateUI();
+
+      // 1.7초 후 다음 판 준비 상태 복귀
+      setTimeout(() => {
+        state.cups.forEach(c => c.targetLift = 0);
+        setTimeout(() => {
+          state.phase = "idle";
+          state.pickedCupIndex = -1;
+          if (state.money <= 0) {
+            setBanner("💸 파산했습니다! 아래 [파산 구제금 받기]를 눌러 재기하세요.", "#fb7185");
+          } else {
+            setBanner("판돈을 조절하고 다음 판에 도전하세요!", "#f8fafc");
+          }
+          updateUI();
+        }, 320);
+      }, 1700);
+    }
+
+    // 마우스 위치 판정 (컵 클릭 & 호버)
+    function getCupAtPos(mx, my) {
+      for (let i = state.cups.length - 1; i >= 0; i--) {
+        const c = state.cups[i];
+        const topY = c.y - 84 - c.lift;
+        const botY = c.y + 8 - c.lift;
+        if (Math.abs(mx - c.x) <= 38 && my >= topY && my <= botY) {
+          return i;
+        }
+      }
+      return -1;
+    }
+
+    canvas.addEventListener("mousemove", (e) => {
+      if (state.phase !== "choosing") {
+        state.hoveredCupIndex = -1;
+        return;
+      }
+      const rect = canvas.getBoundingClientRect();
+      state.hoveredCupIndex = getCupAtPos(e.clientX - rect.left, e.clientY - rect.top);
+    });
+
+    canvas.addEventListener("click", (e) => {
+      if (state.phase !== "choosing") return;
+      const rect = canvas.getBoundingClientRect();
+      const hitIdx = getCupAtPos(e.clientX - rect.left, e.clientY - rect.top);
+      if (hitIdx !== -1) {
+        handleCupPick(hitIdx);
+      }
+    });
+
+    // 렌더링 루프
+    let lastTime = performance.now();
+    function loop(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      const rect = canvas.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+      const baseY = h * 0.64;
+
+      // 컵 위치/높이 보간 업데이트
+      for (const c of state.cups) {
+        c.lift += (c.targetLift - c.lift) * Math.min(1, dt * 14);
+        if (!state.activeSwap || (state.activeSwap.cupA !== c && state.activeSwap.cupB !== c)) {
+          c.x = getSlotX(c.slot, state.cups.length, w);
+          c.y = baseY;
+        }
+      }
+
+      // 컵 교차 스왑 애니메이션
+      if (state.phase === "shuffling" && state.activeSwap) {
+        const sw = state.activeSwap;
+        sw.elapsed += dt;
+        const t = Math.min(1, sw.elapsed / sw.duration);
+        // 부드러운 가감속 (easeInOutSine)
+        const ease = -(Math.cos(Math.PI * t) - 1) / 2;
+        const arcOffset = Math.sin(Math.PI * t) * 44 * sw.arcDir;
+
+        sw.cupA.x = sw.startX_A + (sw.startX_B - sw.startX_A) * ease;
+        sw.cupA.y = baseY + arcOffset;
+
+        sw.cupB.x = sw.startX_B + (sw.startX_A - sw.startX_B) * ease;
+        sw.cupB.y = baseY - arcOffset;
+
+        if (t >= 1) {
+          scheduleNextSwap();
+        }
+      }
+
+      // 그리기
+      ctx.clearRect(0, 0, w, h);
+
+      // 테이블 펠트 라인 장식
+      ctx.strokeStyle = "rgba(250, 204, 21, 0.16)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(w * 0.5, baseY + 12, w * 0.42, 34, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // 황금 구슬 그리기 (컵이 들어올려졌거나 공개 단계일 때 표시)
+      const ballCup = state.cups[state.ballCupIndex];
+      if (ballCup && (state.phase === "reveal_start" || state.phase === "reveal_end" || ballCup.lift > 8)) {
+        const bx = ballCup.x;
+        const by = baseY - 12;
+
+        ctx.save();
+        ctx.shadowColor = "#facc15";
+        ctx.shadowBlur = 18;
+        const ballGrad = ctx.createRadialGradient(bx - 4, by - 5, 2, bx, by, 14);
+        ballGrad.addColorStop(0, "#fef9c3");
+        ballGrad.addColorStop(0.45, "#facc15");
+        ballGrad.addColorStop(1, "#b45309");
+        ctx.fillStyle = ballGrad;
+        ctx.beginPath();
+        ctx.arc(bx, by, 13, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 깊이(Y좌표) 순으로 정렬해 자연스러운 원근감 렌더링
+      const sortedCups = [...state.cups].sort((a, b) => a.y - b.y);
+      for (const c of sortedCups) {
+        drawCup(c, now);
+      }
+
+      // 파티클 업데이트 & 렌더링
+      for (let i = state.particles.length - 1; i >= 0; i--) {
+        const p = state.particles[i];
+        p.vy += 360 * dt;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.life -= dt;
+        if (p.life <= 0) {
+          state.particles.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      requestAnimationFrame(loop);
+    }
+
+    function drawCup(cup, now) {
+      const x = cup.x;
+      const y = cup.y - cup.lift;
+      const isHovered = state.phase === "choosing" && state.hoveredCupIndex === cup.id;
+
+      ctx.save();
+
+      // 바닥 그림자
+      ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
+      ctx.beginPath();
+      ctx.ellipse(x, cup.y + 4, 34 - cup.lift * 0.12, 9, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (isHovered) {
+        ctx.shadowColor = "#38bdf8";
+        ctx.shadowBlur = 18;
+      }
+
+      // 컵 본체 (붉은/황금빛 럭셔리 야바위 컵)
+      const topW = 24;
+      const botW = 35;
+      const cupH = 78;
+
+      const grad = ctx.createLinearGradient(x - botW, y - cupH, x + botW, y);
+      grad.addColorStop(0, isHovered ? "#fb7185" : "#be123c");
+      grad.addColorStop(0.45, isHovered ? "#f43f5e" : "#e11d48");
+      grad.addColorStop(1, "#881337");
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(x - topW, y - cupH);
+      ctx.lineTo(x + topW, y - cupH);
+      ctx.lineTo(x + botW, y);
+      ctx.lineTo(x - botW, y);
+      ctx.closePath();
+      ctx.fill();
+
+      // 상단 뚜껑 타원 & 하단 황금 테두리
+      ctx.fillStyle = "#9f1239";
+      ctx.beginPath();
+      ctx.ellipse(x, y - cupH, topW, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = "#facc15";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(x - botW + 1, y - 3);
+      ctx.lineTo(x + botW - 1, y - 3);
+      ctx.stroke();
+
+      // 컵 번호 표식 (선택 단계 및 초기 공개 시 표시)
+      if (state.phase !== "shuffling") {
+        ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+        ctx.font = "900 15px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(`${cup.slot + 1}`, x, y - cupH * 0.42);
+      }
+
+      ctx.restore();
+    }
+
+    // 버튼 이벤트 바인딩
+    document.querySelectorAll(".diff-btn").forEach(btn => {
+      btn.onclick = () => {
+        if (state.phase !== "idle") return;
+        state.diff = btn.dataset.diff;
+        setupCups();
+        updateUI();
+      };
+    });
+
+    document.querySelectorAll(".chip-btn[data-add]").forEach(btn => {
+      btn.onclick = () => {
+        if (state.phase !== "idle" || state.money <= 0) return;
+        const delta = Number(btn.dataset.add);
+        state.bet = Math.max(100, Math.min(state.money, state.bet + delta));
+        updateUI();
+      };
+    });
+
+    document.querySelectorAll(".chip-btn[data-mult]").forEach(btn => {
+      btn.onclick = () => {
+        if (state.phase !== "idle" || state.money <= 0) return;
+        const m = Number(btn.dataset.mult);
+        state.bet = Math.max(100, Math.min(state.money, state.bet * m));
+        updateUI();
+      };
+    });
+
+    document.getElementById("allInBtn").onclick = () => {
+      if (state.phase !== "idle" || state.money <= 0) return;
+      state.bet = state.money;
+      updateUI();
+    };
+
+    document.getElementById("startBtn").onclick = startRound;
+
+    document.getElementById("bailoutBtn").onclick = () => {
+      if (state.phase !== "idle" || state.money >= 500) return;
+      state.money += 5000;
+      state.bet = 1000;
+      playSound(400, 720, 0.2, "sine", 0.16);
+      setBanner("🆘 파산 구제금 5,000원이 지급되었습니다! 다시 도전하세요.", "#38bdf8");
+      addHistory("[구제금] 파산 지원금 지급", "+5,000원", true);
+      updateUI();
+    };
+
+    setupCups();
+    updateUI();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

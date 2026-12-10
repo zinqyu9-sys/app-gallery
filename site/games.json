@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T02:25:35.582Z",
+  "updatedAt": "2026-12-10T02:27:36.545Z",
   "games": [
     {
       "id": "21214",
@@ -1296,6 +1296,21 @@
       "size": 42261,
       "addedAt": "2026-12-10T02:25:35.582Z",
       "updatedAt": "2026-12-10T02:25:35.582Z"
+    },
+    {
+      "id": "30720-4",
+      "studentNo": "30720",
+      "name": "",
+      "title": "골든 야바위: 컵 셔플 베팅 게임",
+      "description": "황금 구슬이 들어간 컵을 끝까지 눈으로 쫓아 판돈을 불려보세요!",
+      "category": "계산·도구",
+      "file": "30720-4.html",
+      "driveId": "18hdX5ZkBXf-xpUMUsZMhog1_1WeAwQ1S",
+      "sourceName": "30720여한진2 - 30720 ID.html",
+      "hash": "eadbbc83fa8cc82a",
+      "size": 28226,
+      "addedAt": "2026-12-10T02:27:36.545Z",
+      "updatedAt": "2026-12-10T02:27:36.545Z"
     },
     {
       "id": "30721",
