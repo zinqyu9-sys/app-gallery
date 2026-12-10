@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30720-2">(function(){try{var P="app:30720-2:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>아르카나 블레이드: 칼 강화 시뮬레이터</title>
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --panel-bg: rgba(15, 23, 42, 0.88);
+      --panel-border: rgba(148, 163, 184, 0.2);
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+      --accent: #38bdf8;
+      --gold: #facc15;
+      --success: #22c55e;
+      --danger: #f43f5e;
+      --warn: #f97316;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 25%, #162238 0%, #090e1a 55%, #050811 100%);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 40px;
+      overflow-x: hidden;
+    }
+
+    /* 상단 헤더 & 재화 바 */
+    .top-bar {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .title-area h1 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #e2e8f0, #38bdf8, #facc15);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .title-area p {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .resources {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .res-pill {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .res-pill .gold { color: var(--gold); }
+    .res-pill .cyan { color: var(--accent); }
+    .res-pill .pink { color: #f472b6; }
+
+    .btn-mini {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-mini:hover {
+      background: rgba(56, 189, 248, 0.28);
+      color: #ffffff;
+    }
+
+    /* 메인 그리드 레이아웃 */
+    .main-grid {
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 820px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--panel-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--panel-border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    /* 무대 / 검 렌더링 영역 */
+    .stage-box {
+      position: relative;
+      height: 330px;
+      border-radius: 16px;
+      background: radial-gradient(circle at 50% 52%, rgba(56, 189, 248, 0.12), rgba(7, 11, 20, 0.92) 72%);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    canvas#swordCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .tier-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: rgba(9, 13, 24, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .level-tag {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 900;
+      background: rgba(9, 13, 24, 0.85);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: var(--gold);
+    }
+
+    .result-toast {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      background: rgba(9, 13, 24, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+
+    .result-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    /* 검 정보 & 스탯 */
+    .sword-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+
+    .sword-name {
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+
+    .sword-atk {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fca5a5;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: rgba(9, 13, 24, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-sub);
+      margin-bottom: 3px;
+    }
+
+    .stat-box strong {
+      font-size: 1.02rem;
+      font-weight: 800;
+    }
+
+    /* 확률 막대 표시 */
+    .prob-bars {
+      background: rgba(9, 13, 24, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .prob-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .prob-line:last-child { margin-bottom: 0; }
+
+    .prob-track {
+      height: 8px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .prob-track:last-child { margin-bottom: 0; }
+
+    .fill-success { height: 100%; background: var(--success); transition: width 0.2s; }
+    .fill-keep { height: 100%; background: var(--warn); transition: width 0.2s; }
+    .fill-destroy { height: 100%; background: var(--danger); transition: width 0.2s; }
+
+    /* 보호권 / 보조 옵션 */
+    .options-box {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-chip {
+      flex: 1;
+      min-width: 160px;
+      background: rgba(9, 13, 24, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .toggle-chip.active {
+      border-color: #f472b6;
+      background: rgba(244, 114, 182, 0.12);
+    }
+
+    .toggle-chip input {
+      accent-color: #f472b6;
+      transform: scale(1.15);
+      cursor: pointer;
+    }
+
+    /* 액션 버튼 그룹 */
+    .action-btns {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-enhance {
+      padding: 15px 18px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .btn-enhance:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-enhance:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn-enhance:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-sell {
+      padding: 15px 12px;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      border-radius: 14px;
+      background: rgba(250, 204, 21, 0.12);
+      color: var(--gold);
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-sell:hover {
+      background: rgba(250, 204, 21, 0.22);
+    }
+
+    /* 우측 패널: 사냥터 & 강화 로그 & 확률표 미리보기 */
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hunt-box {
+      background: rgba(9, 13, 24, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .hunt-desc {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .btn-hunt {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-hunt:hover { filter: brightness(1.08); }
+
+    .log-list {
+      height: 175px;
+      overflow-y: auto;
+      background: rgba(9, 13, 24, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.8rem;
+    }
+
+    .log-item {
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: rgba(30, 41, 59, 0.55);
+      line-height: 1.35;
+    }
+
+    .log-item.ok { border-left: 3px solid var(--success); }
+    .log-item.keep { border-left: 3px solid var(--warn); color: #fed7aa; }
+    .log-item.fail { border-left: 3px solid var(--danger); color: #fecdd3; }
+    .log-item.hunt { border-left: 3px solid var(--accent); color: #bae6fd; }
+
+    /* 확률표 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 17, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 780px;
+      max-height: 86vh;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-top h2 {
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+
+    .btn-close {
+      background: #1e293b;
+      border: 1px solid #475569;
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-note {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .table-wrap {
+      overflow: auto;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    thead {
+      position: sticky;
+      top: 0;
+      background: #1e293b;
+      z-index: 2;
+    }
+
+    th, td {
+      padding: 9px 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    tr.current-row {
+      background: rgba(56, 189, 248, 0.18);
+      font-weight: 800;
+    }
+
+    .p-ok { color: #4ade80; font-weight: 700; }
+    .p-keep { color: #fb923c; font-weight: 700; }
+    .p-fail { color: #fb7185; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="title-area">
+      <h1>⚔️ 아르카나 블레이드: 칼 강화</h1>
+      <p>단계가 오를수록 화려해지는 마검과 급감하는 성공 확률 — 최고 단계에 도전하세요!</p>
+    </div>
+    <div class="resources">
+      <div class="res-pill">💰 골드 <span class="gold" id="goldDisp">3,000</span></div>
+      <div class="res-pill">💎 강화석 <span class="cyan" id="stoneDisp">10</span></div>
+      <div class="res-pill">🛡️ 파괴방지권 <span class="pink" id="shieldDisp">2</span></div>
+      <button class="btn-mini" id="openTableBtn">📊 강화 확률표 보기</button>
+    </div>
+  </div>
+
+  <div class="main-grid">
+    <!-- 좌측: 검 전시 및 강화 콘솔 -->
+    <div class="card">
+      <div class="stage-box">
+        <canvas id="swordCanvas"></canvas>
+        <div class="tier-badge" id="tierBadge">일반 등급</div>
+        <div class="level-tag" id="levelBadge">+0강</div>
+        <div class="result-toast" id="resultToast">강화 성공!</div>
+      </div>
+
+      <div class="sword-header">
+        <div class="sword-name" id="swordName">녹슨 연습용 검</div>
+        <div class="sword-atk" id="swordAtk">공격력 15</div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <span>필요 골드</span>
+          <strong class="gold" id="costGoldDisp">200 G</strong>
+        </div>
+        <div class="stat-box">
+          <span>필요 강화석</span>
+          <strong class="cyan" id="costStoneDisp">1개</strong>
+        </div>
+        <div class="stat-box">
+          <span>판매 시 획득</span>
+          <strong id="sellGoldDisp">150 G</strong>
+        </div>
+      </div>
+
+      <div class="prob-bars">
+        <div class="prob-line">
+          <span>성공 확률</span>
+          <span class="p-ok" id="probSuccessText">100.0%</span>
+        </div>
+        <div class="prob-track"><div class="fill-success" id="probSuccessBar" style="width:100%;"></div></div>
+
+        <div class="prob-line">
+          <span>실패 (현상 유지)</span>
+          <span class="p-keep" id="probKeepText">0.0%</span>
+        </div>
+        <div class="prob-track"><div class="fill-keep" id="probKeepBar" style="width:0%;"></div></div>
+
+        <div class="prob-line">
+          <span>실패 (검 파괴!)</span>
+          <span class="p-fail" id="probDestroyText">0.0%</span>
+        </div>
+        <div class="prob-track"><div class="fill-destroy" id="probDestroyBar" style="width:0%;"></div></div>
+      </div>
+
+      <div class="options-box">
+        <label class="toggle-chip" id="shieldChip">
+          <span>🛡️ 파괴방지권 사용 (+10강 이상)</span>
+          <input type="checkbox" id="useShieldCheckbox" />
+        </label>
+        <button class="btn-mini" id="buyPackBtn" style="border-radius:12px; padding:10px 14px;">
+          🛒 보급 상자 (500G → 강화석 3 + 방지권 1)
+        </button>
+      </div>
+
+      <div class="action-btns">
+        <button class="btn-enhance" id="enhanceBtn">🔨 +0 → +1 강화하기</button>
+        <button class="btn-sell" id="sellBtn">💰 검 판매 (새 검)</button>
+      </div>
+    </div>
+
+    <!-- 우측: 몬스터 토벌 & 강화 기록 -->
+    <div class="card">
+      <div class="panel-title">
+        <span>🐉 마물 토벌전 (재화 파밍)</span>
+        <span style="font-size:0.78rem; color:var(--text-sub);" id="huntRank">초원 슬라임</span>
+      </div>
+      <div class="hunt-box">
+        <p class="hunt-desc" id="huntDesc">
+          현재 칼의 공격력으로 마물을 사냥해 <strong>골드</strong>와 <strong>강화석</strong>을 획득합니다. 칼이 강해질수록 더 강한 보스를 상대합니다!
+        </p>
+        <button class="btn-hunt" id="huntBtn">⚔️ 마물 사냥 출격!</button>
+      </div>
+
+      <div class="panel-title">
+        <span>📜 강화 & 토벌 로그</span>
+        <button class="btn-mini" id="clearLogBtn" style="padding:4px 10px; font-size:0.72rem;">기록 지우기</button>
+      </div>
+      <div class="log-list" id="logList">
+        <div class="log-item hunt">대장간에 입장했습니다. +0 녹슨 연습용 검으로 강화를 시작하세요!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 강화 확률표 모달 -->
+  <div class="modal-backdrop" id="probModal">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h2>📊 단계별 칼 외형 · 공격력 · 강화 확률표</h2>
+        <button class="btn-close" id="closeTableBtn">닫기 ✕</button>
+      </div>
+      <p class="modal-note">
+        단계가 높아질수록 칼날 길이, 오라, 룬 문양, 별빛/번개 이펙트가 화려해지며 성공 확률은 낮아집니다. (+10강 이상부터 파괴 확률 발생)
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>단계</th>
+              <th>검 명칭</th>
+              <th>등급</th>
+              <th>공격력</th>
+              <th>비용 (G / 석)</th>
+              <th>성공률</th>
+              <th>유지율</th>
+              <th>파괴율</th>
+            </tr>
+          </thead>
+          <tbody id="probTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MAX_LEVEL = 20;
+
+    // 0강 ~ 20강 단계별 데이터 정의
+    const SWORD_STAGES = [
+      { lv: 0,  name: "녹슨 연습용 검",      tier: "일반",   color: "#94a3b8", glow: "#64748b", atk: 15,    gold: 200,    stone: 1, success: 100.0, keep: 0.0,  destroy: 0.0 },
+      { lv: 1,  name: "단단한 철검",         tier: "일반",   color: "#cbd5e1", glow: "#94a3b8", atk: 28,    gold: 350,    stone: 1, success: 95.0,  keep: 5.0,  destroy: 0.0 },
+      { lv: 2,  name: "정련된 강철검",       tier: "고급",   color: "#38bdf8", glow: "#0ea5e9", atk: 46,    gold: 550,    stone: 1, success: 90.0,  keep: 10.0, destroy: 0.0 },
+      { lv: 3,  name: "기사단의 장검",       tier: "고급",   color: "#38bdf8", glow: "#0284c7", atk: 70,    gold: 800,    stone: 2, success: 84.0,  keep: 16.0, destroy: 0.0 },
+      { lv: 4,  name: "바람의 세이버",       tier: "희귀",   color: "#34d399", glow: "#10b981", atk: 102,   gold: 1150,   stone: 2, success: 78.0,  keep: 22.0, destroy: 0.0 },
+      { lv: 5,  name: "서리송곳 블레이드",   tier: "희귀",   color: "#67e8f9", glow: "#06b6d4", atk: 145,   gold: 1600,   stone: 2, success: 70.0,  keep: 30.0, destroy: 0.0 },
+      { lv: 6,  name: "홍염의 플레임 소드",  tier: "영웅",   color: "#fb923c", glow: "#f97316", atk: 205,   gold: 2200,   stone: 3, success: 62.0,  keep: 38.0, destroy: 0.0 },
+      { lv: 7,  name: "번개의 썬더 브레이커",tier: "영웅",   color: "#facc15", glow: "#eab308", atk: 285,   gold: 3000,   stone: 3, success: 54.0,  keep: 46.0, destroy: 0.0 },
+      { lv: 8,  name: "월광의 실버 문라이트",tier: "전설",   color: "#e2e8f0", glow: "#bae6fd", atk: 390,   gold: 4200,   stone: 4, success: 45.0,  keep: 55.0, destroy: 0.0 },
+      { lv: 9,  name: "심연의 섀도우 리퍼",  tier: "전설",   color: "#c084fc", glow: "#a855f7", atk: 530,   gold: 5800,   stone: 4, success: 37.0,  keep: 63.0, destroy: 0.0 },
+      { lv: 10, name: "성스러운 발키리 소드",tier: "신화",   color: "#fde047", glow: "#f59e0b", atk: 720,   gold: 8000,   stone: 5, success: 30.0,  keep: 52.0, destroy: 18.0 },
+      { lv: 11, name: "황혼의 트와일라잇",   tier: "신화",   color: "#fb7185", glow: "#e11d48", atk: 970,   gold: 11000,  stone: 6, success: 24.5,  keep: 53.5, destroy: 22.0 },
+      { lv: 12, name: "태양의 솔라 피닉스",  tier: "고대",   color: "#f97316", glow: "#ef4444", atk: 1300,  gold: 15000,  stone: 7, success: 19.5,  keep: 54.5, destroy: 26.0 },
+      { lv: 13, name: "폭풍의 템페스트 엣지",tier: "고대",   color: "#2dd4bf", glow: "#0d9488", atk: 1740,  gold: 20500,  stone: 8, success: 15.0,  keep: 55.0, destroy: 30.0 },
+      { lv: 14, name: "심해의 리바이어던",   tier: "고대",   color: "#60a5fa", glow: "#2563eb", atk: 2320,  gold: 28000,  stone: 10, success: 11.5, keep: 53.5, destroy: 35.0 },
+      { lv: 15, name: "천상의 세라핌 블레이드",tier: "초월",  color: "#f472b6", glow: "#db2777", atk: 3100,  gold: 38000,  stone: 12, success: 8.5,  keep: 51.5, destroy: 40.0 },
+      { lv: 16, name: "혼돈의 카오스 브링어",tier: "초월",   color: "#a78bfa", glow: "#7c3aed", atk: 4150,  gold: 52000,  stone: 15, success: 6.0,  keep: 49.0, destroy: 45.0 },
+      { lv: 17, name: "성운의 네뷸라 소버린",tier: "천상",   color: "#38bdf8", glow: "#818cf8", atk: 5550,  gold: 72000,  stone: 18, success: 4.0,  keep: 46.0, destroy: 50.0 },
+      { lv: 18, name: "이터니티 이클립스",   tier: "천상",   color: "#facc15", glow: "#f43f5e", atk: 7400,  gold: 98000,  stone: 22, success: 2.5,  keep: 42.5, destroy: 55.0 },
+      { lv: 19, name: "아르카나 크로노스 검", tier: "궁극",   color: "#ffffff", glow: "#38bdf8", atk: 9900,  gold: 135000, stone: 28, success: 1.2,  keep: 38.8, destroy: 60.0 },
+      { lv: 20, name: "✨ 창세의 엑스칼리버", tier: "창세신", color: "#fef08a", glow: "#f472b6", atk: 14000, gold: 0,      stone: 0,  success: 0.0,  keep: 0.0,  destroy: 0.0 }
+    ];
+
+    // 게임 상태
+    let state = {
+      level: 0,
+      gold: 3000,
+      stones: 10,
+      shields: 2,
+      useShield: false,
+      flashAlpha: 0,
+      flashColor: "#38bdf8",
+      shakeTime: 0,
+      particles: []
+    };
+
+    // 효과음 (Web Audio API)
+    let audioCtx = null;
+    function playTone(freq, endFreq, duration, type = "triangle", vol = 0.16) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), audioCtx.currentTime + duration);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function addLog(text, type = "ok") {
+      const list = document.getElementById("logList");
+      const div = document.createElement("div");
+      div.className = `log-item ${type}`;
+      div.textContent = text;
+      list.prepend(div);
+    }
+
+    function showToast(text, color) {
+      const toast = document.getElementById("resultToast");
+      toast.textContent = text;
+      toast.style.color = color;
+      toast.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => toast.classList.remove("show"), 1600);
+    }
+
+    function spawnBurst(count, color, speedScale = 1) {
+      const box = document.getElementById("swordCanvas").getBoundingClientRect();
+      const cx = box.width * 0.5;
+      const cy = box.height * 0.5;
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = (50 + Math.random() * 190) * speedScale;
+        state.particles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: 2 + Math.random() * 3.5,
+          color,
+          life: 0.45 + Math.random() * 0.35,
+          maxLife: 0.8
+        });
+      }
+    }
+
+    function getSellPrice(lv) {
+      const base = SWORD_STAGES[lv].atk * 12;
+      return Math.round(base * (1 + lv * 0.12));
+    }
+
+    function getHuntTier(atk) {
+      if (atk < 60) return { name: "초원 슬라임", gold: 450, stone: 1, minAtk: 0 };
+      if (atk < 160) return { name: "철갑 고블린 전사", gold: 1200, stone: 2, minAtk: 60 };
+      if (atk < 420) return { name: "화염 오우거", gold: 3200, stone: 3, minAtk: 160 };
+      if (atk < 1200) return { name: "심연의 나이트", gold: 8500, stone: 5, minAtk: 420 };
+      if (atk < 3500) return { name: "고대 와이번", gold: 24000, stone: 8, minAtk: 1200 };
+      return { name: "차원 지배자 아르카나", gold: 75000, stone: 14, minAtk: 3500 };
+    }
+
+    function updateUI() {
+      const cur = SWORD_STAGES[state.level];
+      const next = SWORD_STAGES[Math.min(MAX_LEVEL, state.level + 1)];
+
+      document.getElementById("goldDisp").textContent = state.gold.toLocaleString();
+      document.getElementById("stoneDisp").textContent = state.stones.toLocaleString();
+      document.getElementById("shieldDisp").textContent = state.shields.toLocaleString();
+
+      document.getElementById("tierBadge").textContent = `${cur.tier} 등급`;
+      document.getElementById("tierBadge").style.color = cur.color;
+      document.getElementById("levelBadge").textContent = `+${cur.lv}강`;
+      document.getElementById("swordName").textContent = cur.name;
+      document.getElementById("swordName").style.color = cur.color;
+      document.getElementById("swordAtk").textContent = `공격력 ${cur.atk.toLocaleString()}`;
+      document.getElementById("sellGoldDisp").textContent = `${getSellPrice(state.level).toLocaleString()} G`;
+
+      const enhanceBtn = document.getElementById("enhanceBtn");
+      if (state.level >= MAX_LEVEL) {
+        document.getElementById("costGoldDisp").textContent = "MAX";
+        document.getElementById("costStoneDisp").textContent = "MAX";
+        document.getElementById("probSuccessText").textContent = "최고 단계 달성";
+        document.getElementById("probKeepText").textContent = "-";
+        document.getElementById("probDestroyText").textContent = "-";
+        document.getElementById("probSuccessBar").style.width = "100%";
+        document.getElementById("probKeepBar").style.width = "0%";
+        document.getElementById("probDestroyBar").style.width = "0%";
+        enhanceBtn.textContent = "👑 만렙 달성 (+20강)";
+        enhanceBtn.disabled = true;
+      } else {
+        document.getElementById("costGoldDisp").textContent = `${cur.gold.toLocaleString()} G`;
+        document.getElementById("costStoneDisp").textContent = `${cur.stone}개`;
+
+        const canAfford = state.gold >= cur.gold && state.stones >= cur.stone;
+        enhanceBtn.disabled = !canAfford;
+        enhanceBtn.textContent = `🔨 +${cur.lv} → +${next.lv} 강화하기`;
+
+        // 파괴방지권 적용 시 표시 확률 계산
+        let effSuccess = cur.success;
+        let effDestroy = cur.destroy;
+        let effKeep = cur.keep;
+        if (state.useShield && state.shields > 0 && cur.destroy > 0) {
+          effKeep = +(cur.keep + cur.destroy).toFixed(1);
+          effDestroy = 0.0;
+        }
+
+        document.getElementById("probSuccessText").textContent = `${effSuccess.toFixed(1)}%`;
+        document.getElementById("probKeepText").textContent = `${effKeep.toFixed(1)}%`;
+        document.getElementById("probDestroyText").textContent = `${effDestroy.toFixed(1)}%`;
+
+        document.getElementById("probSuccessBar").style.width = `${effSuccess}%`;
+        document.getElementById("probKeepBar").style.width = `${effKeep}%`;
+        document.getElementById("probDestroyBar").style.width = `${effDestroy}%`;
+      }
+
+      const hunt = getHuntTier(cur.atk);
+      document.getElementById("huntRank").textContent = hunt.name;
+      document.getElementById("huntDesc").innerHTML =
+        `<strong>${hunt.name}</strong>을 토벌하면 <strong>+${hunt.gold.toLocaleString()} G</strong>와 <strong>강화석 +${hunt.stone}개</strong>를 획득합니다.`;
+    }
+
+    function attemptEnhance() {
+      if (state.level >= MAX_LEVEL) return;
+      const cur = SWORD_STAGES[state.level];
+      if (state.gold < cur.gold || state.stones < cur.stone) return;
+
+      state.gold -= cur.gold;
+      state.stones -= cur.stone;
+
+      const usingShield = state.useShield && state.shields > 0 && cur.destroy > 0;
+      if (usingShield) {
+        state.shields -= 1;
+        if (state.shields === 0) {
+          state.useShield = false;
+          document.getElementById("useShieldCheckbox").checked = false;
+        }
+      }
+
+      const roll = Math.random() * 100;
+      if (roll < cur.success) {
+        state.level += 1;
+        const next = SWORD_STAGES[state.level];
+        state.flashAlpha = 0.7;
+        state.flashColor = next.color;
+        state.shakeTime = state.level >= 10 ? 0.32 : 0.14;
+        spawnBurst(24 + state.level * 2, next.color, 1 + state.level * 0.05);
+        playTone(340 + state.level * 35, 780 + state.level * 45, 0.24, "triangle", 0.2);
+        showToast(`✨ 강화 성공! +${state.level} ${next.name}`, next.color);
+        addLog(`[성공] +${cur.lv} → +${state.level} ${next.name} (공격력 ${next.atk.toLocaleString()})`, "ok");
+      } else if (usingShield || roll < cur.success + cur.keep) {
+        state.shakeTime = 0.12;
+        spawnBurst(10, "#fb923c", 0.7);
+        playTone(210, 130, 0.16, "sawtooth", 0.14);
+        const shieldNote = usingShield ? " (파괴방지권 발동!)" : "";
+        showToast(`강화 실패 · +${state.level}강 유지${shieldNote}`, "#fb923c");
+        addLog(`[유지] +${cur.lv}강 강화 실패 — 현상 유지${shieldNote}`, "keep");
+      } else {
+        // 검 파괴 -> +0강 초기화
+        state.level = 0;
+        state.flashAlpha = 0.85;
+        state.flashColor = "#f43f5e";
+        state.shakeTime = 0.45;
+        spawnBurst(45, "#f43f5e", 1.5);
+        playTone(150, 45, 0.38, "sawtooth", 0.24);
+        showToast("💥 강화 실패! 검이 산산조각 났습니다 (+0강)", "#fb7185");
+        addLog(`[파괴] +${cur.lv} ${cur.name} 강화 실패로 파괴됨! (+0강 복귀)`, "fail");
+      }
+
+      updateUI();
+    }
+
+    function sellSword() {
+      const price = getSellPrice(state.level);
+      const oldName = `+${state.level} ${SWORD_STAGES[state.level].name}`;
+      state.gold += price;
+      state.level = 0;
+      playTone(440, 660, 0.15, "sine", 0.15);
+      showToast(`💰 ${oldName} 판매 (+${price.toLocaleString()} G)`, "#facc15");
+      addLog(`[판매] ${oldName}을(를) 판매해 ${price.toLocaleString()} G를 얻었습니다.`, "hunt");
+      updateUI();
+    }
+
+    function huntMonster() {
+      const cur = SWORD_STAGES[state.level];
+      const hunt = getHuntTier(cur.atk);
+      state.gold += hunt.gold;
+      state.stones += hunt.stone;
+      spawnBurst(16, "#34d399", 0.9);
+      playTone(280, 520, 0.18, "triangle", 0.16);
+      showToast(`⚔️ ${hunt.name} 토벌! +${hunt.gold.toLocaleString()}G, 석 +${hunt.stone}`, "#4ade80");
+      addLog(`[토벌] ${hunt.name} 처치 → +${hunt.gold.toLocaleString()} G, 강화석 +${hunt.stone}개 획득`, "hunt");
+      updateUI();
+    }
+
+    function buySupplyPack() {
+      const packCost = 500;
+      if (state.gold < packCost) {
+        showToast("골드가 부족합니다! (500 G 필요)", "#fb7185");
+        return;
+      }
+      state.gold -= packCost;
+      state.stones += 3;
+      state.shields += 1;
+      playTone(500, 750, 0.14, "sine", 0.14);
+      showToast("🛒 보급 상자 구매! 강화석 +3, 파괴방지권 +1", "#38bdf8");
+      addLog("[상점] 보급 상자 구매 (-500 G → 강화석 +3, 파괴방지권 +1)", "hunt");
+      updateUI();
+    }
+
+    // 확률표 모달 렌더링
+    function renderProbTable() {
+      const tbody = document.getElementById("probTableBody");
+      tbody.innerHTML = "";
+      SWORD_STAGES.forEach(row => {
+        const tr = document.createElement("tr");
+        if (row.lv === state.level) tr.className = "current-row";
+        const isMax = row.lv === MAX_LEVEL;
+        tr.innerHTML = `
+          <td><strong>+${row.lv}강</strong></td>
+          <td style="color:${row.color}; font-weight:700;">${row.name}</td>
+          <td>${row.tier}</td>
+          <td>${row.atk.toLocaleString()}</td>
+          <td>${isMax ? "-" : `${row.gold.toLocaleString()} G / ${row.stone}석`}</td>
+          <td class="p-ok">${isMax ? "MAX" : `${row.success.toFixed(1)}%`}</td>
+          <td class="p-keep">${isMax ? "-" : `${row.keep.toFixed(1)}%`}</td>
+          <td class="p-fail">${isMax ? "-" : `${row.destroy.toFixed(1)}%`}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Canvas 검 비주얼 렌더링 (단계가 높을수록 화려한 칼)
+    const swordCanvas = document.getElementById("swordCanvas");
+    const sCtx = swordCanvas.getContext("2d");
+
+    function resizeSwordCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = swordCanvas.getBoundingClientRect();
+      swordCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      swordCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resizeSwordCanvas);
+    resizeSwordCanvas();
+
+    function drawSword(now) {
+      const rect = swordCanvas.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+      sCtx.clearRect(0, 0, w, h);
+
+      const lv = state.level;
+      const stage = SWORD_STAGES[lv];
+      const t = now * 0.001;
+
+      sCtx.save();
+
+      // 화면 흔들림
+      if (state.shakeTime > 0) {
+        const mag = state.shakeTime * 28;
+        sCtx.translate((Math.random() - 0.5) * mag, (Math.random() - 0.5) * mag);
+      }
+
+      const cx = w * 0.5;
+      const cy = h * 0.53;
+
+      // 단계별 후광 / 마법진 / 궤도 링
+      const auraRadius = 52 + lv * 4.5 + Math.sin(t * 3.5) * (3 + lv * 0.4);
+      const auraGrad = sCtx.createRadialGradient(cx, cy - 10, 8, cx, cy - 10, auraRadius);
+      auraGrad.addColorStop(0, `${stage.color}55`);
+      auraGrad.addColorStop(0.6, `${stage.glow}26`);
+      auraGrad.addColorStop(1, "transparent");
+      sCtx.fillStyle = auraGrad;
+      sCtx.beginPath();
+      sCtx.arc(cx, cy - 10, auraRadius, 0, Math.PI * 2);
+      sCtx.fill();
+
+      // +6강 이상: 회전하는 마법 룬 링
+      if (lv >= 6) {
+        sCtx.save();
+        sCtx.translate(cx, cy - 12);
+        sCtx.rotate(t * (0.6 + lv * 0.05));
+        sCtx.strokeStyle = `${stage.color}88`;
+        sCtx.lineWidth = 1.6;
+        sCtx.setLineDash([8, 8]);
+        sCtx.beginPath();
+        sCtx.arc(0, 0, 68 + lv * 1.4, 0, Math.PI * 2);
+        sCtx.stroke();
+        sCtx.restore();
+      }
+
+      // +12강 이상: 공전하는 보석/위성
+      if (lv >= 12) {
+        const orbCount = Math.min(6, Math.floor((lv - 10) / 2) + 2);
+        for (let i = 0; i < orbCount; i++) {
+          const ang = t * 2.2 + (i * Math.PI * 2) / orbCount;
+          const rad = 82 + lv * 1.1;
+          const ox = cx + Math.cos(ang) * rad;
+          const oy = cy - 12 + Math.sin(ang) * (rad * 0.55);
+          sCtx.fillStyle = stage.color;
+          sCtx.shadowColor = stage.glow;
+          sCtx.shadowBlur = 12;
+          sCtx.beginPath();
+          sCtx.arc(ox, oy, 3.5 + (lv - 12) * 0.25, 0, Math.PI * 2);
+          sCtx.fill();
+          sCtx.shadowBlur = 0;
+        }
+      }
+
+      // 검 본체 (대각선 -42도 기울기, 공중 부유 모션)
+      const hoverY = cy + Math.sin(t * 2.6) * 5;
+      sCtx.save();
+      sCtx.translate(cx, hoverY);
+      sCtx.rotate(-Math.PI * 0.24);
+
+      const bladeLen = 115 + lv * 3.2;
+      const bladeWidth = 12 + lv * 0.42;
+
+      sCtx.shadowColor = stage.glow;
+      sCtx.shadowBlur = 10 + lv * 1.6;
+
+      // 칼날 그라데이션
+      const bladeGrad = sCtx.createLinearGradient(0, 0, bladeLen, 0);
+      bladeGrad.addColorStop(0, "#334155");
+      bladeGrad.addColorStop(0.25, stage.color);
+      bladeGrad.addColorStop(0.85, "#ffffff");
+      bladeGrad.addColorStop(1, stage.color);
+
+      sCtx.fillStyle = bladeGrad;
+      sCtx.beginPath();
+      sCtx.moveTo(14, -bladeWidth * 0.5);
+      sCtx.lineTo(bladeLen * 0.82, -bladeWidth * 0.45);
+      sCtx.lineTo(bladeLen + 18, 0); // 날카로운 검끝
+      sCtx.lineTo(bladeLen * 0.82, bladeWidth * 0.45);
+      sCtx.lineTo(14, bladeWidth * 0.5);
+      sCtx.closePath();
+      sCtx.fill();
+
+      // 칼날 중앙 혈조(홈) 라인
+      sCtx.strokeStyle = lv >= 8 ? "#ffffff" : "rgba(15,23,42,0.55)";
+      sCtx.lineWidth = lv >= 10 ? 2.5 : 1.5;
+      sCtx.beginPath();
+      sCtx.moveTo(22, 0);
+      sCtx.lineTo(bladeLen * 0.78, 0);
+      sCtx.stroke();
+
+      // 가드 (코등이 - 단계가 높을수록 날개형으로 확장)
+      const guardSpan = 16 + lv * 1.3;
+      sCtx.fillStyle = lv >= 5 ? "#facc15" : "#94a3b8";
+      sCtx.beginPath();
+      sCtx.moveTo(14, 0);
+      sCtx.lineTo(6, -guardSpan);
+      sCtx.lineTo(18, -guardSpan * 0.65);
+      sCtx.lineTo(22, 0);
+      sCtx.lineTo(18, guardSpan * 0.65);
+      sCtx.lineTo(6, guardSpan);
+      sCtx.closePath();
+      sCtx.fill();
+
+      // 손잡이 & 폼멜
+      sCtx.fillStyle = "#451a03";
+      sCtx.fillRect(-26, -4.5, 40, 9);
+      sCtx.fillStyle = stage.color;
+      sCtx.beginPath();
+      sCtx.arc(-30, 0, 6.5 + lv * 0.15, 0, Math.PI * 2);
+      sCtx.fill();
+
+      sCtx.restore();
+      sCtx.shadowBlur = 0;
+
+      // 파티클 렌더링
+      for (let i = state.particles.length - 1; i >= 0; i--) {
+        const p = state.particles[i];
+        p.x += p.vx * 0.016;
+        p.y += p.vy * 0.016;
+        p.life -= 0.016;
+        if (p.life <= 0) {
+          state.particles.splice(i, 1);
+          continue;
+        }
+        sCtx.globalAlpha = Math.max(0, p.life / p.maxLife);
+        sCtx.fillStyle = p.color;
+        sCtx.beginPath();
+        sCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        sCtx.fill();
+      }
+      sCtx.globalAlpha = 1;
+
+      // 강화 결과 플래시 오버레이
+      if (state.flashAlpha > 0) {
+        sCtx.fillStyle = state.flashColor;
+        sCtx.globalAlpha = state.flashAlpha * 0.35;
+        sCtx.fillRect(0, 0, w, h);
+        sCtx.globalAlpha = 1;
+        state.flashAlpha = Math.max(0, state.flashAlpha - 0.03);
+      }
+
+      if (state.shakeTime > 0) {
+        state.shakeTime = Math.max(0, state.shakeTime - 0.016);
+      }
+
+      sCtx.restore();
+      requestAnimationFrame(drawSword);
+    }
+
+    // 이벤트 바인딩
+    document.getElementById("enhanceBtn").onclick = attemptEnhance;
+    document.getElementById("sellBtn").onclick = sellSword;
+    document.getElementById("huntBtn").onclick = huntMonster;
+    document.getElementById("buyPackBtn").onclick = buySupplyPack;
+
+    document.getElementById("useShieldCheckbox").onchange = (e) => {
+      state.useShield = e.target.checked;
+      document.getElementById("shieldChip").classList.toggle("active", state.useShield);
+      updateUI();
+    };
+
+    document.getElementById("clearLogBtn").onclick = () => {
+      document.getElementById("logList").innerHTML = "";
+    };
+
+    const probModal = document.getElementById("probModal");
+    document.getElementById("openTableBtn").onclick = () => {
+      renderProbTable();
+      probModal.classList.add("open");
+    };
+    document.getElementById("closeTableBtn").onclick = () => {
+      probModal.classList.remove("open");
+    };
+    probModal.onclick = (e) => {
+      if (e.target === probModal) probModal.classList.remove("open");
+    };
+
+    updateUI();
+    requestAnimationFrame(drawSword);
+  </script>
+</body>
+</html>

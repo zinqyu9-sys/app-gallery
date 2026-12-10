@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T02:16:06.594Z",
+  "updatedAt": "2026-12-10T02:21:25.535Z",
   "games": [
     {
       "id": "21214",
@@ -1251,6 +1251,21 @@
       "size": 20609,
       "addedAt": "2026-12-03T01:47:28.319Z",
       "updatedAt": "2026-12-03T01:47:28.319Z"
+    },
+    {
+      "id": "30720-2",
+      "studentNo": "30720",
+      "name": "",
+      "title": "아르카나 블레이드: 칼 강화 시뮬레이터",
+      "description": "단계가 오를수록 화려해지는 마검과 급감하는 성공 확률 — 최고 단계에 도전하세요!",
+      "category": "계산·도구",
+      "file": "30720-2.html",
+      "driveId": "1xsYiV3-pGnrMh9Ejp0taXKFywCSIFUeu",
+      "sourceName": "30720 - 30720 ID.html",
+      "hash": "9961047cda26c5ad",
+      "size": 39341,
+      "addedAt": "2026-12-10T02:21:25.535Z",
+      "updatedAt": "2026-12-10T02:21:25.535Z"
     },
     {
       "id": "30721",
