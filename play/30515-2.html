@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30515-2">(function(){try{var P="app:30515-2:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="utf-8">
+<title>저격 홀덤</title>
+<meta name="claude:search" content="데블스 플랜2의 감옥 매치 저격 홀덤을 모티브로 한 카드 게임. 가상 플레이어 3명과 칩 60개로 시작해 베팅하고, 상대 족보를 저격해 마지막까지 살아남으면 승리한다. 상대의 표정으로 블러핑을 읽는 심리전. 어두운 콘크리트 톤의 모바일 화면.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9ecef;--pn:#fff;--ink:#1b2128;--mu:#5d6873;--ac:#b8750a;--ln:#c5ccd3;--ok:#1f8a4c;--bad:#c23a3a;--cd:#fff;--cdi:#1b2128;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12171d;--pn:#1d252e;--ink:#e8edf1;--mu:#8e9aa6;--ac:#e8b04a;--ln:#33404c;--ok:#5ac487;--bad:#ef6b6b;--cd:#e9eef2;--cdi:#12171d}}
+:root[data-theme="dark"]{--bg:#12171d;--pn:#1d252e;--ink:#e8edf1;--mu:#8e9aa6;--ac:#e8b04a;--ln:#33404c;--ok:#5ac487;--bad:#ef6b6b;--cd:#e9eef2;--cdi:#12171d}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 'Noto Sans KR',system-ui,sans-serif;max-width:560px;margin:0 auto;padding-bottom:150px}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--ln)}
+h1{font-size:17px;margin:0;font-weight:900;letter-spacing:-.02em}header small{color:var(--mu)}
+button{font:inherit;color:inherit;cursor:pointer}
+.b{background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:10px 12px;min-height:44px;font-weight:700}
+.b.pri{background:var(--ac);color:#111;border-color:var(--ac)}
+.ais{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px}
+.ai{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:8px 4px;text-align:center;min-height:178px;position:relative}
+.ai.turn{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}.ai.fd{opacity:.45}.ai.out{opacity:.25}
+.face{font-size:42px;line-height:1.1;display:inline-block}
+.m-nerv,.m-tense{animation:sh .3s infinite}.m-glee,.m-shock{animation:bn .6s infinite}
+@keyframes sh{50%{transform:translateX(2px)}}@keyframes bn{50%{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.face{animation:none!important}}
+.ai b{display:block}.ai small{color:var(--mu);font-size:11px;display:block;line-height:1.2}
+.ml{font-weight:700;font-size:12px;color:var(--ac)}.tell{font-size:11px;color:var(--mu);min-height:30px;font-style:italic}
+.say{font-size:12px;min-height:18px}.tg{font-size:11px;color:var(--mu)}
+.mini{display:flex;gap:2px;justify-content:center;margin-top:2px}
+.c{width:26px;height:36px;border-radius:4px;background:var(--cd);color:var(--cdi);display:grid;place-items:center;font-weight:900;font-size:15px;border:1px solid var(--ln)}
+.c.bk{background:repeating-linear-gradient(45deg,var(--ln) 0 4px,var(--pn) 4px 8px);color:transparent}
+.big .c{width:46px;height:64px;font-size:26px;border-radius:6px}
+.mid{margin:4px 8px;padding:10px;background:var(--pn);border:1px solid var(--ln);border-radius:10px;text-align:center}
+.pot{font-weight:900;font-size:20px;color:var(--ac)}.comm{display:flex;gap:8px;justify-content:center;margin:8px 0}
+#log{font-size:12px;color:var(--mu);text-align:left;max-height:96px;overflow:auto;border-top:1px dashed var(--ln);padding-top:6px}#log div:last-child{color:var(--ink);font-weight:700}
+.me{margin:6px 8px;padding:10px;background:var(--pn);border:1px solid var(--ln);border-radius:10px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.me.turn{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
+#act{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:var(--pn);border-top:1px solid var(--ln);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:6px}
+.row{display:flex;gap:6px;align-items:center}.row .b{flex:1}.rv{min-width:44px;text-align:center;font-weight:900}
+.ov{position:fixed;inset:0;background:rgba(10,14,18,.78);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sh{background:var(--pn);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:14px 14px 0 0;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.sh h2{margin:0 0 8px;font-size:18px}.sh p,.sh li{margin:4px 0}.sh ul,.sh ol{padding-left:20px;margin:4px 0}.hl{color:var(--ac);font-weight:700}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}.g .b{padding:8px 2px;min-height:40px}.g .on{background:var(--ac);color:#111;border-color:var(--ac)}.g .dis{opacity:.25;pointer-events:none}
+:root:root:root{--bg:#0c0f13;--pn:#1a2027;--ink:#e9eef2;--mu:#98a4b0;--ac:#e8b04a;--ln:#2d3640;--cd:#eef1f4;--cdi:#12171d;--ok:#5ac487;--bad:#ef6b6b}
+body{background:radial-gradient(ellipse at 50% -5%,#4a3f2a 0,#0c0f13 55%) fixed}
+header{background:#0008;border-color:#2d3640}
+.room{position:relative}.room::before{content:"";position:absolute;inset:0 0 40% 0;background:linear-gradient(180deg,#ffd98a30,transparent);clip-path:polygon(25% 0,75% 0,100% 100%,0 100%);pointer-events:none}
+.ais{align-items:start;padding:10px 6px 0;position:relative}.seat:nth-child(2){margin-top:-6px}.seat{text-align:center;min-width:0}
+.seat.fd{opacity:.4}.seat.out{opacity:.2}
+.pt{width:78px;height:86px;margin:0 auto;border-radius:12px;overflow:hidden;background:radial-gradient(#47525e,#14181d);border:2px solid #2d3640}.seat.turn .pt{border-color:var(--ac);box-shadow:0 0 16px #e8b04a99}
+.pt svg{width:100%;height:100%}.bl{animation:bk 4.5s infinite}@keyframes bk{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.np{background:#000a;border-radius:6px;padding:2px 7px;display:inline-block;margin-top:-12px;position:relative;font-size:12px}.np span{color:var(--ac);margin-left:4px}
+.dl{background:#fff;color:#000;border-radius:50%;font-style:normal;font-weight:900;font-size:10px;padding:0 4px;margin-left:3px}
+.bub{min-height:22px;font-size:12px;background:#f3efe6;color:#222;border-radius:10px;padding:1px 8px;display:inline-block;max-width:100%;visibility:hidden}.bub.on{visibility:visible}
+.seat .mini{min-height:38px;margin-top:3px}.seat .c{width:24px;height:34px;font-size:14px}
+.stk{display:inline-flex;flex-direction:column-reverse;vertical-align:middle;margin-right:3px}.stk i{width:22px;height:5px;border-radius:2px;background:var(--ac);margin-top:-1px;border:1px solid #0007;box-shadow:inset 0 0 0 1px #fff5}
+.bt{min-height:30px;font-size:12px;font-weight:700}
+.felt{margin:2px 4px 0;border-radius:46%/38%;padding:22px 10px 16px;background:radial-gradient(ellipse at center,#1f7058,#0f3b30 75%);border:10px solid #3b2a1e;box-shadow:inset 0 0 40px #000a,0 12px 30px #000c}
+.felt .mid{background:none;border:0;margin:0;padding:0}.pot{color:#ffe29a}.felt small{color:#cfe8dc!important}
+.sub{margin:8px 8px 0;background:#000b;border-radius:8px;padding:6px 10px;border:0;color:#d7dde3}
+.me{background:linear-gradient(#2a2018,#14100c);border-color:#4a3a2a}
+</style>
+</head>
+<body>
+<header><div><h1>저격 홀덤</h1><small id="hi"></small></div><button class="b" id="rb">룰</button></header>
+<div class="room"><div class="ais" id="ais"></div>
+<div class="felt"><div class="mid"><div class="pot" id="pot"></div><small id="lv"></small><div class="comm" id="comm"></div></div></div>
+<div id="log" class="sub"></div>
+<div class="me" id="me"></div></div>
+<div id="act"></div>
+<div id="ovl"></div>
+<script>
+const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms)),rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
+const RN=['하이카드','원페어','투페어','트리플','스트레이트','풀하우스','포카드'],MINK=[6,1,2,1,5,1,1];
+const M={conf:['😎','자신만만',['입꼬리가 슬쩍 올라간다','의자에 여유롭게 기댄다','카드를 톡톡 두드린다']],calm:['😌','차분',['깊게 숨을 고른다','느긋하게 칩을 만진다']],flat:['😐','무표정',['표정 변화가 없다','시선이 흔들리지 않는다']],tense:['😬','긴장',['입술을 깨문다','턱에 힘이 들어간다']],nerv:['😰','초조',['식은땀을 닦는다','손을 만지작거린다','침을 삼킨다']],down:['😞','낙담',['한숨을 내쉰다','고개를 떨군다']],glee:['🤩','들뜸',['눈이 반짝인다','웃음을 참는다']],mad:['😤','분함',['콧김을 내뿜는다']],shock:['😱','충격',['눈이 휘둥그레진다']]};
+const PERS=[{name:'아이언',desc:'냉철한 분석가',agr:.45,bl:.08,fk:.12,ex:.35,sn:.18},{name:'스파크',desc:'감정이 다 보이는 승부사',agr:.75,bl:.25,fk:.1,ex:1,sn:.1},{name:'폭스',desc:'능청스러운 연기파',agr:.6,bl:.35,fk:.5,ex:.8,sn:.14}];
+function evalH(c){const k={};c.forEach(x=>k[x]=(k[x]||0)+1);const g=Object.entries(k).map(([n,m])=>[+n,m]).sort((a,b)=>b[1]-a[1]||b[0]-a[0]),s=[...c].sort((a,b)=>b-a);let r,key=g[0][0];
+if(g[0][1]==4)r=6;else if(g[0][1]==3&&g[1][1]==2)r=5;else if(g.length==5&&s[0]-s[4]==4){r=4;key=s[0]}else if(g[0][1]==3)r=3;else if(g[0][1]==2&&g[1][1]==2)r=2;else if(g[0][1]==2)r=1;else{r=0;key=s[0]}
+return{r,key,v:[r,...g.map(x=>x[0])],id:r+'-'+key}}
+const cmp=(a,b)=>{for(let i=0;i<a.v.length;i++){if(a.v[i]!=b.v[i])return a.v[i]-b.v[i]}return 0};
+const hn=h=>(h.r==0||h.r==6||h.r==4?h.key+' ':h.key+' ')+RN[h.r];
+const deck=()=>{const d=[];for(let n=1;n<=10;n++)for(let k=0;k<4;k++)d.push(n);return d};
+const without=(pool,kn)=>{kn.forEach(x=>{const i=pool.indexOf(x);if(i>=0)pool.splice(i,1)});return pool};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+function est(hand,comm,show){const pool=without(deck(),show?hand.concat(comm):hand);let s=0,N=150;for(let t=0;t<N;t++){const p=shuf(pool);const cm=show?comm:p.splice(0,3);const a=evalH(hand.concat(cm)),b=evalH(p.slice(0,2).concat(cm)),c=cmp(a,b);s+=c>0?1:c==0?.5:0}return s/N}
+let P,hand=0,ante=1,dealer=0,order=[],level=0,cap=0,comm=[],shown=0,snipes=[],turn=null,logs=[],over=false,showAll=false,res={};
+const live=()=>order.filter(p=>!p.folded),pot=()=>P.reduce((s,p)=>s+p.contrib,0);
+let say=(p,t)=>{p.say=t},log=t=>{logs.push(t);if(logs.length>40)logs.shift();render()};
+function newGame(){P=[{id:0,name:'나',human:1,chips:60,mood:'flat'},...PERS.map((x,i)=>({...x,id:i+1,chips:60,mood:'flat'}))];P.forEach(p=>{p.contrib=0;p.hand=[];p.out=false});hand=0;dealer=3;logs=[];over=false;comm=[];shown=0;snipes=[];showAll=false;ovl('');loop()}
+function trueMood(s,p){if(s>.78)return p.cool&&Math.random()<.4?'tense':pick(['glee','conf']);if(s>.58)return pick(['conf','calm']);if(s>.42)return pick(['flat','tense']);if(s>.27)return pick(['tense','nerv']);return pick(['nerv','down'])}
+function setMood(p){const fk=p.bluff?Math.min(.9,p.fk+.3):p.fk;p.faking=Math.random()<fk;let m;if(p.faking)m=p.s>.55?pick(['nerv','down','tense']):pick(['conf','glee','calm']);else{m=trueMood(p.s,p);if(Math.random()>p.ex)m='flat'}p.mood=m;p.tell=pick(M[m][2])}
+function raiseTo(p,e){const room=cap-level;if(room<1)return{t:'check'};const r=Math.max(1,Math.min(room,Math.round(pot()*(.2+.5*Math.random())*(e>.7?1:.7))));return{t:'raise',to:level+r}}
+function aiAct(p){const need=level-p.contrib,room=cap-level;let e=p.bluff?Math.max(p.s,.78):p.s;if(e>.88&&Math.random()<(p.cool?.4:.2))e=.6;
+if(need==0){if(room>0&&Math.random()<p.agr*e*1.2)return raiseTo(p,e);return{t:'check'}}
+const odds=need/(pot()+need);if(e<odds*1.1+.08&&Math.random()>.12)return{t:'fold'};
+if(room>0&&e>.62&&Math.random()<p.agr*e)return raiseTo(p,e);return{t:'call'}}
+function aggr(q){return Math.max(0,Math.min(1,(q.contrib-ante)/Math.max(1,cap-ante)+q.raises*.15))}
+function aiSnipe(p){const opp=live().filter(q=>q!=p),mine=evalH(p.hand.concat(comm)),sn=new Set(snipes.map(s=>s.id)),ms=sn.has(mine.id),base=without(deck(),p.hand.concat(comm)),tl={},N=220;
+for(let i=0;i<N;i++){const pl=shuf(base);let best=null;for(const q of opp){const a=aggr(q);let h,ix;for(let t=0;t<5;t++){ix=[rnd(pl.length),rnd(pl.length-1)];if(ix[1]>=ix[0])ix[1]++;h=evalH([pl[ix[0]],pl[ix[1]]].concat(comm));const v=(h.r*10+h.key)/70;if(Math.random()<(1-a)+a*(.08+.92*v))break}
+ix.sort((x,y)=>y-x);pl.splice(ix[0],1);pl.splice(ix[1],1);if(sn.has(h.id))continue;if(!best||cmp(h,best)>0)best=h}
+if(best&&(ms||cmp(best,mine)>=0))tl[best.id]=(tl[best.id]||0)+1}
+const c=Object.keys(tl).filter(id=>id!=mine.id&&!sn.has(id)).sort((a,b)=>tl[b]-tl[a]);
+if(c.length&&tl[c[0]]/N>=p.sn-(ms?.05:0))return c[0];return null}
+const idn=id=>{const[r,k]=id.split('-');return k+' '+RN[r]};
+function ovl(h){$('ovl').innerHTML=h}
+function rules(start){ovl(`<div class="ov"><div class="sh"><h2>저격 홀덤 룰</h2><p>데블스 플랜2 감옥 매치 &lt;저격 홀덤&gt;을 바탕으로 만들었어요. 베팅 방식 등 일부 세부 규칙은 간단하게 바꿨어요.</p><ol>
+<li><span class="hl">목표</span> 칩 60개로 시작해 칩이 0이 되면 탈락. 마지막까지 살아남으면 우승이에요.</li>
+<li><span class="hl">카드</span> 1~10 숫자 카드가 4세트(40장). 무늬는 없어요. 한 판에 개인 카드 2장 + 공용 카드 3장 = 5장으로 족보를 만들어요.</li>
+<li><span class="hl">진행</span> 참가비 → 개인 카드 확인 → 1차 베팅 → 공용 카드 공개 → 2차 베팅 → 저격 → 패 공개.</li>
+<li><span class="hl">족보</span> 포카드 &gt; 풀하우스 &gt; 스트레이트 &gt; 트리플 &gt; 투페어 &gt; 원페어 &gt; 하이카드. 같으면 숫자가 큰 쪽이 이겨요.</li>
+<li><span class="hl">저격</span> 베팅이 끝나면 순서대로 족보 하나를 선언해요. 가장 중요한 숫자와 족보를 함께 말해요. 예) 77733은 “7 풀하우스”, 44477은 “4 풀하우스”. 선언과 같은 족보를 가진 사람은 이번 판 승리 자격을 잃어요.</li>
+<li><span class="hl">대표 숫자</span> 포카드·풀하우스·트리플은 같은 숫자 쪽, 투페어는 높은 페어, 원페어는 페어, 스트레이트·하이카드는 가장 큰 숫자예요.</li>
+<li><span class="hl">승자</span> 저격당하지 않은 사람 중 가장 높은 족보가 판돈을 가져가요. 전원이 저격당하면 무승부로 판돈을 나눠요.</li>
+<li><span class="hl">한도</span> 한 판에 걸 수 있는 칩은 참가자 중 가장 적은 칩까지예요. 참가비는 3판마다 1씩 올라가요.</li></ol>
+<p>너무 강한 패는 저격당하기 쉬워요. 상대 표정을 읽어 보세요. 하지만 가끔은 <span class="hl">연기</span>일 수도 있어요. 패 공개 때 진짜인지 알려드려요.</p>
+<button class="b pri" style="width:100%;margin-top:8px" onclick="${start?'newGame()':'ovl(\'\')'}">${start?'게임 시작':'닫기'}</button></div></div>`)}
+function cardsH(a,n){return a.map(x=>`<div class="c">${x}</div>`).join('')}
+function render(){
+$('hi').textContent=hand?`${hand}번째 판 · 참가비 ${ante}`:'';$('pot').textContent='판돈 '+pot();$('lv').textContent=hand&&!over?`현재 베팅 ${level} / 한도 ${cap}`:'';
+$('ais').innerHTML=P.filter(p=>!p.human).map(p=>{const m=M[p.mood];return `<div class="ai ${p.folded?'fd':''} ${p.out?'out':''} ${turn==p?'turn':''}"><div class="face m-${p.mood}">${m[0]}</div><b>${p.name}</b><small>${p.desc}</small><div class="ml">${p.out?'탈락':m[1]}</div><div>🪙${p.chips}</div><div class="tg">${p.folded?'폴드':p.contrib?'베팅 '+p.contrib:' '}</div><div class="tell">${p.out?'':p.tell||''}</div><div class="say">${p.say||''}</div><div class="mini">${p.rev?cardsH(p.hand):''}</div><div class="tg">${p.rtag||''}</div></div>`}).join('');
+$('comm').innerHTML=[0,1,2].map(i=>i<shown&&comm.length?`<div class="c" style="width:46px;height:64px;font-size:26px">${comm[i]}</div>`:`<div class="c bk" style="width:46px;height:64px">?</div>`).join('');
+$('log').innerHTML=logs.slice(-6).map(t=>`<div>${t}</div>`).join('');$('log').scrollTop=1e5;
+const me=P[0],cur=me.hand.length&&shown>=3?evalH(me.hand.concat(comm)):null;
+$('me').className='me'+(turn==me?' turn':'');
+$('me').innerHTML=`<div class="big" style="display:flex;gap:6px">${cardsH(me.hand)}</div><div style="text-align:right"><b>나 🪙${me.chips}</b><div class="tg">${me.folded?'폴드':me.contrib?'베팅 '+me.contrib:''}</div><div class="ml">${cur?'현재 '+hn(cur):''}</div><div class="tg">${me.rtag||''}</div></div>`}
+function humanAct(p){return new Promise(res=>{const need=level-p.contrib,room=cap-level;let r=Math.min(Math.max(1,ante),room);
+const d=()=>{$('act').innerHTML=`<div class="row"><button class="b" id="f">폴드</button><button class="b pri" id="c">${need?'콜 '+need:'체크'}</button></div>`+(room>0?`<div class="row"><button class="b" id="m">−</button><span class="rv">+${r}</span><button class="b" id="p">＋</button><button class="b" id="a">한도까지</button><button class="b pri" id="r">레이즈</button></div>`:'');
+$('f').onclick=()=>{$('act').innerHTML='';res({t:'fold'})};$('c').onclick=()=>{$('act').innerHTML='';res({t:need?'call':'check'})};
+if(room>0){$('m').onclick=()=>{r=Math.max(1,r-1);d()};$('p').onclick=()=>{r=Math.min(room,r+1);d()};$('a').onclick=()=>{r=room;d()};$('r').onclick=()=>{$('act').innerHTML='';res({t:'raise',to:level+r})}}};d()})}
+function pay(p,n){p.chips-=n;p.contrib+=n}
+async function bet(){const acted=new Set();let i=0;
+while(true){const lv=live();if(lv.length<2)return;if(lv.every(p=>p.contrib===level&&(acted.has(p)||p.contrib>=cap)))return;
+const p=order[i++%order.length];if(p.folded||p.contrib>=cap||(acted.has(p)&&p.contrib===level))continue;
+turn=p;render();let a;if(p.human)a=await humanAct(p);else{await think(p);a=aiAct(p)}
+if(a.t=='fold'){p.folded=true;say(p,'접을게요.');log(`${p.name} 폴드`)}
+else if(a.t=='call'){pay(p,level-p.contrib);say(p,pick(['따라가죠.','콜.']));log(`${p.name} 콜`)}
+else if(a.t=='raise'){pay(p,a.to-p.contrib);level=a.to;p.raises++;acted.clear();say(p,pick(['더 갑니다.','받아보시죠.']));log(`${p.name} 레이즈 → 총 ${level}`);if(p.human)P.filter(q=>!q.human&&!q.folded).forEach(setMood)}
+else{say(p,'체크.');log(`${p.name} 체크`)}
+acted.add(p);turn=null;render()}}
+function humanSnipe(){return new Promise(res=>{let sr=null,sk=null;const mine=evalH(P[0].hand.concat(comm));
+const d=()=>{const ok=sr!==null&&sk!==null;ovl(`<div class="ov"><div class="sh"><h2>저격 선언</h2><p>내 패: ${cardsH(P[0].hand.concat(comm).sort((a,b)=>a-b))} → <b>${hn(mine)}</b></p><p class="tg">앞선 저격: ${snipes.length?snipes.map(s=>s.by+' '+idn(s.id)).join(', '):'없음'}</p>
+<b>족보</b><div class="g">${RN.map((n,i)=>i).reverse().map(i=>`<button class="b ${sr===i?'on':''}" data-r="${i}">${RN[i]}</button>`).join('')}</div>
+<b>대표 숫자</b><div class="g" style="grid-template-columns:repeat(5,1fr)">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button class="b ${sk===n?'on':''} ${sr!==null&&n<MINK[sr]?'dis':''}" data-k="${n}">${n}</button>`).join('')}</div>
+${ok&&sr+'-'+sk==mine.id?'<p style="color:var(--bad)">내 패와 같은 족보예요. 내가 탈락해요!</p>':''}
+<div class="row"><button class="b" id="ps">저격 안 함</button><button class="b pri" id="go" ${ok?'':'disabled style="opacity:.4"'}>${ok?sk+' '+RN[sr]+' 저격!':'선택하세요'}</button></div></div></div>`);
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{sr=+b.dataset.r;if(sk!==null&&sk<MINK[sr])sk=null;d()});document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{sk=+b.dataset.k;d()});
+$('ps').onclick=()=>{ovl('');res(null)};$('go').onclick=()=>{if(ok){ovl('');res(sr+'-'+sk)}}};d()})}
+function award(ws){const t=pot(),sh=Math.floor(t/ws.length);let rem=t-sh*ws.length;ws.forEach(w=>{w.chips+=sh+(rem-- >0?1:0)});return t}
+async function playHand(){
+hand++;ante=1+Math.floor((hand-1)/3);do{dealer=(dealer+1)%4}while(P[dealer].out);
+order=[];for(let k=1;k<=4;k++){const p=P[(dealer+k)%4];if(!p.out)order.push(p)}
+cap=Math.min(...order.map(p=>p.chips));const a=Math.min(ante,cap);level=a;snipes=[];showAll=false;logs.push(`── ${hand}번째 판 · 참가비 ${a} ──`);
+const d=shuf(deck());P.forEach(p=>{p.contrib=0;p.folded=false;p.raises=0;p.rev=false;p.rtag='';p.say='';p.hand=[];p.tell='';if(p.out)p.folded=true});
+order.forEach(p=>{pay(p,a);p.hand=[d.pop(),d.pop()].sort((x,y)=>x-y)});comm=[d.pop(),d.pop(),d.pop()];shown=0;
+order.filter(p=>!p.human).forEach(p=>{p.s=est(p.hand,comm,false);p.bluff=p.s<.45&&Math.random()<p.bl;setMood(p)});
+log('개인 카드를 받았어요. 상대 표정을 살펴보세요.');await sleep(500);await bet();
+if(live().length>1){for(shown=1;shown<=3;shown++){render();await sleep(600)}shown=3;
+order.filter(p=>!p.human).forEach(p=>{p.s=est(p.hand,comm,true);setMood(p)});log('공용 카드가 공개됐어요.');await sleep(500);await bet()}
+if(live().length>1){log('저격 시간!');
+for(const p of live()){turn=p;render();let id;if(p.human)id=await humanSnipe();else{await sleep(1000);id=aiSnipe(p)}
+if(id){snipes.push({by:p.name,id});say(p,idn(id)+' 저격!');log(`🎯 ${p.name}: “${idn(id)}” 저격!`)}else{say(p,'저는 패스.');log(`${p.name}: 저격하지 않음`)}turn=null;render();await sleep(500)}}
+turn=null;const lv=live();let t=pot();
+if(lv.length==1){lv[0].chips+=t;log(`${lv[0].name} 단독 생존! 판돈 ${t} 획득`);if(!lv[0].human)lv[0].mood='conf'}
+else{lv.forEach(p=>{p.rev=true;p.h=evalH(p.hand.concat(comm));const s=snipes.find(x=>x.id==p.h.id);p.sniped=!!s;p.rtag=hn(p.h)+(s?' · 저격됨':'')});
+const el=lv.filter(p=>!p.sniped);let ws;
+if(!el.length){ws=lv;log('전원 저격당했어요! 무승부, 판돈을 나눠요.')}else{let b=el[0].h;el.forEach(p=>{if(cmp(p.h,b)>0)b=p.h});ws=el.filter(p=>cmp(p.h,b)==0)}
+P.forEach(p=>{if(p.rev)P[0].rev=true});P[0].rtag=P[0].folded?'':P[0].rtag;
+award(ws);lv.forEach(p=>{p.rtag+=ws.includes(p)?' · 🏆':'';if(!p.human){p.mood=ws.includes(p)?'glee':p.sniped?'shock':'down';p.tell=pick(M[p.mood][2])}});
+log(`🏆 ${ws.map(w=>w.name).join(', ')} ${ws.length>1?'공동 ':''}승리 (판돈 ${t})`);
+lv.filter(p=>!p.human).forEach(p=>log(`${p.name}: ${p.faking?'🎭 표정은 연기였다!':'표정은 진짜였다.'}`))}
+P.forEach(p=>{if(p.chips<=0&&!p.out){p.out=true;p.folded=true;log(`${p.name} 칩 소진, 탈락`)}});render()}
+async function loop(){while(!over){await playHand();const al=P.filter(p=>!p.out);
+if(P[0].out||al.length==1){over=true;const w=!P[0].out;ovl(`<div class="ov"><div class="sh"><h2>${w?'🏆 최후의 생존자!':'탈락했어요'}</h2><p>${w?'모든 상대의 칩을 빼앗고 끝까지 살아남았어요.':'칩이 모두 사라졌어요. 다음엔 표정을 더 잘 읽어 보세요.'} (${hand}판)</p><button class="b pri" style="width:100%" onclick="newGame()">다시 하기</button></div></div>`);$('act').innerHTML='';return}
+await new Promise(r=>{$('act').innerHTML='<button class="b pri" id="nx">다음 판 ▶</button>';$('nx').onclick=()=>{$('act').innerHTML='';r()}})}}
+Object.assign(PERS[0],{name:'서진',desc:'변호사 · 38',cool:1,sk:'#e6c3a1',hr:'#241d1a',hs:0,gl:1,suit:'#2b3340',v:{f:['접겠습니다.','이번 판은 넘기죠.'],c:['콜.','따라가겠습니다.'],r:['올리겠습니다.','조금 더 가보죠.'],k:['체크.','넘어갑니다.'],p:['저격은 하지 않겠습니다.','굳이요.']},mut:['흠...','계산 중입니다.'],lose:['운이 없었네요.','다음엔 다르게 가죠.'],win:['계산대로네요.']});
+Object.assign(PERS[1],{name:'태오',desc:'배우 · 29',sk:'#d9a77c',hr:'#3a2414',hs:1,suit:'#8a2f2f',v:{f:['아 몰라, 접어!','에이 이건 아니다~'],c:['콜! 가보자!','따라간다!'],r:['받아라!','어디 한번 해봐요!'],k:['체크요.','일단 체크!'],p:['난 패스!','저격? 음... 안 해!']},mut:['어... 음...','아 고민되네','잠깐만요!'],lose:['아 진짜?! 말도 안 돼!','하... 열받네.'],win:['예스! 봤죠?!','하하 이거지!']});
+Object.assign(PERS[2],{name:'유라',desc:'아나운서 · 33',sk:'#f0cfb0',hr:'#6b3a22',hs:2,suit:'#3f5f55',v:{f:['후훗, 접을게요.','이번엔 양보할게요~'],c:['콜~ 재밌어지네요.','따라가 볼까요?'],r:['조금만 더요?','자, 올려볼까요~'],k:['체크~','천천히 가요.'],p:['저는 구경만 할래요.','글쎄요, 패스~']},mut:['음~','어떡하지~','(미소)'],lose:['어머, 아쉬워라.','흠, 다음엔 안 속아요.'],win:['후훗, 고마워요~']});
+PERS.forEach(x=>{x.a0=x.agr;x.b0=x.bl});
+say=function(p,t){const k={'접을게요.':'f','따라가죠.':'c','콜.':'c','더 갑니다.':'r','받아보시죠.':'r','체크.':'k','저는 패스.':'p'}[t];p.say=k&&p.v?pick(p.v[k]):t};
+async function think(p){p.say='';p.think=1;render();await sleep(600+rnd(1500));if(Math.random()<.25){p.think=0;p.say=pick(p.mut);render();await sleep(800)}p.think=0}
+const _ph=playHand;playHand=async function(){const bf=P.map(p=>p.chips);await _ph();P.forEach((p,i)=>{if(p.human||!p.lose)return;const d=p.chips-bf[i];if(d<=-8){p.tilt=(p.tilt||0)+1;p.say=pick(p.lose)}else if(d>=8){p.tilt=Math.max(0,(p.tilt||0)-1);p.say=pick(p.win)}p.agr=Math.min(.95,p.a0+.08*(p.tilt||0));p.bl=Math.min(.6,p.b0+.06*(p.tilt||0))});render()};
+function face(p){const m=p.mood,B={conf:[23,21],calm:[23,23],flat:[23,23],tense:[22,24],nerv:[25,20],down:[25,20],glee:[21,19],mad:[20,25],shock:[17,17]}[m],
+MO={conf:'M22 47 Q34 53 43 44',calm:'M24 47 Q32 51 40 47',flat:'M24 48 L40 48',tense:'M24 49 Q28 46 32 49 T40 49',nerv:'M24 50 Q32 45 40 50',down:'M23 51 Q32 43 41 51',glee:'M21 45 Q32 58 43 45Z',mad:'M24 50 Q32 46 40 50',shock:'M28 46 Q32 57 36 46Q32 44 28 46Z'}[m];
+const eye=m=='glee'?`<path d="M17 33 Q22 27 27 33M37 33 Q42 27 47 33" stroke="#222" stroke-width="2.5" fill=none />`:`<g class=bl style="transform-origin:32px 32px"><ellipse cx=22 cy=32 rx=5 ry=${m=='shock'?6.5:4.2} fill=#fff /><ellipse cx=42 cy=32 rx=5 ry=${m=='shock'?6.5:4.2} fill=#fff /><circle cx=${m=='nerv'?20:22} cy=32 r=2.4 fill=#222 /><circle cx=${m=='nerv'?40:42} cy=32 r=2.4 fill=#222 /></g>`;
+const hair=p.hs==1?`<path d="M12 28 L14 8 L22 16 L28 4 L34 15 L42 5 L47 16 L53 8 L52 28 Q44 14 32 14 Q20 14 12 28Z" fill="${p.hr}"/>`:p.hs==2?`<path d="M8 62 Q4 10 32 6 Q60 10 56 62 L48 40 Q46 16 32 15 Q18 16 16 40Z" fill="${p.hr}"/>`:`<path d="M12 29 Q12 6 32 6 Q52 6 52 29 Q44 15 32 15 Q20 15 12 29Z" fill="${p.hr}"/>`;
+return `<svg viewBox="0 0 64 72"><path d="M4 72 Q6 56 32 54 Q58 56 60 72Z" fill="${p.suit}"/><path d="M26 54 L32 62 L38 54Z" fill="#eee"/>${p.hs==2?hair:''}<ellipse cx=32 cy=34 rx=18 ry=21 fill="${p.sk}"/>${p.hs==2?'':hair}${eye}<path d="M13 ${B[0]} L26 ${B[1]}M51 ${B[0]} L38 ${B[1]}" stroke="${p.hr}" stroke-width="2.6" stroke-linecap=round />${p.gl?'<g fill=none stroke=#333 stroke-width=1.3><circle cx=22 cy=32 r=7.5 /><circle cx=42 cy=32 r=7.5 /><path d="M29.5 32 H34.5" /></g>':''}<path d="${MO}" stroke="#7a2f2f" stroke-width="2.2" fill="${m=='glee'?'#fff':m=='shock'?'#4a1a1a':'none'}" stroke-linecap=round />${m=='nerv'?'<path d="M53 22 Q56 28 53 31 Q50 28 53 22Z" fill="#6cc6ff"/>':''}${m=='glee'||m=='nerv'?'<circle cx=15 cy=41 r=4 fill="#f77" opacity=.3 /><circle cx=49 cy=41 r=4 fill="#f77" opacity=.3 />':''}</svg>`}
+const stk=n=>n?`<span class=stk>${'<i></i>'.repeat(Math.min(6,Math.ceil(n/4)))}</span>${n}`:'';
+const _r=render;render=function(){_r();$('ais').innerHTML=P.filter(p=>!p.human).map((p,i)=>`<div class="seat ${p.folded?'fd':''} ${p.out?'out':''} ${turn==p?'turn':''}"><div class="bub ${(p.think||p.say)&&!p.out?'on':''}">${p.think?'…':p.say||''}</div><div class=pt>${face(p)}</div><div class=np>${p.name}<span>🪙${p.chips}</span>${P[dealer]==p?'<em class=dl>D</em>':''}</div><div class=mini>${p.out?'':p.rev?cardsH(p.hand):p.folded?'':'<div class="c bk">?</div><div class="c bk">?</div>'}</div><div class=tg>${p.out?'탈락':p.rtag||p.desc}</div><div class=bt>${stk(p.contrib)}</div><div class=tell>${p.out?'':p.tell||''}</div></div>`).join('')};
+$('rb').onclick=()=>rules(false);
+P=[{human:1,chips:60,hand:[],mood:'flat'},...PERS.map(x=>({...x,chips:60,hand:[],mood:'flat'}))];P.forEach(p=>p.contrib=0);render();rules(true);
+</script>
+</body>
+</html>
