@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#f4f1ea;--fg:#1d1d1b;--card:#fff;--line:#d6d0c2;--jp:#c0392b;--cn:#2a6ab5;--sea:#cfe0ea;--land:#e2dcc8;--mute:#6b675c;--btn:#1d1d1b;--btnfg:#f4f1ea}
+--bg:#f4f1ea;--fg:#1d1d1b;--card:#fff;--line:#d6d0c2;--jp:#c0392b;--cn:#2a6ab5;--sea:#bcd0d6;--land:#e6d8b4;--mute:#6b675c;--btn:#1d1d1b;--btnfg:#f4f1ea}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#16171a;--fg:#ebe7dd;--card:#22242a;--line:#3a3d45;--jp:#d9574a;--cn:#4a8ad6;--sea:#162029;--land:#2b2e33;--mute:#9a968b;--btn:#ebe7dd;--btnfg:#16171a}}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#16171a;--fg:#ebe7dd;--card:#22242a;--line:#3a3d45;--jp:#d9574a;--cn:#4a8ad6;--sea:#162029;--land:#2b2e33;--mute:#9a968b;--btn:#ebe7dd;--btnfg:#16171a}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -21,6 +21,20 @@ h1{font-size:22px;margin:4px 0 2px}
 .pick button b{display:block;font-size:18px;margin-bottom:4px}
 .pick .j{border-color:var(--jp)}.pick .c{border-color:var(--cn)}
 .fl svg{width:60px;height:auto;display:block;margin-bottom:8px;border:1px solid var(--line)}
+.pick.vs{position:relative;display:block;height:430px;border-radius:14px;overflow:hidden;background:#120e0c}
+.pick.vs button{position:absolute;inset:0;flex:none;border:0;border-radius:0;color:#fff;padding:20px;font-size:14px;line-height:1.5;transition:filter .2s;display:flex;flex-direction:column;justify-content:center}
+.pick.vs .j{background:linear-gradient(135deg,#8c2118,#2b0f0b);clip-path:polygon(0 0,56% 0,44% 100%,0 100%);padding-right:58%}
+.pick.vs .c{background:linear-gradient(225deg,#1c4f96,#0a1830);clip-path:polygon(56% 0,100% 0,100% 100%,44% 100%);padding-left:58%;text-align:right;align-items:flex-end}
+.pick.vs button:hover{filter:brightness(1.25)}
+.pick.vs button b{font-size:20px;margin-bottom:6px}
+.pick.vs .fl svg{width:64px;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.vsb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);font:900 54px/1 Impact,sans-serif;color:#ffd54a;text-shadow:0 0 18px #ff7a1a,3px 3px 0 #000;z-index:3;pointer-events:none}
+.st{display:flex;align-items:center;gap:6px;font-size:12px;margin-top:5px;width:100%}
+.st span{width:44px;flex:none}.st u{flex:1;height:7px;background:rgba(255,255,255,.18);border-radius:4px;overflow:hidden;text-decoration:none}.st i{display:block;height:100%;background:#ffd54a}
+.emb{position:absolute;inset:0;pointer-events:none;z-index:2}
+.emb span{position:absolute;bottom:-10px;border-radius:50%;background:#ffb347;box-shadow:0 0 6px #ff7a1a;opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),-440px);opacity:0}}
+@media(max-width:560px){.pick.vs{height:580px}.pick.vs .j{clip-path:polygon(0 0,100% 0,100% 45%,0 55%);padding:20px 20px 56% 20px;justify-content:flex-start}.pick.vs .c{clip-path:polygon(0 55%,100% 45%,100% 100%,0 100%);padding:56% 20px 20px 20px;justify-content:flex-end;align-items:flex-start;text-align:left}}
 .hud{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;margin-bottom:8px}
 .hud span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
 .hud svg{width:24px;height:16px;vertical-align:-3px;margin:0 4px;border:1px solid var(--line)}
@@ -44,6 +58,9 @@ svg#svg{width:100%;height:auto;display:block;border-radius:10px;border:1px solid
 .sl{font:italic 6px sans-serif;fill:var(--mute);text-anchor:middle;pointer-events:none}
 .riv{fill:none;stroke:#6ea5e6;stroke-width:1;opacity:.8;pointer-events:none}
 .land{fill:var(--land);stroke:var(--line);stroke-width:.4}
+.gt{pointer-events:none}.gt line{stroke:rgba(90,60,30,.3);stroke-width:.4;stroke-dasharray:2 2}
+.gl{font:4px serif;fill:rgba(90,60,30,.75)}
+.ttl{font:700 9px serif;fill:#3a2410;text-anchor:middle}.ttl2{font:6px serif;fill:#3a2410;text-anchor:middle}
 .tip{position:absolute;pointer-events:none;background:rgba(0,0,0,.84);color:#fff;font-size:12px;padding:6px 9px;border-radius:6px;white-space:pre;z-index:3}
 .toast{position:absolute;left:50%;top:10%;transform:translateX(-50%);background:rgba(0,0,0,.78);color:#fff;padding:8px 14px;border-radius:20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;white-space:nowrap}
 .toast.show{opacity:1}
@@ -59,6 +76,42 @@ kbd{font:11px monospace;border:1px solid var(--line);border-radius:4px;padding:0
 .log div{padding:2px 0;border-bottom:1px solid var(--line)}
 .end{text-align:center;padding:30px 10px}
 .hidden{display:none}
+h1{font-family:Georgia,"Noto Serif KR",Batang,serif;letter-spacing:2px}
+.pick.vs{background:#d9c9a3;border:3px double #3a2410;box-shadow:inset 0 0 60px rgba(58,36,16,.55);font-family:Georgia,"Noto Serif KR",Batang,serif}
+.pick.vs::before{content:"昭和十二年 · 民國二十六年 · 1937";position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:5;font:700 11px Georgia,serif;letter-spacing:1px;color:#2a1608;background:#e8d9b0;border:1px solid #2a1608;padding:2px 10px;white-space:nowrap;pointer-events:none}
+.pick.vs::after{content:"";position:absolute;inset:-6px;z-index:4;pointer-events:none;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .5 -.1'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:multiply;opacity:.7;animation:gr .5s steps(2) infinite}
+@keyframes gr{0%{transform:translate(0,0)}50%{transform:translate(-3px,2px)}100%{transform:translate(2px,-2px)}}
+.pick.vs .j{background:radial-gradient(circle at 1px 1px,rgba(40,10,5,.3) 1px,transparent 1.5px) 0 0/6px 6px,linear-gradient(135deg,#a8281b,#5c1710)}
+.pick.vs .c{background:radial-gradient(circle at 1px 1px,rgba(5,15,40,.32) 1px,transparent 1.5px) 0 0/6px 6px,linear-gradient(225deg,#2a5a96,#12284a)}
+.pick.vs button{color:#f0e2c0}
+.pick.vs button b{font-family:Georgia,serif;font-size:22px;letter-spacing:2px;color:#f3e3bb;border-bottom:2px solid rgba(243,227,187,.7);padding-bottom:4px;margin-bottom:8px}
+.pick.vs .fl svg{filter:sepia(.35)}
+.st u{background:rgba(0,0,0,.4);border-radius:0}.st i{background:#f3e3bb}
+.vsb{font-family:Georgia,serif;font-size:40px;color:#f3e3bb;background:#2a1608;border:3px solid #f3e3bb;padding:6px 12px;text-shadow:3px 3px 0 #000;transform:translate(-50%,-50%) rotate(-6deg)}
+.emb{opacity:.4}.emb span{background:#e8d9b0;box-shadow:none}
+#start .panel{font-family:Georgia,"Noto Serif KR",Batang,serif;border:1px double #3a2410;background:#efe4c8;color:#2a1608}
+@media(max-width:560px){.pick.vs .j{padding-top:44px}}
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{color-scheme:light;--bg:#e6d9b9;--fg:#2a1608;--card:#f1e6c8;--line:#b9a77c;--mute:#6a5536;--btn:#2a1608;--btnfg:#f1e6c8;--jp:#b3392a;--cn:#2f5f9a;--sea:#bcd0d6;--land:#e6d8b4}
+body{background-color:var(--bg);background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .55 -.12'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at center,rgba(0,0,0,0) 50%,rgba(58,36,16,.38) 100%);background-attachment:fixed;font-family:Georgia,"Noto Serif KR",Batang,serif}
+.sub{color:var(--mute)}
+.pick.vs{display:grid;grid-template-columns:1fr 1fr;gap:22px;height:auto;padding:8px;background:none;border:0;box-shadow:none;overflow:visible}
+.pick.vs::before,.pick.vs::after{content:none;animation:none}
+.pick.vs button{position:relative;inset:auto;clip-path:none;min-height:470px;padding:14px;justify-content:flex-end;align-items:stretch;text-align:center;border:4px solid #2a1608;border-radius:2px;box-shadow:7px 7px 0 rgba(42,22,8,.5);font-size:15px;font-weight:700;color:#2a1608;overflow:hidden;transition:transform .2s,filter .2s}
+.pick.vs .j{background:radial-gradient(circle at 50% 36%,#b3281c 0 27%,transparent 27.6%),#eadcb6;transform:rotate(-1.2deg)}
+.pick.vs .c{background:radial-gradient(circle at 50% 36%,#f3e8c8 0 13%,transparent 13.6%),repeating-conic-gradient(from 0deg at 50% 36%,rgba(243,232,200,.22) 0 7.5deg,transparent 7.5deg 15deg),#1d4f91;color:#f3e3bb;transform:rotate(1.2deg)}
+.pick.vs button:hover{filter:brightness(1.08);transform:translateY(-4px) rotate(0deg)}
+.pick.vs .j::before{content:"昭和十二年 · 1937"}
+.pick.vs .c::before{content:"民國二十六年 · 1937"}
+.pick.vs button::before{position:absolute;top:10px;left:50%;transform:translateX(-50%);font:700 11px Georgia,serif;letter-spacing:2px;background:#2a1608;color:#f3e3bb;padding:3px 10px;white-space:nowrap}
+.pick.vs button::after{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .5 -.1'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:multiply;opacity:.55}
+.pick.vs button b{background:#2a1608;color:#f3e3bb;border:0;padding:8px 6px;font-size:21px;letter-spacing:3px;margin:0 0 8px;text-align:center}
+.pick.vs .fl{position:absolute;top:44px;left:14px}
+.pick.vs .fl svg{width:44px;margin:0}
+.pick.vs .st{justify-content:center;font-weight:400}
+.pick.vs .j .st u{background:rgba(42,22,8,.22)}.pick.vs .j .st i{background:#2a1608}
+.pick.vs .c .st u{background:rgba(0,0,0,.35)}.pick.vs .c .st i{background:#f3e3bb}
+.vsb{font-size:30px;padding:4px 10px;z-index:6}
+@media(max-width:560px){.pick.vs{grid-template-columns:1fr}.pick.vs button{min-height:400px}}
 </style>
 </head>
 <body>
@@ -67,17 +120,18 @@ kbd{font:11px monospace;border:1px solid var(--line);border-radius:4px;padding:0
 <p class="sub">일본제국 vs 중화민국 · 캐삭빵<br>33분기 · 21개 전선 · 단 하나의 승자</p>
 
 <div id="start">
-  <div class="pick">
-    <button class="j" onclick="begin('J')"><span class="fl" data-f="J"></span><b>⚔ 일본제국 · 旭日</b>旭日 아래 철갑의 정예, 전격의 공세. 허나 대륙은 끝없이 넓다. 시간이 다하기 전에 충칭의 불을 꺼라.</button>
-    <button class="c" onclick="begin('C')"><span class="fl" data-f="C"></span><b>🛡 중화민국 · 青天白日</b>땅이 곧 방패, 인내가 곧 무기. 쓰러져도 물러서지 마라. 대륙이 불타는 동안 반격의 날을 벼려라.</button>
+  <div class="pick vs"><div class="vsb">VS</div>
+    <button class="j" onclick="begin('J')"><span class="fl" data-f="J"></span><b>⚔ 일본제국 · 旭日</b>철갑의 정예, 전격의 공세. 허나 대륙은 끝없이 넓다.<div class="st"><span>공격력</span><u><i style="width:95%"></i></u></div><div class="st"><span>수비력</span><u><i style="width:40%"></i></u></div><div class="st"><span>자원</span><u><i style="width:85%"></i></u></div><div class="st"><span>난이도</span><u><i style="width:35%"></i></u></div></button>
+    <button class="c" onclick="begin('C')"><span class="fl" data-f="C"></span><b>🛡 중화민국 · 青天白日</b>땅이 곧 방패, 인내가 곧 무기. 반격의 날을 벼려라.<div class="st"><span>공격력</span><u><i style="width:45%"></i></u></div><div class="st"><span>수비력</span><u><i style="width:85%"></i></u></div><div class="st"><span>자원</span><u><i style="width:50%"></i></u></div><div class="st"><span>난이도</span><u><i style="width:80%"></i></u></div></button>
   </div>
   <div class="panel">
     <b>작전 수칙</b><br>
-    · 지역을 눌러 선택 → 적 지역을 한 번 누르면 예상 승률이 뜨고, 한 번 더 누르면 공격해요(공격은 지역당 턴에 한 번). 선택은 같은 지역을 다시 누르거나, 바다를 누르거나, 우클릭·Esc로 취소해요. 병력 이동은 「병력 이동」 모드(V)를 켜고 아군 지역을 눌러요. 점령하면 그 지역이 자동 선택돼서 연속 진격할 수 있어요.<br>
+    · 지역을 눌러 선택 → 적 지역을 한 번 누르면 예상 승률이 뜨고, 한 번 더 누르면 공격해요(한 지역은 턴당 한 번만 이동 또는 공격할 수 있어요). 선택은 같은 지역을 다시 누르거나, 바다를 누르거나, 우클릭·Esc로 취소해요. 병력 이동은 「병력 이동」 모드(V)를 켜고 아군 지역을 눌러요. 점령하면 그 지역이 자동 선택돼서 연속 진격할 수 있어요.<br>
     · 적 지역에 마우스를 올리면(모바일은 눌러서) 예상 승률이 보여요. 산악 지역(⛰)은 수비 +20%예요.<br>
     · 자원 10으로 병력을 징집해요(일본 8, 중국 5). 수입은 기본 수입 + 보유 지역 산업력이에요.<br>
+    · 매 분기 무작위 속보(폭우, 보급, 의용군…)도 터져요.<br>
     · 단축키: <kbd>R</kbd> 징집 · <kbd>M</kbd> 최대 징집 · <kbd>A</kbd> 전군/절반 · <kbd>N</kbd> 다음 부대 · <kbd>Space</kbd> 턴 종료 · <kbd>Esc</kbd> 선택 해제<br>
-    · <b>일본 승리</b>: 충칭(쓰촨) 점령 또는 중국 영토를 11개 이하로. <b>중국 승리</b>: 만주 탈환, 또는 1945년 3분기까지 버티기.
+    · <b>일본 승리</b>: 중국 영토를 7개 이하로 줄이기. <b>중국 승리</b>: 만주 탈환, 또는 1945년 3분기까지 버티기.
   </div>
 </div>
 
@@ -94,6 +148,7 @@ kbd{font:11px monospace;border:1px solid var(--line);border-radius:4px;padding:0
         <button id="bNext" class="alt" onclick="nextUnit()">다음 부대 <kbd>N</kbd></button>
         <button id="bMv" class="alt" onclick="toggleMv()">병력 이동 OFF</button>
         <button id="bCancel" class="alt" onclick="cancel()">선택 취소 <kbd>Esc</kbd></button>
+        
         <button id="bEnd" class="wide" onclick="endTurn()">턴 종료 <kbd>Space</kbd></button>
       </div>
       <div class="panel log" id="log"></div>
@@ -127,7 +182,7 @@ const DATA=[["만주","J",45,5,0],["열하","J",28,1,0],["수이위안","C",6,1,
 const CIT=[['하얼빈',126.6,45.8],['베이징',116.4,39.9],['시안',108.9,34.3],['난징',118.8,32],['상하이',121.5,31.2],['우한',114.3,30.6],['충칭',106.5,29.6],['광저우',113.3,23.1]];
 const RIV=[[[103,36],[106,38],[108,40.5],[111,40.5],[111,38],[110.5,35],[113,34.7],[116,35.5],[118.5,37.5],[119,37.8]],[[102,26.5],[104.5,28.5],[106.5,29.6],[111,30.5],[114.3,30.6],[117,31],[119,32],[121.7,31.4]]];
 const pt=(a)=>a.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ');
-let R,me,foe,turn,res,sel,acted,over,mode='all',AD=new Set(),flashS=new Set(),pend=null,mv=true,PLS=[];
+let R,me,foe,turn,res,sel,acted,over,mode='all',AD=new Set(),flashS=new Set(),pend=null,mv=true,PLS=[],sp=false,spUsed=false;
 const adj=(a,b)=>a!==b&&AD.has(a.i+'-'+b.i);
 const rnd=(a,b)=>a+Math.random()*(b-a);
 
@@ -152,14 +207,15 @@ function buildMap(){
   [['만주','허베이']].forEach(p=>{AD.add(ix(p[0])+'-'+ix(p[1]));AD.add(ix(p[1])+'-'+ix(p[0]))});
   const oc='v2 gd1 gd2 gd3 gd5 gd7 fj4 fj3 fj2 fj1 zj4 zj2 zj1 e4 e5 e6 e7 sd7 sd6 sd5 sd4 sd3 sd2 sd1 t6 c1 a12 a11 a10 a9 a8 a7 a6'.split(' ').map(n=>V[n]).concat([[130.7,42.3],[133.5,43.2],[136.5,45.5],[136.5,17.5],[108,17.5]]);
   const kr=[V.a9,V.a8,V.a7,V.a6,[130.7,42.3],[129.6,37.5],[129.4,35.1],[126.4,34.4],[125,38]];
-  let h='<rect width="360" height="400" fill="var(--land)"/><polygon fill="var(--sea)" points="'+pt(oc)+'"/>';
+  let h='<defs><pattern id="wv" width="8" height="6" patternUnits="userSpaceOnUse"><path d="M0 3Q2 0 4 3T8 3" fill="none" stroke="#4f7488" stroke-width=".35" opacity=".55"/></pattern><filter id="pp"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .42 0 0 0 0 .3 0 0 0 0 .15 .9 0 0 0 -.25"/></filter><radialGradient id="vg"><stop offset=".55" stop-color="#3a2410" stop-opacity="0"/><stop offset="1" stop-color="#3a2410" stop-opacity=".5"/></radialGradient></defs><rect width="360" height="400" fill="var(--land)"/><polygon fill="var(--sea)" points="'+pt(oc)+'"/><polygon fill="url(#wv)" points="'+pt(oc)+'"/>';
   [kr,[[121.5,25.2],[122,24.8],[120.9,22.3],[120.1,23.2],[120.4,24.6]],[[108.7,19.9],[110.6,20.1],[111,19.5],[110,18.3],[108.7,18.6]],[[130.9,33.9],[132.5,35.3],[135,35.7],[136.5,35.6],[136.5,34.2],[133.5,34.2]],[[129.6,33.2],[131.5,33.6],[131.8,31.5],[130.2,31.3]]].forEach(p=>{h+='<polygon class="land" points="'+pt(p)+'"/>'});
   h+='<g id="gr">'+R.map(r=>'<polygon class="r" data-i="'+r.i+'" points="'+pt(r.v)+'"/>').join('')+'</g>';
+  let gt='';for(let lo=100;lo<=135;lo+=5)gt+='<line x1="'+X(lo)+'" y1="0" x2="'+X(lo)+'" y2="400"/><text class="gl" x="'+(X(lo)+1)+'" y="396">'+lo+'°E</text>';for(let la=20;la<=50;la+=5)gt+='<line x1="0" y1="'+Y(la)+'" x2="360" y2="'+Y(la)+'"/><text class="gl" x="4" y="'+(Y(la)-1)+'">'+la+'°N</text>';h+='<g class="gt">'+gt+'</g>';
   RIV.forEach(l=>{h+='<polyline class="riv" points="'+pt(l)+'"/>'});
   [['황해',123.5,35.3],['동중국해',125.5,29],['남중국해',114,19.6],['몽골',104,46],['소련',130,51.5],['조선',127.2,38.6],['일본',134,34.9],['대만',123.2,23.6],['버마',97.6,22.5],['베트남',105.6,21.3]].forEach(t=>{h+='<text class="sl" x="'+X(t[1]).toFixed(1)+'" y="'+Y(t[2]).toFixed(1)+'">'+t[0]+'</text>'});
   h+=CIT.map(c=>'<circle cx="'+X(c[1]).toFixed(1)+'" cy="'+Y(c[2]).toFixed(1)+'" r="1.6" fill="#ffd54a"/><text class="cn" x="'+(X(c[1])+3).toFixed(1)+'" y="'+(Y(c[2])+2).toFixed(1)+'">'+c[0]+'</text>').join('');
   h+=R.map(r=>{const c=cen(r.v.map(p=>[X(p[0]),Y(p[1])]));r.c=c;return '<text class="rn" id="n'+r.i+'" x="'+c[0].toFixed(1)+'" y="'+(c[1]-2).toFixed(1)+'"></text><text class="rt" id="t'+r.i+'" x="'+c[0].toFixed(1)+'" y="'+(c[1]+9).toFixed(1)+'"></text>'}).join('');
-  $('svg').innerHTML=h;PLS=[...$('gr').children];
+  h+='<g style="pointer-events:none"><rect width="360" height="400" filter="url(#pp)" opacity=".55"/><rect width="360" height="400" fill="url(#vg)"/><rect x="3" y="3" width="354" height="394" fill="none" stroke="#5a3d1e" stroke-width="1.2"/><rect x="6" y="6" width="348" height="388" fill="none" stroke="#5a3d1e" stroke-width=".4"/><rect x="10" y="10" width="118" height="30" fill="rgba(240,228,196,.88)" stroke="#5a3d1e" stroke-width=".8"/><text class="ttl" x="69" y="24">中日戰爭 1937–1945</text><text class="ttl2" x="69" y="34">日本帝國 對 中華民國</text><g transform="translate(322,362)" opacity=".85" stroke="#5a3d1e" stroke-width=".6" fill="none"><circle r="17"/><polygon points="0,-17 3,-3 0,0 -3,-3" fill="#5a3d1e"/><polygon points="0,17 3,3 0,0 -3,3"/><polygon points="-17,0 -3,-3 0,0 -3,3"/><polygon points="17,0 3,-3 0,0 3,3"/><text class="gl" y="-20" x="-2" stroke="none" fill="#3a2410">N</text></g></g>';$('svg').innerHTML=h;PLS=[...$('gr').children];
   const svg=$('svg'),tip=$('tip');
   svg.addEventListener('click',e=>{const p=e.target.closest('.r');if(p)onReg(R[+p.dataset.i]);else cancel()});svg.addEventListener('contextmenu',e=>{e.preventDefault();cancel()});
   svg.addEventListener('mousemove',e=>{const p=e.target.closest('.r');if(!p){tip.classList.add('hidden');return}
@@ -203,12 +259,12 @@ function render(){
   $('bRec').disabled=!own||res<10;$('bMax').disabled=!own||res<10;
   $('bMode').innerHTML=(mode==='all'?'전군':'절반')+' <kbd>A</kbd>';$('bMv').textContent='병력 이동 '+(mv?'ON':'OFF');$('bCancel').disabled=!sel;
   $('bEnd').innerHTML='턴 종료 ('+n+'곳 공격 가능) <kbd>Space</kbd>';
-  $('info').innerHTML=sel?'<b>'+sel.n+(sel.m?' ⛰':'')+'</b> · '+NAMES[sel.o]+'<br>병력 '+sel.t+' · 산업력 '+sel.ind+'<br>지형: '+(sel.m?'산악 (수비 +20%)':'평지')+(own?'<br>'+(acted.has(sel)?'이번 턴 공격 완료':'파견 병력 '+Math.max(0,sendAmt(sel))+' ('+(mode==='all'?'전군':'절반')+')'):''):'지역을 선택하세요. 내 지역을 고른 뒤 노란 점선 지역을 누르면 공격해요.';
+  $('info').innerHTML=sel?'<b>'+sel.n+(sel.m?' ⛰':'')+'</b> · '+NAMES[sel.o]+'<br>병력 '+sel.t+' · 산업력 '+sel.ind+'<br>지형: '+(sel.m?'산악 (수비 +20%)':'평지')+(own?'<br>'+(acted.has(sel)?'이번 턴 행동 완료':'파견 병력 '+Math.max(0,sendAmt(sel))+' ('+(mode==='all'?'전군':'절반')+')'):''):'지역을 선택하세요. 내 지역을 고른 뒤 노란 점선 지역을 누르면 공격해요.';
 }
-function onReg(r){
+function onReg(r){if(over)return;
   if(over)return;
   if(sel&&sel!==r&&sel.o===me&&adj(sel,r)){
-    if(r.o===me){if(mv){if(sel.t<2){toast('보낼 병력이 없어요');return}pend=null;act(sel,r);return}pend=null;sel=r;render();return}
+    if(r.o===me){if(mv){if(acted.has(sel)){toast('이 지역은 이미 행동했어요');return}if(sel.t<2){toast('보낼 병력이 없어요');return}pend=null;act(sel,r);return}pend=null;sel=r;render();return}
     if(acted.has(sel)){toast('이 지역은 이미 공격했어요');return}
     if(sel.t<2){toast('병력이 부족해요');return}if(pend!==r){pend=r;toast(sel.n+' → '+r.n+' 예상 승률 '+odds(sel,r,sendAmt(sel))+'% · 한 번 더 누르면 공격');render();return}pend=null;
     act(sel,r);return}
@@ -217,15 +273,15 @@ function onReg(r){
 function act(a,d){
   const s=sendAmt(a);if(s<1){toast('보낼 병력이 없어요');return}
   a.t-=s;
-  if(d.o===me){d.t+=s;log(a.n+' → '+d.n+' 병력 '+s+' 이동');sel=d;render();return}
+  if(d.o===me){acted.add(a);acted.add(d);d.t+=s;log(a.n+' → '+d.n+' 병력 '+s+' 이동');sel=null;render();return}
   acted.add(a);
   const w=battle(a,d,s);
   if(check()){render();return}
-  sel=w?d:null;if(w)acted.delete(d);
+  if(w)acted.add(d);sel=null;
   render();
 }
 function calc(a,d,s){
-  const am=a.o==='J'?1.5:1,dm=(d.o==='C'?1.1:1)*(d.m?1.2:1);
+  const am=a.o==='J'?1.35:1,dm=(d.o==='C'?1.25:1)*(d.m?1.2:1);
   const atk=s*am*rnd(.8,1.2),def=d.t*dm*rnd(.8,1.2);
   return atk>def?{w:1,l:Math.max(1,Math.round(s*(1-def/atk)))}:{w:0,l:Math.max(1,Math.round(d.t*(1-atk/def)))};
 }
@@ -234,8 +290,8 @@ function battle(a,d,s,quiet){
   const x=calc(a,d,s);
   if(x.w){const was=d.o;d.o=a.o;d.t=x.l;flashS.add(d.i);
     const m=a.o==='J'?'旭日의 군대가 '+d.n+'을(를) 점령! (남은 병력 '+x.l+')':'중국군이 '+d.n+'을(를) '+(was==='J'?'탈환':'점령')+'! (남은 병력 '+x.l+')';
-    log(m);if(!quiet)toast(a.o===me?d.n+' 점령!':d.n+' 함락…')}
-  else{d.t=x.l;log(NAMES[a.o]+'의 '+d.n+' 공격 실패. 수비군 '+x.l+' 잔존');if(!quiet)toast(a.o===me?d.n+' 공격 실패':d.n+' 방어 성공')}
+    const f=FLV[d.n];log(m+(f?' · '+f:''));if(!quiet){toast((a.o===me?d.n+' 점령!':d.n+' 함락…')+(f?' · '+f:''));sfx(a.o===me?'win':'lose')}}
+  else{d.t=x.l;log(NAMES[a.o]+'의 '+d.n+' 공격 실패. 수비군 '+x.l+' 잔존');if(!quiet){toast(a.o===me?d.n+' 공격 실패':d.n+' 방어 성공');sfx(a.o===me?'lose':'win')}}
   return x.w;
 }
 function recruit(n){
@@ -245,31 +301,57 @@ function recruit(n){
 }
 function toggleMode(){mode=mode==='all'?'half':'all';render()}
 function toggleMv(){mv=!mv;render();toast(mv?'이동 모드: 인접 아군 지역을 누르면 병력이 옮겨져요':'이동 모드 해제')}
-function cancel(){if(sel||pend){sel=null;pend=null;render()}}
+function cancel(){if(sel||pend||sp){sel=null;pend=null;sp=false;render()}}
 function nextUnit(){
   const l=R.filter(canAct);if(!l.length){toast('공격 가능한 부대가 없어요');return}
   const k=l.indexOf(sel);sel=l[(k+1)%l.length];render();
 }
 const front=o=>R.filter(r=>r.o===o&&R.some(q=>q.o!==o&&adj(r,q)));
+const FLV={허베이:'베이징·톨진 쟁탈전',산시:'타이위안 전투',산둥:'타이얼좌 대첩의 무대',장쑤:'상하이 전투와 난징',후베이:'우한 대회전',쓰촨:'임시 수도 충칭',섬서:'고도 시안',광둥:'광저우 상륙',허난:'정저우 중원 전투',안후이:'허페이 진공',저장:'항저우만 상륙',후난:'창사 대회전',장시:'난창 전투',푸젠:'샤먼·푸저우',윈난:'버마 루트 거점',광시:'쿤룬관 전투',구이저우:'서남 후방 기지',열하:'열하 작전',간쑤:'서북 보급로',수이위안:'수이위안 전투',만주:'만주국의 중심 신징'};
+let AC;function sfx(k){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);const T={win:[523,.18,'square'],lose:[140,.28,'sawtooth'],boom:[80,.4,'sawtooth']}[k];o.type=T[2];o.frequency.value=T[0];g.gain.value=.07;o.start();g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+T[1]);o.stop(AC.currentTime+T[1])}catch(e){}}
+function toggleSp(){const c=me==='J'?15:12;if(spUsed){toast('특수 작전은 턴당 한 번이에요');return}if(res<c){toast('자원이 부족해요 (필요 '+c+')');return}sp=!sp;pend=null;render();toast(sp?(me==='J'?'✈ 폭격할 적 지역을 누르세요 (아군과 붙은 곳)':'🔥 습격할 일본 점령지를 누르세요'):'특수 작전 취소')}
+function useSp(r){
+  const c=me==='J'?15:12;
+  if(r.o===me){toast('적 지역을 눌러 주세요');return}
+  if(me==='J'&&!R.some(q=>q.o===me&&adj(q,r))){toast('아군과 붙은 적 지역만 폭격할 수 있어요');return}
+  res-=c;spUsed=true;sp=false;
+  const d=Math.max(1,Math.round(r.t*(me==='J'?.35:.3)));r.t-=Math.min(r.t-1,d);flashS.add(r.i);
+  const m=(me==='J'?'✈ 일본 항공대가 ':'🔥 게리라가 ')+r.n+'을(를) 강타! 병력 -'+d;
+  log(m);toast(m);sfx('boom');render();
+}
+function randEvent(){
+  if(Math.random()>.4)return false;
+  const pick=a=>a[Math.floor(Math.random()*a.length)],jf=front('J'),cf=front('C');
+  const L=[
+   ()=>{res+=10;return '📦 보급 성공! 자원 +10'},
+   ()=>{const r=pick(jf.length?jf:R);r.t=Math.max(1,r.t-3);flashS.add(r.i);return '🌧 폭우로 일본군 보급이 끊겼어요! '+r.n+' 병력 -3'},
+   ()=>{const r=pick(cf.length?cf:R);r.t+=4;return '🛡 의용군이 모였어요! '+r.n+' 병력 +4'},
+   ()=>{const r=pick(R.filter(q=>q.o===foe));r.t=Math.max(1,r.t-4);flashS.add(r.i);return '🕵 첩보 성공! '+r.n+' 적 병력 -4'},
+   ()=>{const r=pick(R.filter(q=>q.o===me));r.t+=5;return '🎖 사기 충천! '+r.n+' 병력 +5'}
+  ];
+  const m=pick(L)();log('[속보] '+m);toast(m);return true;
+}
 function endTurn(){
   if(over)return;
   sel=null;aiPhase(foe);
   if(check()){render();return}
   turn++;
   if(turn>=32){finish();return}
-  const E={1:'[사건] 8월, 상하이 전투가 시작돼요.',5:'[사건] 중국 정부가 충칭을 거점으로 삼아요.',12:'[사건] 일본, 미국의 석유 금수 압박을 받기 시작해요.',14:'[사건] 연합국의 원조가 중국에 도착해요.',16:'[사건] 일본의 전쟁 물자 부족이 심각해져요.'};
-  if(E[turn]){log(E[turn]);toast(E[turn].replace(/\[사건\] /,''))}
-  else toast(date()+' · 당신의 차례');
-  acted=new Set();res+=income(me);render();
+  const E={1:'[사건] 8월, 상하이 전투가 시작돼요.',5:'[사건] 중국 정부가 충칭을 거점으로 삼아요.',12:'[사건] 일본, 미국의 석유 금수 압박을 받기 시작해요.',14:'[사건] 연합국의 원조가 중국에 도착해요.',16:'[사건] 일본의 전쟁 물자 부족이 심각해져요.',3:'[사건] 4월, 타이얼좌 대첩 — 중국군이 승전보를 올려요.',17:'[사건] 12월, 진주만 공격! 미국이 참전해요. 중국 전 지역 병력 +2.',24:'[사건] 일본의 병참선이 한계에 달했어요.'};
+  if(turn===17)R.forEach(r=>{if(r.o==='C')r.t+=2});if(E[turn]){log(E[turn]);toast(E[turn].replace(/\[사건\] /,''))}
+  else if(!randEvent())toast(date()+' · 당신의 차례');
+  acted=new Set();spUsed=false;res+=income(me);render();
 }
 function aiPhase(o){
-  let rs=income(o)+(o==='J'?4:0);const f=front(o);
+  let rs=income(o)+(o==='J'?4:0);
+  if(false){const t=R.filter(q=>q.o!==o&&(o==='C'||R.some(x=>x.o===o&&adj(x,q))));if(t.length){const r=t.reduce((a,b)=>b.t>a.t?b:a),d=Math.max(1,Math.round(r.t*(o==='J'?.3:.25)));r.t-=Math.min(r.t-1,d);flashS.add(r.i);const m=(o==='J'?'✈ 일본 항공대의 폭격! ':'🔥 중국 게리라의 습격! ')+r.n+' 병력 -'+d;log(m);toast(m);sfx('boom')}}
+  const f=front(o);
   while(rs>=10&&f.length){const p=f.reduce((a,b)=>b.t<a.t?b:a);p.t+=(o==='J'?8:5);rs-=10}
   for(const r of R.filter(q=>q.o===o).sort((a,b)=>b.t-a.t)){
     if(r.o!==o||r.t<4)continue;
     const en=R.filter(q=>q.o!==o&&adj(r,q));if(!en.length)continue;
-    const t=en.reduce((a,b)=>b.t<a.t?b:a),am=o==='J'?1.5:1,dm=(t.o==='C'?1.1:1)*(t.m?1.2:1),s=r.t-1;
-    if(s*am>t.t*dm*1.05||(Math.random()<.15&&s*am>t.t*dm*.8)){r.t=1;battle(r,t,s,true)}
+    const t=en.reduce((a,b)=>b.t<a.t?b:a),am=o==='J'?1.35:1,dm=(t.o==='C'?1.25:1)*(t.m?1.2:1),s=r.t-1;
+    if(s*am>t.t*dm*1.25||(Math.random()<.1&&s*am>t.t*dm*.9)){r.t=1;battle(r,t,s,true)}
   }
   for(const r of R.filter(q=>q.o===o&&q.t>3&&!front(o).includes(q))){
     const nb=front(o).filter(q=>adj(r,q));if(nb.length){const s=r.t-1;r.t=1;nb[0].t+=s}
@@ -277,19 +359,20 @@ function aiPhase(o){
 }
 function check(){
   if(over)return true;
-  if(R.find(r=>r.n==='쓰촨').o==='J'||cnt('C')<=11)return finish('J');
+  if(cnt('C')<=7)return finish('J');
   if(R.find(r=>r.n==='만주').o==='C')return finish('C');
   return false;
 }
 function finish(w){
-  over=true;if(!w)w=cnt('C')>=12?'C':'J';
+  over=true;if(!w)w=cnt('C')>=8?'C':'J';
   const win=w===me;
   $('game').classList.add('hidden');$('over').classList.remove('hidden');
-  $('oT').textContent=win?'승리!':'패배';
+  $('oT').textContent=win?(w==='J'?'🏆 대륙을 삼킨 제국':'🏆 청천백일의 수호자'):(me==='J'?'💥 제국의 몰락':'💥 대륙의 함락');
   const why=w==='J'?'충칭이 함락되거나 중국의 영토가 크게 줄어들었어요. 旭日가 대륙 위로 떠올랐어요. 일본이 전쟁의 주도권을 쥐었어요.':'중화민국이 끝까지 버텨 냈어요. 일본은 중국을 굴복시키지 못했어요.';
   $('oP').textContent=NAMES[w]+' 승리 · '+why+' (최종 '+date()+', 일본 '+cnt('J')+' : 중국 '+cnt('C')+')';
   return true;
 }
+(function(){const e=$('emb');if(!e)return;for(let k=0;k<34;k++){const s=document.createElement('span'),z=2+Math.random()*3;s.style.cssText='left:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;animation-duration:'+(5+Math.random()*7)+'s;animation-delay:-'+Math.random()*10+'s;--dx:'+(Math.random()*80-40)+'px';e.appendChild(s)}})();
 document.addEventListener('keydown',e=>{
   if(over||$('game').classList.contains('hidden'))return;
   const k=e.key.toLowerCase();

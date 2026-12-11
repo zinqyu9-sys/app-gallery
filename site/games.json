@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T05:37:40.015Z",
+  "updatedAt": "2026-12-11T05:49:54.306Z",
   "games": [
     {
       "id": "21214",
@@ -1572,12 +1572,15 @@
       "description": "일본제국 vs 중화민국 · 캐삭빵 33분기 · 21개 전선 · 단 하나의 승자",
       "category": "계산·도구",
       "file": "30727-4.html",
-      "driveId": "1jeQE4D-rvEYeh_VumYnmhakZAQ1FOy10",
+      "driveId": "1-yVf8oorLknkXreNfauAE-ry9wuaXZLw",
       "sourceName": "30727허지성 - 30727 ID.html",
-      "hash": "9db76842579a5c7d",
-      "size": 24240,
+      "hash": "e3dd49378070a4bf",
+      "size": 38287,
       "addedAt": "2026-12-10T02:12:44.836Z",
-      "updatedAt": "2026-12-10T02:12:44.836Z"
+      "updatedAt": "2026-12-11T05:49:54.306Z",
+      "replaced": [
+        "1jeQE4D-rvEYeh_VumYnmhakZAQ1FOy10"
+      ]
     },
     {
       "id": "30728",
