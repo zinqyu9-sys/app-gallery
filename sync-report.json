@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T05:35:07.874Z",
+  "updatedAt": "2026-12-11T05:37:40.015Z",
   "skipped": [
     {
       "sourceName": "30505김수연 - 30505 ID.html",
@@ -63,6 +63,13 @@
       "reason": "같은 파일을 두 번 올림 (한 번만 게시)",
       "studentNo": "30704",
       "name": "김도현"
+    },
+    {
+      "sourceName": "30706 김륜환 - 30706 ID.html",
+      "driveId": "10q9t-wMiC1nh8-y72uN2HoG6KYbyHQJy",
+      "reason": "새 버전으로 교체됨 (옛 파일)",
+      "studentNo": "30706",
+      "name": "김륜환"
     },
     {
       "sourceName": "30706. 김륜환 - 30706 ID.html",
