@@ -16,7 +16,7 @@ main{width:100%;max-width:440px;padding:20px 16px 32px}
 h1{font-size:20px;margin:0 0 14px;text-align:center}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px}
 .gold{display:flex;justify-content:space-between;font-weight:600;position:sticky;top:0;z-index:10;box-shadow:0 4px 10px rgba(0,0,0,.18)}
-.stage{text-align:center;padding:12px 0}
+.stage{text-align:center;padding:12px 0;position:relative}
 #sword{font-size:96px;line-height:1;display:inline-block;transition:filter .3s}
 #sword.shake{animation:shake .4s}
 #sword.boom{animation:boom .5s forwards}
@@ -50,6 +50,15 @@ button.on{background:var(--btn)!important;color:var(--btntext)!important}
 @keyframes fl{to{transform:translateY(-40px);opacity:0}}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.chips button{flex:none;padding:8px 10px;font-size:13px}
 .chips button:disabled{opacity:.4}
+#fxF{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4;border-radius:12px}
+#flash.go{animation:flh .6s}
+@keyframes flh{0%{opacity:.9}100%{opacity:0}}
+#ftx{position:absolute;left:0;right:0;top:14%;text-align:center;font-weight:900;font-size:28px;pointer-events:none;z-index:5;opacity:0;text-shadow:0 0 14px currentColor,0 2px 4px #000}
+#ftx.go{animation:ftk 1.3s forwards}
+@keyframes ftk{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1.25)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-24px)}}
+#sword.charge{animation:chg .25s infinite alternate}
+@keyframes chg{to{transform:scale(1.08);filter:brightness(1.8)}}
 #cut{position:absolute;inset:0;z-index:6;display:none;overflow:hidden;align-items:center;justify-content:center}
 #cut.on{display:flex}
 #cut .bg{position:absolute;inset:0;opacity:0;animation:cbg var(--d) forwards}
@@ -76,8 +85,9 @@ button.on{background:var(--btn)!important;color:var(--btntext)!important}
 <div class="tabs"><button id="tabF" class="sub on">🔨 강화</button><button id="tabB" class="sub">🐉 보스전</button></div>
 <div id="forge">
 <div class="card">
-  <div class="stage"><div id="sword"></div><div id="name"></div><div id="lvl"></div><div id="skl"></div></div>
+  <div class="stage"><canvas id="fxF" width="400" height="270"></canvas><div id="flash"></div><div id="ftx"></div><div id="sword"></div><div id="name"></div><div id="lvl"></div><div id="skl"></div></div>
   <div class="row"><span>성공 확률</span><span id="rate">-</span></div>
+  <div class="row"><span>🌟 대성공 확률 (+2단계)</span><span id="great">-</span></div>
   <div class="row"><span>파괴 확률</span><span id="boom">-</span></div>
   <div class="row"><span>강화 비용</span><span id="cost">-</span></div>
   <label class="row" style="align-items:center"><span><input type="checkbox" id="prot"> 🛡️ 파괴 방지권 사용</span><span id="protc">-</span></label>
@@ -86,12 +96,14 @@ button.on{background:var(--btn)!important;color:var(--btntext)!important}
   <div id="msg"></div>
 </div>
 <div class="btns" style="margin-bottom:8px"><button id="up">강화하기</button><button id="sellBtn" class="sub">판매하기</button></div>
-<div class="btns" id="restRow" style="display:none;margin-bottom:8px"><button id="rest">복구</button></div>
+<div class="btns" id="restRow" style="display:none;margin-bottom:8px"><button id="restF" style="display:none">🆓 무료 복구</button><button id="rest">복구</button></div>
 <div class="btns"><button id="buy" class="sub">새 검 구매 (100G)</button><button id="reset" class="sub">초기화</button></div>
+<div class="card" id="inv" style="margin-top:12px;font-size:13px"></div>
 <div class="card" style="margin-top:12px"><div class="log" id="log"></div></div>
 </div>
 <div id="battle" hidden>
 <div class="chips" id="chips"></div>
+<div id="drop" style="font-size:12px;color:var(--muted);margin-bottom:8px"></div>
 <div class="card" style="padding:12px">
 <div class="row"><span id="bn">-</span><span id="bh"></span></div><div class="bar"><i id="bbar" style="background:var(--bad)"></i></div>
 <div id="arena"><canvas id="fx" width="400" height="230"></canvas><div id="bsword"></div><div id="boss"></div><div id="cut"></div></div>
@@ -104,10 +116,10 @@ button.on{background:var(--btn)!important;color:var(--btntext)!important}
 </div>
 </main>
 <script>
-const MAX=20;
-const NAMES=["녹슨 검","낡은 검","철검","강철검","기사의 검","은빛 검","용사의 검","마법검","화염검","얼음검","번개검","암흑검","성검","영웅의 검","전설의 검","신화의 검","천공의 검","용살검","신의 검","세계수의 검","창세의 검"];
-const COLORS=["#8a6d4b","#8a8a8a","#9aa5b1","#b0bec5","#4fc3f7","#80deea","#66bb6a","#ab47bc","#ff7043","#4dd0e1","#ffee58","#7e57c2","#fff59d","#ffa726","#ef5350","#ec407a","#26c6da","#d4e157","#ffd54f","#69f0ae","#ffffff"];
-const rate=l=>[100,100,98,95,92,90,85,80,75,70,65,60,55,50,45,40,35,30,25,20][l];
+const MAX=25;
+const NAMES=["녹슨 검","낡은 검","철검","강철검","기사의 검","은빛 검","용사의 검","마법검","화염검","얼음검","번개검","암흑검","성검","영웅의 검","전설의 검","신화의 검","천공의 검","용살검","신의 검","세계수의 검","창세의 검","우주의 검","혼돈의 검","시공의 검","차원의 검","무한의 검"];
+const COLORS=["#8a6d4b","#8a8a8a","#9aa5b1","#b0bec5","#4fc3f7","#80deea","#66bb6a","#ab47bc","#ff7043","#4dd0e1","#ffee58","#7e57c2","#fff59d","#ffa726","#ef5350","#ec407a","#26c6da","#d4e157","#ffd54f","#69f0ae","#ffffff","#ff80ab","#18ffff","#b388ff","#ffd740","#ff6e40"];
+const rate=l=>[100,100,98,95,92,90,85,80,75,70,65,60,55,50,45,40,35,30,25,20,18,15,12,10,8][l];
 const boom=l=>100-rate(l);
 const cost=l=>Math.round(50*Math.pow(1.45,l));
 const sellP=l=>Math.round(150*Math.pow(1.9,l));
@@ -126,39 +138,40 @@ function render(){
     s.innerHTML=swordSVG(S.lv,"f");$("skl").textContent="스킬: "+SK[S.lv][0];s.style.opacity=1;s.style.filter=`drop-shadow(0 0 ${6+S.lv}px ${COLORS[S.lv]})`;
     $("name").textContent=NAMES[S.lv];$("lvl").textContent="+"+S.lv;
     const max=S.lv>=MAX;
-    $("rate").textContent=max?"MAX":rate(S.lv)+"%";
-    $("boom").textContent=max?"-":boom(S.lv)+"%";
+    $("rate").textContent=max?"MAX":pc(pN(S.lv));$("great").textContent=max?"-":pc(pG(S.lv));
+    $("boom").textContent=max?"-":pc(pD(S.lv));
     $("cost").textContent=max?"-":fmt(cost(S.lv))+" G";
     $("sell").textContent=fmt(sellP(S.lv))+" G";
-    $("protc").textContent=max?"-":"+"+fmt(protCost(S.lv))+" G";$("up").disabled=max||S.gold<cost(S.lv)+($("prot").checked?protCost(S.lv):0);
+    $("protc").textContent=max?"-":(S.tix>0?"방지권 "+S.tix+"장 사용":"+"+fmt(protCost(S.lv))+" G");$("up").disabled=max||S.gold<cost(S.lv)+($("prot").checked?pCost(S.lv):0);
     $("sellBtn").disabled=false;
   }else{
     s.innerHTML=swordSVG(0,"f");$("skl").textContent="";$("protc").textContent="-";s.style.opacity=.15;s.style.filter="none";
     $("name").textContent="검이 없습니다";$("lvl").textContent="";
-    ["rate","boom","cost","sell"].forEach(i=>$(i).textContent="-");
+    ["rate","great","boom","cost","sell"].forEach(i=>$(i).textContent="-");
     $("up").disabled=true;$("sellBtn").disabled=true;
   }
-  const dd=!S.has&&S.dead!=null;$("restRow").style.display=dd?"flex":"none";if(dd){$("rest").textContent="💀 파괴된 +"+S.dead+" 검 복구 ("+fmt(restCost(S.dead))+" G)";$("rest").disabled=S.gold<restCost(S.dead)}
+  $("inv").innerHTML="<b>🎒 보유 아이템</b><div>🛡️ 파괴 방지권: "+(S.tix||0)+"장</div><div>🔻 파괴 확률 ×"+dm().toFixed(2)+" ("+(S.dmul||0)+"개)</div><div>🌟 대성공 확률 ×"+gm().toFixed(2)+" ("+(S.gmul||0)+"개)</div><div>💸 방지권 비용 ×"+Math.pow(.6,S.pdisc||0).toFixed(2)+" ("+(S.pdisc||0)+"개)</div><div>🆓 복구: "+(S.free?(S.fused?"이 검은 무료 복구 사용함":"이 검 무료 1회 가능"):"무료 복구 없음 (4단계 보스 보상)")+"</div>";
+  const dd=!S.has&&S.dead!=null;$("restRow").style.display=dd?"flex":"none";if(dd){$("restF").style.display=(S.free&&!S.fused)?"":"none";$("restF").disabled=false;$("rest").textContent="💀 파괴된 +"+S.dead+" 검 복구 ("+fmt(restCost(S.dead))+" G)";$("rest").disabled=S.gold<restCost(S.dead)}
   $("buy").disabled=S.has||S.gold<100;
   $("buy").textContent=(!S.has&&S.gold<100)?"구호금 받기 (+500G)":"새 검 구매 (100G)";
   if(!S.has&&S.gold<100)$("buy").disabled=false;
+  if(fbusy)["up","sellBtn","buy","rest","restF","reset"].forEach(i=>$(i).disabled=true);
   save();
 }
-$("up").onclick=()=>{
-  if(!S.has||S.lv>=MAX)return;
-  const pr=$("prot").checked,c=cost(S.lv)+(pr?protCost(S.lv):0);if(S.gold<c)return;
-  S.gold-=c;
-  if(Math.random()*100<rate(S.lv)){
-    S.lv++;render();$("sword").classList.add("shake");
-    msg("✨ 강화 성공! +"+S.lv,"var(--good)");log("성공 → +"+S.lv+" "+NAMES[S.lv]);
-  }else if(pr){
-    render();$("sword").classList.add("shake");
-    msg("🛡️ 방지권이 검을 지켜냈습니다! (+"+S.lv+" 유지)","var(--accent)");log("실패, 방지권 소모 (+"+S.lv+" 유지)");
-  }else{
-    const was=S.lv,old=swordSVG(S.lv,"f");S.dead=was;S.has=false;S.lv=0;render();$("sword").innerHTML=old;$("sword").style.opacity=1;$("sword").classList.add("boom");
-    setTimeout(render,550);
-    msg("💥 검이 파괴되었습니다... 복구할 수 있어요.","var(--bad)");log("파괴! (+"+was+")");
-  }
+let fbusy=false;
+$("up").onclick=async()=>{
+  if(fbusy||!S.has||S.lv>=MAX)return;
+  const pr=$("prot").checked,tx=pr&&S.tix>0,c=cost(S.lv)+(pr?pCost(S.lv):0);if(S.gold<c)return;
+  fbusy=true;["up","sellBtn","buy","rest","restF","reset"].forEach(i=>$(i).disabled=true);
+  S.gold-=c;if(tx)S.tix--;
+  const l=S.lv,N=pN(l),G=pG(l),r=Math.random()*100;
+  $("sword").classList.add("charge");chargeFx();await wait(450);
+  if(r<N){S.lv++;render();okFx(0);msg("✨ 강화 성공! +"+S.lv,"var(--good)");log("성공 → +"+S.lv+" "+NAMES[S.lv])}
+  else if(r<N+G){S.lv=Math.min(MAX,S.lv+2);render();okFx(1);msg("🌟 대성공! 2단계 상승 → +"+S.lv,"var(--accent)");log("대성공 → +"+S.lv+" "+NAMES[S.lv])}
+  else if(pr){render();protFx();msg("🛡️ 방지권이 검을 지켜냈습니다! (+"+S.lv+" 유지)","var(--accent)");log("실패, 방지권 소모 (+"+S.lv+" 유지)")}
+  else{const old=swordSVG(l,"f");S.dead=l;S.has=false;S.lv=0;render();$("sword").innerHTML=old;$("sword").style.opacity=1;$("sword").classList.add("boom");failFx();
+    msg("💥 검이 파괴되었습니다... 복구할 수 있어요.","var(--bad)");log("파괴! (+"+l+")")}
+  await wait(500);fbusy=false;$("reset").disabled=false;render();
 };
 $("sellBtn").onclick=()=>{
   if(!S.has)return;
@@ -168,27 +181,48 @@ $("sellBtn").onclick=()=>{
 $("buy").onclick=()=>{
   if(S.has)return;
   if(S.gold<100){S.gold+=500;msg("구호금 500G를 받았습니다.");log("구호금 +500G");render();return}
-  S.gold-=100;S.has=true;S.lv=0;S.dead=null;msg("새 검을 구매했습니다.");log("새 검 구매");render();
+  S.gold-=100;S.has=true;S.lv=0;S.dead=null;S.fused=false;msg("새 검을 구매했습니다.");log("새 검 구매");render();
 };
 let armed=false;
 $("reset").onclick=()=>{
   if(!armed){armed=true;$("reset").textContent="한 번 더 누르면 초기화";setTimeout(()=>{armed=false;$("reset").textContent="초기화"},3000);return}
   S={gold:5000,lv:0,has:true};armed=false;$("reset").textContent="초기화";$("log").innerHTML="";msg("");render();
 };
-const protCost=l=>Math.round(sellP(l)*.4)+100,restCost=l=>Math.round(sellP(l)*1.5)+200;
+const protCost=l=>Math.round((sellP(l)*.4+100)*Math.pow(.6,S.pdisc||0)),restCost=l=>Math.round(sellP(l)*1.5)+200;
+const pCost=l=>S.tix>0?0:protCost(l);
+const dm=()=>Math.pow(.8,S.dmul||0),gm=()=>Math.pow(1.2,S.gmul||0);
+const pD=l=>(100-rate(l))*dm(),pS=l=>100-pD(l),pG=l=>Math.min(pS(l),pS(l)*.05*gm()),pN=l=>pS(l)-pG(l);
+const pc=x=>(Math.round(x*10)/10)+"%";
+const REQ=[0,0,0,0,20,25];
+const DROP=[["tix","🛡️ 파괴 방지권 3장"],["dmul","파괴 확률 20% 감소 (곱연산)"],["gmul","대성공 확률 20% 증가 (곱연산)"],["free","검마다 복구 1회 무료"],["pdisc","방지권 비용 40% 감소"],["gmul","대성공 확률 20% 증가 (곱연산)"]];
+function give(k){if(k=="tix")S.tix=(S.tix||0)+3;else if(k=="dmul")S.dmul=(S.dmul||0)+1;else if(k=="gmul")S.gmul=(S.gmul||0)+1;else if(k=="pdisc")S.pdisc=(S.pdisc||0)+1;else if(k=="free")S.free=true}
+const FXC=[200,95];
+function fcv(){cx=cv2.getContext("2d")}
+function flash(){const e=$("flash");e.classList.remove("go");void e.offsetWidth;e.classList.add("go")}
+function ftx(s,c){const e=$("ftx");e.textContent=s;e.style.color=c;e.classList.remove("go");void e.offsetWidth;e.classList.add("go")}
+function chargeFx(){fcv();const [x,y]=FXC;for(let i=0;i<28;i++){const a=i/28*6.28,R=105;add({t:"p",x:x+Math.cos(a)*R,y:y+Math.sin(a)*R,vx:-Math.cos(a)*R/16,vy:-Math.sin(a)*R/16,g:0,life:16,s:5,c:"#ffd54f"})}}
+function okFx(g){fcv();const [x,y]=FXC,ring=(d,col,gr,w)=>setTimeout(()=>add({t:"r",x,y,r:6,gr,w,life:24,c:col}),d);
+ if(!g){ring(0,"#ffd54f",3.5,8);add({t:"v",x,w:46,life:20,c:"#ffe082"});burst(x,y,"#ffd54f",36,6,-.04);ftx("강화 성공! +"+S.lv,"#ffd54f")}
+ else{[0,120,240].forEach((d,i)=>ring(d,["#fff","#ffd54f","#ff80ab"][i],4.5,10));add({t:"v",x,w:90,life:28,c:"#fff"});["#ff5252","#ffd54f","#69f0ae","#40c4ff","#e040fb"].forEach(col=>burst(x,y,col,24,10,-.03));flash();ftx("🌟 대성공! +2 🌟","#ffd54f")}}
+function failFx(){fcv();const [x,y]=FXC;burst(x,y,"#ff5252",70,9,.25);burst(x,y,"#888",40,6,.3);
+ for(let i=0;i<9;i++){const a=Math.random()*6.28,d=60+Math.random()*60;add({t:"l",x:x+Math.cos(a)*10,y:y+Math.sin(a)*10,x2:x+Math.cos(a)*d,y2:y+Math.sin(a)*d,life:18,w:5,c:"#ff5252"})}
+ add({t:"r",x,y,r:6,gr:4,w:8,life:22,c:"#ff5252"});ftx("💥 파괴...","#ff5252")}
+function protFx(){fcv();const [x,y]=FXC;add({t:"r",x,y,r:30,gr:.7,w:8,life:34,c:"#4dd0e1"});add({t:"r",x,y,r:6,gr:3,w:5,life:22,c:"#b2ebf2"});burst(x,y,"#4dd0e1",30,5);ftx("🛡️ 방지!","#4dd0e1")}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function cut(o){return new Promise(res=>{
  const e=$("cut"),d=o.ms||1100;e.style.setProperty("--d",d+"ms");
  e.innerHTML=`<div class="bg" style="background:${o.bg}"></div><div class="lines"></div><div class="b1"></div><div class="b2"></div>${o.sword?`<div class="csw" style="filter:drop-shadow(0 0 14px ${o.col})">${o.sword}</div>`:""}<div class="ctx${o.sword?" r":""}">${o.big?`<div class="cbig">${o.big}</div>`:""}<div class="ct" style="--tc:${o.col}">${o.title}</div><div class="cs2">${o.sub||""}</div></div>`;
  e.classList.add("on");setTimeout(()=>{e.classList.remove("on");e.innerHTML="";res()},d)})}
 $("prot").onchange=render;
+$("restF").onclick=()=>{if(S.has||S.dead==null||!S.free||S.fused)return;S.fused=true;S.has=true;S.lv=S.dead;S.dead=null;msg("🆓 무료 복구! 검이 되살아났습니다 +"+S.lv,"var(--good)");log("무료 복구 → +"+S.lv);render();$("sword").classList.add("shake")};
 $("next").onclick=()=>{sel=Math.min(sel+1,BOSS.length-1);start()};
 $("rest").onclick=()=>{if(S.has||S.dead==null)return;const c=restCost(S.dead);if(S.gold<c)return;S.gold-=c;S.has=true;S.lv=S.dead;S.dead=null;msg("✨ 검이 되살아났습니다! +"+S.lv,"var(--good)");log("복구 → +"+S.lv);render();$("sword").classList.add("shake")};
-const SK=[["녹슨 베기","slash",1.5],["낡은 일격","slash",1.6],["철의 일섬","multi",1.7],["강철 연참","multi",1.9],["기사의 돌진","wind",2],["은빛 초승달","crescent",2.1],["용사의 일격","holy",2.2],["마력 파동","nova",2.3],["화염 폭참","fire",2.5],["빙결 창","ice",2.6],["낙뢰","bolt",2.8],["암흑 베기","dark",3],["성광 심판","holy",3.2],["영웅의 검기","beam",3.4],["전설의 운석","meteor",3.7],["신화의 일식","dark",4],["천공 낙검","bolt",4.3],["용살 일격","fire",4.6],["신벌","multi",5],["세계수의 분노","leaf",5.5],["창세의 빛","nova",7]];
+const SK=[["녹슨 베기","slash",1.5],["낡은 일격","slash",1.6],["철의 일섬","multi",1.7],["강철 연참","multi",1.9],["기사의 돌진","wind",2],["은빛 초승달","crescent",2.1],["용사의 일격","holy",2.2],["마력 파동","nova",2.3],["화염 폭참","fire",2.5],["빙결 창","ice",2.6],["낙뢰","bolt",2.8],["암흑 베기","dark",3],["성광 심판","holy",3.2],["영웅의 검기","beam",3.4],["전설의 운석","meteor",3.7],["신화의 일식","dark",4],["천공 낙검","bolt",4.3],["용살 일격","fire",4.6],["신벌","multi",5],["세계수의 분노","leaf",5.5],["창세의 빛","nova",7],["별빛 폭풍","meteor",8],["혼돈의 소용돌이","dark",9],["시공 절단","multi",10.5],["차원 붕괴","nova",12],["무한의 일섬","beam",15]];
 function swordSVG(l,id){
- const c=COLORS[l],L=55+l*5,w=5+l*.5,top=162-L,gw=14+l*1.8,g="g"+id,gold=l>=10?"#d4af37":"#6b4f1d";
+ const c=COLORS[l],L=Math.min(55+l*4.2,158),w=5+l*.45,top=162-L,gw=Math.min(14+l*1.6,44),g="g"+id,gold=l>=10?"#d4af37":"#6b4f1d";
  let s=`<svg viewBox="0 0 100 200" style="height:${id=="f"?150:130}px;overflow:visible" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${g}" x1="0" x2="1"><stop offset="0" stop-color="${c}"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="${c}"/></linearGradient></defs>`;
  if(l>=18)s+=`<circle cx="50" cy="${top+L/2}" r="${L/2+10}" fill="none" stroke="${c}" stroke-width="1.5" stroke-dasharray="4 4" opacity=".7"/>`;
+ if(l>=22)s+=`<circle cx="50" cy="${top+L/2}" r="${L/2+22}" fill="none" stroke="${c}" stroke-width="1" opacity=".5"/>`;if(l>=24)s+=`<circle cx="50" cy="${top+L/2}" r="${L/2+34}" fill="none" stroke="${c}" stroke-width="1" stroke-dasharray="2 6" opacity=".6"/>`;
  if(l>=15)for(let i=0;i<3;i++)s+=`<circle cx="${50+(i-1)*(w+18)}" cy="${top+30+i*22}" r="3.5" fill="${c}"/>`;
  if(l>=6){const k=l>=12?1.5:1;s+=`<path d="M${50-gw/2} 162Q${50-gw} ${158-8*k} ${50-gw-4*k} ${142-10*k}Q${50-gw/2-2} 152 46 160Z" fill="${c}" stroke="#333"/><path d="M${50+gw/2} 162Q${50+gw} ${158-8*k} ${50+gw+4*k} ${142-10*k}Q${50+gw/2+2} 152 54 160Z" fill="${c}" stroke="#333"/>`}
  s+=`<polygon points="${50-w},162 ${50-w},${top+16} 50,${top} ${50+w},${top+16} ${50+w},162" fill="url(#${g})" stroke="#333" stroke-width="1.5"/>`;
@@ -198,12 +232,12 @@ function swordSVG(l,id){
  s+=`<rect x="${50-gw/2}" y="160" width="${gw}" height="6" rx="3" fill="${gold}" stroke="#333"/><rect x="46" y="166" width="8" height="22" fill="#4a2f1b" stroke="#222"/><circle cx="50" cy="192" r="${4+l/10}" fill="${gold}" stroke="#333"/>`;
  if(l>=3)s+=`<circle cx="50" cy="163" r="${2+l/6}" fill="${c}" stroke="#fff"/>`;
  return s+"</svg>"}
-const cv=$("fx"),cx=cv.getContext("2d");let FX=[],run=false;
+const cv=$("fx"),cv2=$("fxF");let cx=cv.getContext("2d"),FX=[],run=false;
 const TX=300,TY=150,SX=80;
 function add(o){o.age=0;FX.push(o);if(!run){run=true;requestAnimationFrame(loop)}}
 function burst(x,y,c,n,sp,g){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=Math.random()*sp+1;add({t:"p",x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:g||0,life:30+Math.random()*25,s:2+Math.random()*3,c})}}
 function loop(){
- cx.clearRect(0,0,400,230);FX=FX.filter(f=>f.age++<f.life);
+ cx.clearRect(0,0,cx.canvas.width,cx.canvas.height);FX=FX.filter(f=>f.age++<f.life);
  for(const f of FX){const k=1-f.age/f.life;cx.globalAlpha=Math.max(0,k);cx.strokeStyle=cx.fillStyle=f.c;cx.lineCap="round";cx.shadowColor=f.c;cx.shadowBlur=12;cx.beginPath();
   if(f.t=="p"){f.x+=f.vx;f.y+=f.vy;f.vy+=f.g;cx.arc(f.x,f.y,f.s*k+.5,0,6.3);cx.fill()}
   else if(f.t=="l"){cx.lineWidth=f.w*k+1;cx.moveTo(f.x,f.y);cx.lineTo(f.x2,f.y2);cx.stroke()}
@@ -229,22 +263,23 @@ const F={
  nova(c,n){for(let i=0;i<3;i++)setTimeout(()=>add({t:"r",x:TX,y:TY,r:5,gr:3.5,w:8,life:24,c}),i*120);setTimeout(()=>burst(TX,TY,c,n*2,9),150)},
  beam(c,n){add({t:"h",x:SX,y:TY,w:40,life:22,c});setTimeout(()=>{add({t:"r",x:TX,y:TY,r:5,gr:3,w:8,life:20,c});burst(TX,TY,c,n,7)},150)},
  leaf(c,n){for(let i=0;i<40;i++){const a=i/40*6.28;add({t:"p",x:TX+Math.cos(a)*70,y:TY+Math.sin(a)*50,vx:-Math.cos(a)*2+Math.sin(a)*2,vy:-Math.sin(a)*2-Math.cos(a)*2,g:0,life:40,s:4,c})}setTimeout(()=>burst(TX,TY,"#c5e1a5",n*2,6),400)}};
-function skillFx(l){const [,k]=SK[l],c=COLORS[l],n=10+l*3;F[k](c,n,l);if(l>=17)F.nova("#fff",n);if(l==20){F.holy(c,n);F.beam(c,n)}}
-const BOSS=[["슬라임 킹","🟢",150,6,200],["고블린 대장","👺",500,14,600],["오우거","👹",1500,30,1800],["불꽃 드래곤","🐉",4500,55,5500],["마왕","😈",14000,90,17000],["심연의 신","👁️",40000,140,60000]];
-const ATK=l=>Math.round(10+l*6+l*l*1.1),PHP=l=>100+l*20;
+function skillFx(l){cx=cv.getContext("2d");const [,k]=SK[l],c=COLORS[l],n=10+l*3;F[k](c,n,l);if(l>=17)F.nova("#fff",n);if(l>=20){F.holy(c,n);F.beam(c,n)}}
+const BOSS=[["슬라임 킹","🟢",150,6,200],["고블린 대장","👺",500,14,600],["오우거","👹",1500,30,1800],["불꽃 드래곤","🐉",4500,55,5500],["마왕","😈",12000,60,17000],["심연의 신","👁️",50000,63,60000]];
+const ATK=l=>Math.round(10+l*6+l*l*1.1),PHP=l=>l<=20?100+l*20:500+(l-20)*60;
 let B=null,busy=false,sel=0;
 const bm=(t,c)=>{$("bmsg").textContent=t;$("bmsg").style.color=c||"var(--text)"};
 const unl=()=>S.cleared||0;
-function chips(){$("chips").innerHTML="";BOSS.forEach((b,i)=>{const e=document.createElement("button");e.className="sub"+(i==sel?" on":"");e.textContent=(i<=unl()?b[1]:"🔒")+" "+b[0];e.disabled=i>unl()||busy;e.onclick=()=>{sel=i;start()};$("chips").appendChild(e)})}
+function chips(){$("chips").innerHTML="";BOSS.forEach((b,i)=>{const e=document.createElement("button");e.className="sub"+(i==sel?" on":"");e.textContent=(i<=unl()?b[1]:"🔒")+" "+b[0]+(REQ[i]?" (+"+REQ[i]+"↑)":"");e.disabled=i>unl()||busy||S.lv<(REQ[i]||0);e.onclick=()=>{sel=i;start()};$("chips").appendChild(e)})}
 function upd(){
  const b=BOSS[sel],bh=B?B.bh:b[2],ph=B?B.ph:PHP(S.lv);
- $("bn").textContent=b[1]+" "+b[0];$("bh").textContent=fmt(bh)+" / "+fmt(b[2]);$("bbar").style.width=bh/b[2]*100+"%";
+ $("bn").textContent=b[1]+" "+b[0];$("drop").textContent="🎁 첫 클리어 보상: "+DROP[sel][1]+((S.got||[]).includes(sel)?"  ✔ 획득함":"")+(REQ[sel]?"  |  🔒 도전 조건: 검 +"+REQ[sel]+" 이상":"");$("bh").textContent=fmt(bh)+" / "+fmt(b[2]);$("bbar").style.width=bh/b[2]*100+"%";
  $("ph").textContent=fmt(ph)+" / "+fmt(PHP(S.lv));$("pbar").style.width=ph/PHP(S.lv)*100+"%";
  $("atk").disabled=$("def").disabled=!B||busy;$("skill").disabled=!B||busy||B.cd>0;
  $("skill").textContent="✨ "+SK[S.lv][0]+(B&&B.cd>0?" ("+B.cd+")":"");chips()}
 async function start(){
  busy=false;$("nextRow").style.display="none";$("boss").textContent=BOSS[sel][1];$("boss").style.opacity=1;
  if(!S.has){B=null;$("bsword").innerHTML="";bm("검이 없어요. 강화 탭에서 새 검을 구매하세요.");upd();return}
+ if(S.lv<(REQ[sel]||0)){B=null;$("bsword").innerHTML=swordSVG(S.lv,"b");bm("🔒 검 +"+REQ[sel]+" 이상만 도전할 수 있어요.","var(--bad)");upd();return}
  B={bh:BOSS[sel][2],ph:PHP(S.lv),cd:0,def:false};
  $("bsword").innerHTML=swordSVG(S.lv,"b");$("bsword").style.filter=`drop-shadow(0 0 ${4+S.lv}px ${COLORS[S.lv]})`;
  busy=true;bm(BOSS[sel][1]+" "+BOSS[sel][0]+"이(가) 나타났다!");upd();
@@ -264,7 +299,7 @@ async function act(t){
   const fin=d>=B.bh;bm("✨ "+SK[l][0]+"!","var(--accent)");
   await cut({bg:`radial-gradient(circle at 30% 60%,${c}cc,#05030acc 70%)`,title:SK[l][0],sub:fin?"— FINISHING BLOW —":"+"+l+" "+NAMES[l]+" 고유 스킬",col:c,sword:swordSVG(l,"c"),ms:(l>=15?1300:l>=8?1100:900)+(fin?300:0)});
   skillFx(l);
- }else{add({t:"l",x:TX-40,y:TY-50,x2:TX+40,y2:TY+50,life:12,w:6,c});burst(TX,TY,c,8,4)}
+ }else{cx=cv.getContext("2d");add({t:"l",x:TX-40,y:TY-50,x2:TX+40,y2:TY+50,life:12,w:6,c});burst(TX,TY,c,8,4)}
  $("bsword").classList.add("lunge");setTimeout(()=>$("bsword").classList.remove("lunge"),300);
  setTimeout(()=>{
   B.bh=Math.max(0,B.bh-d);
@@ -277,11 +312,14 @@ function bossTurn(){
  if(B.ph<=0){lose();return}
  busy=false;upd()}
 async function win(){
- const b=BOSS[sel];busy=true;upd();S.done=S.done||[];const first=!S.done.includes(sel),g=first?b[4]*3:b[4];
- burst(TX,TY,"#ffd54f",90,10);$("boss").style.opacity=.15;await wait(700);
- await cut({bg:"radial-gradient(circle,#d4a017cc,#1a1200ee)",title:"VICTORY",sub:b[0]+" 격파! +"+fmt(g)+"G"+(first?" (첫 클리어 x3)":""),col:"#ffd54f",big:"🏆",ms:1800});
- S.gold+=g;if(first)S.done.push(sel);S.cleared=Math.max(unl(),Math.min(sel+1,BOSS.length-1));
- B=null;busy=false;render();const last=sel>=BOSS.length-1;bm(last?"👑 모든 보스를 격파했어요! +"+fmt(g)+"G"+(first?" (첫 클리어 보너스)":""):"🎉 승리! +"+fmt(g)+"G 획득"+(first?" (첫 클리어 x3)":""),"var(--good)");$("nextRow").style.display=last?"none":"flex";upd()}
+ const b=BOSS[sel];busy=true;upd();S.got=S.got||[];const first=!S.got.includes(sel);
+ cx=cv.getContext("2d");burst(TX,TY,"#ffd54f",90,10);$("boss").style.opacity=.15;await wait(700);
+ await cut({bg:"radial-gradient(circle,#d4a017cc,#1a1200ee)",title:"VICTORY",sub:first?"보상 획득: "+DROP[sel][1]:b[0]+" 격파 (보상은 이미 획득함)",col:"#ffd54f",big:first?"🎁":"🏆",ms:1900});
+ if(first){S.got.push(sel);give(DROP[sel][0])}
+ S.cleared=Math.max(unl(),Math.min(sel+1,BOSS.length-1));
+ B=null;busy=false;render();const last=sel>=BOSS.length-1;
+ bm(first?"🎁 "+DROP[sel][1]+" 획득!":(last?"👑 모든 보스를 격파했어요!":"🎉 승리! (이미 받은 보상)"),"var(--good)");
+ $("nextRow").style.display=last?"none":"flex";upd()}
 async function lose(){
  busy=true;B=null;upd();shake();await wait(400);
  await cut({bg:"radial-gradient(circle,#600000cc,#000f)",title:"DEFEAT",sub:"검을 더 강화해서 다시 도전하세요",col:"#ff5252",big:"💀",ms:1500});

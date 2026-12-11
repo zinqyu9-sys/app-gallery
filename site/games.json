@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T01:32:41.105Z",
+  "updatedAt": "2026-12-11T02:05:56.183Z",
   "games": [
     {
       "id": "21214",
@@ -1476,12 +1476,15 @@
       "description": "",
       "category": "돈 관리",
       "file": "30724-2.html",
-      "driveId": "1VscRDF9tl0ueHPWHyVcKBZ_2Oyu1tJdQ",
+      "driveId": "1K6I-eYcGEhS45r8ziB7vBQxtqlRn6v9l",
       "sourceName": "30724 이윤호 - 30724 ID.html",
-      "hash": "fa0f5ca743352cd1",
-      "size": 25138,
+      "hash": "40b292cef74bf985",
+      "size": 31216,
       "addedAt": "2026-12-10T02:23:37.576Z",
-      "updatedAt": "2026-12-10T02:23:37.576Z"
+      "updatedAt": "2026-12-11T02:05:56.183Z",
+      "replaced": [
+        "1VscRDF9tl0ueHPWHyVcKBZ_2Oyu1tJdQ"
+      ]
     },
     {
       "id": "30725",
