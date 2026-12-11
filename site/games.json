@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T05:49:54.306Z",
+  "updatedAt": "2026-12-11T05:51:36.427Z",
   "games": [
     {
       "id": "21214",
@@ -1242,6 +1242,21 @@
       "size": 563038,
       "addedAt": "2026-12-10T01:53:49.447Z",
       "updatedAt": "2026-12-10T01:53:49.447Z"
+    },
+    {
+      "id": "30716-3",
+      "studentNo": "30716",
+      "name": "서동우",
+      "title": "스마트 쇼핑 비교 (Smart Shopping)",
+      "description": "여러 쇼핑몰을 일일이 찾아다니지 마세요. 상품명만 입력하면 가격, 판매량, 구매자 평점을 분석해 가장 합리적인 상품을 추천해…",
+      "category": "돈 관리",
+      "file": "30716-3.html",
+      "driveId": "1wWSxiRjEjpVk4Px_ssd4XIfqa8-3i3A4",
+      "sourceName": "30716 서동우 - 30706 ID.html",
+      "hash": "7c93b2e327cb8152",
+      "size": 19176,
+      "addedAt": "2026-12-11T05:51:36.427Z",
+      "updatedAt": "2026-12-11T05:51:36.427Z"
     },
     {
       "id": "30717",

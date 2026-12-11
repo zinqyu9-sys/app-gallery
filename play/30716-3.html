@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script data-gallery-storage="30716-3">(function(){try{var P="app:30716-3:",S=window.localStorage,T=Storage.prototype,g=T.getItem,s=T.setItem,r=T.removeItem,k=T.key,c=T.clear,L=Object.getOwnPropertyDescriptor(T,"length");function mine(){var a=[];for(var i=0;i<L.get.call(S);i++){var n=k.call(S,i);if(n&&n.indexOf(P)===0)a.push(n)}return a}T.getItem=function(n){return this===S?g.call(S,P+n):g.call(this,n)};T.setItem=function(n,v){return this===S?s.call(S,P+n,v):s.call(this,n,v)};T.removeItem=function(n){return this===S?r.call(S,P+n):r.call(this,n)};T.key=function(i){if(this!==S)return k.call(this,i);var n=mine()[i];return n==null?null:n.slice(P.length)};T.clear=function(){if(this!==S)return c.call(this);mine().forEach(function(n){r.call(S,n)})};Object.defineProperty(T,"length",{configurable:true,get:function(){return this===S?mine().length:L.get.call(this)}})}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>스마트 쇼핑 비교 (Smart Shopping)</title>
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--text:#1c2430;--sub:#6b7686;--line:#e3e8ef;--main:#2f6bff;--main-soft:#e8efff;--good:#12a05c;--warn:#e08a00;--bad:#d64545}
+@media (prefers-color-scheme:dark){:root{--bg:#0f141b;--card:#18202a;--text:#e8edf4;--sub:#93a0b2;--line:#2a3441;--main:#6b95ff;--main-soft:#1e2c4d}}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:8px}
+.logo{font-weight:800;font-size:18px;color:var(--main);text-decoration:none}
+.logo small{color:var(--sub);font-weight:500;margin-left:4px}
+.badges{display:flex;gap:6px;align-items:center}
+.badge{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--main-soft);color:var(--main);font-weight:600;border:0;cursor:pointer}
+.hero{text-align:center;padding:36px 0 20px}
+.hero h1{font-size:clamp(22px,5vw,32px);margin:0 0 10px;line-height:1.3}
+.hero p{color:var(--sub);margin:0 auto 20px;max-width:560px}
+.search{display:flex;gap:8px;max-width:600px;margin:0 auto}
+.search input{flex:1;min-width:0;padding:14px 16px;font-size:16px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--text)}
+.search input:focus{outline:none;border-color:var(--main)}
+.btn{padding:0 22px;border:0;border-radius:12px;background:var(--main);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.chip{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:13px;cursor:pointer}
+.chip:hover{border-color:var(--main)}
+.recent{margin-top:12px;font-size:13px;color:var(--sub)}
+.recent button{background:none;border:0;color:var(--sub);text-decoration:underline;cursor:pointer;font-size:13px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
+.panel h2{font-size:15px;margin:0 0 8px}
+.platforms{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pill{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+.ok{color:var(--good)}.cond{color:var(--warn)}.no{color:var(--bad)}
+.hidden{display:none!important}
+.loading{text-align:center;padding:48px 0;color:var(--sub)}
+.spin{width:36px;height:36px;border:4px solid var(--line);border-top-color:var(--main);border-radius:50%;margin:0 auto 14px;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.empty{text-align:center;padding:40px 0}
+.empty .chip{margin:4px}
+.sec-title{display:flex;justify-content:space-between;align-items:flex-end;margin:24px 0 10px;flex-wrap:wrap;gap:4px}
+.sec-title h2{margin:0;font-size:20px}
+.sec-title span{font-size:13px;color:var(--sub)}
+.top3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.pick{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px}
+.pick.price{border-color:var(--good)}.pick.sales{border-color:var(--main)}.pick.rating{border-color:var(--warn)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;color:#fff;margin-bottom:8px}
+.price .tag{background:var(--good)}.sales .tag{background:var(--main)}.rating .tag{background:var(--warn)}
+.pick .emoji{font-size:40px}
+.pick h3{margin:6px 0;font-size:15px}
+.pick .p{font-size:22px;font-weight:800}
+.meta{font-size:13px;color:var(--sub)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.controls button{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:13px;cursor:pointer}
+.controls button.on{background:var(--main);border-color:var(--main);color:#fff}
+.list{display:grid;gap:10px}
+.item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.item .emoji{font-size:32px;width:48px;text-align:center}
+.item .body{flex:1;min-width:0}
+.item h4{margin:0 0 2px;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .price{font-weight:800;text-align:right;white-space:nowrap}
+footer{text-align:center;color:var(--sub);font-size:12px;padding:32px 0 48px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal-box{background:var(--card);border-radius:16px;max-width:640px;width:100%;max-height:88vh;overflow:auto;padding:20px}
+.modal-box h3{margin:0 0 4px}
+.radio{display:block;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.radio.on{border-color:var(--main);background:var(--main-soft)}
+.radio b{display:block;font-size:14px}.radio span{font-size:12px;color:var(--sub)}
+.modal-box input[type=text]{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);margin:6px 0}
+.table-scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.close{margin-top:14px;width:100%;padding:12px;border:0;border-radius:10px;background:var(--main);color:#fff;font-weight:700;cursor:pointer}
+.rainbow-btn{margin-top:18px;padding:12px 24px;border:0;border-radius:999px;color:#fff;font-weight:800;font-size:15px;cursor:pointer;background:linear-gradient(90deg,#ff3b30,#ff9500,#ffcc00,#34c759,#2f6bff,#af52de)}
+.rainbow-stage{width:min(420px,90%);aspect-ratio:2/1;margin:16px auto 0;overflow:hidden}
+.rainbow{width:100%;aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle at 50% 50%,transparent 0 40%,#ff3b30 40% 46%,#ff9500 46% 52%,#ffcc00 52% 58%,#34c759 58% 64%,#2f6bff 64% 70%,#5856d6 70% 76%,#af52de 76% 82%,transparent 82%);clip-path:inset(0 100% 50% 0);transition:clip-path 1.4s ease-out}
+.rainbow.on{clip-path:inset(0 0 50% 0)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">스마트 쇼핑 비교<small>Smart Shopping</small></a>
+    <div class="badges">
+      <span class="badge" id="modeBadge">테스트 데이터 (샘플 모드)</span>
+      <button class="badge" id="openSettings">API 연동 및 플랫폼 상태</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>한 번의 검색으로 최저가 · 베스트셀러 · 최고 평점 비교</h1>
+    <p>여러 쇼핑몰을 일일이 찾아다니지 마세요. 상품명만 입력하면 가격, 판매량, 구매자 평점을 분석해 가장 합리적인 상품을 추천해 드립니다.</p>
+    <div class="search">
+      <input id="q" type="text" placeholder="상품명을 입력하세요" autocomplete="off">
+      <button class="btn" id="go">검색</button>
+    </div>
+    <div class="chips" id="popular"></div>
+    <div class="recent hidden" id="recent"></div>
+    <button class="rainbow-btn" id="rainbowBtn">🌈 무지개 보기</button>
+    <div class="rainbow-stage"><div class="rainbow" id="rainbow"></div></div>
+  </section>
+
+  <section class="panel">
+    <h2>쇼핑 플랫폼 API 연동 현황</h2>
+    <div class="meta" id="modeText">현재: 테스트 샘플 데이터 모드</div>
+    <div class="meta">실제 상품 검색을 위해서는 별도 백엔드 프록시 서버(.env 환경변수 API 키 관리) 연결이 필요하며, 미연결 시 테스트 샘플 데이터로 동작합니다.</div>
+    <div class="platforms">
+      <span class="pill ok">네이버 쇼핑 (API 가능)</span>
+      <span class="pill ok">11번가 (API 가능)</span>
+      <span class="pill cond">쿠팡 (제휴승인 필요)</span>
+      <span class="pill no">G마켓·옥션 (공개API 미제공)</span>
+    </div>
+  </section>
+
+  <div class="loading hidden" id="loading">
+    <div class="spin"></div>
+    <div>쇼핑몰 상품 데이터를 비교 분석하고 있습니다...</div>
+    <div class="meta">최저가 · 베스트셀러 · 최고 평점 추출 중</div>
+  </div>
+
+  <div class="empty hidden" id="empty">
+    <h3>검색 결과가 없습니다</h3>
+    <p class="meta">입력하신 상품과 일치하는 비교 정보를 찾지 못했습니다. 다른 키워드로 다시 검색해 보세요.</p>
+    <button class="chip" data-q="무선 이어폰">'무선 이어폰' 검색해보기</button>
+    <button class="chip" data-q="로봇청소기">'로봇청소기' 검색해보기</button>
+    <button class="chip" data-q="커피머신">'커피머신' 검색해보기</button>
+  </div>
+
+  <div id="results" class="hidden">
+    <div class="sec-title">
+      <h2 id="resTitle"></h2>
+      <span id="resCount"></span>
+    </div>
+    <div class="meta" style="margin-bottom:8px">핵심 추천 · 테스트 데이터 · 총 <b id="cnt">0</b>개 상품 분석 결과 (동일 상품 중복 선정 가능)</div>
+    <div class="top3" id="top3"></div>
+
+    <div class="sec-title"><h2>전체 검색 상품 비교 목록</h2></div>
+    <div class="meta">원하는 기준(가격순, 판매량순, 별점순)으로 정렬하여 세부 스펙을 비교하세요.</div>
+    <div class="controls" id="sortBtns">
+      <button data-s="priceAsc" class="on">낮은 가격순</button>
+      <button data-s="sales">판매량순</button>
+      <button data-s="rating">별점순</button>
+      <button data-s="priceDesc">높은 가격순</button>
+    </div>
+    <div class="controls" id="mallBtns">
+      <button data-m="all" class="on">전체</button>
+      <button data-m="네이버 쇼핑">네이버 쇼핑</button>
+      <button data-m="쿠팡">쿠팡</button>
+      <button data-m="11번가">11번가</button>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+</main>
+
+<footer class="wrap">
+  <div>스마트 쇼핑 비교 (Smart Shopping) | 합리적인 소비를 위한 다중 쇼핑몰 상품 분석 서비스</div>
+  <div>※ 각 쇼핑몰의 Open API 이용 정책을 준수하며, API 키는 백엔드 서버 환경변수로 안전하게 보호됩니다.</div>
+</footer>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <h3>백엔드 API 연동 및 쇼핑몰 정책 안내</h3>
+    <div class="meta">실시간 데이터 연동을 위한 프록시 서버 설정 및 플랫폼별 지원 여부</div>
+    <h4>데이터 동작 모드 선택</h4>
+    <label class="radio on" id="rSample"><b>테스트 데이터 (샘플 모드)</b><span>백엔드 서버 없이도 검색·정렬·추천 알고리즘을 즉시 테스트합니다.</span></label>
+    <label class="radio" id="rApi"><b>실제 백엔드 API 연동 모드</b><span>연결된 Node.js 백엔드 프록시 서버에서 실시간 쇼핑몰 데이터를 가져옵니다.</span></label>
+    <div id="apiBox" class="hidden">
+      <div class="meta">백엔드 API 엔드포인트 URL (API 키는 서버 .env 파일에서 관리)</div>
+      <input type="text" id="apiUrl" placeholder="https://your-server.com/api/search">
+      <button class="chip" id="testConn">연결 테스트</button>
+      <div class="meta" id="connMsg"></div>
+    </div>
+    <div class="meta">※ 프론트엔드 코드에는 어떠한 API 키도 저장되지 않습니다.</div>
+    <h4>주요 쇼핑 플랫폼 API 제공 및 연동 정책</h4>
+    <div class="table-scroll"><table>
+      <tr><th>플랫폼</th><th>연동 상태</th><th>API 인증 및 정책 조건</th></tr>
+      <tr><td>네이버 쇼핑</td><td class="ok">연동 가능</td><td>Naver Developers 쇼핑 검색 API (X-Naver-Client-Id/Secret 서버 헤더 인증)</td></tr>
+      <tr><td>11번가</td><td class="ok">연동 가능</td><td>11번가 Open API 상품검색 서비스 (발급받은 openApiKey 서버 호출)</td></tr>
+      <tr><td>쿠팡</td><td class="cond">조건부 가능</td><td>쿠팡 파트너스 최종 승인 후 Access/Secret Key 기반 HMAC-SHA256 서명 인증 필요</td></tr>
+      <tr><td>G마켓</td><td class="no">연동 불가</td><td>일반 개발자 대상 실시간 상품 검색 Open API 미제공 (셀러 전용 ESM API만 존재)</td></tr>
+      <tr><td>옥션</td><td class="no">연동 불가</td><td>일반 개발자 대상 실시간 상품 검색 Open API 미제공 (무단 크롤링 이용약관 위반)</td></tr>
+    </table></div>
+    <button class="close" id="closeModal">확인 및 닫기</button>
+  </div>
+</div>
+
+<script>
+const POPULAR=[["🎧","무선 이어폰"],["👟","운동화"],["💻","노트북"],["⌨️","키보드"],["🎒","가방"],["📱","스마트폰"],["⌚","스마트워치"],["🖱️","마우스"],["🖥️","모니터"],["🤖","로봇청소기"],["🌬️","공기청정기"],["☕","커피머신"],["🍳","에어프라이어"],["🪑","사무용 의자"],["🧴","선크림"],["💊","영양제"]];
+const EMOJI=Object.fromEntries(POPULAR.map(([e,n])=>[n,e]));
+const MALLS=["네이버 쇼핑","쿠팡","11번가"];
+const BRANDS=["프리미엄","베이직","프로","에센셜","스마트","울트라"];
+
+let mode="sample",apiUrl="",items=[],sort="priceAsc",mall="all",history=[];
+try{history=JSON.parse(localStorage.getItem("ss_history")||"[]")}catch(e){}
+
+const $=id=>document.getElementById(id);
+const won=n=>n.toLocaleString("ko-KR")+"원";
+const show=(id,on)=>$(id).classList.toggle("hidden",!on);
+
+// 검색어 기반 결정적 샘플 데이터 생성
+function seed(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return()=>{h=Math.imul(h^(h>>>15),2246822069);h=Math.imul(h^(h>>>13),3266489917);h^=h>>>16;return(h>>>0)/4294967296}}
+function sampleData(q){
+  if(q.length<2&&!EMOJI[q])return[];
+  const r=seed(q),base=Math.round((15000+r()*300000)/100)*100,e=EMOJI[q]||"🛍️",out=[];
+  for(let i=0;i<12;i++){
+    out.push({id:i,emoji:e,name:`${BRANDS[i%BRANDS.length]} ${q} ${["A","B","C","D"][i%4]}${100+Math.floor(r()*900)}`,
+      mall:MALLS[Math.floor(r()*3)],price:Math.round(base*(0.6+r()*0.9)/100)*100,
+      sales:Math.floor(r()*20000)+50,rating:Math.round((3.4+r()*1.6)*10)/10,reviews:Math.floor(r()*5000)+10});
+  }
+  return out;
+}
+async function fetchItems(q){
+  if(mode==="api"&&apiUrl){
+    const res=await fetch(apiUrl+(apiUrl.includes("?")?"&":"?")+"query="+encodeURIComponent(q));
+    if(!res.ok)throw new Error("API "+res.status);
+    const d=await res.json();return d.items||d;
+  }
+  await new Promise(r=>setTimeout(r,700));
+  return sampleData(q);
+}
+async function search(q){
+  q=(q||"").trim();if(!q)return;
+  $("q").value=q;
+  history=[q,...history.filter(x=>x!==q)].slice(0,8);
+  try{localStorage.setItem("ss_history",JSON.stringify(history))}catch(e){}
+  renderHistory();
+  show("results",false);show("empty",false);show("loading",true);
+  try{items=await fetchItems(q)}catch(err){items=[];}
+  show("loading",false);
+  if(!items.length){show("empty",true);return}
+  $("resTitle").textContent=`'${q}' 맞춤 비교 추천 TOP 3`;
+  $("cnt").textContent=items.length;
+  sort="priceAsc";mall="all";syncBtns();
+  renderTop();renderList();show("results",true);
+}
+function renderTop(){
+  const min=[...items].sort((a,b)=>a.price-b.price)[0];
+  const best=[...items].sort((a,b)=>b.sales-a.sales)[0];
+  const top=[...items].sort((a,b)=>b.rating-a.rating||b.reviews-a.reviews)[0];
+  const card=(cls,tag,it)=>`<div class="pick ${cls}"><span class="tag">${tag}</span><div class="emoji">${it.emoji}</div><h3>${it.name}</h3><div class="p">${won(it.price)}</div><div class="meta">${it.mall} · 판매 ${it.sales.toLocaleString()}개 · ⭐ ${it.rating} (${it.reviews.toLocaleString()})</div></div>`;
+  $("top3").innerHTML=card("price","💰 최저가",min)+card("sales","🔥 베스트셀러",best)+card("rating","⭐ 최고 평점",top);
+}
+function renderList(){
+  const f=items.filter(i=>mall==="all"||i.mall===mall);
+  const fn={priceAsc:(a,b)=>a.price-b.price,priceDesc:(a,b)=>b.price-a.price,sales:(a,b)=>b.sales-a.sales,rating:(a,b)=>b.rating-a.rating}[sort];
+  $("list").innerHTML=f.sort(fn).map(i=>`<div class="item"><div class="emoji">${i.emoji}</div><div class="body"><h4>${i.name}</h4><div class="meta">${i.mall} · 판매 ${i.sales.toLocaleString()} · ⭐ ${i.rating} (${i.reviews.toLocaleString()})</div></div><div class="price">${won(i.price)}</div></div>`).join("")||'<div class="meta">해당 쇼핑몰의 상품이 없습니다.</div>';
+}
+function syncBtns(){
+  document.querySelectorAll("#sortBtns button").forEach(b=>b.classList.toggle("on",b.dataset.s===sort));
+  document.querySelectorAll("#mallBtns button").forEach(b=>b.classList.toggle("on",b.dataset.m===mall));
+}
+function renderHistory(){
+  const el=$("recent");
+  if(!history.length){show("recent",false);return}
+  el.innerHTML="최근 검색: "+history.map(h=>`<button class="chip" data-q="${h}">${h}</button>`).join(" ")+' <button id="clearHist">기록 전체 삭제</button>';
+  show("recent",true);
+}
+function setMode(m){
+  mode=m;
+  $("rSample").classList.toggle("on",m==="sample");
+  $("rApi").classList.toggle("on",m==="api");
+  show("apiBox",m==="api");
+  const t=m==="sample"?"테스트 데이터 (샘플 모드)":"실제 API 연동 모드";
+  $("modeBadge").textContent=t;
+  $("modeText").textContent="현재: "+(m==="sample"?"테스트 샘플 데이터 모드":"백엔드 API 연동 모드");
+}
+
+$("popular").innerHTML=POPULAR.map(([e,n])=>`<button class="chip" data-q="${n}">${e} ${n}</button>`).join("");
+document.addEventListener("click",e=>{
+  const c=e.target.closest("[data-q]");if(c)search(c.dataset.q);
+  if(e.target.id==="clearHist"){history=[];try{localStorage.removeItem("ss_history")}catch(_){}renderHistory()}
+  const s=e.target.closest("#sortBtns button");if(s){sort=s.dataset.s;syncBtns();renderList()}
+  const m=e.target.closest("#mallBtns button");if(m){mall=m.dataset.m;syncBtns();renderList()}
+});
+$("go").onclick=()=>search($("q").value);
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter")search($("q").value)});
+$("openSettings").onclick=()=>show("modal",true);
+$("closeModal").onclick=()=>show("modal",false);
+$("modal").addEventListener("click",e=>{if(e.target.id==="modal")show("modal",false)});
+$("rSample").onclick=()=>setMode("sample");
+$("rApi").onclick=()=>setMode("api");
+$("apiUrl").oninput=e=>apiUrl=e.target.value.trim();
+$("testConn").onclick=async()=>{
+  const msg=$("connMsg");
+  if(!apiUrl){msg.textContent="엔드포인트 URL을 입력하세요.";return}
+  msg.textContent="연결 확인 중...";
+  try{const r=await fetch(apiUrl+(apiUrl.includes("?")?"&":"?")+"query=test");msg.textContent=r.ok?"✅ 연결 성공":"❌ 응답 오류 ("+r.status+")"}
+  catch(err){msg.textContent="❌ 연결 실패: 서버 주소와 CORS 설정을 확인하세요."}
+};
+$("rainbowBtn").onclick=()=>{const r=$("rainbow"),on=r.classList.toggle("on");$("rainbowBtn").textContent=on?"🌈 무지개 숨기기":"🌈 무지개 보기"};
+renderHistory();
+</script>
+</body>
+</html>
