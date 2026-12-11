@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T02:05:56.183Z",
+  "updatedAt": "2026-12-11T05:35:07.874Z",
   "skipped": [
     {
       "sourceName": "30505김수연 - 30505 ID.html",
@@ -91,6 +91,11 @@
       "reason": "새 버전으로 교체됨 (옛 파일)",
       "studentNo": "30728",
       "name": "김창희"
+    },
+    {
+      "sourceName": "반응게임 - 30706 ID.html",
+      "driveId": "1sLvhKPkN2yaAzLPcKrZl7G7GHRBwlbkx",
+      "reason": "파일명에서 학번을 찾지 못함"
     }
   ]
 }
