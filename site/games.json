@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T07:30:32.004Z",
+  "updatedAt": "2026-12-20T08:15:22.556Z",
   "games": [
     {
       "id": "21214",
@@ -326,16 +326,16 @@
       "id": "30518",
       "studentNo": "30518",
       "name": "어윤",
-      "title": "Google Drive - 바이러스 검사 경고",
-      "description": "Google Drive에서 파일에 바이러스가 있는지 검사할 수 없습니다",
-      "category": "계산·도구",
+      "title": "대전 로컬 맛집 랜덤 뽑기",
+      "description": "대전의 로컬 식당·카페·빵집 중 한 곳을 무작위로 골라드려요.",
+      "category": "생활 편의",
       "file": "30518.html",
       "driveId": "1yHMBu9sCCOE9E-n4y8Ah-fq_N2CDTAIl",
       "sourceName": "30518 어윤  - 30518 ID.html",
-      "hash": "503506db5de661d5",
-      "size": 2534,
+      "hash": "f56cab3f23d1295e",
+      "size": 11627,
       "addedAt": "2026-12-03T05:27:40.712Z",
-      "updatedAt": "2026-12-20T07:30:32.004Z"
+      "updatedAt": "2026-12-20T08:15:22.556Z"
     },
     {
       "id": "30519",
@@ -581,16 +581,16 @@
       "id": "30608-3",
       "studentNo": "30608",
       "name": "문규리",
-      "title": "Google Drive - 바이러스 검사 경고",
-      "description": "Google Drive에서 파일에 바이러스가 있는지 검사할 수 없습니다",
-      "category": "계산·도구",
+      "title": "시간의 골목 | 3D 역사 탐험",
+      "description": "주변의 역사적 장소와 유물을 조사해 경성의 하루를 기록하세요.",
+      "category": "학습",
       "file": "30608-3.html",
       "driveId": "1J0Y1vLNGxASlm2fqUnpBQSmO3Z3WMlY5",
       "sourceName": "30608문규리 - 30608 ID.html",
-      "hash": "ca768fd3672baa2d",
-      "size": 2535,
+      "hash": "a33a3919431f0588",
+      "size": 44413,
       "addedAt": "2026-12-08T04:08:00.397Z",
-      "updatedAt": "2026-12-20T07:30:32.004Z"
+      "updatedAt": "2026-12-20T08:15:22.556Z"
     },
     {
       "id": "30608-4",
@@ -761,16 +761,16 @@
       "id": "30619",
       "studentNo": "30619",
       "name": "이효림",
-      "title": "Google Drive - 바이러스 검사 경고",
-      "description": "Google Drive에서 파일에 바이러스가 있는지 검사할 수 없습니다",
-      "category": "계산·도구",
+      "title": "날씨별 옷차림 추천",
+      "description": "날씨와 대기질을 자동으로 확인해 오늘 입기 좋은 옷과 준비물을 알려줘요.",
+      "category": "생활 편의",
       "file": "30619.html",
       "driveId": "1g1ZpxJ2U9eBxaqjEsvmIdEruZ_2H7O91",
       "sourceName": "30619 이효림 - 30619 ID.html",
-      "hash": "fb65c2fb64d2bc28",
-      "size": 2536,
+      "hash": "4a9fa7a4cf404204",
+      "size": 13118,
       "addedAt": "2026-12-07T00:52:07.228Z",
-      "updatedAt": "2026-12-20T07:30:32.004Z"
+      "updatedAt": "2026-12-20T08:15:22.556Z"
     },
     {
       "id": "1945",
